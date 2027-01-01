@@ -1,7 +1,6 @@
-import type { GroupDetails, PlayerProfile } from '@volt/world';
-import { type Accessor, createEffect, createMemo, createSignal, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
-import type { GroupControls } from '../group-controls.ts';
+import type { PlayerProfile } from '@volt/world';
+import { createSignal, Show } from 'solid-js';
+import { followGroupDetails } from '../follow-group-details.ts';
 import type { PeopleControls } from '../people-controls.ts';
 import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -19,26 +18,6 @@ interface ProfileGroupsProps {
   readonly onBrowseGroups: () => void;
   readonly onFavouriteChanged: () => void;
 }
-
-const followGroupDetails = (
-  { commands, groups }: GroupControls,
-  shownId: Accessor<number | undefined>,
-): Accessor<GroupDetails | undefined> => {
-  const described = followSource(groups, (source) => source.described);
-  const details = createMemo<GroupDetails | undefined>((kept) =>
-    [described(), kept].find((known) => known?.id === shownId()),
-  );
-  createEffect(shownId, (groupId) => {
-    if (groupId !== undefined) commands.describe(groupId);
-  });
-  createEffect(
-    () => ({ kept: details(), latest: described() }),
-    ({ kept, latest }) => {
-      if (kept && kept !== latest) commands.describe(kept.id);
-    },
-  );
-  return details;
-};
 
 export const ProfileGroups = (props: ProfileGroupsProps) => {
   const { groups } = props.people;

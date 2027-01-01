@@ -41,15 +41,21 @@ const writePieces = (pieces: readonly BadgePiece[]): readonly number[] =>
 
 export class GroupCommands {
   static readonly follow = createApplier<GroupCommands>({
-    groupChanged: (groups) => groups.#refreshGroup(),
-    groupMemberChanged: (groups) => groups.#refreshGroup(),
-    groupMemberRefused: (groups) => groups.#refreshGroup(),
-    groupMembershipRequested: (groups) => groups.#refreshGroup(),
-    groupJoinRefused: (groups) => groups.#refreshGroup(),
-    favouriteGroupChanged: (groups) => groups.#refreshGroup(),
-    ownGroupsListed: (groups) => groups.#refreshGroup(),
-    groupMemberRemoved: (groups) => groups.#refreshAll(),
-    groupInvitationAnswered: (groups) => groups.#refreshAll(),
+    groupChanged: (groups, { groupId }) => groups.#refresh(groupId),
+    groupMemberChanged: (groups, { groupId }) => groups.#refresh(groupId),
+    groupMemberRefused: (groups, { groupId }) => groups.#refresh(groupId),
+    groupMembershipRequested: (groups, { groupId }) => groups.#refresh(groupId),
+    groupJoinRefused: (groups) => groups.#refreshFollowed(),
+    favouriteGroupChanged: (groups) => groups.#refreshFollowed(),
+    ownGroupsListed: (groups) => groups.#refreshFollowed(),
+    groupMemberRemoved: (groups, { groupId }) => {
+      groups.#refresh(groupId);
+      groups.#searchAgain();
+    },
+    groupInvitationAnswered: (groups) => {
+      groups.#refreshFollowed();
+      groups.#searchAgain();
+    },
     groupInvitationChanged: (groups) => groups.#searchAgain(),
     groupDeleted: (groups) => groups.#searchAgain(),
     groupFounded: (groups) => groups.#searchAgain(),
@@ -57,6 +63,7 @@ export class GroupCommands {
   readonly #groups: Groups;
   readonly #openGroup: OpenGroup;
   readonly #send: PacketSender;
+  readonly #followedIds: number[] = [];
   #lastSearch: GroupSearch | undefined;
 
   constructor({ groups, openGroup }: { readonly groups: Groups; readonly openGroup: OpenGroup }, send: PacketSender) {
@@ -81,13 +88,14 @@ export class GroupCommands {
     this.#openPart({ groupId, part: 'invitation' });
   };
 
-  readonly describe = (groupId: number): void => {
-    this.#send(encodeRequestGroup({ groupId, isOpening: false }));
+  readonly follow = (groupId: number): void => {
+    this.#followedIds.push(groupId);
+    this.#describe(groupId);
   };
 
-  readonly followRoomGroup = (groupId: number | undefined): void => {
-    this.#groups.followRoomGroup(groupId);
-    if (groupId !== undefined) this.describe(groupId);
+  readonly unfollow = (groupId: number): void => {
+    const place = this.#followedIds.indexOf(groupId);
+    if (place >= 0) this.#followedIds.splice(place, 1);
   };
 
   readonly search = (search: GroupSearch): void => {
@@ -148,7 +156,7 @@ export class GroupCommands {
       }),
     );
     this.requestManagement(groupId);
-    this.#refreshGroup();
+    this.#refresh(groupId);
   };
 
   readonly delete = (groupId: number): void => {
@@ -160,19 +168,24 @@ export class GroupCommands {
     this.#send(encodeRequestGroup({ groupId: wanted.groupId, isOpening: true }));
   }
 
-  #refreshAll(): void {
-    this.#refreshGroup();
-    this.#searchAgain();
+  #describe(groupId: number): void {
+    this.#send(encodeRequestGroup({ groupId, isOpening: false }));
   }
 
   #searchAgain(): void {
     if (this.#groups.page && this.#lastSearch) this.search(this.#lastSearch);
   }
 
-  #refreshGroup(): void {
-    const shownId = this.#openGroup.details?.id ?? this.#groups.described?.id;
-    for (const groupId of new Set([shownId, this.#groups.roomGroupId])) {
-      if (groupId !== undefined) this.describe(groupId);
-    }
+  #refresh(groupId: number): void {
+    if (this.#listRefreshedIds().has(groupId)) this.#describe(groupId);
+  }
+
+  #refreshFollowed(): void {
+    for (const groupId of this.#listRefreshedIds()) this.#describe(groupId);
+  }
+
+  #listRefreshedIds(): ReadonlySet<number> {
+    const openId = this.#openGroup.details?.id;
+    return new Set(openId === undefined ? this.#followedIds : [...this.#followedIds, openId]);
   }
 }

@@ -3,7 +3,7 @@ import { forgetOldest } from './forget-oldest.ts';
 import type { BadgeKit } from './group-badge.ts';
 import { Subscribable } from './subscribable.ts';
 
-const MOST_GROUP_BADGES = 500;
+const MOST_KEPT_GROUPS = 500;
 
 export interface OwnGroup extends RoomGroup, GroupLook {
   readonly hasForum: boolean;
@@ -19,9 +19,7 @@ export class Groups extends Subscribable {
   #badgeKit: BadgeKit | undefined;
   #badgesByGroupId: ReadonlyMap<number, string> = new Map();
   #invitationCount = 0;
-  #described: GroupDetails | undefined;
-  #roomGroupId: number | undefined;
-  #roomGroup: GroupDetails | undefined;
+  readonly #detailsById = new Map<number, GroupDetails>();
   #joiningRefusalCount = 0;
 
   get own(): readonly OwnGroup[] | undefined {
@@ -48,16 +46,8 @@ export class Groups extends Subscribable {
     return this.#invitationCount;
   }
 
-  get described(): GroupDetails | undefined {
-    return this.#described;
-  }
-
-  get roomGroupId(): number | undefined {
-    return this.#roomGroupId;
-  }
-
-  get roomGroup(): GroupDetails | undefined {
-    return this.#roomGroup;
+  get detailsById(): ReadonlyMap<number, GroupDetails> {
+    return this.#detailsById;
   }
 
   get joiningRefusalCount(): number {
@@ -65,8 +55,9 @@ export class Groups extends Subscribable {
   }
 
   describe(details: GroupDetails): void {
-    this.#described = details;
-    if (details.id === this.#roomGroupId) this.#roomGroup = details;
+    this.#detailsById.delete(details.id);
+    this.#detailsById.set(details.id, details);
+    forgetOldest(this.#detailsById, MOST_KEPT_GROUPS);
     this.announce();
   }
 
@@ -75,9 +66,8 @@ export class Groups extends Subscribable {
     this.announce();
   }
 
-  followRoomGroup(groupId: number | undefined): void {
-    this.#roomGroupId = groupId;
-    this.#roomGroup = undefined;
+  forget(groupId: number): void {
+    this.#detailsById.delete(groupId);
     this.announce();
   }
 
@@ -126,7 +116,7 @@ export class Groups extends Subscribable {
       badgesByGroupId.delete(groupId);
       badgesByGroupId.set(groupId, badge);
     }
-    forgetOldest(badgesByGroupId, MOST_GROUP_BADGES);
+    forgetOldest(badgesByGroupId, MOST_KEPT_GROUPS);
     this.#badgesByGroupId = badgesByGroupId;
     this.announce();
   }

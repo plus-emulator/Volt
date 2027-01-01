@@ -1,6 +1,6 @@
-import { createEffect, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { followSource } from '../follow-source.ts';
+import { followGroupDetails } from '../follow-group-details.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './card-group-marks.module.css';
@@ -14,10 +14,8 @@ interface CardGroupMarksProps {
 
 export const CardGroupMarks = (props: CardGroupMarksProps) => {
   loadPanelArt('groups');
-  const { commands, groups, locateImage } = props.controls;
-  const described = followSource(groups, (source) => source.described);
-  const details = () => (described()?.id === props.groupId ? described() : undefined);
-  createEffect(() => props.groupId, commands.describe);
+  const { locateImage } = props.controls;
+  const details = followGroupDetails(props.controls, () => props.groupId);
   return (
     <Show when={details()}>
       {(group) => (

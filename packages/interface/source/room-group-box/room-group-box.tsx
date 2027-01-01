@@ -1,6 +1,6 @@
 import type { GroupDetails } from '@volt/world';
-import { createSignal, onCleanup, onSettled, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { createSignal, Show } from 'solid-js';
+import { followGroupDetails } from '../follow-group-details.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { createJoining } from '../group-panel/create-joining.ts';
@@ -75,9 +75,6 @@ const GroupBox = (props: GroupBoxProps) => {
 };
 
 export const RoomGroupBox = (props: RoomGroupBoxProps) => {
-  const { commands, groups } = props.controls;
-  const details = followSource(groups, (source) => source.roomGroup);
-  onSettled(() => commands.followRoomGroup(props.groupId));
-  onCleanup(() => commands.followRoomGroup(undefined));
+  const details = followGroupDetails(props.controls, () => props.groupId);
   return <Show when={details()}>{(shown) => <GroupBox details={shown()} controls={props.controls} />}</Show>;
 };

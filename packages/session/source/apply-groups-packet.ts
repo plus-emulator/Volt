@@ -33,7 +33,7 @@ export const applyGroupsPacket = createPanelApplier<GroupsWorld>({
   memberFurnitureCounted: ({ openGroup }, { accountId, furnitureCount }) =>
     openGroup.countRemoval({ accountId, furnitureCount }),
   groupDeleted: ({ groups, openGroup }, { groupId }) => {
-    if (groups.roomGroupId === groupId) groups.followRoomGroup(undefined);
+    groups.forget(groupId);
     if (openGroup.details?.id === groupId) openGroup.close();
   },
   foundingOptionsListed: ({ groups }, options) => groups.prepareFounding(options),
