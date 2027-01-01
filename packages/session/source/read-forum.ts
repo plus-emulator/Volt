@@ -9,7 +9,9 @@ import type {
 import {
   type Forum,
   FORUM_AUDIENCES,
+  FORUM_LIST_NUMBERS,
   type ForumAudience,
+  type ForumListName,
   type ForumMessage,
   type ForumMessagePage,
   type ForumPage,
@@ -19,11 +21,16 @@ import {
   type ListedForum,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import { FORUM_LISTS, FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
+import { FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
 
 const readMoment = (secondsAgo: number): number => addSeconds(Date.now(), -secondsAgo);
 
 const readAudience = (audience: number): ForumAudience => FORUM_AUDIENCES[audience] ?? 'owner';
+
+const readList = (listNumber: number): ForumListName => {
+  if (listNumber === FORUM_LIST_NUMBERS.active) return 'active';
+  return listNumber === FORUM_LIST_NUMBERS.popular ? 'popular' : 'own';
+};
 
 const readVisibility = (visibility: number): ForumVisibility => {
   if (visibility === VISIBILITY_NUMBERS.removed) return 'removed';
@@ -51,7 +58,7 @@ const readListedForum = (entry: ForumEntry): ListedForum => ({
 });
 
 export const readForumPage = ({ forumCount, forums, listNumber, start }: ForumsListedPacket): ForumPage => ({
-  list: FORUM_LISTS[listNumber] ?? 'own',
+  list: readList(listNumber),
   pageNumber: Math.floor(start / FORUM_PAGE_SIZE),
   pageCount: Math.ceil(forumCount / FORUM_PAGE_SIZE),
   forums: forums.map(readListedForum),

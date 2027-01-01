@@ -1,8 +1,7 @@
-import type { Forum, ForumListName } from '@volt/world';
+import { type Forum, FORUM_LIST_NUMBERS, type ForumListName } from '@volt/world';
 import { Show } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ForumBanner } from './forum-banner.tsx';
-import { FORUM_LIST_NUMBERS } from './forum-list-numbers.ts';
 import { SettingsButton } from './settings-button.tsx';
 
 interface ForumHeadingProps {

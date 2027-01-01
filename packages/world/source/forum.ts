@@ -6,7 +6,9 @@ export type ForumTask = 'read' | 'reply' | 'start' | 'moderate' | 'report';
 
 export type ForumRefusal = 'not_member' | 'not_admin' | 'not_owner';
 
-export type ForumListName = 'active' | 'popular' | 'own';
+export const FORUM_LIST_NUMBERS = { active: 0, popular: 1, own: 2 } as const;
+
+export type ForumListName = keyof typeof FORUM_LIST_NUMBERS;
 
 export type ForumVisibility = 'visible' | 'hidden' | 'removed';
 

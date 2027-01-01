@@ -1,8 +1,7 @@
-import type { ForumListName, ForumPage } from '@volt/world';
+import { FORUM_LIST_NUMBERS, type ForumListName, type ForumPage } from '@volt/world';
 import { For } from 'solid-js';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { FORUM_LIST_NUMBERS } from './forum-list-numbers.ts';
 import { ForumRow } from './forum-row.tsx';
 import { ForumView } from './forum-view.tsx';
 import type { ForumsPanelProps } from './forums-panel-props.ts';
