@@ -29,6 +29,7 @@ export type FurnitureTrait =
   | 'rug'
   | 'wired'
   | 'credits'
+  | 'creditChest'
   | 'clothes'
   | 'petFood'
   | 'window'

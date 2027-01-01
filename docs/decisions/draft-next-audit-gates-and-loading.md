@@ -19,3 +19,9 @@ The script took the list of checksums from the same server, in the same download
 ## A new version
 
 Change `.node-version` and `.node-checksums` in one commit. Take the two values from `SHASUMS256.txt.asc` of the release, after `gpgv` accepts its signature with the keys of `github.com/nodejs/release-keys`. With a version that the file does not list, the script stops.
+
+# The furniture data says which chest holds credits
+
+The card of a chest shows credits when the chest has the trait `creditChest`. `pack:assets` gives this trait to furniture with the special type 25, which is how the official client tells the two kinds of chest apart. A hotel can add its own credit chest, and the card is right without a change of the client.
+
+A hotel that updates its client packs its assets again. Until then, the card of a credit chest says that it holds furniture.

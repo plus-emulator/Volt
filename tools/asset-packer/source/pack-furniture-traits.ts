@@ -4,6 +4,7 @@ import type { JsonObject } from './read-json.ts';
 
 const CREDIT_TYPE = 12;
 const NOTE_TYPE = 5;
+const CREDIT_CHEST_TYPE = 25;
 const RUG_HEIGHT = 0.2;
 
 const hasPrefix = (value: unknown, prefix: string): boolean => typeof value === 'string' && value.startsWith(prefix);
@@ -26,6 +27,7 @@ const TRAITS: Readonly<Record<string, (type: JsonObject) => boolean>> = {
   rug: isRug,
   wired: ({ category, classname }) => hasPrefix(classname, 'wf_') || hasPrefix(category, 'wired_'),
   credits: ({ classname, specialtype }) => specialtype === CREDIT_TYPE || hasPrefix(classname, 'CF_'),
+  creditChest: ({ specialtype }) => specialtype === CREDIT_CHEST_TYPE,
   clothes: isClothes,
   collectible: ({ classname }) => hasPrefix(classname, 'nft_'),
   petFood: ({ classname, furniline }) => hasPrefix(classname, 'petfood') || furniline === 'pet_food',

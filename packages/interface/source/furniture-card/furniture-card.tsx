@@ -88,7 +88,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       </Show>
       <FurniturePurchase furniture={props.furniture} building={building} />
       <Show when={props.furniture.chest}>
-        {(chest) => <ChestContents amount={chest().amount} typeId={props.furniture.typeId} controls={contents} />}
+        {(chest) => <ChestContents amount={chest().amount} furniture={props.furniture} building={building} />}
       </Show>
       <Show when={permissions().canSeeId}>
         <p class={styles['fact']}>id: {props.furniture.id}</p>
