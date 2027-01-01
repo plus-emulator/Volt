@@ -1,4 +1,5 @@
 import type { PastVisit, StaffAnswer } from '@volt/world';
+import { IS_TOUCH } from '../is-phone.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -19,7 +20,7 @@ const VISITS_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 14;
+const ROW_HEIGHT = IS_TOUCH ? 44 : 14;
 
 const describeTime = ({ hour, minute }: PastVisit): string => `${writeClockPart(hour)}:${writeClockPart(minute)}`;
 

@@ -1,4 +1,5 @@
 import { type Accessor, createMemo, createSignal, type Element as SolidElement, onCleanup, Show } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import {
@@ -17,7 +18,7 @@ interface GroupedRowsProps<Group, Entry> extends GroupReader<Group, Entry> {
   readonly children: (entries: Accessor<readonly Entry[]>) => SolidElement;
 }
 
-const SCROLLBAR_WIDTH = matchMedia('(pointer: coarse)').matches ? 0 : 9;
+const SCROLLBAR_WIDTH = IS_TOUCH ? 0 : 9;
 
 export const GroupedRows = <Group, Entry>(props: GroupedRowsProps<Group, Entry>) => {
   const [columnCount, setColumnCount] = createSignal(0);

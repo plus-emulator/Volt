@@ -1,10 +1,11 @@
 import type { CatalogueNode } from '@volt/world';
 import { createMemo } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { PageRow } from './page-row.tsx';
 import { listFoundPages } from './search-catalogue.ts';
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 21;
+const ROW_HEIGHT = IS_TOUCH ? 44 : 21;
 
 interface FoundPagesProps {
   readonly tabs: readonly CatalogueNode[];

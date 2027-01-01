@@ -3,6 +3,7 @@ import { createMemo, Show, useContext } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { GrabRegion } from '../grab-region/grab-region.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { PainterProvider } from '../painters.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -18,7 +19,6 @@ interface CompanionDetailsProps {
 
 const PLACE_TITLES = { pet: 'inventory.pets.placetoroom', bot: 'inventory.bot.placetoroom' } as const;
 const PREVIEW_DIRECTION = 4;
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
 export const CompanionDetails = (props: CompanionDetailsProps) => {
   const readText = useWindowTexts();
@@ -34,7 +34,7 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
           avatar={props.companion}
           loadFigureImage={(companion) => loadFigureImage(companion, PREVIEW_DIRECTION)}
         />
-        <Show when={!IS_COARSE}>
+        <Show when={!IS_TOUCH}>
           <GrabRegion
             title={readText(PLACE_TITLES[props.companion.kind])}
             onPress={props.onPlace}
@@ -44,7 +44,7 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
       </div>
       <span class={styles['text']}>{describe(props.companion)}</span>
       <div class={styles['place']}>
-        <PushButton isMainAction={IS_COARSE} isDisabled={!props.canPlace} onPress={props.onPlace}>
+        <PushButton isMainAction={IS_TOUCH} isDisabled={!props.canPlace} onPress={props.onPlace}>
           {readText(PLACE_TITLES[props.companion.kind])}
         </PushButton>
       </div>

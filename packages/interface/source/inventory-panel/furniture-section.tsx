@@ -2,6 +2,7 @@ import { Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
 import type { TargetButton } from '../contributions.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import type { MusicControls } from '../music-controls.ts';
 import type { NewThingsControls } from '../new-things-controls.ts';
 import type { ProductPreviewOpener } from '../product-preview.ts';
@@ -14,8 +15,6 @@ import { isDecoration } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { UseOnPet } from './use-on-pet.tsx';
-
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
 interface FurnitureSectionProps {
   readonly building: BuildingControls;
@@ -61,7 +60,7 @@ export const FurnitureSection = (props: FurnitureSectionProps) => {
       >
         {(stack) => (
           <>
-            <PushButton isMainAction={IS_COARSE} isDisabled={!props.canBuild} onPress={() => place(stack())}>
+            <PushButton isMainAction={IS_TOUCH} isDisabled={!props.canBuild} onPress={() => place(stack())}>
               {readText('inventory.furni.placetoroom')}
             </PushButton>
             <UseOnPet furniture={stack().top} building={props.building} />

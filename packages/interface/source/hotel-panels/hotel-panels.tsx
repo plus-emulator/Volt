@@ -15,6 +15,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import type { GroupControls } from '../group-controls.ts';
 import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { HabboPageControls } from '../habbo-page-controls.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import type { MarketplaceControls } from '../marketplace-controls.ts';
 import type { ModerationControls } from '../moderation-controls.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -44,8 +45,6 @@ import { createOpenPanels } from './create-open-panels.ts';
 import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenNavigator } from './open-navigator.tsx';
 import type { PanelName, PanelRequest } from './panel-names.ts';
-
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
 
 interface HotelPanelsProps {
   readonly announcements: AnnouncementControls;
@@ -95,7 +94,7 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   const panels = createOpenPanels(props);
   const { open, openPanels, toggle } = panels;
   const [isShopWaiting, setIsShopWaiting] = createSignal(false);
-  const isShopAside = () => props.building.isCarrying() && (IS_COARSE || !props.building.furnitureTaker());
+  const isShopAside = () => props.building.isCarrying() && (IS_TOUCH || !props.building.furnitureTaker());
   const findOpening = (name: PanelName) => openPanels().get(name);
   return (
     <>

@@ -1,6 +1,7 @@
 import { createSignal, createUniqueId, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import scrollStyles from '../flat-scrollbar/flat-scrollbar.module.css';
+import { IS_TOUCH } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './variable-chooser.module.css';
 import { canReach, type Named, type TreeNode } from './name-tree.ts';
@@ -26,7 +27,7 @@ interface NodeRowProps<Item> extends NodeChoice<Item> {
   readonly onEnter: () => void;
 }
 
-const TOUCH_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 0;
+const TOUCH_HEIGHT = IS_TOUCH ? 44 : 0;
 const USUAL_HEIGHT = 20;
 const LONGEST_LIST = 300;
 

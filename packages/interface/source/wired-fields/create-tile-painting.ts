@@ -1,5 +1,6 @@
 import type { Tile } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { followPointer, type Grip } from '../panel/follow-pointer.ts';
 import type { WiredForm } from '../wired-panel/wired-form.ts';
 import { isWithin, listLine, listRectangle, locatePointer, markTiles } from './nearby-tiles.ts';
@@ -18,8 +19,6 @@ interface Stroke {
   readonly last: Tile;
   readonly rectangleOver: readonly number[] | undefined;
 }
-
-const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 
 export const createTilePainting = (form: WiredForm, radius: Accessor<number>, { at, referenceAt }: TileNumbers) => {
   const [tool, setTool] = createSignal<TileTool>('add');

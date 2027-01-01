@@ -1,4 +1,5 @@
 import { createSignal, onSettled } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { PageText } from './page-text.tsx';
@@ -16,7 +17,7 @@ export const TrophyInscription = (props: TrophyInscriptionProps) => {
   const [text, setText] = createSignal('');
   const [box, setBox] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   onSettled(() => {
-    if (!matchMedia('(pointer: coarse)').matches) box()?.querySelector('textarea')?.focus({ preventScroll: true });
+    if (!IS_TOUCH) box()?.querySelector('textarea')?.focus({ preventScroll: true });
   });
   return (
     <div ref={setBox} class={styles['inscription']}>

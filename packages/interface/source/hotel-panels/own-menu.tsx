@@ -5,6 +5,7 @@ import { CountBadge } from '../count-badge/count-badge.tsx';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { MeMenu } from '../me-menu/me-menu.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { ProfileControls } from '../profile-controls.ts';
@@ -26,8 +27,6 @@ interface OwnMenuProps extends PanelToggles {
   readonly children?: SolidElement;
 }
 
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
-
 export const OwnMenu = (props: OwnMenuProps) => {
   const ownId = () => props.player.details?.id ?? 0;
   const invitationCount = followSource(props.groups.groups, (groups) => groups.invitationCount);
@@ -42,7 +41,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       }
       onOpen={() => {
         props.loadPanelCommands();
-        if (props.isInRoom && !IS_COARSE) selectSelf();
+        if (props.isInRoom && !IS_TOUCH) selectSelf();
       }}
     >
       <MenuEntry icon="talents" titleKey="widget.memenu.talents" onPress={() => props.onToggle('talents')} />
@@ -59,7 +58,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       <MenuEntry icon="forums" titleKey="widget.memenu.forums" onPress={props.groups.forums.forumWindow.browse}>
         <CountBadge count={unreadForumCount()} label="unread forums" />
       </MenuEntry>
-      <Show when={props.isInRoom && IS_COARSE}>
+      <Show when={props.isInRoom && IS_TOUCH}>
         <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
       </Show>
       {props.children}

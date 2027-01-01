@@ -4,6 +4,7 @@ import type { EffectControls } from '../effect-controls.ts';
 import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { followSource } from '../follow-source.ts';
 import { followWornEffect } from '../follow-worn-effect.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import { nameEffect } from '../name-effect.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -18,7 +19,7 @@ export interface EffectRowsProps {
 }
 
 const CELL_WIDTH = 156;
-const CELL_HEIGHT = matchMedia('(pointer: coarse)').matches ? 74 : 52;
+const CELL_HEIGHT = IS_TOUCH ? 74 : 52;
 
 export const EffectRows = (props: EffectRowsProps) => {
   const readText = useWindowTexts();

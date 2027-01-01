@@ -4,6 +4,7 @@ import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
 import { followSource } from '../follow-source.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
@@ -17,7 +18,7 @@ import { PageHeader } from './page-header.tsx';
 import headerStyles from './page-header.module.css';
 import type { SearchedOffer } from './search-catalogue.ts';
 
-const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 39;
+const CELL_SIZE = IS_TOUCH ? 44 : 39;
 const SEARCH_LAYOUT = 'default_3x3';
 
 interface SearchHeaderProps {

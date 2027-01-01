@@ -5,6 +5,7 @@ import { BubblePreview } from '../bubble-preview/bubble-preview.tsx';
 import { GroupedRows } from '../grouped-rows/grouped-rows.tsx';
 import type { GroupSizes } from '../grouped-rows/list-grouped-rows.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './prize-rows.module.css';
 
@@ -19,7 +20,7 @@ const LEVEL_NAMES = {
 const PRIZE_SIZES: GroupSizes = {
   groupWidth: 348,
   sideEdges: 18,
-  cell: matchMedia('(pointer: coarse)').matches ? 44 : 38,
+  cell: IS_TOUCH ? 44 : 38,
   cellGap: 0,
   groupGap: 11,
   heading: 33,

@@ -1,4 +1,5 @@
 import { createMemo, createSignal, onCleanup, Show } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { type EditedCell, type RowId, type WiredColumn, WiredTableRow } from './wired-table-row.tsx';
@@ -17,7 +18,7 @@ interface WiredTableProps<Row> {
   readonly onPoint?: (id: RowId) => void;
 }
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
+const ROW_HEIGHT = IS_TOUCH ? 44 : 20;
 const SCROLLBAR_WIDTH = 21;
 
 const createRowArea = (countRows: () => number) => {

@@ -1,5 +1,5 @@
 import type { RoomListing, RoomSection } from '@volt/world';
-import { IS_TOUCH } from './is-touch.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 
 export interface RoomLine {
   readonly key: string;

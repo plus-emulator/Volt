@@ -1,11 +1,11 @@
 import type { FoundRooms } from '@volt/world';
 import { createEffect, Show } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { RoomCard } from '../room-card/room-card.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { CardSpot } from './create-card-spot.ts';
-import { IS_TOUCH } from './is-touch.ts';
 import styles from './open-room-card.module.css';
 
 interface OpenRoomCardProps {

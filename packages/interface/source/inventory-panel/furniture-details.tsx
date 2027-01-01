@@ -2,6 +2,7 @@ import type { Song } from '@volt/world';
 import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { BuildingControls, FurnitureDescriber } from '../building-controls.ts';
 import { GrabRegion } from '../grab-region/grab-region.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { RarityPlate } from '../rarity-plate/rarity-plate.tsx';
@@ -24,8 +25,6 @@ interface FurnitureDetailsProps {
   readonly children: SolidElement;
 }
 
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
-
 const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' | 'stack'>) => {
   const readText = useWindowTexts();
   const findDescription = createMemo(() => props.loadDescriptions());
@@ -47,7 +46,7 @@ const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' |
 const PlacingRegion = (props: Pick<FurnitureDetailsProps, 'onPlace' | 'onPull' | 'stack'>) => {
   const readText = useWindowTexts();
   return (
-    <Show when={!IS_COARSE && props.onPlace}>
+    <Show when={!IS_TOUCH && props.onPlace}>
       <GrabRegion
         title={readText('inventory.furni.placetoroom')}
         onPress={() => props.onPlace?.(props.stack)}
@@ -73,7 +72,7 @@ export const FurnitureDetails = (props: FurnitureDetailsProps) => (
     picture={
       <>
         <Show
-          when={!IS_COARSE && props.openPreview}
+          when={!IS_TOUCH && props.openPreview}
           fallback={<img src={props.describe(props.stack.top).iconUrl} alt="" decoding="async" />}
         >
           {(openPreview) => (

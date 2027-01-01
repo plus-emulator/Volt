@@ -3,6 +3,7 @@ import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -19,7 +20,7 @@ interface ProfileGroupBadgesProps {
 
 const CELL_HEIGHT = 60;
 const BADGE_WIDTH = 62;
-const FAVOURITE_WIDTH = matchMedia('(pointer: coarse)').matches ? 42 : 0;
+const FAVOURITE_WIDTH = IS_TOUCH ? 42 : 0;
 
 export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
   const readText = useWindowTexts();

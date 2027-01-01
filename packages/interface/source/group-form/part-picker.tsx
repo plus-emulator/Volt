@@ -1,6 +1,7 @@
 import { type BadgeKit, type BadgePart, type BadgePiece, writePieceCode } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -19,7 +20,7 @@ interface PartPickerProps {
   readonly onChoose: (partId: number) => void;
 }
 
-const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 43;
+const CELL_SIZE = IS_TOUCH ? 44 : 43;
 const NO_PART: BadgePart = { id: NO_PART_ID, codeId: 0, images: [] };
 
 const describePart = ({ id }: BadgePart): string => (id === NO_PART_ID ? 'No symbol' : `Part ${id}`);

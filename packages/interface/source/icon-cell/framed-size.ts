@@ -1,1 +1,2 @@
-export const FRAMED_SIZE = matchMedia('(pointer: coarse)').matches ? 57 : 44;
+import { IS_TOUCH } from '../is-phone.ts';
+export const FRAMED_SIZE = IS_TOUCH ? 57 : 44;

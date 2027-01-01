@@ -1,10 +1,9 @@
 import { createMemo, createSignal, type Element as SolidElement, onSettled, untrack } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { claimHighestLayer, raiseLayer } from '../panel/layers.ts';
 import styles from './notice-place.module.css';
 
 type Departure = 'faded' | 'swiped';
-
-const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 
 export interface NoticePlaceProps {
   readonly isCrowdedOut: boolean;

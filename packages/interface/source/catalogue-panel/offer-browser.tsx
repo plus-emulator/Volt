@@ -1,6 +1,7 @@
 import { type CatalogueOffer, type CataloguePage, findSingleProduct, type GroupLook, isBundle } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
 import type { CatalogueControls, OfferDescriber } from '../catalogue-controls.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PageText } from './page-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -22,7 +23,7 @@ import { TREATMENT_LAYOUT, TreatedHorse } from './treated-horse.tsx';
 
 const SONG_LAYOUT = 'soundmachine';
 const BADGE_LAYOUT = 'badge_display';
-const BARE_CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 44 : 39;
+const BARE_CELL_SIZE = IS_TOUCH ? 44 : 39;
 const CELL_WIDTH = 56;
 const CELL_HEIGHT = 77;
 const CELL_GAP = 3;

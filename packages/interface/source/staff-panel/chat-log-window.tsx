@@ -1,5 +1,6 @@
 import type { ChatRecord, ChatRecordLine, PartyRole, StaffAnswer } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -29,7 +30,7 @@ const CHAT_LOG_RULES: WindowRules = {
   margins: [25, 6, 7],
   resize: { width: [150], height: [100] },
 };
-const LIKELY_ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
+const LIKELY_ROW_HEIGHT = IS_TOUCH ? 44 : 20;
 
 const listRows = (chats: readonly ChatRecord[]): readonly ChatRow[] =>
   chats.flatMap((chat): readonly ChatRow[] => [

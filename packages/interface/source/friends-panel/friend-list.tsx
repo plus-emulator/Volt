@@ -3,7 +3,7 @@ import { type Accessor, createMemo, createSignal, Show, untrack } from 'solid-js
 import { followSource } from '../follow-source.ts';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
-import { isPhone } from '../is-phone.ts';
+import { IS_TOUCH, isPhone } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import {
   arrangeFriends,
@@ -23,7 +23,7 @@ import { FriendListEntry } from './friend-list-entry.tsx';
 import { FriendListFooter } from './friend-list-footer.tsx';
 import styles from './friend-list.module.css';
 
-const PAGE_SIZE = matchMedia('(pointer: coarse)').matches ? Number.POSITIVE_INFINITY : FRIENDS_PER_PAGE;
+const PAGE_SIZE = IS_TOUCH ? Number.POSITIVE_INFINITY : FRIENDS_PER_PAGE;
 
 interface FriendListProps {
   readonly controls: FriendsControls;

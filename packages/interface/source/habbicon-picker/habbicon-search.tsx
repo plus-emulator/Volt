@@ -1,4 +1,5 @@
 import { createSignal, onSettled } from 'solid-js';
+import { IS_TOUCH } from '../is-phone.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -14,7 +15,7 @@ export const HabbiconSearch = (props: HabbiconSearchProps) => {
   const readText = useWindowTexts();
   const [row, setRow] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   onSettled(() => {
-    if (!matchMedia('(pointer: coarse)').matches) row()?.querySelector('input')?.focus({ preventScroll: true });
+    if (!IS_TOUCH) row()?.querySelector('input')?.focus({ preventScroll: true });
   });
   return (
     <div ref={setRow} class={styles['commands']}>

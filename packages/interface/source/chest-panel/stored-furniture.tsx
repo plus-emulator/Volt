@@ -4,6 +4,7 @@ import type { BuildingControls } from '../building-controls.ts';
 import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { createFurnitureChoice } from '../inventory-panel/create-furniture-choice.ts';
 import { StackCell } from '../inventory-panel/stack-grid.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { SearchRow } from '../search-row/search-row.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -18,7 +19,7 @@ interface StoredFurnitureProps {
 }
 
 const FEWEST_SEARCHED = 31;
-const CELL_SIZE = matchMedia('(pointer: coarse)').matches ? 57 : 45;
+const CELL_SIZE = IS_TOUCH ? 57 : 45;
 
 const requestNothing = (): void => undefined;
 

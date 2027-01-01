@@ -2,6 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { createEffect, createSignal, type Element as SolidElement, onCleanup } from 'solid-js';
 import { FoldArrow } from '../fold-arrow/fold-arrow.tsx';
 import { followSource } from '../follow-source.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { FriendsControls } from '../friends-controls.ts';
 import type { PreferenceControls } from '../preference-controls.ts';
@@ -22,9 +23,8 @@ interface FriendBarProps {
 }
 
 const ARRIVAL_PAUSE_MILLISECONDS = 1000;
-const IS_COARSE = matchMedia('(pointer: coarse)').matches;
-const BUTTONS_WIDTH = IS_COARSE ? 220 : 166;
-const ARROWS_WIDTH = IS_COARSE ? 94 : 64;
+const BUTTONS_WIDTH = IS_TOUCH ? 220 : 166;
+const ARROWS_WIDTH = IS_TOUCH ? 94 : 64;
 const TAB_WIDTH = 130;
 
 const countTabs = (width: number): number => Math.max(0, Math.floor((width - BUTTONS_WIDTH) / TAB_WIDTH));

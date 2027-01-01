@@ -1,5 +1,6 @@
 import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { IS_TOUCH } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../plain-scrollbar/plain-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
@@ -20,7 +21,7 @@ interface NameListProps<Entry> {
   readonly children?: SolidElement;
 }
 
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 20;
+const ROW_HEIGHT = IS_TOUCH ? 44 : 20;
 
 export const NameList = <Entry extends NamedEntry>(props: NameListProps<Entry>) => {
   loadPanelArt('room-settings', 'plain-scrollbar');

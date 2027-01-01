@@ -4,6 +4,7 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
+import { IS_TOUCH } from '../is-phone.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -17,7 +18,7 @@ import type { StaffWindowProps } from './staff-window-props.ts';
 type ReportTab = 'open' | 'mine' | 'picked';
 
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: 'center', margins: [25, 6, 7] };
-const ROW_HEIGHT = matchMedia('(pointer: coarse)').matches ? 44 : 24;
+const ROW_HEIGHT = IS_TOUCH ? 44 : 24;
 const HOURS_PER_DAY = 24;
 const LONGEST_PAIRED_UNIT = 2;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
