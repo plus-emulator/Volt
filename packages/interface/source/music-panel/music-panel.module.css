@@ -92,18 +92,20 @@
     min-block-size: 0;
     margin: 0 0.25rem 0.1875rem 0;
 
-    & ::-webkit-scrollbar-button:single-button:vertical {
-      background-repeat: no-repeat;
-    }
+    & > :first-child {
+      &::-webkit-scrollbar-button:single-button {
+        background-repeat: no-repeat;
+      }
 
-    & ::-webkit-scrollbar-button:single-button:vertical:decrement {
-      block-size: calc(1rem + var(--bar-start));
-      background-position-y: bottom;
-    }
+      &::-webkit-scrollbar-button:single-button:decrement {
+        block-size: calc(1rem + var(--bar-start));
+        background-position-y: bottom;
+      }
 
-    & ::-webkit-scrollbar-button:single-button:vertical:increment {
-      block-size: calc(1rem + var(--bar-end));
-      background-position-y: top;
+      &::-webkit-scrollbar-button:single-button:increment {
+        block-size: calc(1rem + var(--bar-end));
+        background-position-y: top;
+      }
     }
   }
 

@@ -46,7 +46,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-align: center;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 0.125rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 0.1875rem), transparent calc(100% - 0.125rem));
   }
 
   .commands {
