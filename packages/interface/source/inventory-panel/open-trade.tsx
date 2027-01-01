@@ -1,11 +1,10 @@
-import type { Room, WiredTrade } from '@volt/world';
+import type { Room, TradeSide, WiredTrade } from '@volt/world';
 import { lazy, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import type { TradeControls } from '../trade-controls.ts';
 import type { WiredChestControls } from '../wired-chest-controls.ts';
-import type { TradeSides } from './follow-trades.ts';
 
 const TradeSection = lazy(() => import('../trade-panel/trade-section.tsx'), { export: 'TradeSection' });
 const WiredTradeSection = lazy(() => import('../wired-trade/wired-trade-section.tsx'), { export: 'WiredTradeSection' });
@@ -16,7 +15,8 @@ interface OpenTradeProps {
   readonly openPreview: ProductPreviewOpener;
   readonly trade: TradeControls;
   readonly wiredChests: WiredChestControls;
-  readonly sides: TradeSides | undefined;
+  readonly ownSide: TradeSide | undefined;
+  readonly partnerSide: TradeSide | undefined;
   readonly wiredTrade: WiredTrade | undefined;
   readonly onCancelTrade: () => void;
   readonly onCancelWiredTrade: () => void;
@@ -26,18 +26,23 @@ export const OpenTrade = (props: OpenTradeProps) => (
   <Show
     when={props.wiredTrade}
     fallback={
-      <LoadedPanel when={props.sides}>
-        {(sides) => (
-          <TradeSection
-            room={props.room}
-            building={props.building}
-            controls={props.trade}
-            openPreview={props.openPreview}
-            {...sides()}
-            onCancel={props.onCancelTrade}
-          />
+      <Show when={props.ownSide}>
+        {(ownSide) => (
+          <LoadedPanel when={props.partnerSide}>
+            {(partnerSide) => (
+              <TradeSection
+                room={props.room}
+                building={props.building}
+                controls={props.trade}
+                openPreview={props.openPreview}
+                ownSide={ownSide()}
+                partnerSide={partnerSide()}
+                onCancel={props.onCancelTrade}
+              />
+            )}
+          </LoadedPanel>
         )}
-      </LoadedPanel>
+      </Show>
     }
   >
     {(running) => (

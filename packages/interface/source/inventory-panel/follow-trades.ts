@@ -1,4 +1,3 @@
-import type { Trade } from '@volt/world';
 import { type Accessor, createEffect, createMemo, onCleanup } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { TradeControls } from '../trade-controls.ts';
@@ -29,14 +28,11 @@ const cancelOnce = ({ isRunning, send, source }: CancelSource) => {
   };
 };
 
-const findSides = ({ ownSide, partnerSide }: Trade) => (ownSide && partnerSide ? { ownSide, partnerSide } : undefined);
-
-export type TradeSides = NonNullable<ReturnType<typeof findSides>>;
-
 export const followTrades = ({ trade, wiredChests }: TradeSources, section: Accessor<string>) => {
-  const sides = followSource(trade.trade, findSides);
+  const ownSide = followSource(trade.trade, (followedTrade) => followedTrade.ownSide);
+  const partnerSide = followSource(trade.trade, (followedTrade) => followedTrade.partnerSide);
   const wiredTrade = followSource(wiredChests.chests, ({ content }) => content.trade);
-  const isTrading = createMemo(() => sides() !== undefined || wiredTrade() !== undefined);
+  const isTrading = createMemo(() => partnerSide() !== undefined || wiredTrade() !== undefined);
   const cancelTrade = cancelOnce({
     source: trade.trade,
     isRunning: () => trade.trade.partnerSide !== undefined,
@@ -56,7 +52,8 @@ export const followTrades = ({ trade, wiredChests }: TradeSources, section: Acce
   });
   return {
     isTrading,
-    sides,
+    ownSide,
+    partnerSide,
     wiredTrade,
     cancelTrade,
     cancelWiredTrade,
