@@ -1,18 +1,17 @@
-import type { ReportVerdict, StaffReport } from '@volt/world';
-import { createMemo, createSignal, Loading, Show } from 'solid-js';
-import { CheckField } from '../check-field/check-field.tsx';
+import type { StaffReport } from '@volt/world';
+import { createMemo, Loading, Show } from 'solid-js';
 import { createClock } from '../create-clock.ts';
 import { describeTopic } from '../describe-topic.ts';
 import { followSource } from '../follow-source.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PushButton } from '../push-button/push-button.tsx';
 import styles from './report-handler.module.css';
 import type { StaffWindowProps } from './staff-window-props.ts';
 import { ChatLog } from './chat-log-window.tsx';
 import { followStaffAnswer } from './follow-staff-answer.ts';
 import { PlayerRecordFacts } from './player-record-window.tsx';
-import { describeReportSource, findNextReport, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
+import { ReportButtons } from './report-buttons.tsx';
+import { describeReportSource, REPORT_CLOCK_MILLISECONDS, ReportAge } from './report-browser.tsx';
 
 interface ReportHandlerProps extends StaffWindowProps {
   readonly id: number;
@@ -77,37 +76,6 @@ const ReportParties = (props: ReportDetailsProps) => {
   );
 };
 
-const ReportButtons = (props: ReportDetailsProps) => {
-  const { staff } = props.controls;
-  const [isOpeningNext, setIsOpeningNext] = createSignal(true);
-  const openNext = (): void => {
-    const next = findNextReport(staff.desk.reportsById.values());
-    if (!next) return;
-    staff.commands.takeReport(next.id);
-    staff.windows.open({ kind: 'report', id: next.id });
-  };
-  const close = (verdict: ReportVerdict): void => {
-    staff.commands.closeReport(props.id, verdict);
-    if (isOpeningNext()) openNext();
-  };
-  return (
-    <div class={styles['buttons']}>
-      <span class={styles['useless']}>
-        <PushButton onPress={() => close('useless')}>Close as useless</PushButton>
-      </span>
-      <span class={styles['resolved']}>
-        <PushButton onPress={() => close('resolved')}>Close as resolved</PushButton>
-      </span>
-      <span class={styles['release']}>
-        <PushButton onPress={() => staff.commands.releaseReports([props.id])}>Release</PushButton>
-      </span>
-      <span class={styles['next']}>
-        <CheckField title="Automatically open next issue" isChecked={isOpeningNext()} onChange={setIsOpeningNext} />
-      </span>
-    </div>
-  );
-};
-
 const ReportChat = (props: ReportHandlerProps) => {
   props.controls.staff.commands.openReportChat(props.id);
   const log = followStaffAnswer(props.controls.staff.desk, 'reportChat', props.id).chatLog;
@@ -136,7 +104,9 @@ export const ReportHandler = (props: ReportHandlerProps) => {
                 <ReportParties report={shown()} {...props} />
               </Loading>
               <Show when={isOwn()}>
-                <ReportButtons report={shown()} {...props} />
+                <Loading>
+                  <ReportButtons report={shown()} controls={props.controls} />
+                </Loading>
               </Show>
               <Show when={shown().roomId > 0 && props.controls.player.permissions.has('moderation.tickets')}>
                 <ReportChat {...props} />

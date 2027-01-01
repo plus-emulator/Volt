@@ -88,8 +88,21 @@
   .useless,
   .resolved,
   .release,
-  .next {
+  .next,
+  .topic,
+  .sanction {
     position: absolute;
+  }
+
+  .topic {
+    inset-inline-start: 7.5rem;
+    inline-size: 20rem;
+  }
+
+  .sanction {
+    inset-block-start: 1.5625rem;
+    inset-inline-start: 7.5rem;
+    white-space: nowrap;
   }
 
   .useless > button {
@@ -141,6 +154,8 @@
     .resolved,
     .release,
     .next,
+    .topic,
+    .sanction,
     .chat {
       position: static;
     }

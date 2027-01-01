@@ -1,4 +1,11 @@
-import type { ReportVerdict, RoomClosing, SanctionOrder, StaffDesk } from '@volt/world';
+import type {
+  NextSanctionOrder,
+  ReportVerdict,
+  RoomClosing,
+  SanctionOrder,
+  SanctionSubject,
+  StaffDesk,
+} from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
 interface StaffCommands {
@@ -12,6 +19,9 @@ interface StaffCommands {
   readonly releaseReports: (reportIds: readonly number[]) => void;
   readonly closeReport: (reportId: number, verdict: ReportVerdict) => void;
   readonly punish: (order: SanctionOrder) => void;
+  readonly requestNextSanction: (subject: SanctionSubject, topicId: number) => void;
+  readonly giveNextSanction: (order: NextSanctionOrder) => void;
+  readonly closeReportWithSanction: (reportId: number, topicId: number) => void;
   readonly addressRoom: (tone: 'caution' | 'message', text: string) => void;
   readonly closeRoom: (roomId: number, closing: RoomClosing) => void;
 }

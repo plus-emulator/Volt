@@ -18,6 +18,10 @@ export const followStaffAnswer = (desk: StaffDesk, kind: string, id: number) => 
       const shown = answer();
       return shown?.kind === 'visits' ? shown : undefined;
     },
+    nextSanction: () => {
+      const shown = answer();
+      return shown && 'sanction' in shown ? shown.sanction : undefined;
+    },
     chatLog: () => {
       const shown = answer();
       return shown && 'chats' in shown ? shown : undefined;
