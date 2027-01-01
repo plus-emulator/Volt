@@ -54,7 +54,6 @@ export const ProfilePanel = (props: ProfilePanelProps) => {
           people={props.people}
           onEnterRoom={props.onEnterRoom}
           onBrowseGroups={() => props.onBrowseRooms('group:')}
-          onFavouriteChanged={() => profile.open(props.shown.accountId)}
         />
         <Show when={!isOwnProfile()}>
           <BlockButton accountId={props.shown.accountId} commands={safety.commands} />

@@ -15,6 +15,7 @@ import {
   encodeRequestGroups,
   encodeRequestOwnGroups,
 } from '@volt/protocol/panel-packets.ts';
+import { encodeOpenProfile } from '@volt/protocol';
 import {
   type BadgePiece,
   GROUP_ORDERS,
@@ -22,6 +23,8 @@ import {
   type Groups,
   type GroupSearch,
   type NewGroup,
+  type PlayerProfile,
+  type Profile,
 } from '@volt/world';
 import { ADMINISTRATORS_DECORATE, GROUP_ACCESS_BY_NUMBER, GROUP_LISTS, MEMBERS_DECORATE } from './group-numbers.ts';
 import { createApplier } from './packet-appliers.ts';
@@ -36,6 +39,11 @@ const writePieces = (pieces: readonly BadgePiece[]): readonly number[] =>
     .filter(({ partId }) => partId !== NO_PART)
     .flatMap(({ colorId, partId, position }) => [partId, colorId, position]);
 
+interface GroupWorld {
+  readonly groups: Groups;
+  readonly profile: Profile;
+}
+
 export class GroupCommands {
   static readonly follow = createApplier<GroupCommands>({
     groupChanged: (groups, { groupId }) => groups.#refresh(groupId),
@@ -43,7 +51,10 @@ export class GroupCommands {
     groupMemberRefused: (groups, { groupId }) => groups.#refresh(groupId),
     groupMembershipRequested: (groups, { groupId }) => groups.#refresh(groupId),
     groupJoinRefused: (groups) => groups.#refreshFollowed(),
-    favouriteGroupChanged: (groups) => groups.#refreshFollowed(),
+    favouriteGroupChanged: (groups, { accountId }) => {
+      groups.#refreshFollowed();
+      groups.#refreshProfile((shown) => shown.accountId === accountId);
+    },
     ownGroupsListed: (groups) => groups.#refreshFollowed(),
     groupMemberRemoved: (groups, { groupId }) => {
       groups.#refresh(groupId);
@@ -54,16 +65,21 @@ export class GroupCommands {
       groups.#searchAgain();
     },
     groupInvitationChanged: (groups) => groups.#searchAgain(),
-    groupDeleted: (groups) => groups.#searchAgain(),
+    groupDeleted: (groups, { groupId }) => {
+      groups.#searchAgain();
+      groups.#refreshProfile((shown) => shown.groups.some(({ id }) => id === groupId));
+    },
     groupFounded: (groups) => groups.#searchAgain(),
   });
   readonly #groups: Groups;
+  readonly #profile: Profile;
   readonly #send: PacketSender;
   readonly #followedIds: number[] = [];
   #lastSearch: GroupSearch | undefined;
 
-  constructor({ groups }: { readonly groups: Groups }, send: PacketSender) {
+  constructor({ groups, profile }: GroupWorld, send: PacketSender) {
     this.#groups = groups;
+    this.#profile = profile;
     this.#send = send;
   }
 
@@ -157,6 +173,11 @@ export class GroupCommands {
 
   #refresh(groupId: number): void {
     if (this.#followedIds.includes(groupId)) this.#describe(groupId);
+  }
+
+  #refreshProfile(isOutdated: (shown: PlayerProfile) => boolean): void {
+    const { shown } = this.#profile;
+    if (shown && isOutdated(shown)) this.#send(encodeOpenProfile({ accountId: shown.accountId, canOpen: true }));
   }
 
   #refreshFollowed(): void {

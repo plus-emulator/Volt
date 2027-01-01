@@ -16,7 +16,6 @@ interface ProfileGroupsProps {
   readonly people: PeopleControls;
   readonly onEnterRoom: (roomId: number) => void;
   readonly onBrowseGroups: () => void;
-  readonly onFavouriteChanged: () => void;
 }
 
 export const ProfileGroups = (props: ProfileGroupsProps) => {
@@ -40,7 +39,6 @@ export const ProfileGroups = (props: ProfileGroupsProps) => {
           canChooseFavourite={props.isOwnProfile}
           controls={groups}
           onShow={setChosenId}
-          onFavouriteChanged={props.onFavouriteChanged}
         />
       </div>
       <div class={[styles['details'], cornerStyles['cut']]}>

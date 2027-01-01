@@ -15,7 +15,6 @@ interface ProfileGroupBadgesProps {
   readonly canChooseFavourite: boolean;
   readonly controls: GroupControls;
   readonly onShow: (groupId: number) => void;
-  readonly onFavouriteChanged: () => void;
 }
 
 const CELL_HEIGHT = 60;
@@ -27,7 +26,6 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
   const changeFavourite = (groupId: number, isFavourite: boolean): void => {
     props.controls.commands.changeFavourite(groupId, isFavourite);
     props.onShow(groupId);
-    props.onFavouriteChanged();
   };
   return (
     <div class={[styles['badges'], scrollStyles['thin']]}>
