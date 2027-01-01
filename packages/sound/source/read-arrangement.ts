@@ -1,4 +1,6 @@
 export const BEAT_SECONDS = 2;
+const MOST_CLIPS = 1200;
+const MOST_SAMPLES = 100;
 
 export interface Clip {
   readonly sampleId: number;
@@ -16,9 +18,17 @@ const readClips = (track: string): readonly Clip[] => {
   });
 };
 
-export const readArrangement = (arrangement: string): readonly Clip[] =>
-  arrangement
+const limitSamples = (clips: readonly Clip[]): readonly Clip[] => {
+  const sampleIds = new Set(clips.map(({ sampleId }) => sampleId));
+  const keptIds = new Set([...sampleIds].slice(0, MOST_SAMPLES));
+  return clips.filter(({ sampleId }) => keptIds.has(sampleId));
+};
+
+export const readArrangement = (arrangement: string): readonly Clip[] => {
+  const clips = arrangement
     .split(':')
     .filter((_part, index) => index % 2 === 1)
     .flatMap(readClips)
     .filter(({ endsAt, sampleId, startsAt }) => sampleId > 0 && endsAt > startsAt);
+  return limitSamples(clips.slice(0, MOST_CLIPS));
+};

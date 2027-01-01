@@ -51,6 +51,7 @@ export class SoundPlayer {
 
   leaveRoom(): void {
     this.#visitNumber += 1;
+    this.#lastPlayedAt.clear();
     this.#songPlayer.clear();
     for (const source of this.#samples) source.stop();
   }
