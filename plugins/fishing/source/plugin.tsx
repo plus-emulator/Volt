@@ -70,7 +70,7 @@ const showOwnLine = (hotel: PluginApi, { findFish, line, onOpenBucket, painter }
 
 export const plugin: Plugin = {
   activate: (hotel) => {
-    const { addButton, addPanel, addPart, state, text } = hotel;
+    const { addButton, addPanel, addPart, addToolbarButton, locateFile, state, text } = hotel;
     const painter = createFishPainter(hotel);
     const bucket = createFishBucket(hotel);
     const line = new FishingLine(hotel);
@@ -83,6 +83,13 @@ export const plugin: Plugin = {
       id: 'bucket',
       title: text('bucket'),
       isVisible: ({ accountId, kind }) => kind === 'player' && accountId === state.player()?.id,
+      onPress: panel.open,
+    });
+    addToolbarButton({
+      id: 'bucket',
+      place: 'meMenu',
+      title: text('bucket'),
+      iconUrl: locateFile('img/icon.png'),
       onPress: panel.open,
     });
     addPart('chatBar', {
