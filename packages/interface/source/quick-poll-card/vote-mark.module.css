@@ -3,6 +3,7 @@
     display: grid;
     inline-size: 2rem;
     block-size: 2rem;
+    margin-block-end: 0.0625rem;
     border-radius: var(--radius-field);
     background: #fff;
     animation: rise-mark 4.5s linear forwards;
