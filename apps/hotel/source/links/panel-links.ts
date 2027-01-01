@@ -14,6 +14,7 @@ const HELP_PANELS: ReadonlyMap<string, PanelName> = new Map([
   ['safetybooklet', 'safety-booklet'],
 ]);
 
+const PAGE_PATH_PART = /^[\w-]+(\.\w+)?$/;
 const TRACK_ID_PATTERN = /^\w{1,64}$/;
 
 const VOLT_WIRED_PAGES: ReadonlyMap<string, string> = new Map([['variables', 'variable_overview']]);
@@ -48,7 +49,8 @@ export const createToolLinks = ({ openPanel, player, preferences, room }: LinkSo
     'furni-chooser': open('furniture'),
     games: open('snowstorm'),
     habbicons: open('habbicons'),
-    habbopages: (path) => () => openPanel('habbo-page', path.join('/')),
+    habbopages: (path) =>
+      path.every((part) => PAGE_PATH_PART.test(part)) ? () => openPanel('habbo-page', path.join('/')) : undefined,
     'user-chooser': open('avatars', canUseChooser(room)),
     voltbubblehidden: readBubbleLink(preferences),
     selfdonation: open('donation', player.permissions.has(DONATE_TO_SELF)),

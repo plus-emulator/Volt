@@ -1,3 +1,4 @@
+import { isId } from '../is-id.ts';
 import { createGroupLinks } from './group-links.ts';
 import type { LinkSources, LinkTarget } from './link-target.ts';
 import { createNavigatorLinks } from './navigator-links.ts';
@@ -5,12 +6,11 @@ import { createPanelLinks, createShopLinks, createToolLinks } from './panel-link
 import { createStaffLinks } from './staff-links.ts';
 
 const EVENT_PREFIX = /^event:/;
-const ROOM_ID = /^\d+$/;
 
 export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget | undefined => {
   const place = link.replace(EVENT_PREFIX, '');
   const [section = '', ...path] = place.split('/');
-  if (ROOM_ID.test(section)) return () => sources.session.enterRoom(Number(section));
+  if (isId(section)) return () => sources.session.enterRoom(Number(section));
   const readers = {
     ...createGroupLinks(sources),
     ...createNavigatorLinks(sources),

@@ -9,6 +9,7 @@ import { createHotelArt } from './hotel-art.ts';
 import { createHotelControls } from './hotel-controls.ts';
 import { createHotelTexts } from './hotel-texts.ts';
 import { createHotelWorld } from './hotel-world.ts';
+import { isId } from './is-id.ts';
 import { loadFirstRoomTexts } from './load-first-room-texts.ts';
 import { createLoadingExtras } from './loading-extras.ts';
 import { openPlugins } from './open-plugins.ts';
@@ -18,8 +19,8 @@ import { createRoomStage } from './room-stage.ts';
 import { startTheme } from './theme-controls.ts';
 
 const readLinkedRoomId = (): number => {
-  const roomId = Number(new URLSearchParams(location.search).get('room'));
-  return Number.isInteger(roomId) && roomId > 0 ? roomId : 0;
+  const askedRoom = new URLSearchParams(location.search).get('room') ?? '';
+  return isId(askedRoom) ? Number(askedRoom) : 0;
 };
 
 export const startHotel = (container: Element, { earlySocket, loader, settings }: Connection): void => {

@@ -1,6 +1,7 @@
 import type { LayerPicture } from '@volt/scene';
 import { type Billboard, type FloorFurniture, readBillboard } from '@volt/world';
 import { cutPicture } from './cut-picture.ts';
+import { WEB_ADDRESS } from './web-address.ts';
 
 const MOST_PIXELS_OF_IMAGE = 2 ** 24;
 const MOST_PIXELS_IN_ROOM = 2 ** 23;
@@ -26,7 +27,7 @@ export class BillboardPictures {
 
   find(furniture: FloorFurniture): LoadingPicture | undefined {
     const billboard = readBillboard(furniture);
-    if (billboard.imageUrl === '') {
+    if (!WEB_ADDRESS.test(billboard.imageUrl)) {
       this.forget(furniture.id);
       return undefined;
     }
@@ -53,7 +54,7 @@ export class BillboardPictures {
   }
 
   async #load(name: string, { imageUrl, isMirrored, isUpsideDown, scale }: Billboard): LoadingPicture {
-    const image = await openStrangerImage(imageUrl.replace(/^http:/, 'https:'));
+    const image = await openStrangerImage(imageUrl.replace(/^http:/i, 'https:'));
     const width = Math.round(image.width * scale);
     const height = Math.round(image.height * scale);
     if (image.width * image.height > MOST_PIXELS_OF_IMAGE || !this.#hasRoomFor(width * height)) return undefined;

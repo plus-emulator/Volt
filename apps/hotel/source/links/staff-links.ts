@@ -1,3 +1,4 @@
+import { isId } from '../is-id.ts';
 import type { LinkReaders, LinkSources, LinkTarget } from './link-target.ts';
 
 type StaffWindow = 'player' | 'playerChat' | 'room' | 'roomChat';
@@ -9,7 +10,6 @@ const STAFF_WINDOWS: ReadonlyMap<string, StaffWindow> = new Map<string, StaffWin
   ['user-chatlog', 'playerChat'],
 ]);
 const WINDOW_ACTION = /^(open|toggle|close)-([a-z-]+)$/;
-const RECORD_ID = /^[1-9]\d{0,9}$/;
 
 export const createStaffLinks = ({ player, staff }: LinkSources): LinkReaders => {
   const { inspectPlayer, inspectRoom, openPlayerChat, openRoomChat } = staff.commands;
@@ -22,7 +22,7 @@ export const createStaffLinks = ({ player, staff }: LinkSources): LinkReaders =>
   const readWindow = (action: string, id: string): LinkTarget | undefined => {
     const [, verb, name = ''] = WINDOW_ACTION.exec(action) ?? [];
     const kind = STAFF_WINDOWS.get(name);
-    if (!kind || !RECORD_ID.test(id)) return undefined;
+    if (!kind || !isId(id)) return undefined;
     const wanted = Number(id);
     return () => {
       if (staff.windows.shown().some((shown) => 'id' in shown && shown.kind === kind && shown.id === wanted)) {
