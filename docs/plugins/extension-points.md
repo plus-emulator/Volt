@@ -403,7 +403,7 @@ Volt finds a replacement by the text itself, not by a key. So one replacement wo
 
 - `onMissing` gives the plugin the hotel texts that Volt drew and that have no replacement. They come in batches, at most every 250 ms, with at most 2,000 texts. Each handler gets a text once, until its own plugin calls `clear()`. Add the handler in `activate`: it only gets the texts that Volt draws from then on.
 - `replace` gives Volt the new texts. The key is the text exactly as `onMissing` gave it. Volt then draws its open windows again, within 250 ms. New entries come on top of the entries that the plugin gave before. `replace` throws a `TypeError` for a value that is not an object.
-- `clear` removes all replacements of the plugin. Call it before you change the language. Volt then draws the hotel's own texts again and reports them to the handlers of this plugin again. Other plugins notice nothing. When the plugin has no replacements, `clear` draws nothing, and a text comes again when Volt draws it the next time.
+- `clear` removes all replacements of the plugin. Call it before you change the language. Volt then draws the hotel's own texts again and reports them to the handlers of this plugin again. Other plugins notice nothing. When the plugin has no replacements, `clear` draws nothing, and a text comes again when Volt draws it the next time. A text that Volt drew but did not report or replace yet comes in the next batch.
 - When two plugins replace the same text, the plugin with the first id in the alphabet wins.
 - A replacement is never replaced again. So `Yes` can become `No` while `No` becomes `Yes`.
 - Texts that players write never come to the plugin: chat, room names, mottos and group names.

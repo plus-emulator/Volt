@@ -655,7 +655,10 @@ export interface PluginHotelTexts {
      * of a hotel text, or is much longer than the hotel text. The page "Extension points" has the full list.
      */
     replace(replacements: Record<string, string>): number;
-    /** Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts to this plugin again. */
+    /**
+     * Removes all replacements of this plugin, for example before it changes the language. Volt then reports missing texts to this plugin
+     * again. A text that Volt drew but did not report or replace yet comes in the next batch.
+     */
     clear(): void;
     /**
      * Calls the handler with hotel texts that Volt drew and that no plugin has a replacement for.
