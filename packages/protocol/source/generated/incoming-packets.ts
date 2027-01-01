@@ -4370,6 +4370,10 @@ export type PanelPacket =
   | InventoryAddedPacket
   | InventoryRemovedPacket
   | InventoryBatchRemovedPacket
+  | CameraRepliedPacket
+  | RoomPictureAnsweredPacket
+  | PosterBoughtPacket
+  | PublishingAnsweredPacket
   | CatalogueListedPacket
   | CataloguePageOpenedPacket
   | CatalogueOfferFoundPacket

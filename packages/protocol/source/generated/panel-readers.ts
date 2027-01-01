@@ -1026,6 +1026,24 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
 
   [3220, (reader) => ({ kind: 'mysteryPrizeWon', productKind: reader.readString(), typeId: reader.readInteger() })],
 
+  [1577, (reader) => ({ kind: 'cameraReplied', details: reader.readString() })],
+
+  [2864, () => ({ kind: 'posterBought' })],
+
+  [
+    947,
+    (reader) => ({
+      kind: 'publishingAnswered',
+      isPublished: reader.readBoolean(),
+      secondsToWait: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1199,
+    (reader) => ({ kind: 'roomPictureAnswered', isSaved: reader.readBoolean(), isLimitReached: reader.readBoolean() }),
+  ],
+
   [1851, () => ({ kind: 'recipientUnknown' })],
 
   [

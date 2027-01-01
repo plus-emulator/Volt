@@ -70,6 +70,8 @@ A room packet can still overtake a panel packet about the same thing. A player o
 
 If the download fails, the client tries it two more times, 1.5 seconds apart. Everything that waits keeps waiting, in the same order. After the third failure the client discards the waiting panel commands and panel packets. It still applies the waiting hotel packets. The client then asks the player to open the room or window again. A new request retries the download without replaying old commands.
 
+The answers about a photo, its poster and its publishing are panel packets, because each one follows a command of the panel script.
+
 A packet that arrives at sign-in or when a player enters a plain room does not belong in the list. The parts of group badges do not either, because group furniture needs them.
 
 `staffDeskOpened` and `staffReportChanged` are hotel packets for the same reason. The hotel sends the first one to staff at sign-in, and the toolbar counts the reports that nobody handles. If it waited for the first panel, staff would not see that somebody needs help. As panel packets they cost each staff player 14.3 KB in the first room. As hotel packets they cost every player 0.4 KB.
