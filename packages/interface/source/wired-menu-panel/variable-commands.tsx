@@ -6,7 +6,8 @@ import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import { ClearVariable } from './clear-variable.tsx';
 import { MarkedHolders } from './marked-holders.tsx';
-import { isKept, MADE_BY_HOTEL, MADE_BY_PLAYER } from './read-variable.ts';
+import { isKeptVariable } from '../is-kept-variable.ts';
+import { MADE_BY_HOTEL, MADE_BY_PLAYER } from './read-variable.ts';
 import styles from './variables-page.module.css';
 
 interface VariableCommandsProps {
@@ -21,10 +22,10 @@ const canMark = (variable: WiredVariable): boolean =>
   !variable.isLimitedToStack && isHeld(variable) && variable.type !== MADE_BY_HOTEL;
 
 const canManage = (variable: WiredVariable): boolean =>
-  !variable.isLimitedToStack && variable.holder === PLAYER_HOLDER && isKept(variable);
+  !variable.isLimitedToStack && variable.holder === PLAYER_HOLDER && isKeptVariable(variable);
 
 const canClear = (variable: WiredVariable): boolean =>
-  isHeld(variable) && variable.canBeGiven && isKept(variable) && variable.type === MADE_BY_PLAYER;
+  isHeld(variable) && variable.canBeGiven && isKeptVariable(variable) && variable.type === MADE_BY_PLAYER;
 
 export const VariableCommands = (props: VariableCommandsProps) => {
   const text = useWiredTexts();

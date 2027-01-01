@@ -14,14 +14,9 @@ export interface VariableRow {
 export const MADE_BY_PLAYER = 0;
 export const MADE_BY_HOTEL = 1;
 
-const FIRST_KEPT = 10;
-const LAST_KEPT = 11;
 const HIDDEN_VALUE_COLOR = '#ff5733';
 const UNPACKED_VALUE_COLOR = '#9b01c6';
 const WHOLE_NUMBER = /^-?(?:\d+|0b[01]+|0x[\da-f]+)$/i;
-
-export const isKept = ({ availability }: WiredVariable): boolean =>
-  availability >= FIRST_KEPT && availability <= LAST_KEPT;
 
 export const compareVariables = (first: WiredVariable, second: WiredVariable): number => {
   const isFirstOfHotel = first.type === MADE_BY_HOTEL;

@@ -3,7 +3,7 @@ import { createMemo, createSignal, Show } from 'solid-js';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWiredTexts } from '../wired-texts.tsx';
 import type { VariableWrite } from '../wired-menu-controls.ts';
-import { isKept } from './read-variable.ts';
+import { isKeptVariable } from '../is-kept-variable.ts';
 import { VariableGiver } from './variable-giver.tsx';
 import styles from './variable-values.module.css';
 
@@ -21,7 +21,7 @@ export const ValueCommands = (props: ValueCommandsProps) => {
   const text = useWiredTexts();
   const [isGiving, setIsGiving] = createSignal(false);
   const canGive = (variable: WiredVariable): boolean =>
-    variable.canBeGiven && !props.values.has(variable.id) && (!props.isKeptOnly || isKept(variable));
+    variable.canBeGiven && !props.values.has(variable.id) && (!props.isKeptOnly || isKeptVariable(variable));
   const shown = createMemo(() =>
     [...props.variables.values()].filter(({ holder, isHidden }) => holder === props.holder && !isHidden),
   );

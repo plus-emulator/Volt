@@ -5,7 +5,7 @@ import { hasVariableOption, listVariables } from '../wired-fields/amount-row.ts'
 import { check, checks } from '../wired-fields/plain-fields.tsx';
 import { enabledWhen, refusedWhen } from '../wired-fields/section.tsx';
 import { amount } from '../wired-fields/variable-fields.tsx';
-import { isKept } from '../wired-menu-panel/read-variable.ts';
+import { isKeptVariable } from '../is-kept-variable.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { NUMBERS, PARTS, SLOTS } from './leaderboard-record.ts';
 
@@ -20,7 +20,7 @@ const OPERAND = {
   isTextPart: true,
 } as const;
 
-const canFilter = (variable: WiredVariable): boolean => isKept(variable) && !variable.isLimitedToStack;
+const canFilter = (variable: WiredVariable): boolean => isKeptVariable(variable) && !variable.isLimitedToStack;
 const isFiltering = (form: WiredForm): boolean => form.readNumber(NUMBERS.hasFilter) === 1;
 const isComparing = (form: WiredForm): boolean => isFiltering(form) && form.readNumber(NUMBERS.hasComparison) === 1;
 const isMissing = (form: WiredForm, slot: number): boolean => ['', NO_VARIABLE].includes(form.readVariable(slot));
