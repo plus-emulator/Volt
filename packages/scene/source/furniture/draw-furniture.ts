@@ -5,6 +5,7 @@ import { findPlayingAnimation } from './animation-queue.ts';
 import { composeFurniture } from './compose-furniture.ts';
 import { readStateNumber } from './furniture-animation.ts';
 import type { FurnitureArt } from './furniture-art.ts';
+import type { LayerPicture } from './layer-picture.ts';
 import type { FurnitureLook } from './play-furniture.ts';
 
 const FRAMES_UNTIL_SETTLED = 1_000_000;
@@ -22,16 +23,18 @@ export const drawFurniture = (
     state,
     wrapping,
     groupLook,
+    picture,
     properties = PLAIN_FURNITURE.properties,
   }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'> & {
     readonly groupLook?: FloorFurniture['groupLook'];
+    readonly picture?: LayerPicture | undefined;
     readonly properties?: FloorFurniture['properties'] | undefined;
   },
 ): readonly SpriteImage[] =>
   composeFurniture({
     ...look,
     kind: 'floor',
-    picture: undefined,
+    picture,
     furniture: {
       ...PLAIN_FURNITURE,
       id: 0,
