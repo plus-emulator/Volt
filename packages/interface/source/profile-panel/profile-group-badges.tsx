@@ -1,9 +1,10 @@
 import type { PlayerProfile } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { GroupControls } from '../group-controls.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-badges.module.css';
 
@@ -16,6 +17,10 @@ interface ProfileGroupBadgesProps {
   readonly onFavouriteChanged: () => void;
 }
 
+const CELL_HEIGHT = 60;
+const BADGE_WIDTH = 62;
+const FAVOURITE_WIDTH = matchMedia('(pointer: coarse)').matches ? 42 : 0;
+
 export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
   const readText = useWindowTexts();
   const changeFavourite = (groupId: number, isFavourite: boolean): void => {
@@ -24,10 +29,14 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
     props.onFavouriteChanged();
   };
   return (
-    <ul class={[styles['badges'], scrollStyles['thin']]}>
-      <For each={props.groups} keyed={({ id }) => id}>
+    <div class={[styles['badges'], scrollStyles['thin']]}>
+      <VirtualGrid
+        entries={props.groups}
+        cellWidth={props.canChooseFavourite ? BADGE_WIDTH + FAVOURITE_WIDTH : BADGE_WIDTH}
+        cellHeight={CELL_HEIGHT}
+      >
         {(group) => (
-          <li class={styles['entry']}>
+          <div class={styles['entry']}>
             <button
               class={styles['badge']}
               type="button"
@@ -56,9 +65,9 @@ export const ProfileGroupBadges = (props: ProfileGroupBadgesProps) => {
                 />
               </button>
             </Show>
-          </li>
+          </div>
         )}
-      </For>
-    </ul>
+      </VirtualGrid>
+    </div>
   );
 };

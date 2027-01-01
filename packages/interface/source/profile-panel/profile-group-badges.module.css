@@ -1,31 +1,21 @@
 @layer components {
   .badges {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    overflow-x: auto;
-    list-style: none;
+    --grid-align: start;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    max-block-size: 9.375rem;
 
     @media (width >= 34rem) {
-      display: block;
       block-size: 12.1875rem;
+      max-block-size: none;
       inline-size: 4.625rem;
       margin-inline-start: 0.1875rem;
-      overflow: hidden auto;
     }
   }
 
   .entry {
     position: relative;
-    flex: none;
-    block-size: 3.75rem;
-    inline-size: 3.875rem;
-
-    @media (pointer: coarse) {
-      &:has(.favourite) {
-        inline-size: 6.5rem;
-      }
-    }
   }
 
   .badge {
