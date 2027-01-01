@@ -9,12 +9,12 @@ import styles from './room-tools.module.css';
 const VisitedRooms = lazy(() => import('./visited-rooms.tsx'), { export: 'VisitedRooms' });
 
 interface TrailRowProps {
-  readonly navigation: Pick<NavigatorControls, 'enterRoom' | 'trail'>;
+  readonly controls: Pick<NavigatorControls, 'enterRoom' | 'trail'>;
 }
 
 export const TrailRow = (props: TrailRowProps) => {
   const readText = useFirstRoomTexts();
-  const { enterRoom, trail } = props.navigation;
+  const { enterRoom, trail } = props.controls;
   const [isListOpen, setListOpen] = createSignal(false);
   const previousId = followSource(trail, (source) => source.previousId);
   const nextId = followSource(trail, (source) => source.nextId);

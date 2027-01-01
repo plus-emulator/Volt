@@ -12,7 +12,7 @@ const shortenTag = (tag: string): string =>
   tag.length > SHOWN_TAG_LENGTH ? `${tag.slice(0, SHOWN_TAG_LENGTH)}...` : tag;
 
 interface ArrivalCardProps {
-  readonly navigation: NavigatorControls;
+  readonly controls: NavigatorControls;
   readonly visit: RoomVisit;
 }
 
@@ -41,7 +41,7 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
                     type="button"
                     onClick={() => {
                       fold();
-                      props.navigation.browsing.browse(`tag:${tag}`);
+                      props.controls.browsing.browse(`tag:${tag}`);
                     }}
                   >
                     #{shortenTag(tag)}

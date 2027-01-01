@@ -59,9 +59,9 @@ const SettingsPages = (props: SettingsPagesProps) => {
     <Switch>
       <Match when={props.tab === 'general'}>
         <GeneralPage
-          {...props}
-          navigation={props.controls.navigator}
           {...props.page}
+          controls={props.controls.navigator}
+          hasGroup={props.hasGroup}
           isInside={isInside()}
           isHome={isHome()}
           onDelete={() => props.controls.ownership.commands.deleteRoom(props.roomId)}

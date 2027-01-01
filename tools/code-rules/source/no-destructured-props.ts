@@ -3,17 +3,7 @@ import { defineRule, type ESTree } from '@oxlint/plugins';
 type ComponentFunction = ESTree.ArrowFunctionExpression | ESTree.Function;
 
 const COMPONENT_NAME = /^[A-Z][a-zA-Z\d]*$/;
-const FIXED_PROPS = new Set([
-  'bucket',
-  'controls',
-  'groups',
-  'hotel',
-  'line',
-  'navigation',
-  'profiles',
-  'tool',
-  'warehouse',
-]);
+const FIXED_PROPS = new Set(['bucket', 'controls', 'hotel', 'line', 'profiles', 'tool']);
 
 const findName = (node: ComponentFunction): string => {
   const { parent } = node;

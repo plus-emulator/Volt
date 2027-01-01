@@ -10,7 +10,7 @@ import settingsStyles from './room-settings.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
 
 interface GeneralPageProps extends SettingsPageProps, RoomDeletionProps {
-  readonly navigation: NavigatorControls;
+  readonly controls: NavigatorControls;
 }
 
 const LONGEST_NAME = 60;
@@ -28,7 +28,7 @@ export const GeneralPage = (props: GeneralPageProps) => {
     <div class={[settingsStyles['page'], styles['general']]}>
       <RoomBasicsFields
         basics={props.draft}
-        navigator={props.navigation.navigator}
+        navigator={props.controls.navigator}
         isClubMember={props.isClubMember}
         longestName={LONGEST_NAME}
         longestDescription={LONGEST_DESCRIPTION}

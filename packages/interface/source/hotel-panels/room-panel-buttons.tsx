@@ -44,7 +44,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
       <OpenPastChat controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
       <RoomTools
         controls={props.controls.preferences}
-        beside={<ArrivalCard navigation={props.controls.navigator} visit={props.visit} />}
+        beside={<ArrivalCard controls={props.controls.navigator} visit={props.visit} />}
       >
         <ZoomRow zoom={props.controls.view.zoom} />
         <PanelTool icon="room" name="room" title={readText('room.settings.button.text')} />
@@ -52,7 +52,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
         <PraiseTool roomId={props.visit.roomId} controls={props.controls.reputation} />
         <PanelTool icon="room-link" name="share-room" title={readText('navigator.embed.caption')} />
         <ContributedButtons button={RoomTool} buttons={props.controls.contributions.roomTools} />
-        <TrailRow navigation={props.controls.navigator} />
+        <TrailRow controls={props.controls.navigator} />
       </RoomTools>
     </>
   );
