@@ -2,7 +2,7 @@
 
 Accepted on 1 January 2027.
 
-`pnpm check` refuses a text size or a radius that is written as a number when a token has that value. It reads the values from `design-tokens.css` and `window-foundation.css`, so a new token joins the rule by itself. It also looks at a property that a text size or a radius reads, such as `--squeezed-size`. A line height, and a distance that a `calc()` takes away, are not sizes of this kind.
+`pnpm check` refuses a text size or a radius that is written as a number when a token has that value. It reads the values from `design-tokens.css` and `window-foundation.css`, so a new token joins the rule by itself. It also looks at a property that a text size or a radius reads, such as `--squeezed-size`, also when that property reads another one. There it refuses pixels too, as stylelint does for the size itself. A line height, and a distance that a `calc()` takes away, are not sizes of this kind.
 
 ## Why
 
