@@ -1959,3 +1959,17 @@ export const encodeRequestMatchOffers = (): Uint8Array<ArrayBuffer> => new Packe
 
 export const encodeBuyMatches = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1020).writeInteger(packet.offerId).finish();
+
+export const encodeTakeNewcomerGifts = (packet: { readonly choices: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(943).writeIntegerList(packet.choices).finish();
+
+export const encodeFinishTips = (): Uint8Array<ArrayBuffer> => new PacketWriter(412).finish();
+
+export const encodeAnswerMissedGifts = (packet: { readonly answer: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2208).writeInteger(packet.answer).finish();
+
+export const encodeRequestGuidance = (packet: {
+  readonly requestType: number;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3624).writeInteger(packet.requestType).writeString(packet.text).finish();

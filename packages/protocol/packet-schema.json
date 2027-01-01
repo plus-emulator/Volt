@@ -854,6 +854,23 @@
       "credits": "integer",
       "points": "integer",
       "pointsType": "integer"
+    },
+    "NewcomerGiftProduct": {
+      "code": "string",
+      "textKey": "string"
+    },
+    "NewcomerGift": {
+      "picture": "string",
+      "products": "NewcomerGiftProduct[]"
+    },
+    "NewcomerGiftStep": {
+      "day": "integer",
+      "step": "integer",
+      "gifts": "NewcomerGift[]"
+    },
+    "BotMenuChoice": {
+      "skill": "integer",
+      "value": "string"
     }
   },
   "incoming": {
@@ -4193,6 +4210,47 @@
       "fields": {
         "offers": "MatchOffer[]"
       }
+    },
+    "newcomerGiftsOffered": {
+      "header": 632,
+      "fields": {
+        "steps": "NewcomerGiftStep[]"
+      }
+    },
+    "missedGiftsOffered": {
+      "header": 1254,
+      "fields": {}
+    },
+    "botMenuChanged": {
+      "header": 2700,
+      "fields": {
+        "botId": "integer",
+        "choices": "BotMenuChoice[]"
+      }
+    },
+    "botMenuOpened": {
+      "header": 1536,
+      "fields": {
+        "botId": "integer"
+      }
+    },
+    "landmarkPointed": {
+      "header": 99,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "requirementMissed": {
+      "header": 1744,
+      "fields": {
+        "requirement": "integer"
+      }
+    },
+    "linkFollowed": {
+      "header": 2414,
+      "fields": {
+        "link": "string"
+      }
     }
   },
   "panelPackets": [
@@ -4711,7 +4769,18 @@
     "linkListed",
     "linkAnswered",
     "linkConnectionsListed",
-    "linkNetworkRemoved"
+    "linkNetworkRemoved",
+    "newcomerGiftsOffered",
+    "missedGiftsOffered",
+    "botMenuChanged",
+    "botMenuOpened",
+    "landmarkPointed",
+    "requirementMissed",
+    "linkFollowed",
+    "takeNewcomerGifts",
+    "finishTips",
+    "answerMissedGifts",
+    "requestGuidance"
   ],
   "outgoing": {
     "clientHello": {
@@ -7395,6 +7464,29 @@
       "header": 1020,
       "fields": {
         "offerId": "integer"
+      }
+    },
+    "takeNewcomerGifts": {
+      "header": 943,
+      "fields": {
+        "choices": "integer[]"
+      }
+    },
+    "finishTips": {
+      "header": 412,
+      "fields": {}
+    },
+    "answerMissedGifts": {
+      "header": 2208,
+      "fields": {
+        "answer": "integer"
+      }
+    },
+    "requestGuidance": {
+      "header": 3624,
+      "fields": {
+        "requestType": "integer",
+        "text": "string"
       }
     }
   }
