@@ -1,14 +1,21 @@
-import type { Room, WallSpot } from '@volt/world';
+import type { Doorway, FloorPlan, Room, WallSpot } from '@volt/world';
 import { HEIGHT_UNIT, type Point, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
 import { findWallRuns, findWallTop, type WallRun } from '../surfaces/wall-runs.ts';
-import { type Entrance, findEntrance, splitAtDoor } from '../surfaces/wall-surfaces.ts';
+import { findEntrance, splitAtDoor } from '../surfaces/wall-surfaces.ts';
 import type { FurnitureSize } from './furniture-art.ts';
 
 const TILE_RADIUS = 0.5;
 
-interface WallScale {
+interface WallFace {
+  readonly run: WallRun;
+  readonly parts: readonly WallRun[];
+}
+
+export interface RoomWalls {
+  readonly doorway: Doorway | undefined;
   readonly top: number;
   readonly wallStepsPerTile: number;
+  readonly faces: readonly WallFace[];
 }
 
 interface WallPoint {
@@ -27,7 +34,7 @@ const keepInside = (value: number, start: number, end: number): number => Math.m
 const writeSpot = (
   { line, side }: WallRun,
   { along, z }: WallPoint,
-  { top, wallStepsPerTile }: WallScale,
+  { top, wallStepsPerTile }: RoomWalls,
 ): WallSpot => {
   const isWest = side === 'west';
   const tile = Math.floor(along + TILE_RADIUS);
@@ -47,13 +54,13 @@ const isOnWall = (run: WallRun, { along, z }: WallPoint, top: number): boolean =
 };
 
 const fitOnRun = (
-  run: WallRun,
+  { parts, run }: WallFace,
   point: WallPoint,
-  { entrance, height, top, width }: FurnitureSize & { readonly entrance: Entrance | undefined; readonly top: number },
+  { height, top, width }: Pick<FurnitureSize, 'height' | 'width'> & Pick<RoomWalls, 'top'>,
 ): WallPoint | undefined => {
   const start = run.start - TILE_RADIUS;
   const end = start + run.length;
-  const isOnFace = splitAtDoor(run, entrance).some((part) => isOnWall(part, point, top));
+  const isOnFace = parts.some((part) => isOnWall(part, point, top));
   if (!isOnFace || width > run.length || height > top - run.bottom) return undefined;
   return {
     along: keepInside(point.along, start + width / 2, end - width / 2),
@@ -61,17 +68,37 @@ const fitOnRun = (
   };
 };
 
-export const findWallSpot = (
-  point: Point,
-  { doorway, floorPlan, wallStepsPerTile }: Room,
-  size: FurnitureSize,
-): WallSpot | undefined => {
+const WALLS_BY_FLOOR = new WeakMap<FloorPlan, RoomWalls>();
+
+const measureWalls = ({ doorway, floorPlan, wallStepsPerTile }: Room): RoomWalls => {
   const interiorFloor = doorway ? floorPlan.withoutTile(doorway) : floorPlan;
   const entrance = findEntrance(doorway, floorPlan);
-  const top = findWallTop(floorPlan);
-  for (const run of [...findWallRuns(interiorFloor, 'west'), ...findWallRuns(interiorFloor, 'north')]) {
-    const wallPoint = fitOnRun(run, projectOntoWall(run, point), { ...size, entrance, top });
-    if (wallPoint) return writeSpot(run, wallPoint, { top, wallStepsPerTile });
+  const runs = [...findWallRuns(interiorFloor, 'west'), ...findWallRuns(interiorFloor, 'north')];
+  return {
+    doorway,
+    top: findWallTop(floorPlan),
+    wallStepsPerTile,
+    faces: runs.map((run) => ({ run, parts: splitAtDoor(run, entrance) })),
+  };
+};
+
+export const findWalls = (room: Room): RoomWalls => {
+  const known = WALLS_BY_FLOOR.get(room.floorPlan);
+  if (known && known.doorway === room.doorway) return known;
+  const walls = measureWalls(room);
+  WALLS_BY_FLOOR.set(room.floorPlan, walls);
+  return walls;
+};
+
+export const findWallSpot = (
+  point: Point,
+  walls: RoomWalls,
+  { height, width }: FurnitureSize,
+): WallSpot | undefined => {
+  const limits = { height, width, top: walls.top };
+  for (const face of walls.faces) {
+    const wallPoint = fitOnRun(face, projectOntoWall(face.run, point), limits);
+    if (wallPoint) return writeSpot(face.run, wallPoint, walls);
   }
   return undefined;
 };
