@@ -88,9 +88,9 @@ const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
 });
 
 const createWiredCommands = ({ send, world }: CommandSources) => ({
-  cinematic: new CinematicCommands(send),
+  cinematic: new CinematicCommands(world.wiredRoom.cinematic, send),
   labels: new LabelCommands(send),
-  links: new LinkCommands(send),
+  links: new LinkCommands(world.wiredRoom.links, send),
   screens: new ScreenCommands(send),
   wired: new WiredCommands(world.wired, send),
   wiredChests: new WiredChestCommands(world.wiredChests, send),

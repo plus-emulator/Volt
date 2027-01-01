@@ -15,7 +15,14 @@ import {
   encodeRequestGroupMembers,
 } from '@volt/protocol/panel-packets.ts';
 import type { MemberFurnitureCountedPacket } from '@volt/protocol';
-import type { GroupInvitationPolicy, GroupInvitations, GroupMembers, MemberRemoval, MemberSearch } from '@volt/world';
+import type {
+  GroupInvitationPolicy,
+  GroupInvitations,
+  GroupMembers,
+  MemberRemoval,
+  MemberSearch,
+  QuietPlace,
+} from '@volt/world';
 import { GROUP_INVITATION_POLICIES, MEMBER_FILTERS } from './group-numbers.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -103,6 +110,10 @@ export class MemberCommands {
     this.#invitations.followAnswer(invitationId);
     this.#send(encodeAnswerGroupInvitation({ invitationId, answer: isAccepted ? ACCEPT : DECLINE }));
   };
+
+  readonly postponeInvitation = (): void => this.#invitations.postpone();
+
+  readonly quietInvitations = (place: QuietPlace | undefined): void => this.#invitations.keepQuiet(place);
 
   readonly declineAllInvitations = (): void => {
     this.#invitations.startDecliningAll();

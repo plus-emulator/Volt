@@ -16,7 +16,7 @@ const offerPause = ({ announcements, wiredRoom: { clicks } }: ClicksWorld): void
   if (offer && clicks.isPauseOffered) return;
   if (offer) announcements.dismiss(offer);
   clicks.offerPause();
-  announcements.add({ kind: 'clicksPausable', clicks });
+  announcements.add({ kind: 'clicksPausable' });
 };
 
 const announceRules = (world: ClicksWorld): void => {

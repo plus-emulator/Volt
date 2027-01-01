@@ -17,11 +17,8 @@ interface SpeechCardProps {
   readonly controls: RoomControls;
 }
 
-const finishSpeech = ({ card, controls }: SpeechCardProps, ending: SpeechEnding): void => {
-  const { room, wiredRoom } = controls;
-  wiredRoom.cinematic.finishSpeechCard(room.visit.roomId, card.speechId, ending);
-  wiredRoom.snapshot.cinematic.closeSpeechCard(card.speaker);
-};
+const finishSpeech = ({ card, controls: { room, wiredRoom } }: SpeechCardProps, ending: SpeechEnding): void =>
+  wiredRoom.cinematic.finishSpeechCard(room.visit.roomId, card, ending);
 
 export const SpeechCard = (props: SpeechCardProps) => {
   const readText = useWindowTexts();

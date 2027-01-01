@@ -38,7 +38,6 @@ export const LinkPanel = (props: LinkPanelProps) => {
   createEffect(furnitureId, (id) => props.controls.request(id));
   const manage = ({ id }: LinkNetwork): void => {
     setOpenId(id);
-    props.links.awaitConnections();
     props.controls.requestConnections(props.link.furnitureId, id);
   };
   return (
@@ -48,7 +47,7 @@ export const LinkPanel = (props: LinkPanelProps) => {
         controls={props.controls}
         shownOperations={network() ? OWN_OPERATIONS : EVERY_OPERATION}
         onManage={manage}
-        onClose={props.links.close}
+        onClose={props.controls.close}
       />
       <Show when={network()?.id} keyed>
         <Show when={network()}>

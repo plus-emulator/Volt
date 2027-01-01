@@ -50,6 +50,7 @@ const createHotelFileControls = (
   announcements: {
     announcements: world.announcements,
     commands: session.announcements,
+    clicks: { clicks: world.wiredRoom.clicks, commands: session.clicks },
     rewardWindows: stage.rewardWindows,
     links: stage.links,
     locateMessageImage: (message) => locateMessageImage(message, settings.imageUrl),
@@ -94,6 +95,7 @@ const createSafetyControls = ({
 const createProfileControls = ({ session, stage, world }: ControlSources): HotelControls['profile'] => ({
   profile: world.profile,
   open: session.profile.open,
+  close: session.profile.close,
   changeFigure: () => stage.openPanel('figure'),
   changeBadges: () => stage.openPanel('inventory', 'badge'),
   requestRelationships: session.profile.requestRelationships,

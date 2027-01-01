@@ -1,7 +1,6 @@
 import type { FriendLimits } from './friends.ts';
 import { isAlert, isBlockingAlert, isNotice, isPlayOnAlert } from './announcement-kinds.ts';
 import type { ArrivalNews } from './arrival-news.ts';
-import type { Clicks } from './clicks.ts';
 import type { ForumRefusal } from './forum.ts';
 import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
@@ -56,7 +55,7 @@ export type Announcement =
     }
   | { readonly kind: 'chestNews'; readonly news: ChestNews }
   | { readonly kind: 'clicksChanged'; readonly isIgnored: boolean }
-  | { readonly kind: 'clicksPausable'; readonly clicks: Clicks }
+  | { readonly kind: 'clicksPausable' }
   | { readonly kind: 'wired'; readonly news: WiredNews }
   | { readonly kind: 'dailyMessages'; readonly texts: readonly string[] }
   | { readonly kind: 'closing'; readonly minutes: number; readonly closedMinutes?: number }

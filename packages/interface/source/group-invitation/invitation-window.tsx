@@ -48,7 +48,7 @@ export const InvitationWindow = (props: InvitationWindowProps) => {
       title={readText('groups.invitation.title')}
       frame="deep-blue"
       rules={INVITATION_RULES}
-      onClose={invitations.postpone}
+      onClose={members.postponeInvitation}
     >
       <div class={styles['invitation']}>
         <InvitedGroup invitation={props.invitation} />
@@ -62,9 +62,9 @@ export const InvitationWindow = (props: InvitationWindowProps) => {
           <PushButton isDisabled={isAnswered()} onPress={() => answer(false)}>
             {readText('groups.invitation.reject')}
           </PushButton>
-          <PushButton onPress={invitations.postpone}>{readText('groups.invitation.later')}</PushButton>
+          <PushButton onPress={members.postponeInvitation}>{readText('groups.invitation.later')}</PushButton>
         </div>
-        <QuietChoice onChoose={invitations.keepQuiet} />
+        <QuietChoice onChoose={members.quietInvitations} />
       </div>
     </Panel>
   );

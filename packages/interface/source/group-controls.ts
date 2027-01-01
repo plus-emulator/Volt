@@ -11,6 +11,7 @@ import type {
   MemberFilter,
   MemberSearch,
   NewGroup,
+  QuietPlace,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import type { ForumControls } from './forum-controls.ts';
@@ -44,6 +45,8 @@ interface MemberCommands {
   readonly inviteAvatar: (accountId: number) => void;
   readonly cancelInvitation: (groupId: number, invitationId: number) => void;
   readonly answerInvitation: (invitationId: number, isAccepted: boolean) => void;
+  readonly postponeInvitation: () => void;
+  readonly quietInvitations: (place: QuietPlace | undefined) => void;
   readonly declineAllInvitations: () => void;
   readonly requestInvitationPolicy: () => void;
   readonly changeInvitationPolicy: (policy: GroupInvitationPolicy) => void;

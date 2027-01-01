@@ -16,6 +16,7 @@ import {
   ONLINE_NOTICES,
   type OnlineNotice,
   type Preferences,
+  type Volumes,
   type WiredPreferences,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
@@ -37,6 +38,8 @@ export class PreferenceCommands {
     this.#preferences = preferences;
     this.#send = send;
   }
+
+  readonly changeVolumes = (volumes: Partial<Volumes>): void => this.#preferences.changeVolumes(volumes);
 
   readonly saveVolumes = (): void => {
     this.#send(encodeChangeVolumes(this.#preferences.volumes));

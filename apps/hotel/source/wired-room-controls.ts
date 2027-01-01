@@ -35,5 +35,6 @@ export const createWiredRoomControls = (
   rankings: createRankingControls(rankings),
   screens: panelCommands.screens,
   chooseMenuEntry: clicks.chooseMenuEntry,
+  closeMenu: clicks.closeMenu,
   pictureArtUrl,
 });

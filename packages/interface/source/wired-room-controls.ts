@@ -2,6 +2,7 @@ import type {
   HolderReference,
   LabelStyle,
   ShownRanking,
+  SpeechCard,
   SpeechEnding,
   WiredLink,
   WiredRoom,
@@ -20,10 +21,11 @@ export interface LabelControls {
 
 interface CinematicControls {
   readonly skip: () => void;
-  readonly finishSpeechCard: (roomId: number, speechId: number, ending: SpeechEnding) => void;
+  readonly finishSpeechCard: (roomId: number, card: SpeechCard, ending: SpeechEnding) => void;
 }
 
 export interface LinkControls {
+  readonly close: () => void;
   readonly request: (furnitureId: number) => void;
   readonly choose: (choice: Pick<WiredLink, 'furnitureId' | 'isHearingOwnRoom' | 'networkId'>) => void;
   readonly createNetwork: (furnitureId: number, name: string) => void;
@@ -54,5 +56,6 @@ export interface WiredRoomControls {
   readonly rankings: RankingControls;
   readonly screens: ScreenControls;
   readonly chooseMenuEntry: (holder: HolderReference, entryId: number) => void;
+  readonly closeMenu: () => void;
   readonly pictureArtUrl: string;
 }

@@ -94,7 +94,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     message: { key: CLICKS_CHANGED },
     wiredTiming: { shownMilliseconds: 10_800, isIgnored },
   }),
-  clicksPausable: ({ clicks }) => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { clicks } }),
+  clicksPausable: () => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { isPausable: true } }),
   wired: ({ news }, { controls }) => {
     const { link, ...description } = describeWiredNews(news);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };

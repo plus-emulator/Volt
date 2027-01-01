@@ -105,13 +105,13 @@ export class HotelSession {
     this.panelCommands = deferCommands(this.#intake.runCommand);
     this.announcements = new AnnouncementCommands(options.world.announcements);
     this.avatar = new AvatarCommands(options.world.player, send);
-    this.clicks = new ClickCommands(send);
+    this.clicks = new ClickCommands(options.world.wiredRoom.clicks, send);
     this.club = new ClubCommands(send);
     this.friends = new FriendCommands(options.world, send);
     this.furniture = new FurnitureCommands(options.world.room, send);
     this.music = new MusicCommands(options.world.music, send);
     this.navigator = new NavigatorCommands(options.world, send);
-    this.profile = new ProfileCommands((packet) => {
+    this.profile = new ProfileCommands(options.world.profile, (packet) => {
       send(packet);
       this.loadPanelCommands();
     });

@@ -6,17 +6,21 @@ import {
   encodeRequestLink,
   encodeRequestLinkConnections,
 } from '@volt/protocol/panel-packets.ts';
-import type { WiredLink } from '@volt/world';
+import type { WiredLink, WiredLinks } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
 
 type LinkChoice = Pick<WiredLink, 'furnitureId' | 'isHearingOwnRoom' | 'networkId'>;
 
 export class LinkCommands {
+  readonly #links: WiredLinks;
   readonly #send: PacketSender;
 
-  constructor(send: PacketSender) {
+  constructor(links: WiredLinks, send: PacketSender) {
+    this.#links = links;
     this.#send = send;
   }
+
+  readonly close = (): void => this.#links.close();
 
   readonly request = (furnitureId: number): void => this.#send(encodeRequestLink({ furnitureId }));
 
@@ -32,6 +36,8 @@ export class LinkCommands {
   readonly deleteNetwork = (furnitureId: number, networkId: string): void =>
     this.#send(encodeDeleteLinkNetwork({ furnitureId, networkId }));
 
-  readonly requestConnections = (furnitureId: number, networkId: string): void =>
+  readonly requestConnections = (furnitureId: number, networkId: string): void => {
+    this.#links.awaitConnections();
     this.#send(encodeRequestLinkConnections({ furnitureId, networkId }));
+  };
 }

@@ -71,7 +71,7 @@ const SoundRow = (props: SoundRowProps) => {
 
 export const SoundSettings = (props: SoundSettingsProps) => {
   loadPanelArt('sound-settings');
-  const { preferences, saveVolumes } = props.controls;
+  const { changeVolumes, preferences, saveVolumes } = props.controls;
   const volumes = followSource(preferences, (source) => source.volumes);
   const readText = useWindowTexts();
   return (
@@ -82,7 +82,7 @@ export const SoundSettings = (props: SoundSettingsProps) => {
           <SoundRow
             title={readText(titleKey)}
             volume={volumes()[channel]}
-            onChange={(volume) => preferences.changeVolumes({ [channel]: volume })}
+            onChange={(volume) => changeVolumes({ [channel]: volume })}
             onSettle={saveVolumes}
           />
         )}

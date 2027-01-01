@@ -97,7 +97,7 @@ export class RoomClicks {
   #choose(owner: SpriteOwner | undefined): void {
     const { session, wiredRoom } = this.#sources;
     const { clicks } = wiredRoom;
-    clicks.closeMenu();
+    session.clicks.closeMenu();
     const clicked = owner?.kind === 'avatar' && clicks.isAnswered ? owner : undefined;
     this.#awaited = this.#hasOpenMenu(owner) ? undefined : clicked;
     this.#select(this.#awaited ? undefined : owner);

@@ -1,5 +1,5 @@
-import type { Clicks } from '@volt/world';
 import { Show } from 'solid-js';
+import type { ClickControls } from '../announcement-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { NoticePlace, type NoticePlaceProps } from './notice-place.tsx';
@@ -8,13 +8,14 @@ import styles from './wired-notice.module.css';
 
 export interface WiredNoticeTiming {
   readonly shownMilliseconds?: number;
-  readonly clicks?: Clicks;
+  readonly isPausable?: boolean;
   readonly isIgnored?: boolean;
 }
 
 interface WiredNoticeProps extends NoticePlaceProps {
   readonly message: string;
   readonly timing: WiredNoticeTiming;
+  readonly controls: ClickControls;
 }
 
 export const WiredNotice = (props: WiredNoticeProps) => {
@@ -35,19 +36,17 @@ export const WiredNotice = (props: WiredNoticeProps) => {
     >
       {(leave) => (
         <Show
-          when={props.timing.clicks}
+          when={props.timing.isPausable}
           fallback={
             <button class={styles['notice']} data-look="wired" type="button" onClick={() => leave('faded')}>
               <Words />
             </button>
           }
         >
-          {(clicks) => (
-            <span class={styles['notice']} data-look="wired">
-              <Words />
-              <PauseButton clicks={clicks()} onEnd={() => leave('faded')} />
-            </span>
-          )}
+          <span class={styles['notice']} data-look="wired">
+            <Words />
+            <PauseButton controls={props.controls} onEnd={() => leave('faded')} />
+          </span>
         </Show>
       )}
     </NoticePlace>

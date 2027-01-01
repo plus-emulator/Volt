@@ -48,7 +48,9 @@ export class Profile extends Subscribable {
     return this.#relationshipsByAccount.get(accountId) ?? NO_RELATIONSHIPS;
   }
 
-  readonly close = (): void => this.#show(undefined);
+  close(): void {
+    this.#show(undefined);
+  }
 
   open(profile: PlayerProfile): void {
     this.#show(profile);

@@ -11,6 +11,7 @@ export const createPreferenceControls = (sources: ControlSources): PreferenceCon
     clickThrough: stage.clickThrough,
     preferences: world.preferences,
     theme,
+    changeVolumes: preferences.changeVolumes,
     saveVolumes: preferences.saveVolumes,
     chooseOnlineNotice: preferences.chooseOnlineNotice,
     keepCameraStill: preferences.keepCameraStill,

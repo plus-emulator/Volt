@@ -49,17 +49,17 @@ export class GroupInvitations extends Subscribable {
     this.#replace(this.#waiting.filter(({ id }) => id !== invitationId));
   }
 
-  readonly postpone = (): void => {
+  postpone(): void {
     this.#replace(this.#waiting.slice(1).filter((invitation) => !this.#isQuiet(invitation)));
-  };
+  }
 
-  readonly keepQuiet = (place: QuietPlace | undefined): void => {
+  keepQuiet(place: QuietPlace | undefined): void {
     const roomId = this.asking?.roomId;
     this.#isQuietEverywhere = place === 'everywhere';
     if (roomId === undefined) return;
     if (place !== 'room') this.#quietRoomIds.delete(roomId);
     else if (this.#quietRoomIds.size < MOST_QUIET_ROOMS) this.#quietRoomIds.add(roomId);
-  };
+  }
 
   followAnswer(invitationId: number): void {
     this.#answeredIds.add(invitationId);

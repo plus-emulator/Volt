@@ -99,11 +99,11 @@ export class Clicks extends Subscribable {
     this.announce();
   }
 
-  readonly endPause = (): void => {
+  endPause(): void {
     if (!this.#isPauseOffered) return;
     this.#isPauseOffered = false;
     this.pauseRules(false);
-  };
+  }
 
   expectAnswers(isAnswered: boolean): void {
     this.#isAnswered = isAnswered;
@@ -127,9 +127,9 @@ export class Clicks extends Subscribable {
     this.announce();
   }
 
-  readonly closeMenu = (): void => {
+  closeMenu(): void {
     if (!this.#menu) return;
     this.#menu = undefined;
     this.announce();
-  };
+  }
 }

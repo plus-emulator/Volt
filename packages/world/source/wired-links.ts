@@ -97,11 +97,11 @@ export class WiredLinks extends Subscribable {
     this.announce();
   }
 
-  readonly close = (): void => {
+  close(): void {
     this.#open = undefined;
     this.#listed = undefined;
     this.announce();
-  };
+  }
 
   #isInRoom(id: number): boolean {
     return this.#room.findFurniture({ kind: 'floor', id }) !== undefined;
