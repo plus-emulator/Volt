@@ -12,4 +12,4 @@ Volt's themes may replace parts of the interface with their own code, and its tw
 
 A colour that means the same in several windows is a token. A colour of one window stays in the stylesheet of that window, so that it does not load with the first room. It makes no difference whether it stands in a rule or in a property of the window, because a theme can set neither on the root. When a theme needs such a colour, make it a token in `window-foundation.css`.
 
-Text sizes and radii follow [their own rule](draft-next-audit-style-tokens.md).
+Text sizes and radii follow [their own rule](0189-sizes-equal-tokens.md).

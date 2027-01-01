@@ -12,11 +12,3 @@ Solid is one file in the first room, and the bundler keeps a function of it when
 
 - Write each attribute of an element. A spread on a component stays allowed, because it needs none of this code.
 - Choose a component with `<Show when={PAGES[name()]} keyed>{(Page) => <Page />}</Show>`. It makes the component anew when the choice changes, as `dynamic` did.
-
-# The plugin API loads with the first plugin
-
-Accepted on 1 January 2027.
-
-`apps/hotel/vite.config.ts` keeps `plugin-api` out of the chunk `index`. The client itself uses nothing of it, and a hotel without plugins paid 0.5 KB for it. The plugin host imports it too, so it is there before a plugin asks for it.
-
-Solid stays in `index`. The client and the plugins must share one copy.
