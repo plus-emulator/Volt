@@ -45,8 +45,7 @@ export const createOpenings = (props: { readonly visit: RoomVisit }): Openings =
     toggle: (name, section) => {
       setOpenings((previous) => {
         const shown = new Map(previous);
-        const isShown = shown.delete(name);
-        if (!isShown || section) shown.set(name, { section });
+        if (!shown.delete(name) || section) shown.set(name, { section });
         return shown;
       });
     },

@@ -48,22 +48,18 @@ export interface NavigatorControls {
   readonly changeFavourite: (roomId: number, isFavourite: boolean) => void;
 }
 
-const followEntries = (room: Room, onEntry: () => void): void => {
-  let enteredId: number | undefined;
-  room.subscribe(({ kind }) => {
-    if (kind !== 'visit') return;
-    const wantedId = room.visit.phase === 'entering' ? room.visit.roomId : undefined;
-    if (wantedId !== undefined && wantedId !== enteredId) onEntry();
-    enteredId = wantedId;
-  });
-};
-
 export const createRoomBrowsing = (room: Room, openNavigator: () => void): RoomBrowsing => {
   const [search, changeSearch] = createSignal(EVERY_ROOM);
   const [editedRoom, edit] = createSignal<RoomListing | undefined>(undefined, { ownedWrite: true });
   const [lockedRoom, stopAtDoor] = createSignal<RoomListing>();
-  followEntries(room, () => stopAtDoor(undefined));
+  let enteredId = 0;
   let widerSearch = EVERY_ROOM;
+  room.subscribe(() => {
+    const { phase, roomId } = room.visit;
+    const wantedId = phase === 'entering' ? roomId : 0;
+    if (wantedId > 0 && wantedId !== enteredId) stopAtDoor(undefined);
+    enteredId = wantedId;
+  });
   return {
     search,
     changeSearch,
