@@ -19,7 +19,9 @@ const TaskLevels = (props: TaskLevelsProps) => {
   let list: HTMLOListElement | undefined;
   createEffect(
     () => props.task.id,
-    () => list?.children[findTaskLevel(props.task)]?.scrollIntoView({ block: 'nearest' }),
+    () => {
+      list?.children[findTaskLevel(props.task)]?.scrollIntoView({ block: 'nearest' });
+    },
   );
   return (
     <ol ref={(element) => (list = element)} class={[styles['levels'], scrollStyles['thin']]}>

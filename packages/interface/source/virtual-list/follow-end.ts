@@ -16,7 +16,9 @@ export const followEnd = (
     const isAtEnd = (anchor.isAtEnd && top >= anchor.top) || top + layout.viewportHeight() >= findEnd() - END_TOLERANCE;
     anchor = { position, key: keyOf(position), top, offset: top - findTop(position), isAtEnd };
   };
-  const end = (): void => viewport()?.scrollTo(0, findEnd());
+  const end = (): void => {
+    viewport()?.scrollTo(0, findEnd());
+  };
   const keepAnchor = (tops: readonly number[], formerTops: readonly number[]): void => {
     if (keyOf(anchor.position) !== anchor.key) {
       viewport()?.scrollTo(0, findTop(findPosition(anchor.key) ?? anchor.position) + anchor.offset);

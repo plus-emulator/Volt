@@ -19,7 +19,9 @@ export const MarkedArea = (props: MarkedAreaProps) => {
     };
     return [corner(0, 0), corner(width, 0), corner(width, length), corner(0, length)].join(' ');
   };
-  createEffect(corners, () => shape?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+  createEffect(corners, () => {
+    shape?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
   return (
     <svg class={styles['mark']} aria-hidden="true">
       <polygon points={corners()} />
