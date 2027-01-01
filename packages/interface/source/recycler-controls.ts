@@ -1,4 +1,4 @@
-import type { Recycler, Room } from '@volt/world';
+import type { Recycler, Room, Trade } from '@volt/world';
 import type { BuildingControls } from './building-controls.ts';
 
 export interface RecyclerSettings {
@@ -9,6 +9,7 @@ export interface RecyclerSettings {
 export interface RecyclerControls {
   readonly recycler: Recycler;
   readonly room: Room;
+  readonly trade: Trade;
   readonly settings: RecyclerSettings;
   readonly building: BuildingControls;
   readonly commands: {

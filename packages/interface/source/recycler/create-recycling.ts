@@ -8,6 +8,8 @@ import { createSpin, type Spin } from './create-spin.ts';
 
 const DUCKETS = 0;
 
+type Refusal = 'catalog.alert.recycler.inventory' | 'recycler.alert.privateroom' | 'recycler.alert.trading';
+
 type RecyclerSlots = readonly (OwnedFurniture | undefined)[];
 
 const findIds = (slots: RecyclerSlots): readonly number[] => slots.flatMap((furniture) => furniture?.id ?? []);
@@ -19,14 +21,14 @@ export interface Recycling extends Pick<Spin, 'swings' | 'abort'> {
   readonly chosen: Accessor<RecyclerSlots>;
   readonly chosenIds: Accessor<ReadonlySet<number>>;
   readonly choose: (furniture: readonly OwnedFurniture[], position?: number) => void;
-  readonly refuse: (reason: 'catalog.alert.recycler.inventory' | 'recycler.alert.privateroom') => void;
+  readonly refuse: (reason: Refusal) => void;
   readonly putBack: (position: number) => void;
   readonly isSpinning: Accessor<boolean>;
   readonly spin: () => void;
 }
 
 export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycling => {
-  const { commands, recycler, settings } = recycling;
+  const { commands, recycler, settings, trade } = recycling;
   const readText = useWindowTexts();
   const { canPay, ...shortage } = createShortage(purse);
   const confirmation = createConfirmation(() => readText('recycler.info.closed'));
@@ -37,6 +39,7 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
   const spin = createSpin(() => confirmation.send(() => commands.recycle(findIds(chosen()))));
   const isSpinning = () => spin.swings() !== undefined;
   const canChange = () => confirmation.stage() === 'choosing' && !isSpinning();
+  const refuse = (reason: Refusal): void => confirmation.ask(readText(reason));
   onCleanup(
     recycler.subscribe((change) => {
       if (change.kind !== 'finished') return;
@@ -57,7 +60,7 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
       if (wanted) setChosen((slots) => slots.with(position, wanted));
       else confirmation.ask(readText('recycler.alert.non.recyclable'));
     },
-    refuse: (reason) => confirmation.ask(readText(reason)),
+    refuse,
     putBack: (position) => {
       if (canChange()) setChosen((slots) => slots.with(position, undefined));
     },
@@ -65,7 +68,8 @@ export const createRecycling = ({ purse, recycling }: CatalogueControls): Recycl
     isSpinning,
     spin: () => {
       if (!canChange()) return;
-      if (canPay(price)) spin.start();
+      if (trade.ownSide) refuse('recycler.alert.trading');
+      else if (canPay(price)) spin.start();
     },
     abort: spin.abort,
   };

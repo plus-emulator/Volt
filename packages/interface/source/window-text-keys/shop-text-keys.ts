@@ -88,6 +88,7 @@ export const SHOP_TEXT_KEYS = [
   'friendlytime.hours.short',
   'recycler.alert.non.recyclable',
   'recycler.alert.privateroom',
+  'recycler.alert.trading',
   'recycler.info.closed',
   'recycler.prizes.category.1',
   'recycler.prizes.category.2',
