@@ -37,6 +37,10 @@ export class SessionEnding {
     this.#onStatusChange = onStatusChange;
   }
 
+  get isKnown(): boolean {
+    return this.#hasReason || this.#isClosingForMaintenance;
+  }
+
   announceMaintenance(isClosing: boolean): void {
     this.#isClosingForMaintenance = isClosing;
   }

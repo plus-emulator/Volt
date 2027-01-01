@@ -116,6 +116,7 @@ export class HotelSession {
     this.reputation = new RoomReputationCommands(options.world, send);
     this.targetedOffers = new TargetedOfferCommands(options.world.targetedOffers, send);
     followSocket(options.earlySocket, {
+      isEndingKnown: () => this.#ending.isKnown,
       onMessage: (chunk) => this.#receive(chunk),
       onEnd: (ending) => {
         options.world.targetedOffers.receive(undefined);
