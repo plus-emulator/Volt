@@ -1,5 +1,5 @@
 import { createEffect, untrack } from 'solid-js';
-import type { ListLayout } from './follow-end.ts';
+import type { ListLayout } from './list-layout.ts';
 import type { VirtualListProps } from './virtual-list.tsx';
 
 export const keepFirstRow = (

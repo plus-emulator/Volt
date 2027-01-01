@@ -6,6 +6,12 @@
     scrollbar-gutter: stable;
   }
 
+  .list {
+    display: flow-root;
+    margin: 0;
+    padding: 0;
+  }
+
   .row {
     display: flow-root;
   }

@@ -1,16 +1,6 @@
-import { type Accessor, createEffect, onSettled } from 'solid-js';
+import { createEffect, onSettled } from 'solid-js';
+import type { ListLayout } from './list-layout.ts';
 import type { VirtualListProps } from './virtual-list.tsx';
-
-export interface ListLayout {
-  readonly keyOf: (position: number) => unknown;
-  readonly findPosition: (key: unknown) => number | undefined;
-  readonly findTop: (position: number) => number;
-  readonly findEnd: () => number;
-  readonly rowTops: Accessor<readonly number[]>;
-  readonly findFirstRow: (top: number) => number;
-  readonly viewportHeight: Accessor<number>;
-  readonly viewport: Accessor<HTMLElement | undefined>;
-}
 
 const END_TOLERANCE = 2;
 
