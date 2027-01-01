@@ -1,26 +1,15 @@
-import type { RankedPlayer, RankingScope } from '@volt/world';
+import type { RankedPlayer } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import styles from './ranking-section.module.css';
 
 interface RankedPlayerRowProps {
   readonly player: RankedPlayer;
-  readonly scope: RankingScope;
+  readonly emblem: string;
   readonly isOwn?: boolean;
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-const EMBLEMS: Readonly<Record<RankingScope, string>> = {
-  allBadges: 'ranking',
-  achievementScore: 'ranking-achievement',
-  common: 'ranking',
-  uncommon: 'ranking_uncommon',
-  rare: 'ranking_rare',
-  epic: 'ranking_very_rare',
-  mythical: 'ranking_mythical',
-  legendary: 'ranking_legendary',
-  unique: 'ranking_unique',
-};
 const MEDALS = ['', 'gold', 'silver', 'bronze'];
 const writeRank = (rank: number): string => (rank < 0 ? '--' : String(rank));
 
@@ -40,7 +29,7 @@ export const RankedPlayerRow = (props: RankedPlayerRowProps) => {
       </span>
       <span class={styles['player']}>{props.player.name}</span>
       <b class={styles['score']}>{String(props.player.score)}</b>
-      <ArtIcon name={EMBLEMS[props.scope]} title="" />
+      <ArtIcon name={props.emblem} title="" />
     </button>
   );
   return props.isOwn ? row : <li>{row}</li>;

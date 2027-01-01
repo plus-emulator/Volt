@@ -5,6 +5,7 @@ import type { ProgressControls } from '../progress-controls.ts';
 import { RewardPicture } from '../reward-picture/reward-picture.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import boxStyles from './track-box.module.css';
 import styles from './track-prizes.module.css';
 
 interface TrackPrizeProps {
@@ -60,7 +61,7 @@ export const TrackPrize = (props: TrackPrizeProps) => {
         <span class={styles['locked']} />
       </Show>
       <Show when={props.reward.isClaimed}>
-        <span class={styles['claimed']} />
+        <span class={[boxStyles['check'], styles['claimed']]} />
       </Show>
     </li>
   );

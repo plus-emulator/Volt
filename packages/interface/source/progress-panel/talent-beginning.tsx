@@ -1,12 +1,11 @@
 import type { Player, TalentTrackName } from '@volt/world';
-import { Loading, Show, useContext } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import { Show } from 'solid-js';
 import { LookButton } from '../look-button/look-button.tsx';
-import { PainterProvider } from '../painters.ts';
+import { OwnFigure } from '../own-figure/own-figure.tsx';
 import { readPlainText } from '../read-plain-text.ts';
-import { TurnedFigureImage } from '../turned-figure-image/turned-figure-image.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './talent-beginning.module.css';
+import cardStyles from './talent-card.module.css';
 
 interface TalentBeginningProps {
   readonly trackName: TalentTrackName;
@@ -17,9 +16,7 @@ interface TalentBeginningProps {
 const AVATAR_DIRECTION = 2;
 
 export const TalentBeginning = (props: TalentBeginningProps) => {
-  const { loadTurnedFigure } = useContext(PainterProvider);
   const text = useWindowTexts();
-  const figure = followSource(props.player, ({ details }) => details?.figure);
   return (
     <li class={styles['beginning']}>
       <Show
@@ -30,17 +27,8 @@ export const TalentBeginning = (props: TalentBeginningProps) => {
             <p class={styles['words']}>{readPlainText(text('talent.track.citizenship.begin.description'))}</p>
             <span class={styles['label']}>{text('talent.track.citizenship.begin.register')}</span>
             <span class={styles['figure']}>
-              <Loading>
-                <Show when={figure()}>
-                  {(ownFigure) => (
-                    <TurnedFigureImage
-                      figure={ownFigure()}
-                      direction={AVATAR_DIRECTION}
-                      loadTurnedFigure={loadTurnedFigure}
-                    />
-                  )}
-                </Show>
-              </Loading>
+              <OwnFigure player={props.player} direction={AVATAR_DIRECTION} />
+              <span class={cardStyles['check']} />
             </span>
           </>
         }

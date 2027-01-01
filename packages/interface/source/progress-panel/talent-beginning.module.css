@@ -37,6 +37,7 @@
   }
 
   .figure {
+    --check-place: 1.75rem auto auto 2.9375rem;
     --middle: 50%;
     --floor: 7.125rem;
     --zoom: 0.0625rem;
@@ -45,15 +46,6 @@
     inset: 9rem auto auto 10.5625rem;
     inline-size: 5.625rem;
     block-size: 8.125rem;
-
-    &::after {
-      position: absolute;
-      inset: 1.75rem auto auto 2.9375rem;
-      inline-size: 1.0625rem;
-      block-size: 1.125rem;
-      background: var(--icon-talent-check) no-repeat;
-      content: "";
-    }
   }
 
   .passport {

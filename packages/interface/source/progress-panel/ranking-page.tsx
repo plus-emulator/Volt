@@ -7,6 +7,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 
 interface RankingPageProps {
   readonly ranking: BadgeRanking | undefined;
+  readonly emblem: string;
   readonly onPage: (page: number) => void;
   readonly onOpenProfile: (accountId: number) => void;
 }
@@ -23,13 +24,13 @@ export const RankingPage = (props: RankingPageProps) => {
             <ol class={styles['list']}>
               <For each={ranking().players} keyed={({ accountId }) => accountId}>
                 {(player) => (
-                  <RankedPlayerRow player={player()} scope={ranking().scope} onOpenProfile={props.onOpenProfile} />
+                  <RankedPlayerRow player={player()} emblem={props.emblem} onOpenProfile={props.onOpenProfile} />
                 )}
               </For>
             </ol>
             <RankedPlayerRow
               player={ranking().ownRank}
-              scope={ranking().scope}
+              emblem={props.emblem}
               isOwn
               onOpenProfile={props.onOpenProfile}
             />

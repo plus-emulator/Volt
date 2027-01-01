@@ -36,7 +36,12 @@ export const PremiumBenefits = (props: PremiumBenefitsProps) => {
       <div class={styles['benefits']}>
         <p>{text('reward_track.premium.confirm.desc')}</p>
         <For each={listBenefits(props.track, props.offer, text)}>
-          {(benefit) => <p class={[boxStyles['box'], styles['benefit']]}>{benefit}</p>}
+          {(benefit) => (
+            <p class={[boxStyles['box'], styles['benefit']]}>
+              <span class={boxStyles['check']} />
+              {benefit}
+            </p>
+          )}
         </For>
       </div>
       <div class={[boxStyles['box'], styles['cost']]}>

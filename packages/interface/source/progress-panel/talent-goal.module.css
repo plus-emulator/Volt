@@ -21,16 +21,10 @@
 
   .task {
     position: relative;
-    box-sizing: border-box;
     inline-size: 21.5625rem;
     max-inline-size: 100%;
     min-block-size: 12.6875rem;
     padding: 0.5625rem 0.5625rem 0.5625rem 3.8125rem;
-    border: 0.0625rem solid #777;
-    border-radius: var(--radius-inner);
-    box-shadow:
-      inset 0 0 0.3125rem rgb(0 0 0 / 36%),
-      0 0.0625rem #fff;
   }
 
   .badge {

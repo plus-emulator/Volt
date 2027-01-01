@@ -17,6 +17,12 @@
     --rim: #d1d1d1;
   }
 
+  .check {
+    inline-size: 1.0625rem;
+    block-size: 0.9375rem;
+    background: var(--icon-track-checkmark) no-repeat;
+  }
+
   .shiny {
     --bottom: color-mix(in srgb, var(--fill) 85%, #000);
 

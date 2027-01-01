@@ -309,9 +309,6 @@
 
   .claimed {
     inset: 0.25rem auto auto 3.375rem;
-    inline-size: 1.0625rem;
-    block-size: 0.9375rem;
-    background: var(--icon-track-checkmark) no-repeat;
 
     .premiumPrize & {
       inset-block-start: 1.75rem;

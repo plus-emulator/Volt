@@ -53,6 +53,7 @@ export const RankingSection = (props: SectionProps) => {
         </div>
         <RankingPage
           ranking={shown()}
+          emblem={choice().rowEmblem}
           onPage={(wanted) => show(choice(), wanted)}
           onOpenProfile={props.onOpenProfile}
         />

@@ -5,6 +5,7 @@ import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { TalentProduct } from '../talent-product/talent-product.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
+import cardStyles from './talent-card.module.css';
 import styles from './talent-reward.module.css';
 
 interface TalentRewardProps {
@@ -16,9 +17,10 @@ export const TalentReward = (props: TalentRewardProps) => {
   const text = useWindowTexts();
   const describer = createMemo(() => props.controls.loadDescriber());
   return (
-    <div class={styles['reward']}>
+    <div class={[cardStyles['card'], styles['reward']]}>
       <Show when={props.level.status === 'finished'}>
         <small>{text('talent.track.common.unlocked')}</small>
+        <span class={cardStyles['check']} />
       </Show>
       <ul class={[styles['rewards'], scrollStyles['thin']]}>
         <For each={props.level.rewards}>
@@ -33,8 +35,14 @@ export const TalentReward = (props: TalentRewardProps) => {
         <For each={props.level.perks}>
           {(perk) => (
             <li class={styles['perk']}>
-              <Show when={props.level.status === 'finished'} fallback={<span class={styles['lock']} />}>
-                <HotelPicture url={props.controls.locateImage(`perk/${encodeURIComponent(perk)}.png`)} />
+              <Show
+                when={props.level.status === 'finished'}
+                fallback={<span class={[cardStyles['picture'], cardStyles['lock']]} />}
+              >
+                <HotelPicture
+                  class={cardStyles['picture']}
+                  url={props.controls.locateImage(`perk/${encodeURIComponent(perk)}.png`)}
+                />
               </Show>
               <b>{describer()(`perk.${perk}`).title}</b>
               <span class={styles['perkText']}>{describer()(`perk.${perk}`).text}</span>

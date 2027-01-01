@@ -35,7 +35,7 @@ const TaskLevels = (props: TaskLevelsProps) => {
               {props.task.progress} / {level.goal}
             </span>
             <Show when={props.task.progress >= level.goal} fallback={<span />}>
-              <span class={styles['done']} />
+              <span class={[boxStyles['check'], styles['done']]} />
             </Show>
             <span class={pointStyles['points']}>{level.trackPoints}</span>
           </li>

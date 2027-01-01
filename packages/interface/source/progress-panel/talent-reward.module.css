@@ -1,17 +1,13 @@
 @layer components {
   .reward {
+    --check-place: -0.625rem 0.75rem auto auto;
+
     position: absolute;
     inset: 7.5rem auto auto 0.625rem;
-    box-sizing: border-box;
     inline-size: 21.875rem;
     block-size: 9.625rem;
     padding: 0.5625rem 0.625rem;
-    border: 0.0625rem solid #777;
-    border-radius: var(--radius-inner);
     background: #bdbdbd;
-    box-shadow:
-      inset 0 0 0.3125rem rgb(0 0 0 / 36%),
-      0 0.0625rem #fff;
     color: #fff;
     text-shadow: none;
 
@@ -21,15 +17,6 @@
       font-size: 0.5625rem;
       line-height: 0.625rem;
       text-shadow: 0 0.0625rem rgb(255 255 255 / 80%);
-    }
-
-    [data-status="finished"] > &::after {
-      position: absolute;
-      inset: -0.625rem 0.75rem auto auto;
-      inline-size: 1.0625rem;
-      block-size: 1.125rem;
-      background: var(--icon-talent-check) no-repeat;
-      content: "";
     }
 
     [data-status="locked"] > &::before {
@@ -89,21 +76,6 @@
         font-size: 0.625rem;
         line-height: 0.6875rem;
         white-space: nowrap;
-      }
-
-      & > img,
-      & > .lock {
-        position: absolute;
-        inset: -0.0625rem auto auto -0.0625rem;
-        inline-size: 3.75rem;
-        block-size: 3.75rem;
-        object-fit: none;
-        object-position: round(down, 50%, 1px) round(down, 50%, 1px);
-        image-rendering: pixelated;
-      }
-
-      & > .lock {
-        background: var(--icon-talent-locked) center no-repeat;
       }
     }
   }

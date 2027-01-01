@@ -100,10 +100,7 @@
   }
 
   .done {
-    inline-size: 1.0625rem;
-    block-size: 0.9375rem;
     margin-inline-end: 0.5rem;
-    background: var(--icon-track-checkmark) no-repeat;
   }
 
   .hint {
