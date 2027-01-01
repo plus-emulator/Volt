@@ -1,7 +1,8 @@
-import { Show } from 'solid-js';
+import { onSettled, Show, useContext } from 'solid-js';
 import { HelpButton } from '../help-button/help-button.tsx';
 import { followPointer, type Grip } from './follow-pointer.ts';
 import styles from './panel.module.css';
+import { AskForTexts } from '../window-text-provider.tsx';
 
 const CloseButton = (props: { readonly onPress: () => void }) => (
   <button
@@ -25,6 +26,7 @@ interface PanelHeaderProps {
 
 export const PanelHeader = (props: PanelHeaderProps) => {
   const pointer = followPointer(() => props.grip);
+  onSettled(useContext(AskForTexts));
   return (
     <header
       class={styles['header']}
