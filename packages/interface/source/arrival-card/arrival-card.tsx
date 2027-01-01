@@ -41,7 +41,7 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
                     type="button"
                     onClick={() => {
                       fold();
-                      props.navigation.browseRooms(`tag:${tag}`);
+                      props.navigation.browsing.browse(`tag:${tag}`);
                     }}
                   >
                     #{shortenTag(tag)}

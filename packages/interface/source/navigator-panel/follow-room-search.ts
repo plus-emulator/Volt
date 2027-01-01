@@ -9,8 +9,11 @@ export interface RunningSearch {
   readonly start: (wanted: RoomSearch) => void;
 }
 
-export const followRoomSearch = ({ navigator, searchRooms }: NavigatorControls): RunningSearch => {
-  const search = followSource(navigator, (source) => source.search);
+export const followRoomSearch = ({
+  browsing: { search },
+  navigator,
+  searchRooms,
+}: NavigatorControls): RunningSearch => {
   const foundRooms = followSource(navigator, (source) => source.foundRooms);
   const [replacedRooms, setReplacedRooms] = createSignal<FoundRooms>();
   const isBusy = (): boolean => foundRooms() === replacedRooms() || foundRooms()?.category !== search().category;

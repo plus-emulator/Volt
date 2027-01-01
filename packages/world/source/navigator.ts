@@ -29,23 +29,19 @@ export interface NavigatorWindow {
 export type NavigatorRefusal = 'roomLimit' | 'favouritesFull';
 
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
-export const OWN_ROOMS: RoomSearch = { category: 'myworld_view', query: '' };
 
 const MOST_FAVOURITES = 30;
 
 const ALWAYS_UNFOLDED: ReadonlySet<string> = new Set(['popular']);
 
 export class Navigator extends Subscribable {
-  #search = EVERY_ROOM;
   #window: NavigatorWindow | undefined;
   #refusal: NavigatorRefusal | undefined;
   #isAskingToCreate = false;
   #isCreating = false;
-  #editedRoom: RoomListing | undefined;
   #lockedRoom: RoomListing | undefined;
   #askedRoomId = 0;
   #describedRoom: RoomListing | undefined;
-  #widerSearch = EVERY_ROOM;
   #foundRooms: FoundRooms | undefined;
   #models: readonly RoomModel[] = [];
   #categories: readonly RoomCategory[] = [];
@@ -55,10 +51,6 @@ export class Navigator extends Subscribable {
   #savedSearches: readonly SavedSearch[] = [];
   #foldedSections: ReadonlySet<string> = new Set();
   #openedSection = '';
-
-  get search(): RoomSearch {
-    return this.#search;
-  }
 
   get window(): NavigatorWindow | undefined {
     return this.#window;
@@ -74,10 +66,6 @@ export class Navigator extends Subscribable {
 
   get isCreating(): boolean {
     return this.#isCreating;
-  }
-
-  get editedRoom(): RoomListing | undefined {
-    return this.#editedRoom;
   }
 
   get lockedRoom(): RoomListing | undefined {
@@ -116,11 +104,6 @@ export class Navigator extends Subscribable {
     return this.#savedSearches;
   }
 
-  readonly changeSearch = (search: RoomSearch): void => {
-    this.#search = search;
-    this.announce();
-  };
-
   rememberWindow(window: NavigatorWindow): void {
     this.#window = window;
     this.announce();
@@ -146,11 +129,6 @@ export class Navigator extends Subscribable {
     this.announce();
   };
 
-  readonly edit = (room: RoomListing | undefined): void => {
-    this.#editedRoom = room;
-    this.announce();
-  };
-
   stopAtDoor(room: RoomListing | undefined): void {
     this.#lockedRoom = room;
     this.announce();
@@ -169,13 +147,6 @@ export class Navigator extends Subscribable {
   findListing(roomId: number): RoomListing | undefined {
     return this.#foundRooms?.sections.flatMap(({ rooms }) => rooms).find(({ id }) => id === roomId);
   }
-
-  readonly expandSection = (category: string): void => {
-    this.#widerSearch = this.#search;
-    this.changeSearch({ ...this.#search, category });
-  };
-
-  readonly leaveSection = (): void => this.changeSearch(this.#widerSearch);
 
   receive(foundRooms: FoundRooms): void {
     const [first, second] = foundRooms.sections;

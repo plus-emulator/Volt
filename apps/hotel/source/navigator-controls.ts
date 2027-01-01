@@ -1,19 +1,10 @@
-import type { Contributions, GroupControls, LinkControls, NavigatorControls, PanelName } from '@volt/interface';
+import type { Contributions, GroupControls, LinkControls, NavigatorControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
-import {
-  EVERY_ROOM,
-  type Navigator,
-  OWN_ROOMS,
-  type Player,
-  type Reports,
-  type Room,
-  type RoomListing,
-  type RoomSearch,
-  RoomTrail,
-} from '@volt/world';
+import { type Navigator, type Player, type Reports, type Room, type RoomListing, RoomTrail } from '@volt/world';
 import type { HotelSettings } from './hotel-settings.ts';
+import type { InterfaceRequests } from './interface-requests.ts';
 
-interface NavigatorSources {
+interface NavigatorSources extends Pick<InterfaceRequests, 'browsing' | 'openPanel'> {
   readonly contributions: Contributions;
   readonly navigator: Navigator;
   readonly player: Player;
@@ -24,27 +15,13 @@ interface NavigatorSources {
   readonly links: LinkControls;
   readonly settings: HotelSettings;
   readonly locateImage: (path: string) => string;
-  readonly openPanel: (name: PanelName, section?: string) => void;
 }
 
 const isLockedFor = ({ access, ownerId }: RoomListing, { details }: Player): boolean =>
   (access === 'doorbell' || access === 'password') && ownerId !== details?.id;
 
-const createBrowsing = (
-  navigator: Navigator,
-  openPanel: NavigatorSources['openPanel'],
-): Pick<NavigatorControls, 'browseOwnRooms' | 'browseRooms'> => {
-  const browse = (search: RoomSearch): void => {
-    navigator.changeSearch(search);
-    openPanel('navigator');
-  };
-  return {
-    browseRooms: (query) => browse({ ...EVERY_ROOM, query }),
-    browseOwnRooms: () => browse(OWN_ROOMS),
-  };
-};
-
 export const createNavigatorControls = ({
+  browsing,
   contributions,
   groups,
   links,
@@ -62,7 +39,7 @@ export const createNavigatorControls = ({
   player,
   trail: new RoomTrail(room),
   groups,
-  ...createBrowsing(navigator, openPanel),
+  browsing,
   describeRoom: session.navigator.describeRoom,
   openProfile: session.profile.open,
   openEventShop: () => links.follow('catalog/open/room_ad'),
@@ -70,7 +47,7 @@ export const createNavigatorControls = ({
   openHelpPage: habboPagesUrl ? (page) => links.follow(`habbopages/${page}`) : undefined,
   openSettings: (listing) => {
     if (room.visit.phase === 'inside' && room.visit.roomId === listing.id) openPanel('room', 'settings');
-    else navigator.edit(listing);
+    else browsing.edit(listing);
   },
   reportRoom: ({ id, name }) => reports.start({ kind: 'room', roomId: id, name }),
   choices: session.navigator,

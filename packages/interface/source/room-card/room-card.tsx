@@ -23,7 +23,7 @@ const TRADING: Readonly<Record<RoomListing['trade'], WindowTextKey>> = {
 };
 
 export const RoomCard = (props: RoomCardProps) => {
-  const { browseRooms } = props.controls;
+  const { browse } = props.controls.browsing;
   const readText = useWindowTexts();
   return (
     <div class={styles['card']}>
@@ -48,7 +48,7 @@ export const RoomCard = (props: RoomCardProps) => {
               type="button"
               onClick={() => {
                 props.onClose();
-                browseRooms(`tag:${tag}`);
+                browse(`tag:${tag}`);
               }}
             >
               #{tag}

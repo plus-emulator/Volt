@@ -1,5 +1,4 @@
 import { onCleanup, Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
@@ -20,13 +19,12 @@ export interface NavigatorPanelProps {
 
 export const NavigatorPanel = (props: NavigatorPanelProps) => {
   loadPanelArt('navigator');
-  const { navigator } = props.controls;
+  const { edit, editedRoom } = props.controls.browsing;
   const readText = useWindowTexts();
   const running = followRoomSearch(props.controls);
   const rules = followSavedRules(props.controls);
   const { press, release } = createPlaceKeeper(props.controls);
-  const editedRoom = followSource(navigator, (source) => source.editedRoom);
-  const stopEditing = (): void => navigator.edit(undefined);
+  const stopEditing = (): void => edit(undefined);
   onCleanup(stopEditing);
   return (
     <>

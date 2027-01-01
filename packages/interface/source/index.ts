@@ -37,6 +37,7 @@ export {
 export type { ContentsControls, FurnitureFinder } from './contents-controls.ts';
 export type { PanelName, PanelRequest } from './hotel-panels/panel-names.ts';
 export { createStaffWindows } from './staff-controls.ts';
+export { createRoomBrowsing } from './navigator-controls.ts';
 export type { EffectControls } from './effect-controls.ts';
 export type { FigureControls, FigurePreview } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
@@ -68,7 +69,7 @@ export type { MusicControls } from './music-controls.ts';
 export type { RewardDescriber, RewardDescription, RewardSources } from './load-reward-describer.ts';
 export type { MarketplaceControls } from './marketplace-controls.ts';
 export type { HotelNewsControls, NewsColors } from './hotel-news-controls.ts';
-export type { NavigatorControls } from './navigator-controls.ts';
+export type { NavigatorControls, RoomBrowsing } from './navigator-controls.ts';
 export type { KeptSwitch, PreferenceControls } from './preference-controls.ts';
 export type { Theme, ThemeControls } from './theme-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';

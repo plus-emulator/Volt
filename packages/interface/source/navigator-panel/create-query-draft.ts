@@ -1,6 +1,6 @@
-import { joinRoomQuery, type Navigator, type RoomFilter, type RoomSearch, splitRoomQuery } from '@volt/world';
+import { joinRoomQuery, type RoomFilter, type RoomSearch, splitRoomQuery } from '@volt/world';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
-import { followSource } from '../follow-source.ts';
+import type { RoomBrowsing } from '../navigator-controls.ts';
 
 interface Draft {
   readonly filter: RoomFilter;
@@ -16,8 +16,7 @@ export interface QueryDraft {
   readonly chooseCategory: (category: string) => void;
 }
 
-export const createQueryDraft = (navigator: Navigator): QueryDraft => {
-  const search = followSource(navigator, (source) => source.search);
+export const createQueryDraft = ({ changeSearch, search }: RoomBrowsing): QueryDraft => {
   const [typed, setTyped] = createSignal<Draft & { readonly over: RoomSearch }>();
   const current = createMemo<Draft>(() => {
     const draft = typed();
@@ -31,12 +30,12 @@ export const createQueryDraft = (navigator: Navigator): QueryDraft => {
   return {
     current,
     change: (change) => write(search(), { ...current(), ...change }),
-    search: () => navigator.changeSearch({ category: search().category, query: joinRoomQuery(current()) }),
+    search: () => changeSearch({ category: search().category, query: joinRoomQuery(current()) }),
     chooseCategory: (category) => {
       const next = { category, query: '' };
       const { text } = current();
       write(next, { filter: '', text, isLeftOver: true, canRepeat: text !== '' });
-      navigator.changeSearch(next);
+      changeSearch(next);
     },
   };
 };

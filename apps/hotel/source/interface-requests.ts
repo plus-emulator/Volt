@@ -1,4 +1,11 @@
-import { createStaffWindows, type PanelName, type PanelRequest, type StaffControls } from '@volt/interface';
+import {
+  createRoomBrowsing,
+  createStaffWindows,
+  type PanelName,
+  type PanelRequest,
+  type RoomBrowsing,
+  type StaffControls,
+} from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { StaffDesk } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
@@ -9,6 +16,7 @@ interface StaffSources {
 }
 
 export interface InterfaceRequests {
+  readonly browsing: RoomBrowsing;
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly panelRequest: Accessor<PanelRequest | undefined>;
   readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
@@ -16,6 +24,7 @@ export interface InterfaceRequests {
 
 export const createInterfaceRequests = ({ session, staffDesk }: StaffSources): InterfaceRequests => {
   const [panelRequest, setPanelRequest] = createSignal<PanelRequest>();
+  const openPanel: InterfaceRequests['openPanel'] = (name, section) => setPanelRequest({ name, section });
   const windows = createStaffWindows();
   staffDesk.subscribe((change) => {
     if (change === 'opened') windows.open({ kind: 'start' });
@@ -24,7 +33,8 @@ export const createInterfaceRequests = ({ session, staffDesk }: StaffSources): I
     }
   });
   return {
-    openPanel: (name, section) => setPanelRequest({ name, section }),
+    browsing: createRoomBrowsing(() => openPanel('navigator')),
+    openPanel,
     panelRequest,
     staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },
   };

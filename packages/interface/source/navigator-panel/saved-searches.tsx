@@ -9,7 +9,7 @@ import styles from './saved-searches.module.css';
 
 export const SavedSearches = (props: { readonly controls: NavigatorControls }) => {
   loadPanelArt('plain-buttons');
-  const { choices, navigator } = props.controls;
+  const { browsing, choices, navigator } = props.controls;
   const readText = useWindowTexts();
   const searches = followSource(navigator, (source) => source.savedSearches);
   return (
@@ -28,7 +28,7 @@ export const SavedSearches = (props: { readonly controls: NavigatorControls }) =
                   class={styles['open']}
                   type="button"
                   title={readText('navigator.tooltip.open.saved.search')}
-                  onClick={() => navigator.changeSearch(search())}
+                  onClick={() => browsing.changeSearch(search())}
                 >
                   {name()}
                 </button>

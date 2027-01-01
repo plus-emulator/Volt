@@ -1,7 +1,6 @@
 import type { RoomSection } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './section-buttons.module.css';
@@ -42,8 +41,7 @@ interface SectionButtonsProps {
 }
 
 export const SectionButtons = (props: SectionButtonsProps) => {
-  const { choices, navigator } = props.controls;
-  const search = followSource(navigator, (source) => source.search);
+  const { browsing, choices } = props.controls;
   return (
     <div class={styles['buttons']}>
       <Show when={props.canChooseView}>
@@ -59,21 +57,21 @@ export const SectionButtons = (props: SectionButtonsProps) => {
               icon="more-rooms"
               sign="»"
               textKey="navigator.tooltip.category.show.more"
-              onPress={() => navigator.expandSection(props.section.code)}
+              onPress={() => browsing.expandSection(props.section.code)}
             />
           </span>
         </Match>
         <Match when={props.section.extent === 'expanded'}>
-          <SectionButton icon="fewer-rooms" sign="‹" textKey="navigator.back" onPress={navigator.leaveSection} />
+          <SectionButton icon="fewer-rooms" sign="‹" textKey="navigator.back" onPress={browsing.leaveSection} />
         </Match>
       </Switch>
-      <Show when={search().category !== 'official_view'}>
+      <Show when={browsing.search().category !== 'official_view'}>
         <span class={styles['save']}>
           <SectionButton
             icon="save-search"
             sign="★"
             textKey="navigator.tooltip.add.saved.search"
-            onPress={() => choices.saveSearch({ category: props.section.code, query: search().query })}
+            onPress={() => choices.saveSearch({ category: props.section.code, query: browsing.search().query })}
           />
         </span>
       </Show>

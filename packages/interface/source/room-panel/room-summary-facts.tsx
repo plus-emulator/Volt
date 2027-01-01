@@ -45,7 +45,7 @@ export const RoomSummaryFacts = (props: RoomSummaryFactsProps) => {
       <div class={styles['tags']}>
         <For each={props.listing.tags}>
           {(tag) => (
-            <button class={styles['tag']} type="button" onClick={() => props.navigation.browseRooms(`tag:${tag}`)}>
+            <button class={styles['tag']} type="button" onClick={() => props.navigation.browsing.browse(`tag:${tag}`)}>
               #{tag}
             </button>
           )}

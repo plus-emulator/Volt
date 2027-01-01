@@ -1,5 +1,4 @@
 import { Show } from 'solid-js';
-import { followSource } from '../follow-source.ts';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './navigator-footer.module.css';
@@ -32,12 +31,12 @@ const FooterButton = (props: FooterButtonProps) => {
 };
 
 export const NavigatorFooter = (props: NavigatorFooterProps) => {
-  const { enterRandomRoom, navigator, openEventShop } = props.controls;
+  const { browsing, enterRandomRoom, openEventShop } = props.controls;
   const enterRandomly = (): void => {
     enterRandomRoom();
     props.onClose();
   };
-  const hasEvents = followSource(navigator, ({ search }) => EVENT_CATEGORIES.has(search.category));
+  const hasEvents = () => EVENT_CATEGORIES.has(browsing.search().category);
   return (
     <div class={styles['footer']}>
       <FooterButton name="create" onPress={props.onCreate} />
