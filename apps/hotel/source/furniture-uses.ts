@@ -1,6 +1,6 @@
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
 import { type LiveTopic, readBillboard, readEngraving } from '@volt/world';
-import type { UserOptions } from './furniture-user.ts';
+import type { FurnitureUser, UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
 type Use = (furniture: TouchedFurniture, art: FurnitureArt) => void;
@@ -17,7 +17,7 @@ export class FurnitureUses {
   readonly #options: UserOptions;
   readonly #uses: Readonly<Record<FurniturePurpose, Use>>;
 
-  constructor(options: UserOptions) {
+  constructor(options: UserOptions, switchFurniture: FurnitureUser['switch']) {
     this.#options = options;
     const { furniture, panelCommands } = options.session;
     const { contents, workbench } = panelCommands;
@@ -26,7 +26,7 @@ export class FurnitureUses {
       backdrop: this.#show('backdrop'),
       badgeDisplay: this.#show('badgeDisplay'),
       billboard: ({ id }) => this.#openWebsite(id),
-      counterClock: (clock) => furniture.use(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
+      counterClock: (clock) => switchFurniture(clock, clock.layerTag === 'reset' ? RESET_CLOCK : START_CLOCK),
       credits: ({ id }, { credits }) => options.contents.show({ kind: 'credits', furnitureId: id, credits }),
       dice: (dice) => this.#playDice(dice),
       figureGate: this.#show('figureGate'),
@@ -34,7 +34,7 @@ export class FurnitureUses {
       friendLock: this.#useFriendLock('engraving'),
       gate: ({ id }) => furniture.enterGate(id),
       gift: ({ id }) => this.#lookAtGift(id),
-      groupFurniture: (item) => furniture.use(item),
+      groupFurniture: (item) => switchFurniture(item),
       link: ({ id }, { link }) => options.followLink(this.#readProperty(id, 'internalLink') || link),
       mannequin: this.#show('mannequin'),
       moodLight: () => contents.openMoodLight(),
@@ -44,11 +44,11 @@ export class FurnitureUses {
       oneTimeUse: this.#show('oneTimeUse'),
       petTreatment: this.#show('treatment'),
       photo: this.#show('photo'),
-      randomTeleport: (teleport) => furniture.use(teleport),
+      randomTeleport: (teleport) => switchFurniture(teleport),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),
       scoreboard: (scoreboard) => {
-        if (!(scoreboard.layerTag in SCORE_STEPS)) furniture.use(scoreboard, RESET_SCORE);
+        if (!(scoreboard.layerTag in SCORE_STEPS)) switchFurniture(scoreboard, RESET_SCORE);
       },
       seed: this.#show('seed'),
       skullLock: this.#useFriendLock('skullEngraving'),

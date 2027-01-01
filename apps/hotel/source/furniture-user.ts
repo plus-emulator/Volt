@@ -38,7 +38,7 @@ export class FurnitureUser {
   readonly #options: UserOptions;
   readonly #loadUses = keepLoaded(async () => {
     const { FurnitureUses } = await import('./furniture-uses.ts');
-    return new FurnitureUses(this.#options);
+    return new FurnitureUses(this.#options, this.switch);
   });
 
   constructor(options: UserOptions) {
@@ -64,12 +64,18 @@ export class FurnitureUser {
     return menu === 'friendLock' && this.#isEngraved(furniture.id) ? undefined : menu;
   };
 
+  readonly switch = (furniture: FurnitureReference, parameter?: number): void => {
+    const { room, session } = this.#options;
+    if (!room.isPlayTest || room.findFurniture(furniture)?.usableBy === 'everyone') {
+      session.furniture.use(furniture, parameter);
+    }
+  };
+
   use(furniture: TouchedFurniture): void {
-    const { contents, room, scene, session } = this.#options;
-    if (room.isPlayTest && room.findFurniture(furniture)?.usableBy !== 'everyone') return;
+    const { contents, scene } = this.#options;
     contents.lastUsedFurnitureId = furniture.id;
     const art = scene.findFurnitureArt(furniture);
-    if (!art?.purpose) session.furniture.use(furniture);
+    if (!art?.purpose) this.switch(furniture);
     else if (this.hasPurposeForPlayer(furniture)) void this.#usePurpose(furniture, art, art.purpose);
   }
 
@@ -77,7 +83,7 @@ export class FurnitureUser {
     const { room, scene, session } = this.#options;
     const purpose = scene.findFurnitureArt(furniture)?.purpose;
     const step = SCORE_STEPS[furniture.layerTag];
-    if (step && purpose === 'scoreboard') session.furniture.use(furniture, step);
+    if (step && purpose === 'scoreboard') this.switch(furniture, step);
     const groupId = room.floorFurniture.get(furniture.id)?.groupLook?.id;
     if (groupId && purpose === 'groupFurniture') {
       session.panelCommands.contents.openGroupFurniture(furniture.id, groupId);
