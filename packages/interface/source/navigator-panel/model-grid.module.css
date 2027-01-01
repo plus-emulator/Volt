@@ -65,7 +65,18 @@
       block-size: 1.25rem;
       background: var(--icon-chosen-model) no-repeat;
       content: "";
-      animation: 900ms steps(9) infinite alternate point-at-model;
+      animation: 1800ms infinite point-at-model;
+      animation-timing-function: linear(
+        0.0667 0% 11.1%,
+        0.1333 11.1% 22.2%,
+        0.2667 22.2% 33.3%,
+        0.4 33.3% 44.4%,
+        0.5333 44.4% 55.6%,
+        0.6667 55.6% 66.7%,
+        0.8 66.7% 77.8%,
+        0.9333 77.8% 88.9%,
+        1 88.9% 100%
+      );
     }
 
     &:focus-visible {
@@ -96,7 +107,7 @@
   }
 
   @keyframes point-at-model {
-    to {
+    50% {
       translate: 0 0.9375rem;
     }
   }
