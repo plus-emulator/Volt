@@ -41,6 +41,9 @@ const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
       }
     : {};
 
+const readOwner = (details: AvatarEntry['details']): Avatar['owner'] =>
+  'ownerId' in details && details.ownerId > 0 ? { id: details.ownerId, name: details.ownerName } : undefined;
+
 const readBotMenu = (details: AvatarEntry['details']): Avatar['botMenu'] =>
   details.kind === 'bot' ? details.skills.map((skill) => ({ skill, value: '' })) : [];
 
@@ -64,7 +67,7 @@ const readAvatar = ({
   kind: details.kind,
   roomIndex,
   accountId,
-  owner: 'ownerId' in details ? { id: details.ownerId, name: details.ownerName } : undefined,
+  owner: readOwner(details),
   name: limitName(name),
   figure,
   gender: 'gender' in details ? details.gender : '',
