@@ -1,4 +1,5 @@
 import type { Point } from '@volt/scene';
+import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomZoom } from './room-zoom.ts';
 
 interface Pinch {
@@ -16,7 +17,7 @@ const findMiddle = (fingers: ReadonlyMap<number, Point>): Point => {
   return { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
 };
 
-export const followPinch = (element: HTMLElement, zoom: RoomZoom): void => {
+export const followPinch = ({ element, place }: RoomCanvas, zoom: RoomZoom): void => {
   const fingers = new Map<number, Point>();
   let pinch: Pinch | undefined;
   const begin = (): void => {
@@ -27,14 +28,14 @@ export const followPinch = (element: HTMLElement, zoom: RoomZoom): void => {
     fingers.delete(pointerId);
     begin();
   };
-  element.addEventListener('pointerdown', ({ offsetX, offsetY, pointerId, pointerType }) => {
-    if (pointerType !== 'touch') return;
-    fingers.set(pointerId, { x: offsetX, y: offsetY });
+  element.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    fingers.set(event.pointerId, place.findSpot(event));
     begin();
   });
-  element.addEventListener('pointermove', ({ offsetX, offsetY, pointerId }) => {
-    if (!fingers.has(pointerId)) return;
-    fingers.set(pointerId, { x: offsetX, y: offsetY });
+  element.addEventListener('pointermove', (event) => {
+    if (!fingers.has(event.pointerId)) return;
+    fingers.set(event.pointerId, place.findSpot(event));
     const span = measureSpan(fingers);
     if (pinch && span) zoom.show(pinch.level + Math.round(Math.log2(span / pinch.span)), findMiddle(fingers));
   });

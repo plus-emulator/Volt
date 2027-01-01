@@ -34,8 +34,8 @@ const findPosture = ({ delay }: Dragon, seconds: number): string => {
 };
 
 const locateFoot = ({ offsetHeight, offsetLeft, offsetTop, offsetWidth }: HTMLElement, stage: HTMLElement) => ({
-  offsetX: offsetLeft + offsetWidth / 2 - stage.offsetLeft,
-  offsetY: offsetTop + offsetHeight * FOOT_SHARE - stage.offsetTop,
+  x: offsetLeft + offsetWidth / 2 - stage.offsetLeft,
+  y: offsetTop + offsetHeight * FOOT_SHARE - stage.offsetTop,
 });
 
 export const openDragonPreview = async (

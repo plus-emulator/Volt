@@ -1,6 +1,7 @@
 import { isHeldBack, type Point, projectPosition, RoomScene } from '@volt/scene';
 import { RoomRenderer, type RoomShift } from '@volt/webgl';
 import { findPlayerAvatar, type Room, type Viewpoint } from '@volt/world';
+import { CanvasPlace } from './canvas-place.ts';
 import { DrawSchedule } from './draw-schedule.ts';
 import type { Director, Framing } from './framing.ts';
 import { locateViewpoint } from './locate-viewpoint.ts';
@@ -25,11 +26,11 @@ export class RoomCanvas {
   readonly element = document.createElement('canvas');
   readonly scene: RoomScene;
   readonly followers: ScreenFollowers;
+  readonly place = new CanvasPlace(this.element, () => this.#keepCorner());
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
   readonly #onShift: CanvasOptions['onShift'];
   readonly #fixedPixelSize: number | undefined;
-  readonly #fitter = new ResizeObserver(() => this.#keepCorner());
   readonly #schedule = new DrawSchedule((now) => (this.#hasSize() ? this.#draw(now) : Number.POSITIVE_INFINITY));
   #pan: Point = { x: 0, y: 0 };
   #findKeptPlayer = (): number => NO_PLAYER;
@@ -45,11 +46,7 @@ export class RoomCanvas {
     this.#onShift = onShift;
     this.#fixedPixelSize = zoom;
     this.scene = new RoomScene(room, art, this.#schedule.request);
-    this.followers = new ScreenFollowers({
-      room,
-      scene: this.scene,
-      locateOnScreen: (point) => this.#locateOnScreen(point),
-    });
+    this.followers = new ScreenFollowers(room, this.scene);
     this.#renderer = new RoomRenderer(this.element, isSeeThrough);
     room.subscribe((change) => {
       if (change.kind === 'cleared') this.#leaveRoom(art);
@@ -97,15 +94,13 @@ export class RoomCanvas {
   }
 
   attachTo(container: Element): void {
-    container.prepend(this.element);
-    this.#fitter.observe(container);
+    this.place.attachTo(container);
   }
 
   close(): void {
-    this.#fitter.disconnect();
+    this.place.leave();
     this.#schedule.stop();
     this.#renderer.release();
-    this.element.remove();
   }
 
   get zoom(): number {
@@ -121,21 +116,28 @@ export class RoomCanvas {
   }
 
   zoomTo(zoom: number, kept?: Point): void {
-    const { clientHeight, clientWidth } = this.element;
-    const { x, y } = kept ?? { x: clientWidth / 2, y: clientHeight / 2 };
+    const center = {
+      x: (this.element.width * this.#cssPixelsPerPixel) / 2,
+      y: (this.element.height * this.#cssPixelsPerPixel) / 2,
+    };
+    const { x, y } = kept ?? center;
     const pixelSize = this.pixelSize();
     this.#zoom = zoom;
     this.#fit();
     const spread = 1 / this.pixelSize() - 1 / pixelSize;
     this.#pan = {
-      x: this.#pan.x + (x - clientWidth / 2) * spread,
-      y: this.#pan.y + (y - clientHeight / 2) * spread,
+      x: this.#pan.x + (x - center.x) * spread,
+      y: this.#pan.y + (y - center.y) * spread,
     };
   }
 
-  locatePointer({ offsetX, offsetY }: Pick<MouseEvent, 'offsetX' | 'offsetY'>): Point {
+  locateSpot(spot: Point): Point {
     const { x, y } = this.#findShift();
-    return { x: offsetX / this.pixelSize() - x, y: offsetY / this.pixelSize() - y };
+    return { x: spot.x / this.pixelSize() - x, y: spot.y / this.pixelSize() - y };
+  }
+
+  locatePointer(event: Pick<MouseEvent, 'clientX' | 'clientY'>): Point {
+    return this.locateSpot(this.place.findSpot(event));
   }
 
   locateSpeaker(roomIndex: number): number {
@@ -159,11 +161,6 @@ export class RoomCanvas {
     };
   }
 
-  #locateOnScreen(point: Point): Point {
-    const shift = this.#findShift();
-    return { x: (point.x + shift.x) * this.pixelSize(), y: (point.y + shift.y) * this.pixelSize() };
-  }
-
   #leaveRoom(art: RoomArt): void {
     this.#pan = { x: 0, y: 0 };
     this.#renderer.forgetFrames();
@@ -183,7 +180,7 @@ export class RoomCanvas {
   }
 
   #fit(): void {
-    const { clientHeight = 0, clientWidth = 0 } = this.element.parentElement ?? {};
+    const { height, width } = this.place.containerSize;
     const plainPixelSize = Math.max(1, Math.round(devicePixelRatio)) / devicePixelRatio;
     this.#cssPixelsPerPixel = this.#fixedPixelSize
       ? Math.max(this.#fixedPixelSize, 1 / devicePixelRatio)
@@ -192,10 +189,7 @@ export class RoomCanvas {
       this.#framing = { ...PLAIN_FRAMING, zoom: this.#fixedPixelSize / this.#cssPixelsPerPixel };
     }
     this.element.dataset['zoom'] = this.#zoom < 1 ? 'out' : 'in';
-    this.#renderer.resize(
-      Math.ceil(clientWidth / this.#cssPixelsPerPixel),
-      Math.ceil(clientHeight / this.#cssPixelsPerPixel),
-    );
+    this.#renderer.resize(Math.ceil(width / this.#cssPixelsPerPixel), Math.ceil(height / this.#cssPixelsPerPixel));
     this.element.style.width = `${this.element.width * this.#cssPixelsPerPixel}px`;
     this.element.style.height = `${this.element.height * this.#cssPixelsPerPixel}px`;
     this.#schedule.request();
@@ -216,7 +210,7 @@ export class RoomCanvas {
     const shift = this.#findShift();
     const isDrawn = this.#renderer.draw(this.scene, shift, { deadline, urgency });
     this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
-    this.followers.update();
+    this.followers.update(shift, this.pixelSize());
     if (!isDrawn) return now;
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }

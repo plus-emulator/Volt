@@ -11,11 +11,11 @@ const findExcess = (position: number, lowest: number, highest: number): number =
 
 export const keepContestantInView = (roomCanvas: RoomCanvas, playerId: number): void => {
   roomCanvas.followers.followFigure({ accountId: playerId, kind: 'player' }, (head) => {
-    const { clientHeight, clientWidth } = roomCanvas.element.parentElement ?? {};
-    if (!head || !clientWidth || !clientHeight) return;
-    const edge = clientWidth < NARROWEST_WIDE_SCREEN ? NARROW_EDGE : WIDE_EDGE;
-    const x = findExcess(head.x, edge.across, clientWidth - edge.across);
-    const y = findExcess(head.y, edge.above, clientHeight - edge.below);
+    const { height, width } = roomCanvas.place.containerSize;
+    if (!head || width === 0 || height === 0) return;
+    const edge = width < NARROWEST_WIDE_SCREEN ? NARROW_EDGE : WIDE_EDGE;
+    const x = findExcess(head.x, edge.across, width - edge.across);
+    const y = findExcess(head.y, edge.above, height - edge.below);
     if (x !== 0 || y !== 0) roomCanvas.panFrom(roomCanvas.pan, { x: -x, y: -y });
   });
 };

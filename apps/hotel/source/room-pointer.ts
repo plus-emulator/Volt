@@ -53,8 +53,8 @@ export class RoomPointer {
       this.#options.pointAt(undefined);
     });
     element.addEventListener('dblclick', (event) => this.#use(event));
-    followWheel(element, { zoom, turnCarried: (step) => builder.turnCarried(step) });
-    followPinch(element, zoom);
+    followWheel(roomCanvas, { zoom, turnCarried: (step) => builder.turnCarried(step) });
+    followPinch(roomCanvas, zoom);
     followCarriedKeys({ builder, player, room, scene });
     element.addEventListener('contextmenu', (event) => {
       event.preventDefault();
@@ -123,9 +123,10 @@ export class RoomPointer {
   }
 
   #click(event: PointerEvent): void {
-    const { altKey, ctrlKey, metaKey, offsetX, offsetY, shiftKey } = event;
+    const { altKey, ctrlKey, metaKey, shiftKey } = event;
     if (altKey && (ctrlKey || metaKey)) {
-      this.#options.zoom.change(shiftKey ? -1 : 1, { x: offsetX, y: offsetY });
+      const { roomCanvas, zoom } = this.#options;
+      zoom.change(shiftKey ? -1 : 1, roomCanvas.place.findSpot(event));
       return;
     }
     this.#touch(event);

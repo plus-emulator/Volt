@@ -6,28 +6,32 @@ const UNNOTICED_MOVE = 4;
 
 type AvatarFollower = RoomView['followAvatar'];
 type HolderFollower = RoomView['followHolder'];
-type PointFinder = () => Point | undefined;
-
-interface FollowerSurroundings {
-  readonly room: Room;
-  readonly scene: RoomScene;
-  readonly locateOnScreen: (point: Point) => Point;
-}
+type MoveListener = (top: Point | undefined) => void;
 
 export class ScreenFollowers {
-  readonly #surroundings: FollowerSurroundings;
+  readonly #room: Room;
+  readonly #scene: RoomScene;
   readonly #followers = new Set<() => void>();
   readonly followAvatar = this.#createAvatarFollower('frame');
   readonly followFigure = this.#createAvatarFollower('figure');
   readonly followHolder = this.#createHolderFollower('figure');
   readonly followHolderFrame = this.#createHolderFollower('frame');
   readonly followHolderTile = this.#createHolderFollower('tile');
+  #roomShift: Point = { x: 0, y: 0 };
+  #pixelSize = 1;
+  #avatarChangeCount = 0;
 
-  constructor(surroundings: FollowerSurroundings) {
-    this.#surroundings = surroundings;
+  constructor(room: Room, scene: RoomScene) {
+    this.#room = room;
+    this.#scene = scene;
+    room.subscribe(({ kind }) => {
+      if (kind === 'avatar' || kind === 'cleared') this.#avatarChangeCount += 1;
+    });
   }
 
-  update(): void {
+  update(roomShift: Point, pixelSize: number): void {
+    this.#roomShift = roomShift;
+    this.#pixelSize = pixelSize;
     for (const follow of this.#followers) follow();
   }
 
@@ -36,47 +40,54 @@ export class ScreenFollowers {
       const isFollowed = (avatar: Avatar | undefined): boolean =>
         avatar?.kind === kind && avatar.accountId === accountId;
       let roomIndex = -1;
+      let searchedAt = -1;
       const findRoomIndex = (): number => {
-        const { avatars } = this.#surroundings.room;
+        if (searchedAt === this.#avatarChangeCount) return roomIndex;
+        searchedAt = this.#avatarChangeCount;
+        const { avatars } = this.#room;
         if (!isFollowed(avatars.get(roomIndex))) roomIndex = avatars.values().find(isFollowed)?.roomIndex ?? -1;
         return roomIndex;
       };
-      return this.#follow(this.#createTopFinder(findRoomIndex, top), onMove);
+      return this.#followTop(findRoomIndex, top, onMove);
     };
   }
 
   #createHolderFollower(part: AvatarTop | 'tile'): HolderFollower {
     return ({ id, kind }: HolderReference, onMove) => {
-      const { avatars, furnitureFinder } = this.#surroundings.scene;
+      const { avatars, furnitureFinder } = this.#scene;
       const findFurniture = part === 'tile' ? 'findPoint' : 'findTop';
       if (kind !== 'avatar') return this.#follow(() => furnitureFinder[findFurniture]({ id, kind }), onMove);
-      return this.#follow(
-        part === 'tile' ? () => avatars.findPoint(id) : this.#createTopFinder(() => id, part),
-        onMove,
-      );
+      return part === 'tile'
+        ? this.#follow(() => avatars.findPoint(id), onMove)
+        : this.#followTop(() => id, part, onMove);
     };
   }
 
-  #createTopFinder(findRoomIndex: () => number, top: AvatarTop): PointFinder {
-    const { scene } = this.#surroundings;
+  #followTop(findRoomIndex: () => number, top: AvatarTop, onMove: MoveListener): () => void {
+    const { avatars } = this.#scene;
     let shownHeight = 0;
-    return () => {
-      const roomIndex = findRoomIndex();
-      const point = scene.avatars.findPoint(roomIndex);
-      if (!point) return undefined;
-      const height = scene.avatars.measureHeight(roomIndex, top);
+    const findHeight = (): number => {
+      const height = avatars.measureHeight(findRoomIndex(), top);
       if (Math.abs(height - shownHeight) > UNNOTICED_MOVE) shownHeight = height;
-      return { x: point.x, y: point.y - shownHeight };
+      return shownHeight;
     };
+    return this.#follow(() => avatars.findPoint(findRoomIndex()), onMove, findHeight);
   }
 
-  #follow(findTop: PointFinder, onMove: (top: Point | undefined) => void): () => void {
-    let shownTop: Point | undefined;
+  #follow(findPoint: () => Point | undefined, onMove: MoveListener, findHeight = (): number => 0): () => void {
+    let shown: Point | undefined;
     const follow = (): void => {
-      const point = findTop();
-      const top = point && this.#surroundings.locateOnScreen(point);
-      if (top?.x !== shownTop?.x || top?.y !== shownTop?.y) onMove(top);
-      shownTop = top;
+      const point = findPoint();
+      if (!point) {
+        if (shown) onMove(undefined);
+        shown = undefined;
+        return;
+      }
+      const x = (point.x + this.#roomShift.x) * this.#pixelSize;
+      const y = (point.y - findHeight() + this.#roomShift.y) * this.#pixelSize;
+      if (x === shown?.x && y === shown.y) return;
+      shown = { x, y };
+      onMove(shown);
     };
     this.#followers.add(follow);
     follow();

@@ -1,3 +1,4 @@
+import type { RoomCanvas } from './room-canvas.ts';
 import type { RoomZoom } from './room-zoom.ts';
 
 const MILLISECONDS_BETWEEN_TURNS = 150;
@@ -12,13 +13,13 @@ interface WheelTargets {
 const isFullNotch = ({ deltaMode, deltaY }: WheelEvent): boolean =>
   deltaMode !== WheelEvent.DOM_DELTA_PIXEL || Math.abs(deltaY) >= FULL_NOTCH_PIXELS;
 
-export const followWheel = (element: HTMLElement, { turnCarried, zoom }: WheelTargets): void => {
+export const followWheel = ({ element, place }: RoomCanvas, { turnCarried, zoom }: WheelTargets): void => {
   let lastTurnAt = 0;
   let lastZoomAt = Number.NEGATIVE_INFINITY;
   element.addEventListener(
     'wheel',
     (event) => {
-      const { ctrlKey, deltaY, metaKey, offsetX, offsetY, timeStamp } = event;
+      const { ctrlKey, deltaY, metaKey, timeStamp } = event;
       event.preventDefault();
       const step = -Math.sign(deltaY);
       if (step === 0) return;
@@ -28,7 +29,7 @@ export const followWheel = (element: HTMLElement, { turnCarried, zoom }: WheelTa
         turnCarried(step);
       } else if (isFullNotch(event) || timeStamp - lastZoomAt >= MILLISECONDS_BETWEEN_SMALL_ZOOMS) {
         lastZoomAt = timeStamp;
-        zoom.change(step, { x: offsetX, y: offsetY });
+        zoom.change(step, place.findSpot(event));
       }
     },
     { passive: false },

@@ -13,7 +13,7 @@ export const openFigurePreview = (stage: HTMLElement, zoom: number, art: RoomArt
   const roomCanvas = new RoomCanvas(room, art, { isSeeThrough: true, zoom });
   roomCanvas.attachTo(stage);
   const findPosition = () =>
-    findStagePosition(roomCanvas, { offsetX: stage.clientWidth / 2, offsetY: stage.clientHeight - FOOT_HEIGHT });
+    findStagePosition(roomCanvas, { x: stage.clientWidth / 2, y: stage.clientHeight - FOOT_HEIGHT });
   const placer = new ResizeObserver(() => room.changeAvatar(SHOWN_INDEX, { position: findPosition() }));
   placer.observe(stage);
   return {
