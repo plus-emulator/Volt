@@ -1009,6 +1009,34 @@ export interface MatchOffer {
   readonly pointsType: number;
 }
 
+export interface SentReportEntry {
+  readonly id: number;
+  readonly sentAt: number;
+  readonly text: string;
+  readonly topicId: number;
+  readonly subjectName: string;
+  readonly decidedAt: number;
+  readonly hasAction: boolean;
+  readonly isDecidedByMachine: boolean;
+  readonly appealState: number;
+  readonly appealedAt: number;
+  readonly appealDecidedAt: number;
+}
+
+export interface SanctionStep {
+  readonly name: string;
+  readonly hours: number;
+  readonly probationDays: number;
+}
+
+export interface OwnSanctionEntry {
+  readonly step: SanctionStep;
+  readonly reason: string;
+  readonly isOnProbation: boolean;
+  readonly probationHours: number;
+  readonly nextStep: SanctionStep;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -2928,6 +2956,78 @@ export interface ReportAnsweredPacket {
   readonly text: string;
 }
 
+export interface ReportReceivedPacket {
+  readonly kind: 'reportReceived';
+  readonly outcome: number;
+  readonly text: string;
+}
+
+export interface ReportRepliedPacket {
+  readonly kind: 'reportReplied';
+  readonly text: string;
+}
+
+export interface ReportingDisabledPacket {
+  readonly kind: 'reportingDisabled';
+  readonly linkUrl: string;
+}
+
+export interface WaitingReportsDeletedPacket {
+  readonly kind: 'waitingReportsDeleted';
+}
+
+export interface SentReportsListedPacket {
+  readonly kind: 'sentReportsListed';
+  readonly reports: readonly SentReportEntry[];
+}
+
+export interface OwnSanctionsListedPacket {
+  readonly kind: 'ownSanctionsListed';
+  readonly sanctions: readonly OwnSanctionEntry[];
+}
+
+export interface PlayerCautionedPacket {
+  readonly kind: 'playerCautioned';
+  readonly text: string;
+  readonly linkUrl: string;
+}
+
+export interface EntryBannedPacket {
+  readonly kind: 'entryBanned';
+  readonly text: string;
+}
+
+export interface BanExplainedPacket {
+  readonly kind: 'banExplained';
+  readonly banType: number;
+  readonly reason: string;
+  readonly secondsLeft: number;
+  readonly source: string;
+}
+
+export interface NextSanctionShownPacket {
+  readonly kind: 'nextSanctionShown';
+  readonly reportId: number;
+  readonly accountId: number;
+  readonly name: string;
+  readonly hours: number;
+  readonly probationDays: number;
+  readonly isAvatarOnly: boolean;
+  readonly tradeLock: string;
+  readonly machineBan: string;
+}
+
+export interface HiddenWordsListedPacket {
+  readonly kind: 'hiddenWordsListed';
+  readonly words: readonly string[];
+}
+
+export interface HiddenWordChangedPacket {
+  readonly kind: 'hiddenWordChanged';
+  readonly outcome: number;
+  readonly word: string;
+}
+
 export interface BullyReportAnsweredPacket {
   readonly kind: 'bullyReportAnswered';
   readonly outcome: number;
@@ -4225,6 +4325,18 @@ export type IncomingPacket =
   | ReportTopicsListedPacket
   | OwnReportsListedPacket
   | ReportAnsweredPacket
+  | ReportReceivedPacket
+  | ReportRepliedPacket
+  | ReportingDisabledPacket
+  | WaitingReportsDeletedPacket
+  | SentReportsListedPacket
+  | OwnSanctionsListedPacket
+  | PlayerCautionedPacket
+  | EntryBannedPacket
+  | BanExplainedPacket
+  | NextSanctionShownPacket
+  | HiddenWordsListedPacket
+  | HiddenWordChangedPacket
   | BullyReportAnsweredPacket
   | BlockedListedPacket
   | BlockedChangedPacket
@@ -4579,6 +4691,11 @@ export type PanelPacket =
   | QuickPollStartedPacket
   | QuickPollAnsweredPacket
   | QuickPollFinishedPacket
+  | SentReportsListedPacket
+  | OwnSanctionsListedPacket
+  | HiddenWordsListedPacket
+  | HiddenWordChangedPacket
+  | NextSanctionShownPacket
   | CinematicOrderedPacket
   | LinkOpenedPacket
   | LinkListedPacket

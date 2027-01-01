@@ -854,6 +854,31 @@
       "credits": "integer",
       "points": "integer",
       "pointsType": "integer"
+    },
+    "SentReportEntry": {
+      "id": "long",
+      "sentAt": "long",
+      "text": "string",
+      "topicId": "integer",
+      "subjectName": "string",
+      "decidedAt": "long",
+      "hasAction": "boolean",
+      "isDecidedByMachine": "boolean",
+      "appealState": "byte",
+      "appealedAt": "long",
+      "appealDecidedAt": "long"
+    },
+    "SanctionStep": {
+      "name": "string",
+      "hours": "integer",
+      "probationDays": "integer"
+    },
+    "OwnSanctionEntry": {
+      "step": "SanctionStep",
+      "reason": "string",
+      "isOnProbation": "boolean",
+      "probationHours": "integer",
+      "nextStep": "SanctionStep"
     }
   },
   "incoming": {
@@ -3037,6 +3062,89 @@
         "text": "string"
       }
     },
+    "reportReceived": {
+      "header": 3695,
+      "fields": {
+        "outcome": "integer",
+        "text": "string"
+      }
+    },
+    "reportReplied": {
+      "header": 1813,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "reportingDisabled": {
+      "header": 1088,
+      "fields": {
+        "linkUrl": "string"
+      }
+    },
+    "waitingReportsDeleted": {
+      "header": 3476,
+      "fields": {}
+    },
+    "sentReportsListed": {
+      "header": 701,
+      "fields": {
+        "reports": "SentReportEntry[]"
+      }
+    },
+    "ownSanctionsListed": {
+      "header": 2688,
+      "fields": {
+        "sanctions": "OwnSanctionEntry[]"
+      }
+    },
+    "playerCautioned": {
+      "header": 1802,
+      "fields": {
+        "text": "string",
+        "linkUrl": "string"
+      }
+    },
+    "entryBanned": {
+      "header": 3561,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "banExplained": {
+      "header": 2076,
+      "fields": {
+        "banType": "short",
+        "reason": "string",
+        "secondsLeft": "integer",
+        "source": "string"
+      }
+    },
+    "nextSanctionShown": {
+      "header": 1401,
+      "fields": {
+        "reportId": "integer",
+        "accountId": "integer",
+        "name": "string",
+        "hours": "integer",
+        "probationDays": "integer",
+        "isAvatarOnly": "boolean",
+        "tradeLock": "string",
+        "machineBan": "string"
+      }
+    },
+    "hiddenWordsListed": {
+      "header": 1419,
+      "fields": {
+        "words": "string[]"
+      }
+    },
+    "hiddenWordChanged": {
+      "header": 631,
+      "fields": {
+        "outcome": "integer",
+        "word": "string"
+      }
+    },
     "bullyReportAnswered": {
       "header": 1788,
       "fields": {
@@ -4575,6 +4683,18 @@
     "changeChatDisplay",
     "sendReport",
     "withdrawReport",
+    "reportConversation",
+    "reportPhoto",
+    "requestSentReports",
+    "appealReport",
+    "sentReportsListed",
+    "requestOwnSanctions",
+    "ownSanctionsListed",
+    "requestHiddenWords",
+    "hideWord",
+    "showWord",
+    "hiddenWordsListed",
+    "hiddenWordChanged",
     "sendBullyReport",
     "blockPlayer",
     "unblockPlayer",
@@ -4594,6 +4714,10 @@
     "requestRoomChat",
     "messagePlayer",
     "cautionPlayer",
+    "requestNextSanction",
+    "giveNextSanction",
+    "closeReportWithSanction",
+    "nextSanctionShown",
     "mutePlayerInHotel",
     "kickPlayerFromHotel",
     "banPlayerFromHotel",
@@ -6333,6 +6457,57 @@
       "header": 981,
       "fields": {}
     },
+    "reportConversation": {
+      "header": 2722,
+      "fields": {
+        "text": "string",
+        "topicId": "integer",
+        "reportedId": "integer",
+        "evidence": "SpokenTexts"
+      }
+    },
+    "reportPhoto": {
+      "header": 868,
+      "fields": {
+        "state": "string",
+        "roomId": "integer",
+        "reportedId": "integer",
+        "topicId": "integer",
+        "furnitureId": "integer",
+        "name": "string",
+        "email": "string"
+      }
+    },
+    "requestSentReports": {
+      "header": 2927,
+      "fields": {}
+    },
+    "appealReport": {
+      "header": 2251,
+      "fields": {
+        "reportId": "integer"
+      }
+    },
+    "requestOwnSanctions": {
+      "header": 3090,
+      "fields": {}
+    },
+    "requestHiddenWords": {
+      "header": 1169,
+      "fields": {}
+    },
+    "hideWord": {
+      "header": 3346,
+      "fields": {
+        "word": "string"
+      }
+    },
+    "showWord": {
+      "header": 1248,
+      "fields": {
+        "word": "string"
+      }
+    },
     "sendBullyReport": {
       "header": 796,
       "fields": {
@@ -6444,18 +6619,47 @@
       }
     },
     "messagePlayer": {
-      "header": 3198,
-      "fields": {
-        "accountId": "integer",
-        "text": "string",
-        "topicId": "integer"
-      }
-    },
-    "cautionPlayer": {
       "header": 1862,
       "fields": {
         "accountId": "integer",
         "text": "string",
+        "unusedLink": "string",
+        "unusedTitle": "string",
+        "topicId": "integer",
+        "reportId": "integer"
+      }
+    },
+    "cautionPlayer": {
+      "header": 3198,
+      "fields": {
+        "accountId": "integer",
+        "text": "string",
+        "topicId": "integer",
+        "reportId": "integer"
+      }
+    },
+    "requestNextSanction": {
+      "header": 2500,
+      "fields": {
+        "reportId": "integer",
+        "accountId": "integer",
+        "topicId": "integer"
+      }
+    },
+    "giveNextSanction": {
+      "header": 1646,
+      "fields": {
+        "accountId": "integer",
+        "topicId": "integer",
+        "text": "string",
+        "reportId": "integer"
+      }
+    },
+    "closeReportWithSanction": {
+      "header": 709,
+      "fields": {
+        "reportId": "integer",
+        "otherReportIds": "integer[]",
         "topicId": "integer"
       }
     },

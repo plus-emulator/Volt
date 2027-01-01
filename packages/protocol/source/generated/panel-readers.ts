@@ -91,6 +91,9 @@ import type {
   TeamResult,
   RankedContestant,
   MatchOffer,
+  SentReportEntry,
+  SanctionStep,
+  OwnSanctionEntry,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -627,6 +630,34 @@ const readMatchOffer = (reader: PacketReader): MatchOffer => ({
   credits: reader.readInteger(),
   points: reader.readInteger(),
   pointsType: reader.readInteger(),
+});
+
+const readSentReportEntry = (reader: PacketReader): SentReportEntry => ({
+  id: reader.readLong(),
+  sentAt: reader.readLong(),
+  text: reader.readString(),
+  topicId: reader.readInteger(),
+  subjectName: reader.readString(),
+  decidedAt: reader.readLong(),
+  hasAction: reader.readBoolean(),
+  isDecidedByMachine: reader.readBoolean(),
+  appealState: reader.readByte(),
+  appealedAt: reader.readLong(),
+  appealDecidedAt: reader.readLong(),
+});
+
+const readSanctionStep = (reader: PacketReader): SanctionStep => ({
+  name: reader.readString(),
+  hours: reader.readInteger(),
+  probationDays: reader.readInteger(),
+});
+
+const readOwnSanctionEntry = (reader: PacketReader): OwnSanctionEntry => ({
+  step: readSanctionStep(reader),
+  reason: reader.readString(),
+  isOnProbation: reader.readBoolean(),
+  probationHours: reader.readInteger(),
+  nextStep: readSanctionStep(reader),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -1442,6 +1473,29 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
+
+  [701, (reader) => ({ kind: 'sentReportsListed', reports: reader.readList(readSentReportEntry) })],
+
+  [2688, (reader) => ({ kind: 'ownSanctionsListed', sanctions: reader.readList(readOwnSanctionEntry) })],
+
+  [
+    1401,
+    (reader) => ({
+      kind: 'nextSanctionShown',
+      reportId: reader.readInteger(),
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      hours: reader.readInteger(),
+      probationDays: reader.readInteger(),
+      isAvatarOnly: reader.readBoolean(),
+      tradeLock: reader.readString(),
+      machineBan: reader.readString(),
+    }),
+  ],
+
+  [1419, (reader) => ({ kind: 'hiddenWordsListed', words: reader.readList((entry) => entry.readString()) })],
+
+  [631, (reader) => ({ kind: 'hiddenWordChanged', outcome: reader.readInteger(), word: reader.readString() })],
 
   [1788, (reader) => ({ kind: 'bullyReportAnswered', outcome: reader.readInteger() })],
 
