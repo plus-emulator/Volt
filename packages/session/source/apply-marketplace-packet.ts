@@ -32,4 +32,5 @@ export const applyMarketplacePacket = createPanelApplier<Marketplace>({
     marketplace.settlePurchase(offerId, answer === ACCEPTED ? undefined : (PURCHASE_REFUSALS[answer] ?? 'refused')),
   marketOfferAnswered: (marketplace, { answer }) => marketplace.answerPlacement(answer === ACCEPTED),
   marketOfferCancelled: (marketplace, { isCancelled, offerId }) => marketplace.answerCancellation(offerId, isCancelled),
+  marketOffersTakenBack: (marketplace, { isTakenBack, offerIds }) => marketplace.takeBack(offerIds, isTakenBack),
 });

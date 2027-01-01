@@ -56,4 +56,5 @@ export const MARKETPLACE_TEXT_KEYS = [
   'shop.marketplace.own.offers.category.sold',
   'shop.marketplace.recall.all.button',
   'shop.marketplace.recall.all.items',
+  'shop.marketplace.recall.failed',
 ] as const;

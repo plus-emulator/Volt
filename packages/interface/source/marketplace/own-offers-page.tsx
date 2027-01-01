@@ -7,6 +7,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
+import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { OFFER_ROW_HEIGHT } from './market-offers.tsx';
 import { createTakingBack, type TakingBack } from './create-taking-back.ts';
@@ -18,14 +19,19 @@ interface OwnOffersPageProps {
   readonly controls: Pick<HotelControls, 'building' | 'marketplace'>;
 }
 
-const RefusalCard = (props: { readonly onClose: () => void }) => {
+interface RefusalCardProps {
+  readonly text: WindowTextKey;
+  readonly onClose: () => void;
+}
+
+const RefusalCard = (props: RefusalCardProps) => {
   const readText = useWindowTexts();
   return (
     <Portal>
       <ModalCard
         look="alert"
         title={readText('catalog.marketplace.operation_failed.topic')}
-        text={readText('catalog.marketplace.cancel_failed')}
+        text={readText(props.text)}
         onClose={props.onClose}
       >
         {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
@@ -53,7 +59,7 @@ const RecallAll = (props: RecallAllProps) => {
           question={readText('shop.marketplace.recall.all.button')}
           consequence={readText('shop.marketplace.recall.all.items')}
           confirmTitle={readText('generic.ok')}
-          onConfirm={() => props.takingBack.takeBack(props.openIds)}
+          onConfirm={() => props.takingBack.takeBackAll(props.openIds)}
           onClose={props.takingBack.stopAsking}
         />
       </Show>
@@ -104,8 +110,8 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
       <Show when={status() === 'open'}>
         <RecallAll openIds={openIds()} takingBack={takingBack} />
       </Show>
-      <Show when={takingBack.isRefused()}>
-        <RefusalCard onClose={takingBack.stopRefusal} />
+      <Show when={takingBack.refusal()}>
+        {(text) => <RefusalCard text={text()} onClose={takingBack.stopRefusal} />}
       </Show>
     </div>
   );

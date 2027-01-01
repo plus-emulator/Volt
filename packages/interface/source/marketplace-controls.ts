@@ -6,6 +6,7 @@ interface MarketplaceCommands {
   readonly buy: (offerId: number) => void;
   readonly requestOwn: () => void;
   readonly cancel: (offerId: number) => void;
+  readonly cancelAll: () => void;
   readonly checkSelling: () => void;
   readonly sell: (offer: NewMarketOffer) => void;
   readonly requestHistory: (furniture: Pick<MarketFurniture, 'kind' | 'typeId'>) => void;

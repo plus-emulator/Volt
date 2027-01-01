@@ -70,7 +70,8 @@ export type MarketChange =
   | { readonly kind: 'described' | 'offersFound' | 'ownListed' | 'historyShown' | 'sellingChecked' }
   | { readonly kind: 'purchaseAnswered'; readonly offerId: number; readonly refusal: MarketPurchaseRefusal | undefined }
   | { readonly kind: 'offerPlaced'; readonly isAccepted: boolean }
-  | { readonly kind: 'offerCancelled'; readonly offerId: number; readonly isAccepted: boolean };
+  | { readonly kind: 'offerCancelled'; readonly offerId: number; readonly isAccepted: boolean }
+  | { readonly kind: 'offersTakenBack'; readonly isAccepted: boolean };
 
 export const MOST_PER_MARKET_OFFER = 500;
 
@@ -160,10 +161,18 @@ export class Marketplace extends Subscribable<[MarketChange]> {
   }
 
   answerCancellation(offerId: number, isAccepted: boolean): void {
-    if (isAccepted && this.#ownOffers) {
-      this.#ownOffers = this.#ownOffers.filter(({ id }) => id !== offerId);
-      this.announce({ kind: 'ownListed' });
-    }
+    if (isAccepted) this.#removeOwn([offerId]);
     this.announce({ kind: 'offerCancelled', offerId, isAccepted });
+  }
+
+  takeBack(offerIds: readonly number[], isAccepted: boolean): void {
+    this.#removeOwn(offerIds);
+    this.announce({ kind: 'offersTakenBack', isAccepted });
+  }
+
+  #removeOwn(offerIds: readonly number[]): void {
+    if (!this.#ownOffers) return;
+    this.#ownOffers = this.#ownOffers.filter(({ id }) => !offerIds.includes(id));
+    this.announce({ kind: 'ownListed' });
   }
 }

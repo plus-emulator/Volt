@@ -7,6 +7,7 @@ import {
   encodeRequestMarketplace,
   encodeRequestOwnMarketOffers,
   encodeSearchMarketOffers,
+  encodeTakeBackMarketOffers,
 } from '@volt/protocol/panel-packets.ts';
 import type { MarketFurniture, Marketplace, MarketSearch, NewMarketOffer } from '@volt/world';
 import { numberMarketKind } from './market-numbers.ts';
@@ -42,6 +43,8 @@ export class MarketplaceCommands {
   readonly requestOwn = (): void => this.#send(encodeRequestOwnMarketOffers());
 
   readonly cancel = (offerId: number): void => this.#send(encodeCancelMarketOffer({ offerId }));
+
+  readonly cancelAll = (): void => this.#send(encodeTakeBackMarketOffers());
 
   readonly checkSelling = (): void => this.#send(encodeCheckSelling());
 
