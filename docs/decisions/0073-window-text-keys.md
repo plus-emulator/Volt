@@ -16,6 +16,6 @@ The hotel sends the codes of the navigator's sections. Their titles are in `sect
 
 `pnpm pack:assets` packs exactly these keys. A key that the hotel's texts lack gets the text of the official bundle, when the hotel owner gives that bundle. The packer prints each key that neither has, because a window then shows the key.
 
-For this the asset packer may import `@volt/interface`. It reads only `@volt/interface/window-text-keys`, which has no browser code.
+For this the asset packer may import `@volt/interface`. It reads only the three lists `@volt/interface/window-text-keys`, `@volt/interface/first-room-text-keys` and `@volt/interface/wired-text-keys`, which have no browser code.
 
 We did not generate the list from the source. A generator cannot know the values of a filled part without the type checker, and the type check already proves the list complete.

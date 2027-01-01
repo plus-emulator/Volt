@@ -63,7 +63,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - `interface` reads snapshots and sends commands. It never sees packets or sprites.
 - `plugin-api` is the public contract for plugins and themes.
 - `plugin-host` loads, runs and stops plugins.
-- Each folder in `plugins` holds one plugin, which may import only `plugin-api`.
+- Each folder in `plugins` holds one plugin, which may import only `solid-js`, `@solidjs/web` and `@volt/plugin-api`.
 
 ## Download size
 
