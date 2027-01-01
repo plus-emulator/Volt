@@ -1,4 +1,12 @@
-import { children, createMemo, createRenderEffect, createSignal, type Element as SolidElement, For } from 'solid-js';
+import {
+  children,
+  createMemo,
+  createRenderEffect,
+  createSignal,
+  type Element as SolidElement,
+  For,
+  Show,
+} from 'solid-js';
 import { placeRows } from './place-rows.ts';
 
 interface BuiltRowsProps {
@@ -6,6 +14,7 @@ interface BuiltRowsProps {
   readonly style: Readonly<Record<string, string>>;
   readonly rowsInView: readonly number[];
   readonly count: number;
+  readonly hasTableRows?: boolean | undefined;
   readonly children: (position: number, findPrevious: () => number | undefined) => SolidElement;
 }
 
@@ -28,17 +37,26 @@ export const BuiltRows = (props: BuiltRowsProps) => {
     () => rows.toArray(),
     (shownRows) => list && placeRows(list, shownRows),
   );
+  const follow = (element: HTMLElement): void => {
+    list = element;
+  };
+  const keepFocused = ({ target }: FocusEvent): void => {
+    const place = [...(list?.children ?? [])].findIndex((row) => target instanceof Node && row.contains(target));
+    setFocusedRow(builtRows()[place]);
+  };
+  const release = ({ relatedTarget, target }: FocusEvent): void => {
+    const hasWindowLostFocus = document.activeElement === target;
+    const isInList = relatedTarget instanceof Node && list?.contains(relatedTarget);
+    if (!hasWindowLostFocus && !isInList) setFocusedRow(undefined);
+  };
   return (
-    <ul
-      ref={(element) => {
-        list = element;
-      }}
-      class={props.class}
-      style={props.style}
-      onFocusIn={({ currentTarget, target }) => {
-        const place = [...currentTarget.children].findIndex((row) => row.contains(target));
-        setFocusedRow(builtRows()[place]);
-      }}
-    />
+    <Show
+      when={props.hasTableRows}
+      fallback={
+        <ul ref={follow} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
+      }
+    >
+      <div ref={follow} class={props.class} style={props.style} onFocusIn={keepFocused} onFocusOut={release} />
+    </Show>
   );
 };

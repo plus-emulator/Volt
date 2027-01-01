@@ -6,8 +6,37 @@ import '../window-foundation.css';
 
 interface VirtualGridProps<Entry> extends GridCells {
   readonly entries: readonly Entry[];
+  readonly hasTableRows?: boolean;
   readonly children: (entry: () => Entry, position: number) => SolidElement;
 }
+
+interface GridEntryProps {
+  readonly area: string;
+  readonly position: number;
+  readonly count: number;
+  readonly isTableRow: boolean | undefined;
+  readonly children: SolidElement;
+}
+
+const GridEntry = (props: GridEntryProps) => (
+  <Show
+    when={props.isTableRow}
+    fallback={
+      <li
+        class={styles['entry']}
+        aria-posinset={props.position + 1}
+        aria-setsize={props.count}
+        style={{ 'grid-area': props.area }}
+      >
+        {props.children}
+      </li>
+    }
+  >
+    <div class={styles['entry']} style={{ 'grid-area': props.area }}>
+      {props.children}
+    </div>
+  </Show>
+);
 
 export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>) => {
   const [size, setSize] = createSignal({ width: 0, height: 0 });
@@ -34,16 +63,17 @@ export const VirtualGrid = <Entry extends object>(props: VirtualGridProps<Entry>
         }}
         rowsInView={entriesInView()}
         count={entries().length}
+        hasTableRows={props.hasTableRows}
       >
         {(position) => (
-          <li
-            class={styles['entry']}
-            aria-posinset={position + 1}
-            aria-setsize={entries().length}
-            style={{ 'grid-area': describeArea(position) }}
+          <GridEntry
+            area={describeArea(position)}
+            position={position}
+            count={entries().length}
+            isTableRow={props.hasTableRows}
           >
             <Show when={entries()[position]}>{(entry) => props.children(entry, position)}</Show>
-          </li>
+          </GridEntry>
         )}
       </BuiltRows>
     </div>

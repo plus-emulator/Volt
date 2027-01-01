@@ -60,7 +60,7 @@ export const WiredTable = <Row extends { readonly id: RowId }>(props: WiredTable
           when={props.rows.length > 0}
           fallback={<p class={styles['emptiness']}>{props.emptyText ?? text('wiredmenu.table.empty')}</p>}
         >
-          <VirtualGrid entries={props.rows} cellHeight={ROW_HEIGHT}>
+          <VirtualGrid entries={props.rows} cellHeight={ROW_HEIGHT} hasTableRows>
             {(row, position) => (
               <WiredTableRow
                 row={row()}
