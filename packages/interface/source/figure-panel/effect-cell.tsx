@@ -25,6 +25,9 @@ export const EffectCell = (props: EffectCellProps) => (
     title={props.title}
     aria-label={props.title}
     aria-pressed={props.isChosen ? 'true' : 'false'}
+    onPointerDown={({ button, pointerType }) => {
+      if (button === 0 && pointerType === 'mouse') props.onChoose();
+    }}
     onClick={() => props.onChoose()}
   >
     <Show when={props.effect} fallback={<ArtIcon name="garment-none" title={props.title} />}>
