@@ -1,5 +1,5 @@
 import { createSignal, onSettled, Show } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -17,7 +17,7 @@ import { HabbiconPurchase } from './habbicon-purchase.tsx';
 import { HabbiconTray, type TrayName } from './habbicon-tray.tsx';
 
 interface HabbiconPanelProps {
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 
@@ -29,7 +29,7 @@ const TABS = [
 
 interface HabbiconHubProps {
   readonly book: HabbiconBook;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onOrder: (order: HabbiconOrder) => void;
 }
 
@@ -82,8 +82,9 @@ const HabbiconHub = (props: HabbiconHubProps) => {
 export const HabbiconPanel = (props: HabbiconPanelProps) => {
   loadPanelArt('habbicons', 'people');
   const readText = useWindowTexts();
-  const { commands, newThings } = props.controls;
-  const book = createHabbiconBook(props.controls);
+  const { newThings } = props.controls;
+  const { commands } = props.controls.habbicons;
+  const book = createHabbiconBook(props.controls.habbicons);
   const [order, setOrder] = createSignal<HabbiconOrder>();
   viewNewThings(newThings, 'habbicon');
   onSettled(commands.request);

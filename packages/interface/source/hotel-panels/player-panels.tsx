@@ -54,7 +54,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('habbicons')}>
-      <HabbiconPanel controls={props.controls.habbicons} onClose={() => props.onToggle('habbicons')} />
+      <HabbiconPanel controls={props.controls} onClose={() => props.onToggle('habbicons')} />
     </OpenPanel>
     <OpenPanel opening={props.openPanels.get('habbo-page')}>
       <HabboPagePanel

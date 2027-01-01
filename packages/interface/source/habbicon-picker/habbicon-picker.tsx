@@ -1,7 +1,7 @@
 import { createMemo, createSignal, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { type HabbiconSetNamer, nameHabbiconSet } from '../group-habbicons.ts';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './habbicon-picker.module.css';
@@ -10,14 +10,15 @@ import { HabbiconSections } from './habbicon-sections.tsx';
 import { listHabbiconRows } from './list-habbicon-rows.ts';
 
 interface HabbiconPickerProps {
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onChoose: (habbiconId: number) => void;
   readonly onClose: () => void;
 }
 
 export const HabbiconPicker = (props: HabbiconPickerProps) => {
   loadPanelArt('people');
-  const { commands, habbicons, loadTitles, newThings, openCollection } = props.controls;
+  const { newThings } = props.controls;
+  const { commands, habbicons, loadTitles, openCollection } = props.controls.habbicons;
   const readText = useWindowTexts();
   const isLoaded = followSource(habbicons, (source) => source.sets !== undefined);
   const emptyText = () => readText(isLoaded() ? 'habbicons.no_habbicons' : 'habbicon_book.loading');

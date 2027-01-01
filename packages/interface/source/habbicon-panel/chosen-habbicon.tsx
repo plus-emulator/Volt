@@ -1,14 +1,14 @@
 import { Show } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
 import type { HabbiconBook } from './create-habbicon-book.ts';
 import type { HabbiconOrder } from './create-habbicon-order.ts';
 import type { PopupChoice } from './create-popup-choice.ts';
 import { HabbiconPopup } from './habbicon-popup.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 
 interface ChosenHabbiconProps {
   readonly book: HabbiconBook;
   readonly choice: PopupChoice;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly isInTray: boolean;
   readonly onOrder: (order: HabbiconOrder) => void;
 }

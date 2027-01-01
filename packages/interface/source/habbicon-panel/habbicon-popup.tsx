@@ -1,6 +1,6 @@
 import type { Habbicon } from '@volt/world';
 import { createSignal, Match, onSettled, Show, Switch } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { PopupPlace } from './create-popup-choice.ts';
@@ -12,7 +12,7 @@ interface HabbiconPopupProps {
   readonly habbicon: Habbicon;
   readonly title: string;
   readonly place: PopupPlace;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onBuy: () => void;
   readonly onAct: () => void;
   readonly onClose: () => void;
@@ -20,7 +20,7 @@ interface HabbiconPopupProps {
 
 const HabbiconAction = (props: Pick<HabbiconPopupProps, 'habbicon' | 'controls' | 'onAct'>) => {
   const readText = useWindowTexts();
-  const { commands } = props.controls;
+  const { commands } = props.controls.habbicons;
   const act = (command: (habbiconId: number) => void): void => {
     command(props.habbicon.id);
     props.onAct();

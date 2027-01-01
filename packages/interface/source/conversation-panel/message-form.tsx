@@ -1,9 +1,7 @@
 import type { Friend } from '@volt/world';
 import { createSignal } from 'solid-js';
-import type { Contributions } from '../contributions.ts';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { HabbiconControls } from '../habbicon-controls.ts';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { TextField } from '../text-field/text-field.tsx';
@@ -11,9 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import styles from './message-form.module.css';
 
 interface MessageFormProps {
-  readonly controls: FriendsControls;
-  readonly contributions: Contributions;
-  readonly habbicons: HabbiconControls;
+  readonly controls: HotelControls;
   readonly friend: Friend;
 }
 
@@ -24,12 +20,15 @@ export const MessageForm = (props: MessageFormProps) => {
   const [text, setText] = createSignal('');
   const send = (): void => {
     const message = text().trim();
-    if (message !== '') props.controls.commands.sendMessage(props.friend.id, message);
+    if (message !== '') props.controls.friends.commands.sendMessage(props.friend.id, message);
     setText('');
   };
   return (
     <>
-      <PlacedParts parts={props.contributions.parts.conversation} place={{ friend: props.friend, text: text() }} />
+      <PlacedParts
+        parts={props.controls.contributions.parts.conversation}
+        place={{ friend: props.friend, text: text() }}
+      />
       <div class={styles['form']}>
         <div class={styles['entry']}>
           <TextField
@@ -46,8 +45,8 @@ export const MessageForm = (props: MessageFormProps) => {
         </div>
         <OpenHabbiconPicker
           look="field"
-          controls={props.habbicons}
-          onChoose={(habbiconId) => props.controls.commands.sendHabbicon(props.friend.id, habbiconId)}
+          controls={props.controls}
+          onChoose={(habbiconId) => props.controls.friends.commands.sendHabbicon(props.friend.id, habbiconId)}
         />
       </div>
     </>

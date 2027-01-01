@@ -1,17 +1,14 @@
 import type { Friend } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { Contributions } from '../contributions.ts';
-import type { FriendsControls } from '../friends-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './conversation-buttons.module.css';
 
 interface ConversationButtonsProps {
-  readonly controls: FriendsControls;
-  readonly contributions: Contributions;
+  readonly controls: HotelControls;
   readonly friend: Friend;
-  readonly onOpenProfile: (accountId: number) => void;
   readonly onReport: (friend: Friend) => void;
 }
 
@@ -21,13 +18,13 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
     <div class={styles['buttons']}>
       <PushButton
         label={readText('messenger.followfriend.tooltip')}
-        onPress={() => props.controls.commands.follow(props.friend.id)}
+        onPress={() => props.controls.friends.commands.follow(props.friend.id)}
       >
         <ArtIcon name="conversation-visit" title="Follow" />
       </PushButton>
       <PushButton
         label={readText('infostand.profile.link.tooltip')}
-        onPress={() => props.onOpenProfile(props.friend.id)}
+        onPress={() => props.controls.profile.open(props.friend.id)}
       >
         <span class={styles['card']}>
           <ArtIcon name="conversation-profile" title="Profile" />
@@ -39,12 +36,12 @@ export const ConversationButtons = (props: ConversationButtonsProps) => {
       >
         {readText('messenger.window.button.report')}
       </PushButton>
-      <TargetButtons buttons={props.contributions.buttons.friend} target={props.friend} />
+      <TargetButtons buttons={props.controls.contributions.buttons.friend} target={props.friend} />
       <button
         class={styles['end']}
         type="button"
         aria-label="Close this chat"
-        onClick={() => props.controls.commands.leaveConversation(props.friend.id)}
+        onClick={() => props.controls.friends.commands.leaveConversation(props.friend.id)}
       >
         <span class={styles['cross']}>×</span>
       </button>

@@ -1,4 +1,5 @@
-import type { Player, Room } from '@volt/world';
+import type { LinkControls } from './link-controls.ts';
+import type { Player, Purse, Room } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { AnnouncementControls } from './announcement-controls.ts';
 import type { AvatarControls } from './avatar-controls.ts';
@@ -65,9 +66,11 @@ export interface HotelControls {
   readonly habbicons: HabbiconControls;
   readonly habboPages: HabboPageControls;
   readonly hotelNews: HotelNewsControls;
+  readonly links: LinkControls;
   readonly loadPanelArt: (name: string) => void;
   readonly loadPanelCommands: () => void;
   readonly loadWindowTexts: () => Promise<WindowTexts>;
+  readonly locateImage: (path: string) => string;
   readonly logOut: () => void;
   readonly logoutUrl: string | undefined;
   readonly marketplace: MarketplaceControls;
@@ -85,6 +88,7 @@ export interface HotelControls {
   readonly preferences: PreferenceControls;
   readonly profile: ProfileControls;
   readonly progress: ProgressControls;
+  readonly purse: Purse;
   readonly readChatCommand: (line: string) => Promise<string>;
   readonly reputation: RoomReputationControls;
   readonly room: Room;

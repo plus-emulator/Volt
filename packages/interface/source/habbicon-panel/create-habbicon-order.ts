@@ -3,7 +3,7 @@ import type { Accessor } from 'solid-js';
 import { createPurchaseConfirmation, isPurchaseOut } from '../catalogue-panel/create-purchase.ts';
 import { createShortage, type Shortage } from '../catalogue-panel/create-shortage.ts';
 import type { Confirmation } from '../create-confirmation.ts';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 
 export interface HabbiconOrder {
   readonly set: HabbiconSet;
@@ -17,7 +17,7 @@ interface OngoingOrder extends Pick<Confirmation, 'notice' | 'cancel'>, Shortage
 }
 
 export const createHabbiconOrder = (
-  { catalogue, commands, purse }: HabbiconControls,
+  { catalogue: { catalogue }, habbicons: { commands }, purse }: HotelControls,
   { habbicon, set }: HabbiconOrder,
   onBought: () => void,
 ): OngoingOrder => {

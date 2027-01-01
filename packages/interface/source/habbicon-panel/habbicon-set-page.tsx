@@ -1,7 +1,7 @@
 import type { HabbiconSet } from '@volt/world';
 import { Show } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -15,7 +15,7 @@ interface HabbiconSetPageProps {
   readonly title: string;
   readonly description: string;
   readonly choice: HabbiconChoice;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onBuy: () => void;
 }
 
@@ -39,7 +39,7 @@ const SetReward = (props: Pick<HabbiconSetPageProps, 'controls'> & { reward: Non
       <PushButton
         isMainAction
         isDisabled={!isClaimable()}
-        onPress={() => props.controls.commands.claim(props.reward.id)}
+        onPress={() => props.controls.habbicons.commands.claim(props.reward.id)}
       >
         {readText(isClaimed() ? 'habbicon_reward.claimed' : 'habbicon_reward.claim')}
       </PushButton>

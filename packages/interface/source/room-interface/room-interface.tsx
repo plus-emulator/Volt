@@ -37,11 +37,7 @@ const RoomChatBar = (props: { readonly controls: HotelControls }) => (
     openHelp={props.controls.openChatHelp}
     bubblePicker={<OpenBubblePicker controls={props.controls.preferences} />}
   >
-    <OpenHabbiconPicker
-      look="note"
-      controls={props.controls.habbicons}
-      onChoose={props.controls.habbicons.commands.use}
-    />
+    <OpenHabbiconPicker look="note" controls={props.controls} onChoose={props.controls.habbicons.commands.use} />
   </ChatBar>
 );
 

@@ -43,11 +43,7 @@ export const OpenFriends = (props: OpenFriendsProps) => {
             <ConversationPanel
               friend={friend()}
               friendsById={friendsById()}
-              controls={props.controls.friends}
-              contributions={props.controls.contributions}
-              habbicons={props.controls.habbicons}
-              player={props.controls.player}
-              onOpenProfile={props.controls.profile.open}
+              controls={props.controls}
               onReport={report}
             />
           )}

@@ -1,5 +1,5 @@
 import { Show } from 'solid-js';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { HabbiconBook } from './create-habbicon-book.ts';
 import type { HabbiconOrder } from './create-habbicon-order.ts';
@@ -10,7 +10,7 @@ import { SetRail } from './set-rail.tsx';
 interface HabbiconAlbumProps {
   readonly book: HabbiconBook;
   readonly choice: HabbiconChoice;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly chosenSetId: number | undefined;
   readonly onChooseSet: (setId: number) => void;
   readonly onOrder: (order: HabbiconOrder) => void;

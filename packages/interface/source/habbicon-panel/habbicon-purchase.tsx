@@ -1,8 +1,8 @@
 import { type Habbicon, type HabbiconSet, isOwnedHabbicon, type Price } from '@volt/world';
 import { Show, untrack, useContext } from 'solid-js';
 import { ShortageCard } from '../catalogue-panel/shortage-card.tsx';
-import type { HabbiconControls } from '../habbicon-controls.ts';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
+import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
@@ -20,7 +20,7 @@ import { listMissing } from './measure-collection.ts';
 interface HabbiconPurchaseProps {
   readonly order: HabbiconOrder;
   readonly book: HabbiconBook;
-  readonly controls: HabbiconControls;
+  readonly controls: HotelControls;
   readonly onClose: () => void;
 }
 

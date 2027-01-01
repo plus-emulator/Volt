@@ -1,7 +1,7 @@
-import type { ConversationLine, Friend, Player } from '@volt/world';
+import type { ConversationLine, Friend } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { FriendsControls } from '../friends-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualList } from '../virtual-list/virtual-list.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,10 +10,8 @@ import styles from './conversation-lines.module.css';
 import { AdviceBox } from './advice-box.tsx';
 
 interface ConversationLinesProps {
-  readonly controls: FriendsControls;
+  readonly controls: HotelControls;
   readonly friend: Friend;
-  readonly player: Player;
-  readonly onOpenProfile: (accountId: number) => void;
 }
 
 const LIKELY_LINE_HEIGHT = 40;
@@ -49,17 +47,17 @@ const Advice = (props: AdviceProps) => {
 };
 
 export const ConversationLines = (props: ConversationLinesProps) => {
-  const { commands, conversations } = props.controls;
+  const { commands, conversations } = props.controls.friends;
   const lines = followSource(conversations, (source) => source.find(props.friend.id).lines);
   firstFriendId ??= conversations.friendIds[0];
-  const player = followSource(props.player, ({ details }) => details);
+  const player = followSource(props.controls.player, ({ details }) => details);
   const speakers = createMemo(
     (): Readonly<Record<'own' | 'friend', Speaker>> => ({
       own: { name: player()?.name ?? '', figure: player()?.figure ?? '' },
       friend: {
         name: props.friend.name,
         figure: props.friend.figure,
-        openProfile: () => props.onOpenProfile(props.friend.id),
+        openProfile: () => props.controls.profile.open(props.friend.id),
       },
     }),
   );

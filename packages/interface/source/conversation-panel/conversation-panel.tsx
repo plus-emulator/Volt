@@ -1,9 +1,7 @@
-import type { Friend, Player } from '@volt/world';
+import type { Friend } from '@volt/world';
 import { Show } from 'solid-js';
-import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import type { FriendsControls } from '../friends-controls.ts';
-import type { HabbiconControls } from '../habbicon-controls.ts';
+import type { HotelControls } from '../hotel-controls.ts';
 import { isUprightPhone } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -17,13 +15,9 @@ import styles from './conversation-panel.module.css';
 import { MessageForm } from './message-form.tsx';
 
 interface ConversationPanelProps {
-  readonly controls: FriendsControls;
-  readonly contributions: Contributions;
-  readonly habbicons: HabbiconControls;
+  readonly controls: HotelControls;
   readonly friend: Friend;
   readonly friendsById: ReadonlyMap<number, Friend>;
-  readonly player: Player;
-  readonly onOpenProfile: (accountId: number) => void;
   readonly onReport: (friend: Friend) => void;
 }
 
@@ -36,7 +30,7 @@ const CONVERSATION_RULES: WindowRules = {
 export const ConversationPanel = (props: ConversationPanelProps) => {
   loadPanelArt('people', 'etched-field', 'etched-buttons');
   const now = createConversationClock();
-  const friendIds = followSource(props.controls.conversations, (source) => source.friendIds);
+  const friendIds = followSource(props.controls.friends.conversations, (source) => source.friendIds);
   const readText = useWindowTexts();
   return (
     <Panel
@@ -44,17 +38,22 @@ export const ConversationPanel = (props: ConversationPanelProps) => {
       frame="illumina-conversations"
       rules={CONVERSATION_RULES}
       phoneForm={isUprightPhone() ? 'screen' : undefined}
-      onClose={props.controls.conversationWindow.close}
+      onClose={props.controls.friends.conversationWindow.close}
     >
       <div class={styles['conversation']}>
-        <ConversationFaces {...props} friendIds={friendIds()} />
+        <ConversationFaces
+          controls={props.controls.friends}
+          friend={props.friend}
+          friendIds={friendIds()}
+          friendsById={props.friendsById}
+        />
         <h3 class={styles['partner']}>{readText('messenger.window.separator', { FRIEND_NAME: props.friend.name })}</h3>
-        <ConversationButtons {...props} />
+        <ConversationButtons controls={props.controls} friend={props.friend} onReport={props.onReport} />
         <Show when={props.friend.id} keyed>
           <ConversationClock value={now}>
-            <ConversationLines {...props} />
+            <ConversationLines controls={props.controls} friend={props.friend} />
           </ConversationClock>
-          <MessageForm {...props} />
+          <MessageForm controls={props.controls} friend={props.friend} />
         </Show>
       </div>
     </Panel>

@@ -1,5 +1,4 @@
-import type { Catalogue, Habbicons, Purse } from '@volt/world';
-import type { NewThingsControls } from './new-things-controls.ts';
+import type { Habbicons } from '@volt/world';
 
 interface HabbiconCommands {
   readonly request: () => void;
@@ -12,11 +11,7 @@ interface HabbiconCommands {
 
 export interface HabbiconControls {
   readonly habbicons: Habbicons;
-  readonly catalogue: Catalogue;
-  readonly purse: Purse;
-  readonly newThings: NewThingsControls;
   readonly commands: HabbiconCommands;
   readonly loadTitles: () => Promise<ReadonlyMap<string, string>>;
-  readonly locateImage: (path: string) => string;
   readonly openCollection: () => void;
 }
