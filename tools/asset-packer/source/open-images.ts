@@ -8,7 +8,7 @@ export const openImages = async (bundlePath: string): Promise<Images> => {
   const files = new Map(readHabFiles(await readFile(bundlePath)).map(({ content, name }) => [name, content]));
   return (name) => {
     const image = files.get(name);
-    if (!image) throw new Error(`${basename(bundlePath)} has no image ${name}`);
+    if (!image) throw new Error(`${basename(bundlePath)} has no file ${name}`);
     return image;
   };
 };
