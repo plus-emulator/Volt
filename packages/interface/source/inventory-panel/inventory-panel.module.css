@@ -26,7 +26,6 @@
 
     & [data-tabs] button {
       position: relative;
-      background: none;
       padding-inline: 0.6875rem;
       padding-block-end: 0.1875rem;
 

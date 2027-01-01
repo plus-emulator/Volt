@@ -2,13 +2,15 @@
   .departments {
     --tab-growth: 1;
 
+    margin-block-end: -0.125rem;
+    clip-path: inset(0 0 0.125rem);
+
     & > [data-tabs] {
       padding-inline: 0.4375rem 0.5625rem;
     }
 
     & button {
       flex-basis: 0;
-      block-size: max(1.875rem, var(--size-control));
     }
   }
 }

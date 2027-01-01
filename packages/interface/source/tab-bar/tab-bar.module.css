@@ -14,7 +14,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-tab);
     border-radius: var(--radius-field) var(--radius-field) 0 0;
-    background: var(--color-bubble);
+    background: none;
     color: var(--color-text-on-field);
     white-space: nowrap;
     image-rendering: pixelated;
@@ -49,7 +49,6 @@
     & .tab {
       block-size: max(1.3125rem, var(--size-control));
       padding: 0.0625rem 0.5625rem 0;
-      background: none;
       font: var(--font-card);
 
       @media not (pointer: coarse) {
