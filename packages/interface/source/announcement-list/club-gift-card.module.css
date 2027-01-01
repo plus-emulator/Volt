@@ -23,6 +23,8 @@
   }
 
   .commands {
+    --button-padding: 0 0.6875rem;
+
     grid-column: 1 / -1;
     align-self: end;
     display: flex;
@@ -31,36 +33,16 @@
     padding-inline-start: 0.25rem;
   }
 
-  .later,
-  .choose {
+  .later {
     min-block-size: 1.75rem;
+    text-decoration: underline;
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);
     }
-  }
-
-  .later {
-    text-decoration: underline;
 
     &:hover {
       color: #bae1f9;
-    }
-  }
-
-  .choose {
-    padding-inline: 0.6875rem;
-    border: 0.0625rem solid var(--color-text-on-dark);
-    border-image: var(--art-night-button);
-    border-radius: 0.1875rem;
-    background: #404040 padding-box;
-
-    &:hover {
-      border-image: var(--art-night-button-hovered);
-    }
-
-    &:active {
-      border-image: var(--art-night-button-pressed);
     }
   }
 }
