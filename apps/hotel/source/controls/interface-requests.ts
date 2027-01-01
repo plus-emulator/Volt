@@ -54,7 +54,7 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     }
   });
   return {
-    browsing: createRoomBrowsing(() => panels.openPanel('navigator')),
+    browsing: createRoomBrowsing(room, () => panels.openPanel('navigator')),
     conversationWindow: createConversationWindow(conversations, session.friends),
     forumWindow: createForumWindow(sources, session.panelCommands.forums),
     gifts: createGiftOrder(),

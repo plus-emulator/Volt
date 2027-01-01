@@ -3,6 +3,7 @@ import {
   type Navigator,
   type NavigatorWindow,
   type NewRoom,
+  type Room,
   type RoomListing,
   type RoomSearch,
   type RoomTrail,
@@ -31,6 +32,8 @@ export interface RoomBrowsing {
   readonly leaveSection: () => void;
   readonly editedRoom: Accessor<RoomListing | undefined>;
   readonly edit: (room: RoomListing | undefined) => void;
+  readonly lockedRoom: Accessor<RoomListing | undefined>;
+  readonly stopAtDoor: (room: RoomListing | undefined) => void;
 }
 
 export interface NavigatorControls {
@@ -40,14 +43,26 @@ export interface NavigatorControls {
   readonly trail: RoomTrail;
   readonly openSettings: (listing: RoomListing) => void;
   readonly reportRoom: (listing: RoomListing) => void;
-  readonly enterRoom: (roomId: number, password?: string) => void;
+  readonly enterRoom: (roomId: number, password?: string) => 'entering' | 'stoppedAtDoor';
   readonly leaveRoom: () => void;
   readonly changeFavourite: (roomId: number, isFavourite: boolean) => void;
 }
 
-export const createRoomBrowsing = (openNavigator: () => void): RoomBrowsing => {
+const followEntries = (room: Room, onEntry: () => void): void => {
+  let enteredId: number | undefined;
+  room.subscribe(({ kind }) => {
+    if (kind !== 'visit') return;
+    const wantedId = room.visit.phase === 'entering' ? room.visit.roomId : undefined;
+    if (wantedId !== undefined && wantedId !== enteredId) onEntry();
+    enteredId = wantedId;
+  });
+};
+
+export const createRoomBrowsing = (room: Room, openNavigator: () => void): RoomBrowsing => {
   const [search, changeSearch] = createSignal(EVERY_ROOM);
   const [editedRoom, edit] = createSignal<RoomListing | undefined>(undefined, { ownedWrite: true });
+  const [lockedRoom, stopAtDoor] = createSignal<RoomListing>();
+  followEntries(room, () => stopAtDoor(undefined));
   let widerSearch = EVERY_ROOM;
   return {
     search,
@@ -63,5 +78,7 @@ export const createRoomBrowsing = (openNavigator: () => void): RoomBrowsing => {
     leaveSection: () => changeSearch(widerSearch),
     editedRoom,
     edit,
+    lockedRoom,
+    stopAtDoor,
   };
 };

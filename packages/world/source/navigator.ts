@@ -35,7 +35,6 @@ const ALWAYS_UNFOLDED: ReadonlySet<string> = new Set(['popular']);
 
 export class Navigator extends Subscribable {
   #window: NavigatorWindow | undefined;
-  #lockedRoom: RoomListing | undefined;
   #askedRoomId = 0;
   #describedRoom: RoomListing | undefined;
   #foundRooms: FoundRooms | undefined;
@@ -54,10 +53,6 @@ export class Navigator extends Subscribable {
 
   get hasMostFavourites(): boolean {
     return this.#favouriteIds.size >= MOST_FAVOURITES;
-  }
-
-  get lockedRoom(): RoomListing | undefined {
-    return this.#lockedRoom;
   }
 
   get describedRoom(): RoomListing | undefined {
@@ -94,11 +89,6 @@ export class Navigator extends Subscribable {
 
   rememberWindow(window: NavigatorWindow): void {
     this.#window = window;
-    this.announce();
-  }
-
-  stopAtDoor(room: RoomListing | undefined): void {
-    this.#lockedRoom = room;
     this.announce();
   }
 

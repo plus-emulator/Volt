@@ -18,9 +18,9 @@ const closeWith = (leave: () => void) => (): void => {
 };
 
 export const EntryPanel = (props: EntryPanelProps) => {
-  const { enterRoom, leaveRoom, navigator } = props.controls.navigator;
+  const { browsing, enterRoom, leaveRoom } = props.controls.navigator;
   const { forgetRefusal } = props.controls.room;
-  const leaveDoor = (): void => navigator.stopAtDoor(undefined);
+  const leaveDoor = (): void => browsing.stopAtDoor(undefined);
   const visitedName = () => props.visit.details?.name ?? '';
   return (
     <Switch>

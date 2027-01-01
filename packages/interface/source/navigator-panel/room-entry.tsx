@@ -25,12 +25,11 @@ const ACCESS_TEXTS: Readonly<Partial<Record<RoomListing['access'], WindowTextKey
 
 export const RoomEntry = (props: RoomEntryProps) => {
   const { locateImage: locatePicture } = props.controls;
-  const { enterRoom, navigator } = props.controls.navigator;
+  const { enterRoom } = props.controls.navigator;
   const readText = useWindowTexts();
   const styles = () => findRowStyles(props.hasPicture);
   const enter = (event: MouseEvent): void => {
-    enterRoom(props.listing.id);
-    if (navigator.lockedRoom) notePress(event);
+    if (enterRoom(props.listing.id) === 'stoppedAtDoor') notePress(event);
   };
   return (
     <button class={styles()['entry']} type="button" title={readText('navigator.tooltip.go.to.room')} onClick={enter}>

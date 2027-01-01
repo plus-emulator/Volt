@@ -34,9 +34,12 @@ export const createNavigatorControls = ({
   commands: session.navigator,
   enterRoom: (roomId, password) => {
     const listing = password === undefined ? navigator.findListing(roomId) : undefined;
-    const lockedRoom = listing && isLockedFor(listing, player) ? listing : undefined;
-    if (lockedRoom) navigator.stopAtDoor(lockedRoom);
-    else session.enterRoom(roomId, password);
+    if (listing && isLockedFor(listing, player)) {
+      browsing.stopAtDoor(listing);
+      return 'stoppedAtDoor';
+    }
+    session.enterRoom(roomId, password);
+    return 'entering';
   },
   leaveRoom: () => session.leaveRoom(),
   changeFavourite: (roomId, isFavourite) => {

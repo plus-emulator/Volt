@@ -1,6 +1,5 @@
 import type { RoomVisit } from '@volt/world';
 import { lazy } from 'solid-js';
-import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 
@@ -12,7 +11,7 @@ interface OpenEntryPanelProps {
 }
 
 export const OpenEntryPanel = (props: OpenEntryPanelProps) => {
-  const lockedRoom = followSource(props.controls.navigator.navigator, (navigator) => navigator.lockedRoom);
+  const { lockedRoom } = props.controls.navigator.browsing;
   const isStopped = () => props.visit.phase === 'waitingAtDoor' || props.visit.refusal !== undefined;
   return (
     <LoadedPanel when={lockedRoom() || isStopped()}>

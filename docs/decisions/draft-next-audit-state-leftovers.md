@@ -17,3 +17,9 @@ The app keeps the last request for a window, because links ask for windows from 
 ## The extended room event belongs to the interface
 
 No packet says which room event the player wants to extend. The button on the event card sets it, the page of the shop reads it, and it is forgotten when that page closes or the event is bought. So it lives in `createEventExtension` in `room-event-controls.ts` and not in `world`.
+
+## The interface knows at which locked room the player stopped
+
+A press on a room with a bell or a password opens a window before anything goes to the hotel. So the hotel does not know about it, and neither does `world`. `createRoomBrowsing` in `navigator-controls.ts` holds that room next to the search. It forgets the room when the client starts to enter any room, also when a link or the hotel started it.
+
+`enterRoom` says whether the player enters or stopped at the door. The row of the room needs that to open the window under the pointer.
