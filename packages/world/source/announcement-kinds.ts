@@ -43,6 +43,7 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'wiredReward',
 ]);
 const WINDOW_KINDS: ReadonlySet<Announcement['kind']> = new Set(['clubGiftsReady', 'dailyMessages']);
+const PLAY_ON_KINDS: ReadonlySet<Announcement['kind']> = new Set(['discRefused', 'wiredReward']);
 const NOTICE_TOPICS = /^(?:wired\.error|content_moderation\.message_blocked|forums\.)/;
 
 const isFadingMessage = ({ isFading, topic }: HotelMessage): boolean => isFading === true || NOTICE_TOPICS.test(topic);
@@ -50,10 +51,11 @@ const isFadingMessage = ({ isFading, topic }: HotelMessage): boolean => isFading
 export const isAlert = (announcement: Announcement): announcement is Alert =>
   announcement.kind === 'message' ? !isFadingMessage(announcement) : ALERT_KINDS.has(announcement.kind);
 
-export const isReward = ({ kind }: Announcement): boolean => kind === 'wiredReward';
+export const isPlayOnAlert = (announcement: Announcement): announcement is Alert =>
+  PLAY_ON_KINDS.has(announcement.kind);
 
 export const isBlockingAlert = (announcement: Announcement): announcement is Alert =>
-  isAlert(announcement) && !isReward(announcement);
+  isAlert(announcement) && !isPlayOnAlert(announcement);
 
 export const isNotice = (announcement: Announcement): announcement is Notice =>
   !isAlert(announcement) && !WINDOW_KINDS.has(announcement.kind);

@@ -1,5 +1,5 @@
 import { dynamic } from '@solidjs/web';
-import type { Alert } from '@volt/world';
+import { type Alert, isPlayOnAlert } from '@volt/world';
 import { createMemo, Loading, Show } from 'solid-js';
 import type { AnnouncementControls } from '../announcement-controls.ts';
 import { AlertCard } from './alert-card.tsx';
@@ -20,7 +20,14 @@ export const OpenAlert = (props: OpenAlertProps) => {
   return (
     <Loading>
       <Show when={description()}>
-        {(shown) => <Card links={props.controls.links} description={shown()} onClose={props.onClose} />}
+        {(shown) => (
+          <Card
+            links={props.controls.links}
+            description={shown()}
+            canPlayOn={isPlayOnAlert(props.alert)}
+            onClose={props.onClose}
+          />
+        )}
       </Show>
     </Loading>
   );

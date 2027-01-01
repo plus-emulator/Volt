@@ -1,5 +1,5 @@
 import type { FriendLimits } from './friends.ts';
-import { isAlert, isBlockingAlert, isNotice, isReward } from './announcement-kinds.ts';
+import { isAlert, isBlockingAlert, isNotice, isPlayOnAlert } from './announcement-kinds.ts';
 import type { ArrivalNews } from './arrival-news.ts';
 import type { Clicks } from './clicks.ts';
 import type { ForumRefusal } from './forum.ts';
@@ -114,7 +114,9 @@ export class Announcements extends Subscribable {
   add(announcement: Announcement): void {
     const isWaiting = isAlert(announcement) && this.#shown.some((shown) => hasSameContent(shown, announcement));
     if (isWaiting) return;
-    const others = isReward(announcement) ? this.#shown.filter((shown) => !isReward(shown)) : this.#shown;
+    const others = isPlayOnAlert(announcement)
+      ? this.#shown.filter(({ kind }) => kind !== announcement.kind)
+      : this.#shown;
     const kept = others.length < MOST_WAITING ? others : dropOldest(others);
     this.#replace([...kept, announcement]);
   }

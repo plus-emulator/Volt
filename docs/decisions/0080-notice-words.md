@@ -45,6 +45,8 @@ An alert is a modal card, so only one is open and the others wait. An alert that
 
 A room owner can connect a reward box to a timer, and the hotel then sends each visitor a result twice per second. A room owner may never lock visitors into dialogs, so the result of a Wired reward does not block the room: players walk, chat and leave while it is open. The official client also opens this alert without blocking the room. The difference is the number of windows. The official client opens one for each result. Ours replaces the open one, so a timer cannot fill the screen. A player who closes the card gets it again with the next result.
 
-All other alerts still block, also when a reward is open beside them.
+The alert that the jukebox playlist is full does not block the room either, as in the official client: its script opens this alert with `alert`, the form without a modal layer. Another refusal while it is open adds no second card.
+
+All other alerts still block, also when one of these two is open beside them.
 
 At most 30 announcements wait. When one more arrives, the oldest notice leaves, because it fades anyway. Without a notice, the alert after the open one leaves, so the card that the player reads stays. Texts that differ each time cannot fill the memory, and the newest message, for example from a moderator, always gets a place.

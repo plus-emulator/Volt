@@ -90,7 +90,7 @@ const ALERT_DESCRIBERS: AlertDescribers = {
     title: { key: 'inventory.trading.notification.title' },
     text: { key: 'inventory.trading.info.closed' },
   }),
-  wiredReward: ({ result }) => ({ ...describeReward(result), canPlayOn: true }),
+  wiredReward: ({ result }) => describeReward(result),
 };
 
 export const describeAlert = <Kind extends keyof ContentByKind>(

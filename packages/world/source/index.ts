@@ -1,5 +1,5 @@
 export { type Achievement, countReachedLevels, findFirstBadge, findReachedBadge } from './achievement.ts';
-export { type Alert, isBlockingAlert, isNotice, type Notice } from './announcement-kinds.ts';
+export { type Alert, isAlert, isBlockingAlert, isNotice, isPlayOnAlert, type Notice } from './announcement-kinds.ts';
 export type { ArrivalNews } from './arrival-news.ts';
 export {
   type Announcement,
