@@ -1,6 +1,6 @@
 import type { RankingFact, RankingRow } from '@volt/world';
 import type { WiredTextReader } from '../wired-texts.tsx';
-import { writeClockPart } from '../write-duration.ts';
+import { MINUTES_PER_HOUR, writeClockPart } from '../write-duration.ts';
 
 interface FactWords {
   readonly now: number;
@@ -9,7 +9,6 @@ interface FactWords {
 
 const NOTHING = '-';
 export const MILLISECONDS_PER_MINUTE = 60_000;
-const MINUTES_PER_HOUR = 60;
 const WHOLE_NUMBER = /^[+-]?\d+$/;
 const EVERY_THOUSAND = /\B(?=(?:\d{3})+$)/g;
 const LAST_DOT = /\.$/;

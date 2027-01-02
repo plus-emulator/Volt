@@ -1,8 +1,6 @@
-import { Portal } from '@solidjs/web';
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import { ModalCard } from '../modal-card/modal-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { RaidDraft } from './create-raid-draft.ts';
 
@@ -25,15 +23,11 @@ export const RaidAnswers = (props: { readonly form: RaidDraft }) => {
       </Show>
       <Show when={props.form.confirmation.notice()}>
         {(notice) => (
-          <Portal>
-            <ModalCard
-              title={readText('raid.protection.settings.title')}
-              text={notice()}
-              onClose={props.form.confirmation.cancel}
-            >
-              {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
-            </ModalCard>
-          </Portal>
+          <PlainAlert
+            title={readText('raid.protection.settings.title')}
+            text={notice()}
+            onClose={props.form.confirmation.cancel}
+          />
         )}
       </Show>
     </>

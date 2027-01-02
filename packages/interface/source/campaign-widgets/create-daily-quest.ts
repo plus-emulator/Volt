@@ -2,6 +2,7 @@ import type { Quest } from '@volt/world';
 import { type Accessor, createMemo, onSettled } from 'solid-js';
 import type { CampaignTexts } from '../campaign-texts.ts';
 import { followSource } from '../follow-source.ts';
+import { describeQuest } from '../quest-card/describe-quest.ts';
 import type { WidgetControls } from './campaign-widget-props.ts';
 
 interface DailyQuestActions {
@@ -33,7 +34,7 @@ export const createDailyQuest = (controls: WidgetControls, readTexts: () => Camp
   const quest = (): Quest | undefined => offer()?.quest;
   const describe = () => {
     const shown = quest();
-    return shown && describer()(`quests.${shown.category}.${shown.name}`);
+    return shown && describeQuest(describer(), shown);
   };
   const readChain = (part: string): string => {
     const shown = quest();

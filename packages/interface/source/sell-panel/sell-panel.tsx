@@ -1,4 +1,3 @@
-import { Portal } from '@solidjs/web';
 import type { MarketplaceRules } from '@volt/world';
 import { createMemo, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
@@ -6,10 +5,10 @@ import { followSource } from '../follow-source.ts';
 import { FurnitureFront } from '../furniture-front/furniture-front.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
-import { ModalCard } from '../modal-card/modal-card.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -98,20 +97,16 @@ const SaleQuestion = (props: SaleProps) => {
 const SaleAnswer = (props: SaleProps) => {
   const readText = useWindowTexts();
   return (
-    <Portal>
-      <ModalCard
-        look="alert"
-        title={readText(
-          props.sale.isAccepted()
-            ? 'inventory.marketplace.result.title.success'
-            : 'inventory.marketplace.result.title.failure',
-        )}
-        text={props.sale.isAccepted() ? readText('inventory.marketplace.result.1') : props.sale.confirmation.notice()}
-        onClose={props.onClose}
-      >
-        {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
-      </ModalCard>
-    </Portal>
+    <PlainAlert
+      look="alert"
+      title={readText(
+        props.sale.isAccepted()
+          ? 'inventory.marketplace.result.title.success'
+          : 'inventory.marketplace.result.title.failure',
+      )}
+      text={props.sale.isAccepted() ? readText('inventory.marketplace.result.1') : props.sale.confirmation.notice()}
+      onClose={props.onClose}
+    />
   );
 };
 

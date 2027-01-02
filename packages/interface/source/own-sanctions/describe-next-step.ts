@@ -1,7 +1,6 @@
 import type { SanctionStep } from '@volt/world';
 import type { TextReader } from '../window-texts.tsx';
-
-const HOURS_PER_DAY = 24;
+import { HOURS_PER_DAY } from '../write-duration.ts';
 
 export const describeNextStep = ({ hours, name }: SanctionStep, readText: TextReader): string => {
   if (name === 'ALERT') return readText('help.sanction.next.alert');

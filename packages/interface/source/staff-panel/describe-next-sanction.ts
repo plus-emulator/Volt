@@ -1,6 +1,5 @@
 import type { NextSanction } from '@volt/world';
-
-const HOURS_PER_DAY = 24;
+import { HOURS_PER_DAY } from '../write-duration.ts';
 
 export const describeNextSanction = ({ hours, name }: NextSanction): string => {
   if (hours <= 0) return name;
