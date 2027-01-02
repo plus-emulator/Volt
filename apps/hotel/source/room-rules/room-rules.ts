@@ -1,5 +1,6 @@
 import type { CampaignControls } from '@volt/interface';
 import type { ControlSources } from '../controls/hotel-controls.ts';
+import { followGuide } from './follow-guide.ts';
 import { offerInspection } from './offer-inspection.ts';
 
 export interface RuleSources extends Pick<ControlSources, 'contributions' | 'session' | 'stage' | 'world'> {
@@ -59,6 +60,7 @@ const openFirstCalendar = async (sources: RuleSources): Promise<void> => {
 export const startRoomRules = (sources: RuleSources): void => {
   askBeforeRemovingVariables(sources);
   askBeforeHiding(sources);
+  followGuide(sources);
   offerInspection(sources);
   if (sources.campaigns.hasSeasonalCalendar) void openFirstCalendar(sources);
   if (sources.campaigns.hasNewPlayerQuests) void giveNewPlayerQuests(sources);

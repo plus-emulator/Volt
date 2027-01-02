@@ -1,4 +1,5 @@
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import type { Landmark } from '../landmarks.ts';
 import styles from './chat-bar.module.css';
 import { type ChatControls, takeChatKey } from './take-chat-key.ts';
 
@@ -16,6 +17,7 @@ export const ChatInput = (props: ChatInputProps) => {
       ref={props.controls.field.attach}
       hidden={props.isHidden}
       class={styles['field']}
+      data-landmark={'chat' satisfies Landmark}
       type="text"
       role={props.controls.field.suggestions() && 'combobox'}
       aria-expanded={props.controls.field.suggestions() && 'true'}

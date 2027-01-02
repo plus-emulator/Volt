@@ -1,5 +1,6 @@
 import {
   type DoorOpenedPacket,
+  encodeChooseHomeRoom,
   encodeCountUnreadForums,
   encodeEnterOpenedRoom,
   encodeEnterRoom,
@@ -64,6 +65,7 @@ export class HotelSession {
     catalogueChanged: (session) => session.#refreshCatalogue(),
     roomForwarded: (session, { roomId }) => session.enterRoom(roomId),
     roomCreated: (session, { roomId }) => session.enterRoom(roomId),
+    firstRoomChosen: (session, { roomId }) => session.#keepAsHome(roomId),
     doorbellRung: (session, { playerName }) => session.#refuseUnlistedVisitor(playerName),
     doorOpened: (session, packet) => session.#enterOpenedRoom(packet),
     roomEntered: (session) => {
@@ -211,6 +213,10 @@ export class HotelSession {
     this.#isArriving = false;
     if (this.#options.firstRoomId === 0 && homeRoomId > 0) this.enterRoom(homeRoomId);
     this.#ending.change('signedIn');
+  }
+
+  #keepAsHome(roomId: number): void {
+    if (roomId > 0) this.#socket.send(encodeChooseHomeRoom({ roomId }));
   }
 
   #enterOpenedRoom({ playerName, roomId }: DoorOpenedPacket): void {

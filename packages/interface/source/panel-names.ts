@@ -41,6 +41,7 @@ export type PanelName =
   | 'favourites-full'
   | 'safety'
   | 'safety-booklet'
+  | 'raid-protection'
   | 'room'
   | 'room-picture'
   | 'settings'

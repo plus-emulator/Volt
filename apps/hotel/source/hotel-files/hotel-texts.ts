@@ -9,6 +9,7 @@ export interface HotelTexts {
   readonly loadEffectTitles: TextLoader;
   readonly loadHabbiconTitles: TextLoader;
   readonly loadMessageTexts: TextLoader;
+  readonly loadNewcomerTexts: TextLoader;
   readonly loadQuizTexts: TextLoader;
   readonly loadTargetedOfferTexts: TextLoader;
   readonly loadTopicTexts: TextLoader;
@@ -24,6 +25,7 @@ export const createHotelTexts = (packedUrl: string): HotelTexts => {
     loadEffectTitles: keepTexts('effect-titles'),
     loadHabbiconTitles: keepTexts('habbicon-titles'),
     loadMessageTexts: keepTexts('message-texts'),
+    loadNewcomerTexts: keepTexts('newcomer-texts'),
     loadQuizTexts: keepTexts('quiz-texts'),
     loadTargetedOfferTexts: keepTexts('targeted-offer-texts'),
     loadTopicTexts: keepTexts('report-topics'),

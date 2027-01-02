@@ -12,6 +12,7 @@ import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
+import { readTrailingText } from '../trailing-text.ts';
 import { readWiredMove } from '../wired-move.ts';
 import { readWiredScreen } from '../wired-screen.ts';
 import type { PacketReader } from '../packet-reader.ts';
@@ -68,6 +69,8 @@ import type {
   NewThingsCategory,
   OwnedEffect,
   SavedSearch,
+  RoomQueuePlace,
+  RoomQueueLine,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -500,6 +503,17 @@ const readSavedSearch = (reader: PacketReader): SavedSearch => ({
   unused: reader.readString(),
 });
 
+const readRoomQueuePlace = (reader: PacketReader): RoomQueuePlace => ({
+  name: reader.readString(),
+  placesBefore: reader.readInteger(),
+});
+
+const readRoomQueueLine = (reader: PacketReader): RoomQueueLine => ({
+  name: reader.readString(),
+  target: reader.readInteger(),
+  places: reader.readList(readRoomQueuePlace),
+});
+
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
 export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>(
@@ -518,7 +532,7 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [2881, () => ({ kind: 'ping' })],
 
-    [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger() })],
+    [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger(), detail: readTrailingText(reader) })],
 
     [680, (reader) => ({ kind: 'hotelError', code: reader.readInteger() })],
 
@@ -1776,6 +1790,26 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
     ],
 
     [613, (reader) => ({ kind: 'loginOfDayTold', isFirst: reader.readBoolean() })],
+
+    [2039, (reader) => ({ kind: 'experienceGiven', level: reader.readInteger() })],
+
+    [240, (reader) => ({ kind: 'firstRoomChosen', outcome: reader.readShort(), roomId: reader.readInteger() })],
+
+    [1675, (reader) => ({ kind: 'roomConnected', roomId: reader.readInteger() })],
+
+    [
+      1828,
+      (reader) => ({ kind: 'roomQueueShown', roomId: reader.readInteger(), lines: reader.readList(readRoomQueueLine) }),
+    ],
+
+    [2987, (reader) => ({ kind: 'watchingStarted', roomId: reader.readInteger() })],
+
+    [3438, (reader) => ({ kind: 'watchingEnded', roomId: reader.readInteger() })],
+
+    [
+      1961,
+      (reader) => ({ kind: 'raidProtectionOffered', roomId: reader.readInteger(), canManage: reader.readBoolean() }),
+    ],
   ],
 );
 
@@ -1791,5 +1825,6 @@ export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315,
   2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222,
   334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133, 2079, 1397, 3096, 1804,
-  1525, 2065, 2264, 2446, 2884, 696, 2519, 2901, 1855, 2476, 872, 1383, 1843, 3978,
+  1525, 2065, 2264, 2446, 2884, 696, 2519, 2901, 1855, 2476, 872, 1383, 1843, 3978, 2828, 1665, 632, 1254, 2700, 1536,
+  99, 1744, 2414,
 ]);

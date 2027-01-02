@@ -5,6 +5,7 @@ import type { Wording } from '../window-texts.tsx';
 import type { AlertDescription } from './alert-card.tsx';
 
 const CRITICAL_STYLE = 'critical';
+const MODERATOR_LINK: Wording = { key: 'mod.alert.link' };
 
 type MessageTexts = ReadonlyMap<string, string>;
 
@@ -19,9 +20,6 @@ const describeHeading = (
     ? { title: '', summary: { key: 'mod.alert.title' } }
     : { title: title || { key: 'notifications.broadcast.title' } };
 
-const nameLink = ({ isFromModerator, linkTitle }: HotelMessage, usualTitle: string): Wording =>
-  isFromModerator ? { key: 'mod.alert.link' } : linkTitle || usualTitle;
-
 export const describeMessage = async (
   message: HotelMessage,
   { loadMessageTexts, locateMessageImage }: AnnouncementControls,
@@ -31,12 +29,12 @@ export const describeMessage = async (
   const find = (part: 'message' | 'title', sent: string): string =>
     readPlainText(fillPlaceholders(texts.get(sent || `${topic}.${part}`) ?? sent, texts));
   const linkUrl = message.linkUrl || (texts.get(`${topic}.linkUrl`) ?? '');
-  const linkTitle = nameLink(message, texts.get(`${topic}.linkTitle`) ?? linkUrl);
+  const linkTitle = fillPlaceholders(message.linkTitle || (texts.get(`${topic}.linkTitle`) ?? linkUrl), texts);
   return {
     look: 'staff',
     ...describeHeading(message, find('title', message.title)),
     text: find('message', message.text) || message.topic,
-    link: linkUrl === '' ? undefined : { url: linkUrl, title: linkTitle },
+    link: linkUrl === '' ? undefined : { url: linkUrl, title: message.isFromModerator ? MODERATOR_LINK : linkTitle },
     imageUrl: locateMessageImage(message),
     isCritical: message.alertStyle === CRITICAL_STYLE,
   };

@@ -29,6 +29,7 @@ export interface RoomPanelProps {
   readonly onOpenCamera: () => void;
   readonly onReport: () => void;
   readonly onEditFloor: () => void;
+  readonly onOpenRaidProtection: () => void;
   readonly onClose: () => void;
 }
 

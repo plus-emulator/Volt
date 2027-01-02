@@ -22,6 +22,7 @@ import { createFurniturePanel } from '../interaction/furniture-panel.ts';
 import type { HotelArt } from '../hotel-art.ts';
 import { createInterfaceRequests, type InterfaceRequests } from './interface-requests.ts';
 import type { HotelSettings } from '../hotel-files/hotel-settings.ts';
+import type { HotelTexts } from '../hotel-files/hotel-texts.ts';
 import { lightRoom } from '../room-view/light-room.ts';
 import { createLinks } from '../links/create-links.ts';
 import { RoomBuilder } from '../interaction/room-builder.ts';
@@ -40,6 +41,7 @@ interface StageSources extends HotelArt, HotelWorld {
   readonly figure: FigureControls;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
+  readonly texts: HotelTexts;
 }
 
 export interface RoomStage extends InterfaceRequests {

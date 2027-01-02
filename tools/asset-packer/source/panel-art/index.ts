@@ -13,6 +13,8 @@ export { CRAFTING_ART } from './crafting.ts';
 export { DOORBELL_ART } from './doorbell.ts';
 export { DRAGON_ADOPTION_ART } from './dragon-adoption.ts';
 export { EFFECTS_ART } from './effects.ts';
+export { FIRST_VISIT_ART } from './first-visit.ts';
+export { LOBBY_OFFER_ART } from './lobby-offer.ts';
 export { FLAT_BUTTONS_ART } from './flat-buttons.ts';
 export { FLOOR_EDITOR_ART } from './floor-editor.ts';
 export { FORUMS_ART } from './forums.ts';
@@ -59,6 +61,7 @@ export { ROOM_SETTINGS_ART } from './room-settings.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SEASONAL_CALENDAR_ART } from './seasonal-calendar.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
+export { SPECTATOR_ART } from './spectator.ts';
 export {
   CLEAR_SEARCH_ART,
   CREDIT_COIN_ART,
@@ -74,6 +77,7 @@ export { SNOWSTORM_PLAY_ART } from './snowstorm.ts';
 export { SHOP_ART } from './shop.ts';
 export { SOUND_SETTINGS_ART } from './sound-settings.ts';
 export { STAFF_ART } from './staff.ts';
+export { TIPS_ART } from './tips.ts';
 export { WIRED_CITY_ART, WIRED_SKY_ART } from './wired-holidays.ts';
 export { WIRED_CHEST_ART } from './wired-chests.ts';
 export { WIRED_PROJECTILE_ART } from './wired-projectile.ts';

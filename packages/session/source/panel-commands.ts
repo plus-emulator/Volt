@@ -11,6 +11,7 @@ import { ContestantCommands } from './contestant-commands.ts';
 import { DragonAdoptionCommands } from './dragon-adoption-commands.ts';
 import { EffectCommands } from './effect-commands.ts';
 import { FigureCommands } from './figure-commands.ts';
+import { FirstVisitCommands } from './first-visit-commands.ts';
 import { ForumCommands } from './forum-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
 import { GroupCommands } from './group-commands.ts';
@@ -22,6 +23,7 @@ import { LinkCommands } from './link-commands.ts';
 import { MarketplaceCommands } from './marketplace-commands.ts';
 import { MemberCommands } from './member-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
+import { NewcomerCommands } from './newcomer-commands.ts';
 import { NewThingsCommands } from './new-things-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -56,8 +58,10 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   companions: new CompanionCommands(world, send),
   effects: new EffectCommands(send),
   figure: new FigureCommands(send),
+  firstVisit: new FirstVisitCommands(send),
   habbicons: new HabbiconCommands(send),
   inventory: new InventoryCommands(world.inventory, send),
+  newcomer: new NewcomerCommands(world.newcomerGifts, send),
   newThings: new NewThingsCommands(world.newThings, send),
   petCare: new PetCareCommands(world.breeding, send),
   preferences: new PreferenceCommands(world, send),

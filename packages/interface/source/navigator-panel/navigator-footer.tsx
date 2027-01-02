@@ -36,7 +36,7 @@ const FooterButton = (props: FooterButtonProps) => {
 export const NavigatorFooter = (props: NavigatorFooterProps) => {
   const { browsing, commands } = props.controls;
   const enterRandomly = (): void => {
-    commands.enterRandomRoom();
+    commands.enterSuggestedRoom('random_friending_room');
     props.onClose();
   };
   const hasEvents = () => EVENT_CATEGORIES.has(browsing.search().category);

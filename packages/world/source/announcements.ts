@@ -6,6 +6,7 @@ import type { GroupNews } from './group.ts';
 import type { PetNews } from './pet-news.ts';
 import type { ProgressNews } from './progress.ts';
 import type { ReportNews, ReportVerdict } from './reports.ts';
+import type { Requirement } from './requirement.ts';
 import { Subscribable } from './subscribable.ts';
 import type { TreasureHuntNews } from './treasure-hunt.ts';
 import type { ChestNews } from './wired-chests.ts';
@@ -62,6 +63,7 @@ export type Announcement =
   | { readonly kind: 'closing'; readonly minutes: number; readonly closedMinutes?: number }
   | { readonly kind: 'itemReceived'; readonly giverName: string; readonly itemId: number }
   | { readonly kind: 'renamed'; readonly name: string }
+  | { readonly kind: 'requirementMissed'; readonly requirement: Requirement }
   | { readonly kind: 'friendOnline'; readonly friendId: number; readonly name: string; readonly figure: string }
   | { readonly kind: 'clubGiftsReady'; readonly giftCount: number }
   | { readonly kind: 'friendInSameRoom' }

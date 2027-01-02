@@ -9,7 +9,9 @@ import type {
   Companions,
   DragonAdoption,
   Effects,
+  FirstVisit,
   FurnitureContents,
+  Guidance,
   Habbicons,
   HotelCampaigns,
   HotelNews,
@@ -17,6 +19,7 @@ import type {
   Music,
   Marketplace,
   Navigator,
+  NewcomerGifts,
   NewThings,
   Ownership,
   Player,
@@ -26,6 +29,7 @@ import type {
   Snowstorm,
   StaffDesk,
   Purse,
+  RaidProtection,
   Recycler,
   Resolutions,
   Room,
@@ -69,6 +73,8 @@ export interface HotelWorld
   readonly contents: FurnitureContents;
   readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
+  readonly firstVisit: FirstVisit;
+  readonly guidance: Guidance;
   readonly habbicons: Habbicons;
   readonly hotelCampaigns: HotelCampaigns;
   readonly hotelNews: HotelNews;
@@ -76,6 +82,7 @@ export interface HotelWorld
   readonly music: Music;
   readonly marketplace: Marketplace;
   readonly navigator: Navigator;
+  readonly newcomerGifts: NewcomerGifts;
   readonly newThings: NewThings;
   readonly ownership: Ownership;
   readonly player: Player;
@@ -85,6 +92,7 @@ export interface HotelWorld
   readonly snowstorm: Snowstorm;
   readonly staffDesk: StaffDesk;
   readonly purse: Purse;
+  readonly raidProtection: RaidProtection;
   readonly recycler: Recycler;
   readonly resolutions: Resolutions;
   readonly room: Room;
