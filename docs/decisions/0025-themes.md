@@ -16,6 +16,6 @@ A plugin gets no `replacePart`. Two plugins that replace the same part would fig
 
 When the code of a theme fails once, the client takes the whole theme off and shows the standard look, and Settings says so. A broken theme would otherwise hide the controls a player needs to choose another one.
 
-A colour that means the same in several windows is a token. A colour of one window stays in the stylesheet of that window, so that it does not load with the first room. It makes no difference whether it stands in a rule or in a property of the window, because a theme can set neither on the root. When a theme needs such a colour, make it a token in `window-foundation.css`. A theme needs it when it stands directly behind or in front of a token colour, such as the chosen row behind a name: with a light text and a light row nobody can read the name.
+A colour that means the same in several windows is a token. A colour of one window stays in the stylesheet of that window, so that it does not load with the first room. A theme can still replace it, because the window reads it as a [themed role](0213-themes-in-the-settings.md).
 
 Text sizes and radii follow [their own rule](0189-sizes-equal-tokens.md).

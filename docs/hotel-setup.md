@@ -62,12 +62,14 @@ Image editors often leave their notes in a file: an icon of 20 by 20 pixels can 
 ```sh
 pnpm build
 pnpm build:plugins dist/plugins
+pnpm build:themes dist/themes
 rsync -a --delete --exclude /hotel-settings.json --exclude /plugins --exclude /themes --exclude /configuration apps/hotel/dist/ $H/next/
 rsync -a --delete apps/camera/dist/ $H/camera-page/
 rsync -a dist/plugins/ $H/next/plugins/
+rsync -a dist/themes/ $H/next/themes/
 ```
 
-To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`, and the plugins and themes that you added. Leave out the last command when Plus Manager installs the plugins: it does not update a plugin whose files someone else changed.
+To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`, and the plugins and themes that you added. Leave out the last two commands when Plus Manager installs the plugins and themes: it does not update a folder whose files someone else changed.
 
 ## 4. Write the settings
 
@@ -82,6 +84,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
   "soundUrl": "/hotel-files/assets/sounds",
   "sampleUrl": "/hotel-files/c_images/hof_furni/mp3",
   "plugins.enabled": ["lampglow"],
+  "theme.choices": ["liquid-glass", "cyberpunk"],
   "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }
 ```
@@ -96,7 +99,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                                                                                                  |
 | `plugins.enabled`  | Optional: the ids of the plugins in the folder `plugins` to load, such as `["lampglow"]`                                                                                                                                                                                                         |
 | `pluginUrls`       | Optional: addresses of plugins that are somewhere else, each a folder with a `plugin.json`                                                                                                                                                                                                       |
-| `theme.choices`    | Optional: the ids of the themes in the folder `themes` that a player may choose                                                                                                                                                                                                                  |
+| `theme.choices`    | Optional: the ids of the themes in the folder `themes` that a player may choose in Other settings. `dist/themes` holds Liquid glass and Cyberpunk                                                                                                                                                |
 | `theme.active`     | Optional: the id of the theme for players who did not choose one. Without it they get the standard look                                                                                                                                                                                          |
 | `theme.standard`   | Optional: `false` takes the standard look out of the choice. It stays when there is no other theme                                                                                                                                                                                               |
 | `recycler`         | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                                                                                                    |

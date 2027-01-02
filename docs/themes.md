@@ -30,7 +30,15 @@ Most themes need nothing more.
 
 ## 2. Add stylesheets
 
-`styles` lists stylesheets in `public`. Put the rules in `@layer theme`, which comes after every layer of the client. Set custom properties there instead of selecting the elements of the client: their class names change with every build.
+`styles` lists stylesheets in `public`. Put the rules in `@layer theme`, which comes after every layer of the client. Three groups of names are safe to use there. Class names are not: they change with every build.
+
+- The custom properties of step 1.
+- `--themed-<role>`, which replaces a colour that one window writes itself, such as `--themed-text` and `--themed-sheet`. Liquid glass sets all of them. A role that you leave out keeps the official colour.
+- The parts that the components name with `data-part`, such as `panel`, `tab` and `button`. [Decision 214](decisions/0214-named-parts-for-themes.md) lists them.
+
+The build copies `themes/shared` into every theme. Start a stylesheet with `@import url("shapes.css");` to get the shapes of Liquid glass and Cyberpunk. They take the official art away, so such a theme must set every role. `--themed-round` is 1 for round corners and 0 for square ones. `themes/cyberpunk` is the shorter example.
+
+With `"hasDarkMode": true` in `theme.json` the settings get a Dark mode switch. While it is on, the page has the attribute `data-dark`, so write the dark colours under `:root[data-dark]`. With `"hasGlassClarity": true` they get a Glass clarity slider, and `--glass-frost` holds its place from 0 (clear) to 1 (frosted).
 
 ## 3. Replace a part
 

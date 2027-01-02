@@ -296,6 +296,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | bubble          | The shape around one line of chat                  | balloon            |
 | theme           | Colours, art and parts a player chooses to see     | skin, style        |
 | theme contract  | The version of what a theme may set and replace    | theme API          |
+| dark mode       | The dark colours of a theme, switched by a player  | night mode         |
+| glass clarity   | How far windows let the room show through          | opacity, blur      |
+| themed role     | `--themed-<role>`: a colour that only themes set   | theme token        |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
 | help bubble     | Rules that open beside a round help mark           | info bubble, hint  |
 | audience        | Who sees a line of chat, or may use a forum        | receivers          |
