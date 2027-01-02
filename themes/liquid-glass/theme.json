@@ -1,0 +1,9 @@
+{
+  "id": "liquid-glass",
+  "name": "Liquid glass",
+  "version": "1.0.0",
+  "contract": "2.0",
+  "styles": ["liquid-glass.css"],
+  "hasDarkMode": true,
+  "hasGlassClarity": true
+}

@@ -1,4 +1,13 @@
-import { type Guard, isDictionaryOf, isListOf, isMissingOr, isNumber, isRecordOf, isText } from '@volt/world/guards';
+import {
+  type Guard,
+  isDictionaryOf,
+  isListOf,
+  isMissingOr,
+  isNumber,
+  isRecordOf,
+  isText,
+  isTrueOrFalse,
+} from '@volt/world/guards';
 import { isFilePath, isFolderId, isMadeFor, isReleaseFolder } from './folder-manifest.ts';
 
 export interface StretchedPicture {
@@ -15,6 +24,8 @@ export interface ThemeManifest {
   readonly values: Readonly<Record<string, string>> | undefined;
   readonly images: Readonly<Record<string, string | StretchedPicture>> | undefined;
   readonly styles: readonly string[] | undefined;
+  readonly hasDarkMode: boolean | undefined;
+  readonly hasGlassClarity: boolean | undefined;
   readonly entry: string | undefined;
 }
 
@@ -41,6 +52,8 @@ const isThemeManifest = isRecordOf<ThemeManifest>({
   values: isMissingOr(isDictionaryOf(isText)),
   images: isMissingOr(isDictionaryOf(isPicture)),
   styles: isMissingOr(isListOf(isFilePath)),
+  hasDarkMode: isMissingOr(isTrueOrFalse),
+  hasGlassClarity: isMissingOr(isTrueOrFalse),
   entry: isMissingOr(isFilePath),
 });
 

@@ -1,10 +1,13 @@
+import type { ThemeSettings } from '@volt/interface';
 import { locateRelease } from '@volt/plugin-api/folder-manifest';
 import { readThemeManifest, type StretchedPicture, type ThemeManifest } from '@volt/plugin-api/theme-description';
 import { nameThemeFolder } from './name-theme-folder.ts';
+import { startThemeSettings } from './start-theme-settings.ts';
 
 export interface WornTheme {
   readonly manifest: ThemeManifest;
   readonly filesUrl: string;
+  readonly settings: ThemeSettings;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 10_000;
@@ -29,7 +32,7 @@ const addThemeStyles = (url: string, leaveSignal: AbortSignal): void => {
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
   sheet.href = url;
-  document.head.append(sheet);
+  document.body.append(sheet);
   leaveSignal.addEventListener('abort', () => sheet.remove(), { once: true });
 };
 
@@ -48,6 +51,7 @@ export const wearTheme = async (themeId: string, leaveSignal: AbortSignal): Prom
   for (const [name, picture] of Object.entries(manifest.images ?? {})) {
     setRootValue(`--${name}`, writePicture(filesUrl, picture), leaveSignal);
   }
+  const settings = startThemeSettings(manifest, leaveSignal);
   for (const path of manifest.styles ?? []) addThemeStyles(`${filesUrl}/${path}`, leaveSignal);
-  return { manifest, filesUrl };
+  return { manifest, filesUrl, settings };
 };

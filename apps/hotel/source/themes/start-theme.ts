@@ -31,6 +31,7 @@ export const startTheme = (hotelParts: HotelParts): StartedTheme => {
     controls: {
       themeIds,
       chosenThemeId,
+      settings: wardrobe.settings,
       hasFailed: wardrobe.hasFailed,
       loadTitle,
       chooseTheme: (themeId) => {

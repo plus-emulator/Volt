@@ -1,0 +1,31 @@
+@layer components {
+  .field {
+    --slider-track:
+      linear-gradient(#000 0.0625rem, #fff 0) 0.125rem 0.9375rem / calc(100% - 0.25rem) 0.1875rem no-repeat border-box;
+
+    display: grid;
+    justify-items: center;
+  }
+
+  .title {
+    justify-self: start;
+    padding-inline-start: 0.125rem;
+    line-height: 1.0625rem;
+  }
+
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    inline-size: 9rem;
+    margin-block-start: 0.25rem;
+    font-size: var(--font-size-fine);
+
+    & > :nth-child(2) {
+      text-align: center;
+    }
+
+    & > :last-child {
+      text-align: end;
+    }
+  }
+}

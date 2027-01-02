@@ -46,7 +46,7 @@
     block-size: 0.9375rem;
     margin: 0;
     padding: 0.5625rem 0 0;
-    background: var(--icon-volume-scale) 0.125rem 0 no-repeat border-box;
+    background: var(--slider-track, var(--icon-volume-scale) 0.125rem 0 no-repeat border-box);
     image-rendering: pixelated;
     cursor: pointer;
     appearance: none;
