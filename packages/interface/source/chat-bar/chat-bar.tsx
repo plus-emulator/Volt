@@ -30,7 +30,7 @@ export const ChatBar = (props: ChatBarProps) => {
   focusOnTyping(props.field);
 
   return (
-    <div class={styles['bar']}>
+    <div class={styles['bar']} data-part="chat-bar">
       <div class={styles['parts']}>
         <PlacedParts parts={props.contributions.parts.chatBar} place={NO_PLACE} />
       </div>

@@ -1,7 +1,7 @@
 @layer components {
   .closet {
-    --closet-title: #83827e;
-    --closet-well: #cbcbcb;
+    --closet-title: var(--themed-text-quiet, #83827e);
+    --closet-well: var(--themed-sheet-low, #cbcbcb);
     --closet-picture: #acacac;
     --closet-picture-radius: var(--radius-small);
 

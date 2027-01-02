@@ -6,7 +6,7 @@
     padding-block-start: 0.4375rem;
     line-height: 0.8125rem;
     text-align: center;
-    opacity: 0.6;
+    opacity: var(--themed-fade, 0.6);
   }
 
   .middle {
@@ -52,7 +52,7 @@
   .time {
     flex: 1;
     align-self: center;
-    color: #bf272a;
+    color: var(--themed-alarm, #bf272a);
     font-variant-numeric: tabular-nums;
   }
 }

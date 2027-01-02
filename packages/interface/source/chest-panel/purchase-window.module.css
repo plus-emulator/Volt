@@ -20,9 +20,9 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    border: 0.0625rem solid #7c7c7c;
+    border: 0.0625rem solid var(--themed-edge, #7c7c7c);
     border-radius: var(--radius-field);
-    background: #f1f1f1;
+    background: var(--themed-sheet, #f1f1f1);
     overflow: hidden;
 
     & > img {
@@ -65,7 +65,7 @@
     grid-column: 1 / -1;
     margin: 0;
     padding-inline: 0.25rem;
-    color: #c42f3d;
+    color: var(--themed-alarm, #c42f3d);
     font-weight: bold;
     line-height: 0.8125rem;
   }

@@ -20,11 +20,6 @@
       border-radius: var(--radius-small);
       background: var(--friendcategories-field);
 
-      &:focus-visible {
-        border-color: var(--friendcategories-field-focused-edge);
-        outline: none;
-      }
-
       &::placeholder {
         color: var(--friendcategories-field-edge);
       }

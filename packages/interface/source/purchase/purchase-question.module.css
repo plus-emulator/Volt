@@ -9,8 +9,8 @@
   }
 
   .picture {
-    --box: #f1f1f1;
-    --box-edge: #5d5d5a;
+    --box: var(--themed-sheet, #f1f1f1);
+    --box-edge: var(--themed-edge, #5d5d5a);
 
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);

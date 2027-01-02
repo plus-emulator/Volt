@@ -41,7 +41,7 @@ export const cutThickButtons = (name: string, color?: SkinTint['color']): readon
     region: [left, top, width, THICK_BUTTON_HEIGHT],
   }));
 
-const LARGE_BUTTON_COLUMNS = { '': 110, '-hovered': 170, '-pressed': 140 };
+const LARGE_BUTTON_COLUMNS = { '': 110, '-hovered': 170, '-pressed': 140, '-off': 200 };
 
 export const cutLargeButtons = (name: string, color?: SkinTint['color']): readonly SkinPart[] =>
   Object.entries(LARGE_BUTTON_COLUMNS).map(([suffix, left]) => ({

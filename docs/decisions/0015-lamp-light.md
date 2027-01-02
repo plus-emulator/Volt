@@ -24,6 +24,8 @@ Only a plugin turns the lamp light on, so the first room does not load the code 
 
 At most 8 lamps shine at once, and the 32 nearest pieces of furniture and avatars cast shadows. The old plugin had the same limits.
 
+The lamps with the lowest furniture numbers shine first. When the order in which art loaded decided it, two players, or a shot and its print, could see other lamps shine.
+
 ## Settings
 
 Plugins can add a switch to the new Settings panel. The panel has a button only when a plugin added a switch.

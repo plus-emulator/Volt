@@ -17,7 +17,7 @@ export const ProgressBar = (props: ProgressBarProps) => {
     () => props.onArrive?.(),
   );
   return (
-    <span class={styles['progress']} style={{ '--ripe': ripeness() }}>
+    <span class={styles['progress']} data-part="progress" style={{ '--ripe': ripeness() }}>
       <progress class={styles['bar']} aria-label={props.describe(props.progress)} value={filledShare()} max={1} />
       <span class={styles['text']}>{props.describe(shownProgress())}</span>
     </span>

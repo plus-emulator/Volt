@@ -1,6 +1,6 @@
 @layer components {
   .pages {
-    --page-text: #949491;
+    --page-text: var(--themed-text-quiet, #949491);
     --art-thick-button-off: var(--art-forum-page-button-off);
 
     display: grid;

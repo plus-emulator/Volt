@@ -34,6 +34,7 @@
     padding: 0.25rem 0.125rem 0.125rem;
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-wired-note);
+    border-radius: calc(0.625rem * var(--themed-round, 0));
     background: var(--color-field-hovered) padding-box;
     line-height: 0.875rem;
     text-align: center;

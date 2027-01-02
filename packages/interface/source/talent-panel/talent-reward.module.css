@@ -7,8 +7,8 @@
     inline-size: 21.875rem;
     block-size: 9.625rem;
     padding: 0.5625rem 0.625rem;
-    background: #bdbdbd;
-    color: #fff;
+    background: var(--themed-sheet-low, #bdbdbd);
+    color: var(--themed-text, #fff);
     text-shadow: none;
 
     & small {
@@ -16,7 +16,7 @@
       inset: 0.5625rem auto auto 0.6875rem;
       font-size: var(--font-size-label);
       line-height: 0.625rem;
-      text-shadow: 0 0.0625rem rgb(255 255 255 / 80%);
+      text-shadow: 0 0.0625rem var(--themed-shine, rgb(255 255 255 / 80%));
     }
 
     [data-status="locked"] > &::before {
@@ -50,9 +50,9 @@
       min-inline-size: 3.8125rem;
       block-size: 3.6875rem;
       padding: 0.25rem 0.625rem;
-      border: 0.0625rem solid #a7a7a7;
+      border: 0.0625rem solid var(--themed-edge, #a7a7a7);
       border-radius: var(--radius-inner);
-      background: #d1d1d1;
+      background: var(--themed-sheet-low, #d1d1d1);
       box-shadow:
         inset 0 0 0.25rem rgb(0 0 0 / 12%),
         0 0.0625rem rgb(255 255 255 / 30%);
@@ -68,7 +68,7 @@
       overflow: hidden;
 
       &:not([data-status="finished"] *) {
-        border-color: #858585;
+        border-color: var(--themed-edge, #858585);
         background: #a6a6a6;
       }
 
@@ -93,10 +93,10 @@
     block-size: 2rem;
     margin: 0.0625rem 0.1875rem 0;
     padding: 0 0.0625rem 0.0625rem 0;
-    border: 0.0625rem solid #808080;
+    border: 0.0625rem solid var(--themed-edge, #808080);
     border-radius: var(--radius-inner);
-    background: #ccc;
-    box-shadow: 0 0.0625rem #fff;
+    background: var(--themed-sheet-low, #ccc);
+    box-shadow: 0 0.0625rem var(--themed-shine, #fff);
     image-rendering: pixelated;
     overflow: hidden;
 

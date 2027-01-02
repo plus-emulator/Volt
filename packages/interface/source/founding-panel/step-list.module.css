@@ -18,6 +18,7 @@
       position: absolute;
       inset-block-start: 0;
       inset-inline-start: var(--picture-start);
+      filter: var(--themed-dim, none);
     }
 
     &:nth-child(2) {

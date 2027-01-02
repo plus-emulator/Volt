@@ -1,6 +1,6 @@
 @layer components {
   .notice {
-    --color-notice-edge: #5d5d5a;
+    --color-notice-edge: var(--themed-edge, #5d5d5a);
 
     display: grid;
     gap: 0.5rem;

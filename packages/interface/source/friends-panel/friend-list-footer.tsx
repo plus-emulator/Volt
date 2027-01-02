@@ -34,7 +34,7 @@ export const FriendListFooter = (props: FriendListFooterProps) => {
     });
   };
   return (
-    <footer ref={setFooter} class={[styles['footer'], styles['tools']]}>
+    <footer ref={setFooter} class={[styles['footer'], styles['tools']]} data-part="tray">
       <PushButton
         label={readText('friendlist.tip.invite')}
         isDisabled={!props.chosenFriends.some(({ isOnline }) => isOnline)}

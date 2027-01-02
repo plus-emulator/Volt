@@ -26,8 +26,8 @@
 
     & label {
       --art-field: none;
-      --color-field-border: #000;
-      --radius-field: 0;
+      --color-field-border: var(--themed-edge-strong, #000);
+      --radius-field: calc(0.625rem * var(--themed-round, 0));
     }
 
     @media not (pointer: coarse) {

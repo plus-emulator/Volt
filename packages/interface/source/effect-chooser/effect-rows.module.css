@@ -1,12 +1,12 @@
 @layer components {
   .rows {
-    --color-text-on-field: #fff;
+    --color-text-on-field: var(--themed-text, #fff);
     --grid-align: start;
 
     flex: 0 1 var(--rows-height);
     block-size: min(var(--rows-height), 100%);
     min-block-size: 3.25rem;
-    background: #42403b;
+    background: var(--themed-command, #42403b);
     color: var(--color-text-on-field);
     image-rendering: pixelated;
   }
@@ -34,12 +34,12 @@
     text-align: start;
 
     &:is(button) {
-      background: #666;
+      background: var(--themed-sheet, #666);
     }
 
     &[aria-pressed="true"] {
-      background: #ccc;
-      color: var(--color-text-on-bright);
+      background: var(--themed-pressed, #ccc);
+      color: var(--themed-text, var(--color-text-on-bright));
       font: var(--font-card);
       line-height: 0.8125rem;
     }

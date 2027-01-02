@@ -22,6 +22,7 @@ export const NoticeBox = (props: NoticeBoxProps) => {
       {(leave) => (
         <button
           class={[styles['notice'], cornerStyles['cut']]}
+          data-part="side-card"
           type="button"
           onClick={() => {
             props.onPress?.();

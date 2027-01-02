@@ -59,7 +59,7 @@ export const ProductStage = (props: ProductStageProps) => {
     setView((shown) => (shown === 'wide' ? 'close' : 'wide'));
   };
   return (
-    <div class={styles['frame']} data-view={props.canTurn ? view() : undefined}>
+    <div class={styles['frame']} data-part="stage" data-view={props.canTurn ? view() : undefined}>
       <div
         ref={(stage) => {
           preview = props.openPreview(stage, setTurns);

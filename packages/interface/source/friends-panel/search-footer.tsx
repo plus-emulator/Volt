@@ -18,7 +18,7 @@ const LONGEST_NAME = 25;
 export const SearchFooter = (props: SearchFooterProps) => {
   const readText = useWindowTexts();
   return (
-    <footer class={[styles['footer'], styles['search']]}>
+    <footer class={[styles['footer'], styles['search']]} data-part="tray">
       <TextField
         type="search"
         label={readText('friendlist.tip.searchstr')}

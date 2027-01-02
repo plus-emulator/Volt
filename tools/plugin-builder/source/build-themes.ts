@@ -5,6 +5,7 @@ import { bundleFolder } from './bundle-folder.ts';
 
 const [targetFolder = 'dist/themes'] = process.argv.slice(2);
 const INPUT = 'source/theme.tsx';
+const SHARED_FOLDER = 'themes/shared';
 
 const copyPublicFiles = (path: string, outputFolder: string): void => {
   rmSync(outputFolder, { recursive: true, force: true });
@@ -30,6 +31,7 @@ const buildTheme = async (manifestPath: string): Promise<void> => {
   const hasCode = existsSync(join(path, INPUT));
   if (!hasCode) copyPublicFiles(path, outputFolder);
   const manifest = hasCode ? await buildCode(path, outputFolder, written) : written;
+  cpSync(SHARED_FOLDER, outputFolder, { recursive: true });
   const missingFile = findMissingFile(outputFolder, manifest);
   if (missingFile) throw new Error(`${manifestPath} names ${missingFile}, which is not in the folder public`);
   writeFileSync(join(outputFolder, 'theme.json'), JSON.stringify(manifest));

@@ -23,8 +23,8 @@
     min-block-size: 3.875rem;
     margin: 0;
     padding: 0.25rem;
-    background: #fff;
-    color: var(--color-text-on-bubble);
+    background: var(--themed-sheet, #fff);
+    color: var(--themed-text, var(--color-text-on-bubble));
     line-height: 0.8438rem;
   }
 }

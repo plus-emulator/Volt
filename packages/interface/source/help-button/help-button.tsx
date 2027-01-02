@@ -14,6 +14,7 @@ export const HelpButton = (props: HelpButtonProps) => {
   return (
     <button
       class={[styles['help'], props.class]}
+      data-part="help"
       type="button"
       aria-label={readText('toolbar.help')}
       onPointerDown={(event) => event.stopPropagation()}

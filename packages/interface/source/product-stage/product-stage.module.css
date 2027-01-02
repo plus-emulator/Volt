@@ -9,6 +9,8 @@
   .stage {
     min-inline-size: 0;
     min-block-size: 0;
+    background: var(--themed-stage, #000);
+    filter: opacity(1);
     overflow: hidden;
 
     [data-view="arrived"] > &,
@@ -58,6 +60,7 @@
     --art-button: var(--art-turn-button);
     --art-button-hovered: var(--art-turn-button-hovered);
     --art-button-pressed: var(--art-turn-button-pressed);
+    --art-button-off: var(--art-turn-button-off);
 
     position: absolute;
     inset-block-start: var(--turn-top, 0.5rem);

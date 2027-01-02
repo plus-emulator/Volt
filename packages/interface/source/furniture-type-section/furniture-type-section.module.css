@@ -56,7 +56,7 @@
   .total {
     margin: 0;
     padding-inline-start: 0.125rem;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
   }
 
   .picture {
@@ -65,7 +65,7 @@
     inline-size: 2.625rem;
     block-size: 2.625rem;
     border-radius: var(--radius-small);
-    background: #dadada;
+    background: var(--themed-sheet-low, #dadada);
     overflow: hidden;
   }
 }

@@ -10,6 +10,7 @@ interface FoldArrowProps {
 export const FoldArrow = (props: FoldArrowProps) => (
   <button
     class={styles['arrow']}
+    data-part="fold-arrow"
     data-side={props.side}
     type="button"
     title={props.label}

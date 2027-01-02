@@ -32,10 +32,6 @@
       background: var(--footer-art, linear-gradient(var(--color-panel-header) 0 0)) no-repeat;
       content: "";
     }
-
-    &:focus-visible {
-      outline-offset: 0.0625rem;
-    }
   }
 
   .create {

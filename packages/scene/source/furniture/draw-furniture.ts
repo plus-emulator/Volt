@@ -1,4 +1,4 @@
-import { type FloorFurniture, PLAIN_FURNITURE } from '@volt/world';
+import type { FloorFurniture } from '@volt/world';
 import { mergeImages } from '../avatar/merge-images.ts';
 import type { SpriteImage } from '../sprite.ts';
 import { findPlayingAnimation } from './animation-queue.ts';
@@ -18,36 +18,16 @@ export const listStates = ({ animations }: FurnitureArt): readonly number[] =>
 
 export const drawFurniture = (
   look: FurnitureLook,
-  {
-    rotation,
-    state,
-    wrapping,
-    groupLook,
-    picture,
-    properties = PLAIN_FURNITURE.properties,
-  }: Pick<FloorFurniture, 'rotation' | 'state' | 'wrapping'> & {
-    readonly groupLook?: FloorFurniture['groupLook'];
-    readonly picture?: LayerPicture | undefined;
-    readonly properties?: FloorFurniture['properties'] | undefined;
-  },
+  furniture: FloorFurniture,
+  picture: LayerPicture | undefined,
 ): readonly SpriteImage[] =>
   composeFurniture({
     ...look,
     kind: 'floor',
     picture,
-    furniture: {
-      ...PLAIN_FURNITURE,
-      id: 0,
-      typeId: 0,
-      rotation,
-      state,
-      wrapping,
-      groupLook,
-      properties,
-      position: { x: 0, y: 0, z: 0 },
-    },
+    furniture: { ...furniture, position: { x: 0, y: 0, z: 0 } },
     lift: 0,
-    animation: findPlayingAnimation(look.art, [readStateNumber(state)], FRAMES_UNTIL_SETTLED).animation,
+    animation: findPlayingAnimation(look.art, [readStateNumber(furniture.state)], FRAMES_UNTIL_SETTLED).animation,
     elapsedFrames: FRAMES_UNTIL_SETTLED,
     opacity: 1,
   })

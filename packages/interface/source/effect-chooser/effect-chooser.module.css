@@ -9,15 +9,11 @@
     border: solid #000;
     border-width: 0.0625rem 0.0625rem 0.125rem;
     border-radius: var(--radius-inner);
-    background: #42403b;
-    box-shadow: inset 0 0 0 0.125rem #5b5953;
-    color: #fff;
+    background: var(--themed-command, #42403b);
+    box-shadow: inset 0 0 0 0.125rem var(--themed-edge, #5b5953);
+    color: var(--themed-text, #fff);
     image-rendering: pixelated;
     translate: var(--shift-x) var(--shift-y);
-
-    &:focus-visible {
-      outline: none;
-    }
 
     @media (width < 48rem) or (pointer: coarse) {
       inset-block-end: calc(var(--edge-bottom) + 0.5rem);
@@ -37,7 +33,7 @@
     block-size: 1.375rem;
     padding-inline-start: 1.4375rem;
     border-radius: var(--radius-small);
-    background: #292929;
+    background: var(--themed-band, #292929);
     touch-action: none;
 
     @media (width < 48rem) or (pointer: coarse) {

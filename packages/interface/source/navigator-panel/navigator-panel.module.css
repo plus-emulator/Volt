@@ -1,15 +1,15 @@
 @layer components {
   .place {
     --color-tab-shelf-edge: #191919;
-    --color-navigator: #eceae0;
+    --color-navigator: var(--themed-sheet-low, #eceae0);
     --color-saved-searches: #fba800;
-    --color-search-hint: #9f9f9f;
-    --color-room-tile: #ebe9df;
-    --color-room-tile-shade: #ccc;
+    --color-search-hint: var(--themed-text-quiet, #9f9f9f);
+    --color-room-tile: var(--themed-sheet-low, #ebe9df);
+    --color-room-tile-shade: var(--themed-sheet-low, #ccc);
     --color-text-etching: rgb(0 0 0 / 25%);
-    --color-crowd-none: #cbcac1;
-    --color-crowd-quiet: #63b162;
-    --color-crowd-busy: #ffb11b;
+    --color-crowd-none: var(--themed-sheet-low, #cbcac1);
+    --color-crowd-quiet: var(--themed-green, #63b162);
+    --color-crowd-busy: var(--themed-gold, #ffb11b);
     --color-crowd-nearly-full: #c2332c;
     --shape-stepped-box: polygon(
       0.125rem 0,
@@ -55,7 +55,7 @@
     grid-template-columns: max(2.1875rem, var(--size-control)) minmax(0, 1fr);
     padding-block-start: 0.25rem;
     background: var(--color-tab-shelf);
-    box-shadow: inset 0 -0.0625rem 0 var(--color-tab-shelf-edge);
+    box-shadow: var(--themed-tabs-line, inset 0 -0.0625rem 0 var(--color-tab-shelf-edge));
 
     & > [data-tabs] {
       --color-bubble: transparent;
@@ -91,10 +91,6 @@
     place-items: start end;
     padding: 0.3125rem 0.1875rem 0 0;
     color: var(--color-heading);
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
 
     @media (pointer: coarse) {
       min-block-size: var(--size-control);

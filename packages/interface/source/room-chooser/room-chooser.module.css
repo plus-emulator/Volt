@@ -2,9 +2,9 @@
   .chooser {
     --chooser-groups: 6.25rem;
     --chooser-gap: 0.75rem;
-    --color-chooser-count: #777773;
-    --color-typed: #666;
-    --color-chosen-row: #b8e2fc;
+    --color-chooser-count: var(--themed-text-quiet, #777773);
+    --color-typed: var(--themed-text-quiet, #666);
+    --color-chosen-row: var(--themed-pressed, #b8e2fc);
 
     display: grid;
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--chooser-groups);

@@ -17,11 +17,6 @@
       text-align: center;
       appearance: textfield;
 
-      &:focus-visible {
-        border-color: var(--deleteitem-field-focused-edge);
-        outline: none;
-      }
-
       &:disabled {
         opacity: 1;
       }

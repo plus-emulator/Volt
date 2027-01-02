@@ -10,30 +10,30 @@
   }
 
   .owners {
-    color: #555;
+    color: var(--themed-text-quiet, #555);
   }
 
   .rarity {
-    --corner-fill: #777;
+    --corner-fill: var(--themed-silver, #777);
 
     justify-self: start;
     padding: 0.25rem 0.4375rem 0.1875rem;
     color: #fff;
 
     &[data-rarity="uncommon"] {
-      --corner-fill: #ffb74d;
+      --corner-fill: var(--themed-gold, #ffb74d);
     }
 
     &[data-rarity="rare"] {
-      --corner-fill: #56a152;
+      --corner-fill: var(--themed-green, #56a152);
     }
 
     &[data-rarity="epic"] {
-      --corner-fill: #5194cc;
+      --corner-fill: var(--themed-band, #5194cc);
     }
 
     &[data-rarity="mythical"] {
-      --corner-fill: #a564b5;
+      --corner-fill: var(--themed-purple, #a564b5);
     }
 
     &[data-rarity="legendary"] {
@@ -41,7 +41,7 @@
     }
 
     &[data-rarity="unique"] {
-      --corner-fill: #cc9200;
+      --corner-fill: var(--themed-gold, #cc9200);
     }
   }
 
@@ -79,7 +79,7 @@
 
       & > .owners {
         padding-block-start: 0.1875rem;
-        color: #555;
+        color: var(--themed-text-quiet, #555);
         font-size: var(--font-size-news);
       }
     }

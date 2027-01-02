@@ -1,7 +1,7 @@
 export type { ConnectionStatus } from './connection-screen/connection-screen.tsx';
 export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
-export type { CameraControls, PhotoEffect, Viewfinder } from './camera-controls.ts';
+export type { CameraControls, PhotoEffect, RoomCopy, Viewfinder } from './camera-controls.ts';
 export type { CampaignControls, CampaignSettings, SeasonalCalendar } from './campaign-controls.ts';
 export type { HotelWidget, WidgetElement } from './hotel-widget.ts';
 export {
@@ -51,6 +51,7 @@ export {
   type ButtonTargets,
   type Contributions,
   createContributions,
+  type NewsKind,
   type PartPlaces,
   type PlacedPart,
   type Question,
@@ -77,7 +78,7 @@ export type { LiveTopic, OpenedFurniture } from './opened-furniture.ts';
 export type { KeptSwitch, PreferenceControls } from './preference-controls.ts';
 export type { PartReplacement, ReplacedPart } from './interface-part/interface-part.tsx';
 export type { PartName } from './interface-part/part-names.ts';
-export type { ThemeControls } from './theme-controls.ts';
+export type { ThemeControls, ThemeSettings } from './theme-controls.ts';
 export type { UpdateControls, UpdateNotice } from './update-controls.ts';
 export type { ProfileControls } from './profile-controls.ts';
 export type { ProgressControls, ProgressDescriber } from './progress-controls.ts';

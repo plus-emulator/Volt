@@ -15,6 +15,7 @@ export const EarningsButton = (props: EarningsButtonProps) => {
   return (
     <button
       class={styles['offer']}
+      data-part="purse-offer"
       type="button"
       title={readText('earnings.title')}
       data-ready={hasEarnings() ? '' : undefined}

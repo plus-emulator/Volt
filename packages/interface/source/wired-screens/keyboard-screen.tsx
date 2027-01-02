@@ -1,4 +1,4 @@
-import type { ScreenKeyboard } from '@volt/world';
+import type { KeyboardLayout, ScreenKeyboard } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { ChatField } from '../chat-field.ts';
@@ -14,6 +14,7 @@ interface KeyboardScreenProps {
   readonly chat: ChatField;
   readonly title: string;
   readonly keyboard: ScreenKeyboard;
+  readonly layout: KeyboardLayout;
   readonly onAnswer: (input: string) => void;
   readonly onClose: () => void;
 }
@@ -27,6 +28,7 @@ export const KeyboardScreen = (props: KeyboardScreenProps) => {
   const { heldKeys, press, release } = holdKeys({
     chat: props.chat,
     keyboard: () => props.keyboard,
+    layout: () => props.layout,
     onAnswer: (input) => props.onAnswer(input),
   });
   return (
@@ -45,7 +47,13 @@ export const KeyboardScreen = (props: KeyboardScreenProps) => {
         <Show when={props.title}>
           <strong class={styles['title']}>{props.title}</strong>
         </Show>
-        <ScreenKeys keyboard={props.keyboard} heldKeys={heldKeys()} onPress={press} onRelease={release} />
+        <ScreenKeys
+          keyboard={props.keyboard}
+          layout={props.layout}
+          heldKeys={heldKeys()}
+          onPress={press}
+          onRelease={release}
+        />
       </div>
     </Panel>
   );

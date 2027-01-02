@@ -24,6 +24,7 @@ const FooterButton = (props: FooterButtonProps) => {
   return (
     <button
       class={styles[props.name]}
+      data-part="banner"
       type="button"
       title={readText(`navigator.tooltip.${props.name}.room`)}
       onClick={() => props.onPress()}

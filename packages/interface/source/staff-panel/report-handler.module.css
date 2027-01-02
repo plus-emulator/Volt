@@ -1,7 +1,7 @@
 @layer components {
   .handler {
-    --report-text: #a2d6ea;
-    --report-useless: #ff9090;
+    --report-text: var(--themed-sheet-low, #a2d6ea);
+    --report-useless: var(--themed-pressed, #ff9090);
 
     position: relative;
     inline-size: 100%;
@@ -33,7 +33,7 @@
   .reports > .header,
   .caption,
   .next {
-    color: var(--color-text-on-dark);
+    color: var(--themed-text, var(--color-text-on-dark));
     font: var(--font-desk-on-dark, inherit);
   }
 

@@ -6,10 +6,6 @@
     place-items: center;
     border-radius: var(--radius-inner);
     overflow: hidden;
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .cell {

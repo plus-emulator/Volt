@@ -42,6 +42,7 @@ const SoundRow = (props: SoundRowProps) => {
       <button
         class={styles['edge']}
         type="button"
+        data-chosen={isSilent() ? '' : undefined}
         aria-label={`${props.title}: ${readText('memenu.settings.audio.mute')}`}
         onClick={() => jumpTo(0)}
       >
@@ -60,6 +61,7 @@ const SoundRow = (props: SoundRowProps) => {
       <button
         class={styles['edge']}
         type="button"
+        data-chosen={isSilent() ? undefined : ''}
         aria-label={`${props.title}: ${readText('memenu.settings.audio.max')}`}
         onClick={() => jumpTo(LOUDEST_VOLUME)}
       >

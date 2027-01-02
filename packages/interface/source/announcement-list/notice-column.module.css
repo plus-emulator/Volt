@@ -6,7 +6,7 @@
   .column {
     position: absolute;
     inset-block: calc(var(--edge-top) + 7rem) 0;
-    inset-inline-end: calc(var(--edge-end) + 0.3125rem);
+    inset-inline-end: calc(var(--edge-end) + var(--side-gap, 0.3125rem));
     display: grid;
     align-content: start;
     justify-items: end;

@@ -80,8 +80,9 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel 
 
 - `addPanel` adds a window, whose title may be a function when it changes, and `addToolbarButton` a button for the toolbar or, with `place: 'roomTools'`, for the room tools. With `place: 'meMenu'` the button goes in the Me menu.
 - `addButton` adds a button to an avatar, companion, friend, furniture, owned furniture, chat line or room listing.
-- `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player. On a phone the notices of the client stand on the parts of the chat bar. A panel that such a part opens over them takes `z-index: 1`.
+- `addPart` places a component in the room, chat bar, purse, settings, hotel view, a conversation or the avatar or furniture card; `addAvatarPart` above one player. A part in `reception` takes the place of the reception, the picture behind the hotel view, until the plugin removes it. It fills the screen below the toolbar, the purse and the news. On a phone the notices of the client stand on the parts of the chat bar. A panel that such a part opens over them takes `z-index: 1`.
 - `addSetting` adds a switch to the settings and returns whether it is on.
+- `hideNews` takes the `promotions` or the `bonusRare` off the hotel view and returns a function that shows them again.
 - `addChatCommand` answers `:<id>-<command>`, where the command has only lower-case letters and digits; `chatField` reads, changes and suggests what the player types.
 - `state` follows the player, club, permissions, rights, room visit, purse, inventory, badges and selection.
 - `watchRoom` follows avatars and furniture, also those already there; `watchSpeech` follows chat.
@@ -93,7 +94,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel 
 - `sounds.play` plays a hotel sound, `sounds.playFile` a file from `public`. A hotel sound that already started less than a second ago is skipped, so a reward does not ring twice.
 - `storage` keeps values in this browser, and reads them back through a guard such as `isNumber`.
 - `messages` talks to the server part; `wait` and `repeat` run code later; `handleKeys` sees keys first.
-- `text`, `locateFile`, `describeCurrency` and the `load…` and `locateBadge` functions give texts, files, names and pictures. `text` fills `%name%` with a value and chooses a form with `%{count|none|one|%% many}`.
+- `text`, `locateFile`, `locateImage`, `describeCurrency` and the `load…` and `locateBadge` functions give texts, files, names and pictures. `locateFile` finds a file from `public`, and `locateImage` a picture in the hotel's `imageUrl`, which is the place for art that belongs to the hotel. `text` fills `%name%` with a value and chooses a form with `%{count|none|one|%% many}`.
 - The package also exports guards and shared parts such as `PushButton`, `LookButton`, `TabBar`, `SelectField` and `NumberInput`, which follow the hotel's theme.
 - `loadPanelArt` loads one of the hotel's packed art sheets, such as `reward-track`. Call it in a component. The pictures are then there as CSS variables, such as `--icon-track-reward-gift`. A hotel without the sheet shows no picture.
 

@@ -10,7 +10,6 @@
     padding: 0;
     border: 0 solid;
     border-image: var(--art-room-card);
-    outline: none;
     background: none;
     image-rendering: pixelated;
     color: var(--color-text-on-field);

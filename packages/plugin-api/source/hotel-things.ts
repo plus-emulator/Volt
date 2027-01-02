@@ -45,6 +45,7 @@ export interface PartPlaces {
   readonly furnitureCard: { readonly furniture: SelectedFurniture };
   readonly hotelView: object;
   readonly purse: object;
+  readonly reception: object;
   readonly room: object;
   readonly settings: object;
 }

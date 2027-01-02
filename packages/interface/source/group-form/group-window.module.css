@@ -1,7 +1,7 @@
 @layer components {
   .window {
-    --group-sand: #b3b099;
-    --group-form-text: #000;
+    --group-sand: var(--themed-band, #b3b099);
+    --group-form-text: var(--themed-text, #000);
     --group-tab-line: #1d1c19;
     --art-button: var(--art-thick-button);
     --art-button-hovered: var(--art-thick-button-hovered);

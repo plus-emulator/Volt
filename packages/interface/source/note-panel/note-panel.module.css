@@ -50,22 +50,14 @@
       border: 0;
       border-radius: 0;
 
-      &[aria-pressed="true"]:not(:focus-visible) {
+      &[aria-pressed="true"] {
         outline: 0;
-      }
-
-      &:focus-visible {
-        outline-width: 0.0625rem;
       }
     }
   }
 
   .bin {
     display: grid;
-
-    &:focus-visible {
-      outline: 0.0625rem solid var(--color-panel-header);
-    }
   }
 
   .text {
@@ -76,9 +68,5 @@
     font: var(--font-card);
     line-height: var(--line-card);
     resize: none;
-
-    &:focus-visible {
-      outline: none;
-    }
   }
 }

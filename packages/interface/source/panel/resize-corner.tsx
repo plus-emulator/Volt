@@ -6,6 +6,7 @@ export const ResizeCorner = (props: { readonly grip: Grip }) => {
   return (
     <span
       class={styles['corner']}
+      data-part="corner"
       aria-hidden="true"
       onPointerDown={pointer.onPointerDown}
       onPointerMove={pointer.onPointerMove}

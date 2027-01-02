@@ -6,9 +6,9 @@
     inline-size: 12rem;
     margin: 0.1875rem 0 0;
     padding: 0.25rem;
-    border: 0.1875rem solid #55534e;
+    border: 0.1875rem solid var(--themed-bar-edge, #55534e);
     border-radius: var(--radius-field);
-    background: #25231e;
+    background: var(--themed-bar, #25231e);
     color: var(--color-text-on-backdrop);
     position-area: block-end span-inline-start;
 
@@ -37,10 +37,6 @@
     &:hover {
       background: var(--color-bar-edge);
       text-decoration: underline;
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
   }
 }

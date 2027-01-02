@@ -1,6 +1,6 @@
 import type { Accessor } from 'solid-js';
 import type { ThemeControls } from './theme-controls.ts';
-import type { ChatDisplay, OnlineNotice, Preferences, Volumes, WiredPreferences } from '@volt/world';
+import type { ChatDisplay, KeyboardLayout, OnlineNotice, Preferences, Volumes, WiredPreferences } from '@volt/world';
 
 export interface KeptSwitch {
   readonly isOn: Accessor<boolean>;
@@ -11,6 +11,7 @@ interface PreferenceCommands {
   readonly changeVolumes: (volumes: Partial<Volumes>) => void;
   readonly saveVolumes: () => void;
   readonly chooseOnlineNotice: (onlineNotice: OnlineNotice) => void;
+  readonly chooseKeyboardLayout: (keyboardLayout: KeyboardLayout) => void;
   readonly changeChatDisplay: (change: Partial<Omit<ChatDisplay, 'textSize'>>) => void;
   readonly chooseTextSize: (textSize: number) => void;
   readonly chooseBubbleStyle: (bubbleStyle: number) => void;

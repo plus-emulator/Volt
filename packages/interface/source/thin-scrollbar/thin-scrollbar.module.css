@@ -7,16 +7,16 @@
       }
 
       &::-webkit-scrollbar-track {
-        border: 0.0625rem solid var(--thin-track-edge, #c9c5d2);
+        border: 0.0625rem solid var(--thin-track-edge, var(--themed-edge, #c9c5d2));
         border-radius: var(--radius-inner);
-        background: var(--thin-track, #fff);
+        background: var(--thin-track, var(--themed-sheet-low, #fff));
       }
 
       &::-webkit-scrollbar-thumb {
         min-block-size: 0.5625rem;
         border: 0.125rem solid transparent;
         border-radius: var(--radius-inner);
-        background: var(--thin-thumb, #453b3b padding-box);
+        background: var(--thin-thumb, var(--themed-silver, #453b3b) padding-box);
       }
 
       &::-webkit-scrollbar-button:single-button {

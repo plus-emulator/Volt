@@ -1,14 +1,14 @@
 @layer components {
   .group {
     --group-heading-text: #c3d8df;
-    --group-text: #303b3f;
-    --group-note: #707973;
-    --group-arrow: #647b7e;
-    --group-role: #67756c;
-    --group-alarm: #8d4343;
-    --group-line: #cdd1ca;
+    --group-text: var(--themed-text, #303b3f);
+    --group-note: var(--themed-text-quiet, #707973);
+    --group-arrow: var(--themed-text-quiet, #647b7e);
+    --group-role: var(--themed-text-quiet, #67756c);
+    --group-alarm: var(--themed-alarm, #8d4343);
+    --group-line: var(--themed-edge, #cdd1ca);
     --group-pending: #397a91;
-    --group-card: #f6f6f0;
+    --group-card: var(--themed-sheet, #f6f6f0);
     --group-visit: #478c27;
 
     display: flex;

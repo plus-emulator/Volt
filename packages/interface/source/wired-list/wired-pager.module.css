@@ -61,7 +61,7 @@
 
   .place {
     padding-block-end: 0.25rem;
-    color: rgb(0 0 0 / 70%);
+    color: var(--themed-text-quiet, rgb(0 0 0 / 70%));
     text-align: center;
     white-space: pre-wrap;
   }

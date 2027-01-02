@@ -106,11 +106,11 @@
     block-size: 0.9375rem;
     border: 0.0625rem solid #000;
     border-radius: var(--radius-small);
-    background: #ddd;
+    background: var(--themed-sheet-low, #ddd);
     opacity: 0;
 
     &:hover {
-      background: #f2f2f2;
+      background: var(--themed-sheet, #f2f2f2);
     }
 
     .other:is(:hover, :focus-within) > & {

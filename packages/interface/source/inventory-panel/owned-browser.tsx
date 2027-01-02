@@ -12,7 +12,7 @@ interface OwnedBrowserProps {
 export const OwnedBrowser = (props: OwnedBrowserProps) => {
   loadPanelArt('inventory');
   return (
-    <div class={styles['frame']} data-things={props.things}>
+    <div class={styles['frame']} data-part="page" data-things={props.things}>
       <div class={styles['browser']}>
         <div class={styles['search']}>{props.search}</div>
         <div class={styles['owned']}>{props.children}</div>

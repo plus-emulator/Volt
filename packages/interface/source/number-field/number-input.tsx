@@ -21,6 +21,7 @@ export const NumberInput = (props: NumberInputProps) => {
   return (
     <input
       class={styles['field']}
+      data-part="field"
       type="number"
       aria-label={props.label}
       min={props.least}

@@ -33,6 +33,6 @@
   .invitation {
     --advice-fill: var(--art-conversation-invitation);
 
-    background-color: #d1efde;
+    background-color: var(--themed-sheet-low, #d1efde);
   }
 }

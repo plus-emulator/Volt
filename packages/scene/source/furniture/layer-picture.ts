@@ -24,6 +24,7 @@ export interface PicturedLayer {
 
 export const BACKGROUND_VISUALIZATION = 'furniture_bg';
 export const BOARD_VISUALIZATION = 'furniture_bb';
+const PHOTO_VISUALIZATION = 'furniture_external_image';
 const UNMOVED: Point = { x: 0, y: 0 };
 const BADGE_SPACE = 40;
 const MANNEQUIN_SHIFT = { x: 15, y: 71 };
@@ -65,7 +66,10 @@ const PLACEMENTS: Readonly<Record<string, (pictured: PicturedLayer) => Point>> =
     x: layer.x + Math.trunc((BADGE_SPACE - picture.width) / 2),
     y: layer.y + Math.trunc((BADGE_SPACE - picture.height) / 2),
   }),
-  THUMBNAIL: ({ asset, layer }) => ({ x: layer.x + (asset?.offsetX ?? 0), y: layer.y + (asset?.offsetY ?? 0) - 1 }),
+  THUMBNAIL: ({ art, asset, layer }) => ({
+    x: layer.x + (asset?.offsetX ?? 0),
+    y: layer.y + (asset?.offsetY ?? 0) - (art.visualization === PHOTO_VISUALIZATION ? 1 : 0),
+  }),
   avatar_image: ({ asset }) => ({
     x: MANNEQUIN_SHIFT.x + (asset?.offsetX ?? 0),
     y: MANNEQUIN_SHIFT.y + (asset?.offsetY ?? 0),

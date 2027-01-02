@@ -65,13 +65,13 @@
   }
 
   .navigation {
-    --navigation-well: #e3e4dd;
-    --navigation-line: #c3c5ba;
-    --navigation-heading: #55564c;
-    --navigation-choice: #f6f6f0;
-    --navigation-hovered: #dce9ed;
+    --navigation-well: var(--themed-sheet-low, #e3e4dd);
+    --navigation-line: var(--themed-edge, #c3c5ba);
+    --navigation-heading: var(--themed-text-quiet, #55564c);
+    --navigation-choice: var(--themed-sheet, #f6f6f0);
+    --navigation-hovered: var(--themed-sheet-low, #dce9ed);
     --navigation-chosen: #377f99;
-    --navigation-text: #45463e;
+    --navigation-text: var(--themed-text, #45463e);
     --navigation-count: #c44a32;
     --box-fill: var(--navigation-well);
 

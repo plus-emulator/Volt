@@ -22,6 +22,7 @@ export const FoldingSection = (props: FoldingSectionProps) => {
       <Show when={!isUprightPhone()}>
         <button
           class={[styles['header'], styles[props.name], props.hasArrivals && styles['arrived']]}
+          data-part="folding-header"
           type="button"
           title={tip()}
           aria-expanded={isOpen() ? 'true' : 'false'}

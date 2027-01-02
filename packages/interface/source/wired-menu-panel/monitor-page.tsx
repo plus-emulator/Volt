@@ -42,7 +42,7 @@ export const MonitorPage = (props: WiredPageProps<'wired' | 'wiredMenu'>) => {
         <FaultTable faults={faults()} onOpen={(fault) => props.onOpenWindow({ fault })} />
       </div>
       <div class={[styles['commands'], styles['wide']]}>
-        <span class={parts['danger']}>
+        <span class={parts['danger']} data-part="danger">
           <PushButton isDisabled={!canChange() || isPausing()} onPress={clear}>
             {text('wiredmenu.monitor.clear_all')}
           </PushButton>

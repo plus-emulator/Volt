@@ -70,7 +70,7 @@
       box-sizing: border-box;
       border: 0.0625rem solid var(--color-well-edge);
       border-radius: var(--radius-inner);
-      background: var(--color-field);
+      background: var(--themed-paper, var(--color-field));
       opacity: 0.5;
       content: "";
     }

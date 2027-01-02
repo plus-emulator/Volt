@@ -6,8 +6,8 @@
     min-block-size: 0;
     padding: 0.625rem 0.25rem 0.6875rem 0.625rem;
     border-radius: var(--radius-small);
-    background: #f6ebd7;
-    color: #2b2b2b;
+    background: var(--themed-sheet, #f6ebd7);
+    color: var(--themed-text, #2b2b2b);
 
     & h3 {
       margin: 0 0 0 0.125rem;
@@ -17,7 +17,7 @@
 
     & p {
       margin: 0.1875rem 0 0.6875rem 0.25rem;
-      color: #3b3b3b;
+      color: var(--themed-text, #3b3b3b);
       font-size: var(--font-size-tools);
       line-height: 0.8125rem;
     }

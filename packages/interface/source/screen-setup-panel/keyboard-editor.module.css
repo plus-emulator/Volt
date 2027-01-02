@@ -68,7 +68,7 @@
   .note {
     margin: 0 0 0.3125rem;
     padding-inline-start: 1.4375rem;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
     overflow-wrap: anywhere;
   }
 }

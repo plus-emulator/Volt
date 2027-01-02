@@ -1,4 +1,4 @@
-import type { ScreenKeyboard } from '@volt/world';
+import type { KeyboardLayout, ScreenKeyboard } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
 import type { ChatField } from '../chat-field.ts';
 import { isTyping } from '../is-typing.ts';
@@ -26,6 +26,7 @@ const swallow = (event: Event): void => {
 interface HeldKeyboard {
   readonly chat: ChatField;
   readonly keyboard: () => ScreenKeyboard;
+  readonly layout: () => KeyboardLayout;
   readonly onAnswer: (input: string) => void;
 }
 
@@ -66,7 +67,7 @@ const createHeldKeys = (keyboard: () => ScreenKeyboard, onAnswer: (input: string
   return { heldKeys, press, release, releaseAll: (): void => hold([], 0) };
 };
 
-export const holdKeys = ({ chat, keyboard, onAnswer }: HeldKeyboard) => {
+export const holdKeys = ({ chat, keyboard, layout, onAnswer }: HeldKeyboard) => {
   const { heldKeys, press, release, releaseAll } = createHeldKeys(keyboard, onAnswer);
   const openChat = visitChat(chat);
   const keysByPlace = new Map<string, number>();
@@ -75,7 +76,7 @@ export const holdKeys = ({ chat, keyboard, onAnswer }: HeldKeyboard) => {
 
   const takeKey = (event: KeyboardEvent): void => {
     if (isMeantForPage(event)) return;
-    const key = findScreenKey(keyboard(), event);
+    const key = findScreenKey(keyboard(), layout(), event);
     if (key !== undefined || event.key.length === 1) swallow(event);
     if (key === undefined || event.repeat) return;
     keysByPlace.set(event.code, key);

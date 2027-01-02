@@ -5,9 +5,12 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "exports": {
+    "./cut-picture.ts": "./source/room-view/cut-picture.ts",
     "./furniture-names.ts": "./source/hotel-files/furniture-names.ts",
     "./group-badge-composer.ts": "./source/room-view/group-badge-composer.ts",
     "./habbicon-loader.ts": "./source/room-view/habbicon-loader.ts",
+    "./load-text.ts": "./source/hotel-files/load-text.ts",
+    "./photo-effects.ts": "./source/hotel-files/photo-effects.ts",
     "./pose-avatar.ts": "./source/room-view/pose-avatar.ts",
     "./room-art.ts": "./source/room-view/room-art.ts",
     "./room-canvas.css": "./source/room-view/room-canvas.css",

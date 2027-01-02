@@ -1,6 +1,6 @@
 @layer components {
   .toolbar {
-    --color-toolbar-edge: rgb(104 102 97 / 64%);
+    --color-toolbar-edge: var(--themed-bar-edge, rgb(104 102 97 / 64%));
 
     position: absolute;
     inset-block-end: 0;
@@ -13,7 +13,7 @@
     padding-block: 0.125rem env(safe-area-inset-bottom);
     padding-inline: var(--edge-start) var(--edge-end);
     border-block-start: 0.125rem solid var(--color-toolbar-edge);
-    background: rgb(46 45 41 / 64%);
+    background: var(--themed-bar, rgb(46 45 41 / 64%));
     box-shadow: inset 0 -0.0625rem 0 var(--color-toolbar-edge);
     scrollbar-width: none;
 

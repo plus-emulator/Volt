@@ -28,10 +28,6 @@
 
     margin: -0.0625rem;
     overflow-y: auto;
-
-    & button:focus-visible {
-      outline-offset: -0.1875rem;
-    }
   }
 
   .palette {

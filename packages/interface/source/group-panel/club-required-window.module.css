@@ -2,7 +2,7 @@
   .window {
     --club-banner: #3c3c3c;
     --club-text: #fff;
-    --club-link: #0078ff;
+    --club-link: var(--themed-link, #0078ff);
 
     position: relative;
     inline-size: 26.75rem;

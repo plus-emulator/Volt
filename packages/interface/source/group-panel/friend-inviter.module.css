@@ -1,8 +1,8 @@
 @layer components {
   .inviter {
-    --inviter-list: #d6d7ce;
-    --inviter-row: #fff;
-    --inviter-empty: #64665a;
+    --inviter-list: var(--themed-sheet-low, #d6d7ce);
+    --inviter-row: var(--themed-sheet, #fff);
+    --inviter-empty: var(--themed-text-quiet, #64665a);
 
     position: relative;
     box-sizing: border-box;

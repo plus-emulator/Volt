@@ -23,6 +23,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
     <section
       ref={setFrame}
       class={styles['chooser']}
+      data-part="small-panel"
       tabindex={-1}
       aria-label={readText('widget.memenu.effects')}
       style={{ 'z-index': layer() }}
@@ -39,6 +40,7 @@ export const EffectChooser = (props: EffectChooserProps) => {
       </header>
       <button
         class={styles['close']}
+        data-part="close"
         type="button"
         aria-label={readText('generic.close')}
         onClick={() => props.onClose()}

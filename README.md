@@ -18,6 +18,7 @@ pnpm dev
 ## Where things are
 
 - `apps/hotel` starts the client.
+- `apps/camera` is the page with which PlusEMU draws photos.
 - `packages/interface` holds the Solid panels, one folder per feature.
 - `packages/scene` and `packages/webgl` decide what a room shows and draw it.
 - `plugins` holds the official plugins, and `packages/plugin-api` is what a plugin may use. [Write a plugin](docs/plugins.md) and [Write a theme](docs/themes.md) show how to make one.

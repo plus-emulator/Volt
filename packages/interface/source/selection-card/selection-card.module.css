@@ -27,10 +27,6 @@
       pointer-events: auto;
     }
 
-    &:focus-visible {
-      outline: none;
-    }
-
     @media (width < 48rem) {
       inset-block-end: calc(var(--edge-bottom) + 4rem);
     }
@@ -42,10 +38,10 @@
 
   .card {
     --art-field: none;
-    --color-field-border: #888;
-    --color-field-hovered: #666;
-    --color-placeholder: #cfcfcf;
-    --color-text-on-field: #fff;
+    --color-field-border: var(--themed-edge-strong, #888);
+    --color-field-hovered: var(--themed-sheet, #666);
+    --color-placeholder: var(--themed-text-quiet, #cfcfcf);
+    --color-text-on-field: var(--themed-text, #fff);
     --corner-fill: var(--color-selection);
 
     display: grid;
@@ -63,13 +59,13 @@
     }
 
     &[data-source="warehouse"] {
-      --color-selection: #331c00;
-      --color-selection-rule: #543d18;
+      --color-selection: var(--themed-sheet, #331c00);
+      --color-selection-rule: var(--themed-edge, #543d18);
     }
 
     &[data-source="wired"] {
-      --color-selection: #142b44;
-      --color-selection-rule: #2f4c6b;
+      --color-selection: var(--themed-sheet, #142b44);
+      --color-selection-rule: var(--themed-edge, #2f4c6b);
     }
 
     & > * + * {
@@ -105,7 +101,7 @@
     }
 
     &:hover {
-      color: var(--color-focus);
+      color: var(--color-emphasis);
     }
   }
 

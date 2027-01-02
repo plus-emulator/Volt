@@ -1,12 +1,13 @@
 @layer components {
   .catalogue {
-    --color-chosen-edge: #82d1ed;
-    --color-top-page: #666;
-    --color-child-page: #52819a;
-    --color-page-etching: #b4b4ae;
-    --color-fold-arrow: #999;
+    --color-chosen-edge: var(--themed-band, #82d1ed);
+    --color-chosen-cell: var(--color-chosen);
+    --color-top-page: var(--themed-text-quiet, #666);
+    --color-child-page: var(--themed-link, #52819a);
+    --color-page-etching: var(--themed-edge, #b4b4ae);
+    --color-fold-arrow: var(--themed-text-quiet, #999);
     --color-row-shade: #b4b4ae;
-    --color-notes-panel: #8899a2;
+    --color-notes-panel: var(--themed-band, #8899a2);
     --color-price-credits: #e4c57d;
     --color-price-duckets: #abc6d7;
     --color-price-points: #89d3c8;
@@ -21,9 +22,10 @@
     padding: 0.3125rem 0.0625rem 0;
 
     &[data-warehouse] {
-      --color-chosen: #ff8d00;
-      --color-chosen-edge: #ffb53c;
-      --color-child-page: #b77734;
+      --color-chosen: var(--themed-gold, #ff8d00);
+      --color-chosen-edge: var(--themed-gold, #ffb53c);
+      --color-chosen-cell: var(--color-chosen-edge);
+      --color-child-page: var(--themed-link, #b77734);
       --color-page-etching: #cf7200;
       --color-header-edge: #4e4844;
       --color-shop-header: #2d2724;

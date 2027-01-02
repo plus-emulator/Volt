@@ -57,10 +57,17 @@ const GroupBox = (props: GroupBoxProps) => {
   return (
     <section
       class={styles['box']}
-      style={{ 'background-image': `url("${picture()}")` }}
+      data-part="side-card"
+      style={{ '--picture': `url("${picture()}")` }}
       data-unfolded={isUnfolded() ? '' : undefined}
     >
-      <button class={styles['title']} type="button" aria-expanded={isUnfolded() ? 'true' : 'false'} onClick={toggle}>
+      <button
+        class={styles['title']}
+        data-part="heading"
+        type="button"
+        aria-expanded={isUnfolded() ? 'true' : 'false'}
+        onClick={toggle}
+      >
         <img src={locateImage('guilds/group_base_icon.png')} alt="" />
         {readText('group.homeroominfo.title')}
       </button>

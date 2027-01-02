@@ -1,4 +1,4 @@
-import { BUBBLE_WIDTHS, CHAT_SPEEDS, ONLINE_NOTICES, type Preferences } from '@volt/world';
+import { BUBBLE_WIDTHS, CHAT_SPEEDS, KEYBOARD_LAYOUTS, ONLINE_NOTICES, type Preferences } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
 
 const LINE_BY_LINE = 1;
@@ -16,6 +16,7 @@ export const applyPreferencesPacket = createApplier<Preferences>({
     preferences.keepCameraStill(packet.isCameraStill);
     preferences.ignoreInvitations(isIgnoringInvitations);
     preferences.chooseOnlineNotice(ONLINE_NOTICES[onlineNotice] ?? 'everyone');
+    preferences.chooseKeyboardLayout(KEYBOARD_LAYOUTS[packet.keyboardLayout] ?? 'qwerty');
     preferences.changeChatDisplay({
       bubbleWidth: BUBBLE_WIDTHS[packet.bubbleWidth] ?? 'normal',
       isLineByLine: packet.chatMode === LINE_BY_LINE,

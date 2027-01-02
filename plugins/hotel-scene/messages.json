@@ -1,0 +1,131 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "hotelscene",
+  "messages": 2,
+  "toClient": [
+    {
+      "name": "hotelscene.state",
+      "type": "StateMessage"
+    }
+  ],
+  "fromClient": [],
+  "requests": [
+    {
+      "name": "hotelscene.counts",
+      "type": "CountsRequest",
+      "answer": "CountsAnswer"
+    }
+  ],
+  "types": {
+    "AreaCount": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "users",
+          "type": "int"
+        }
+      ]
+    },
+    "CountsAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "areas",
+          "type": "AreaCount[]"
+        }
+      ]
+    },
+    "CountsRequest": {
+      "kind": "record",
+      "fields": []
+    },
+    "Moment": {
+      "kind": "enum",
+      "members": ["Sunrise", "Day", "Sunset", "Evening", "Night"]
+    },
+    "SceneArea": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "key",
+          "type": "string"
+        },
+        {
+          "name": "label",
+          "type": "string?"
+        },
+        {
+          "name": "room",
+          "type": "RoomId"
+        }
+      ]
+    },
+    "ScheduleEntry": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "moment",
+          "type": "Moment"
+        },
+        {
+          "name": "minuteOfDay",
+          "type": "int"
+        }
+      ]
+    },
+    "StateMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "enabled",
+          "type": "bool"
+        },
+        {
+          "name": "canTurnOff",
+          "type": "bool"
+        },
+        {
+          "name": "canPick",
+          "type": "bool"
+        },
+        {
+          "name": "pinned",
+          "type": "bool"
+        },
+        {
+          "name": "moment",
+          "type": "Moment"
+        },
+        {
+          "name": "timeMode",
+          "type": "string"
+        },
+        {
+          "name": "nextChangeAt",
+          "type": "DateTime?"
+        },
+        {
+          "name": "schedule",
+          "type": "ScheduleEntry[]"
+        },
+        {
+          "name": "areas",
+          "type": "SceneArea[]"
+        },
+        {
+          "name": "showCounts",
+          "type": "bool"
+        },
+        {
+          "name": "showAvatar",
+          "type": "bool"
+        }
+      ]
+    }
+  }
+}

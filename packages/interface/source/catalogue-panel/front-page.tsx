@@ -36,7 +36,7 @@ const VoucherField = (props: Pick<FrontPageProps, 'controls'>) => {
     }),
   );
   return (
-    <div class={styles['voucher']}>
+    <div class={styles['voucher']} data-part="voucher">
       <span class={styles['voucherLabel']}>{readText('shop.redeem.button')}</span>
       <TextField
         type="text"
@@ -68,6 +68,7 @@ export const FrontPage = (props: FrontPageProps) => (
         {({ imagePath, pageLink, title }) => (
           <button
             class={styles['promotion']}
+            data-part="promotion"
             type="button"
             aria-label={title}
             onClick={() => props.onOpenLink(pageLink)}

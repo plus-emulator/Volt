@@ -58,7 +58,7 @@ export interface RoomStage extends InterfaceRequests {
   readonly builder: Pick<RoomBuilder, 'carriers' | 'carryNew' | 'companionMover' | 'heldFurniture'>;
   readonly pixelSize: Accessor<number>;
   readonly zoom: RoomZoom;
-  readonly canvas: Pick<RoomCanvas, 'element' | 'locateViewpoint' | 'takePicture'>;
+  readonly canvas: Pick<RoomCanvas, 'copier' | 'element' | 'locateViewpoint' | 'takePicture'>;
   readonly attachTo: (container: Element) => void;
 }
 

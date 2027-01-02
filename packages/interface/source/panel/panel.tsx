@@ -1,4 +1,5 @@
 import { createSignal, type Element as SolidElement, Show } from 'solid-js';
+import { isNarrowPage } from '../is-phone.ts';
 import { createLayer } from './create-layer.ts';
 import { createPlacement } from './create-placement.ts';
 import { createSheetGrip } from './create-sheet-grip.ts';
@@ -7,6 +8,7 @@ import { followFrame, type Frame } from './frames.ts';
 import { holdFocus } from './hold-focus.ts';
 import { PanelGround } from './panel-ground.tsx';
 import { PanelHeader } from './panel-header.tsx';
+import { AT_REST, PanelOffset } from './panel-offset.ts';
 import styles from './panel.module.css';
 import phoneStyles from './phone-form.module.css';
 import { ResizeCorner } from './resize-corner.tsx';
@@ -49,6 +51,7 @@ export const Panel = (props: PanelProps) => {
         class={[frameStyles['frame'], styles['panel'], props.phoneForm && phoneStyles['form']]}
         tabindex={-1}
         aria-label={props.title}
+        data-part="panel"
         data-see-through={props.isSeeThrough ? '' : undefined}
         data-art={props.art}
         data-phone={props.phoneForm}
@@ -71,7 +74,7 @@ export const Panel = (props: PanelProps) => {
           onHelp={props.onHelp}
           onClose={props.onClose}
         />
-        {props.children}
+        <PanelOffset value={() => (isNarrowPage() ? AT_REST : shift.offset())}>{props.children}</PanelOffset>
         <Show when={canResize()}>
           <ResizeCorner grip={sizeGrip} />
         </Show>

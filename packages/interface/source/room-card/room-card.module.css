@@ -54,10 +54,6 @@
       min-block-size: var(--size-control);
       min-inline-size: var(--size-control);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .event {

@@ -20,7 +20,7 @@
     box-sizing: border-box;
     border: 0.0625rem solid var(--package-edge);
     border-radius: var(--radius-field);
-    background: #f0f0f0;
+    background: var(--themed-sheet, #f0f0f0);
     overflow: hidden;
 
     & > span {

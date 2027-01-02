@@ -18,7 +18,7 @@
 
   .stored {
     --grid-align: start;
-    --color-typed: #666;
+    --color-typed: var(--themed-text-quiet, #666);
 
     display: flex;
     flex-direction: column;
@@ -26,7 +26,7 @@
     min-block-size: 0;
     padding: 0.3125rem;
     border-radius: var(--radius-field);
-    background: #e3e3e3;
+    background: var(--themed-sheet-low, #e3e3e3);
 
     & input {
       padding-inline-start: 0.3125rem;
@@ -48,7 +48,7 @@
     place-content: center;
     margin: 0;
     text-align: center;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
   }
 
   .cell {
@@ -62,7 +62,7 @@
     }
 
     & > button:hover::after {
-      --color-cell-hovered: #d6d6d6;
+      --color-cell-hovered: var(--themed-sheet-low, #d6d6d6);
 
       position: absolute;
       inset: 0.0625rem;
@@ -86,7 +86,7 @@
     place-items: center;
     justify-self: stretch;
     border-radius: var(--radius-field);
-    background: #d8d8d8;
+    background: var(--themed-sheet-low, #d8d8d8);
     image-rendering: pixelated;
   }
 

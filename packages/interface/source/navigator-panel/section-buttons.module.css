@@ -22,10 +22,6 @@
       inline-size: var(--size-control);
       padding: 0;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .more > .button {

@@ -1,8 +1,8 @@
 @layer components {
   .waiting {
-    --waiting-alarm: #c30000;
-    --waiting-label: #444;
-    --waiting-edge: #bfbfbf;
+    --waiting-alarm: var(--themed-alarm, #c30000);
+    --waiting-label: var(--themed-text, #444);
+    --waiting-edge: var(--themed-edge, #bfbfbf);
     --waiting-shine: #fff;
 
     display: grid;

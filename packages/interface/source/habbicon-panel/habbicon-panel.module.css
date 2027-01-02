@@ -3,7 +3,7 @@
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr);
     block-size: 100%;
-    background: #d7d1be;
+    background: var(--themed-sheet-low, #d7d1be);
   }
 
   .tabs {

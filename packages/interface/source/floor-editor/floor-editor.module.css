@@ -38,13 +38,13 @@
   }
 
   .board {
-    --groove: linear-gradient(90deg, #71716c 0.0625rem, #d7d7d2 0.0625rem);
+    --groove: linear-gradient(90deg, var(--themed-edge, #71716c) 0.0625rem, var(--themed-shine, #d7d7d2) 0.0625rem);
 
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
     border-radius: var(--radius-inner);
-    background: #bdbdb5;
+    background: var(--themed-sheet-low, #bdbdb5);
     overflow: hidden;
 
     & + & {
@@ -235,7 +235,7 @@
 
     & > b {
       inline-size: 1rem;
-      color: #5f5f5f;
+      color: var(--themed-text-quiet, #5f5f5f);
     }
 
     & > input {
@@ -253,17 +253,17 @@
     }
 
     &:not([data-fixed]) > label {
-      color: color-mix(in srgb, currentcolor 60%, transparent);
+      color: var(--themed-text-quiet, color-mix(in srgb, currentcolor 60%, transparent));
     }
 
     &:not([data-fixed]) > :not(label) {
-      opacity: 0.6;
+      opacity: var(--themed-fade, 0.6);
       cursor: default;
     }
   }
 
   .footer {
-    --save-fill: #0bb3e3;
+    --save-fill: var(--themed-band, #0bb3e3);
     --art-thick-main-button: var(--art-plan-button);
     --art-thick-main-button-hovered: var(--art-plan-button-hovered);
     --art-thick-main-button-pressed: var(--art-plan-button-pressed);

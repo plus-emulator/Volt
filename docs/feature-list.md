@@ -81,7 +81,7 @@ What a player of Volt can do, and where Volt 2 stands. "Works" means that someon
 | Settings, rights, rules, words                                                    | works                | The owner can give rights to a friend who is not in the room                                            |
 | Floor editor with preview                                                         | works                | The hotel refuses to save while furniture hangs over the edge of the floor                              |
 | Warehouse                                                                         | works                | Asks first when a piece hides the room                                                                  |
-| Camera and picture of the room                                                    | works                | A photo was taken, edited and bought with the camera service; the room picture was not tried            |
+| Camera and picture of the room                                                    | works                | A photo was edited and bought and a room picture was saved, both with our own camera page               |
 
 ## Outside the room
 
@@ -92,6 +92,7 @@ What a player of Volt can do, and where Volt 2 stands. "Works" means that someon
 | Bonus rare progress                                                                              | works                | Not tried in this pass                                                                              |
 | Countdown to the next limited edition                                                            | works                |                                                                                                     |
 | Community goal, team goal, vote, prizes, hall of fame, quest of the day, players online goal     | works                | Only when the hotel has widgets in its settings                                                     |
+| Interactive hotel scene with moments, areas, counts and its settings                             | works                | Plugin `hotelscene`. On touch a tap opens the room at once; Volt first shows a card with a button   |
 | Navigator that opens by itself                                                                   | different on purpose | Decision 0024                                                                                       |
 | Password and doorbell when a room asks for it                                                    | works                |                                                                                                     |
 | Credits, diamonds, duckets, club days, earnings, help, settings                                  | works                |                                                                                                     |
@@ -198,9 +199,10 @@ What a player of Volt can do, and where Volt 2 stands. "Works" means that someon
 | Caution, mute, kick, ban, trade lock, message to a room, close a room                            | works                | PlusEMU does not tell banned players why they cannot enter                                          |
 | Buttons by permission                                                                            | works                |                                                                                                     |
 | **Settings**                                                                                     |                      |                                                                                                     |
-| Volumes, chat, camera, invitations, online notices, text size, theme                             | works                | Not every one was tried in this pass                                                                |
+| Volumes, chat, camera, invitations, online notices, text size                                    | works                | Not every one was tried in this pass                                                                |
+| Theme list, Dark mode, Glass clarity                                                             | works                | Liquid glass and Cyberpunk. Our own words, because the official client has no such setting          |
 | Hide whispers from Wired                                                                         | works                |                                                                                                     |
-| Keyboard layout                                                                                  | missing              | Volt uses it only for Wired windows                                                                 |
+| Keyboard layout                                                                                  | works                | It changes only the keyboard window of Wired                                                        |
 | **Trading**                                                                                      |                      |                                                                                                     |
 | Ask, offer, accept, confirm, complete                                                            | works                |                                                                                                     |
 | Refusals and cancelling                                                                          | works                | A trade lock, a cancelled trade, a partner who left and a room without trading were tried           |

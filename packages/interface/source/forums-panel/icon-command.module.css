@@ -5,10 +5,6 @@
     padding: var(--icon-place);
     min-inline-size: 0;
 
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
-
     &[data-look="hide"] {
       padding: var(--hide-icon-place);
       background: #de4537;

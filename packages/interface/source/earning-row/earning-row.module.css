@@ -1,7 +1,7 @@
 @layer components {
   .row {
-    --color-earned: #bec3c1;
-    --color-earning-source: #fff;
+    --color-earned: var(--themed-sheet-low, #bec3c1);
+    --color-earning-source: var(--themed-sheet, #fff);
 
     display: grid;
     grid-template-columns: 11.5625rem minmax(0, 1fr) 3.75rem;

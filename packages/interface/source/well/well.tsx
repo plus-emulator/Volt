@@ -5,4 +5,8 @@ interface WellProps {
   readonly children: SolidElement;
 }
 
-export const Well = (props: WellProps) => <div class={styles['well']}>{props.children}</div>;
+export const Well = (props: WellProps) => (
+  <div class={styles['well']} data-part="well">
+    {props.children}
+  </div>
+);

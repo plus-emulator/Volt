@@ -76,11 +76,11 @@
     & > button {
       min-block-size: 1rem;
       padding-inline: 0.125rem;
-      background: #c9e9f4;
-      color: #224657;
+      background: var(--themed-sheet-low, #c9e9f4);
+      color: var(--themed-link, #224657);
 
       &:hover {
-        background: #a9d3e3;
+        background: var(--themed-pressed, #a9d3e3);
       }
 
       @media (pointer: coarse) {

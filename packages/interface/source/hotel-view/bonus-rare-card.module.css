@@ -56,14 +56,14 @@
       background:
         var(--icon-bar-fill-end) right / 0.125rem 100% no-repeat,
         var(--icon-bar-fill) 0 0 / 100% 100%,
-        var(--color-focus);
+        var(--color-emphasis);
     }
 
     &::-moz-progress-bar {
       background:
         var(--icon-bar-fill-end) right / 0.125rem 100% no-repeat,
         var(--icon-bar-fill) 0 0 / 100% 100%,
-        var(--color-focus);
+        var(--color-emphasis);
     }
   }
 

@@ -31,6 +31,7 @@ export const SelectField = <Value extends string | number>(props: SelectFieldPro
     <LabelledField title={props.title} isTitleHidden={props.isTitleHidden}>
       <select
         class={styles['select']}
+        data-part="select"
         data-look={props.look}
         disabled={props.isDisabled}
         onChange={({ currentTarget }) => {

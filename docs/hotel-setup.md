@@ -64,11 +64,14 @@ Image editors often leave their notes in a file: an icon of 20 by 20 pixels can 
 ```sh
 pnpm build
 pnpm build:plugins dist/plugins
+pnpm build:themes dist/themes
 rsync -a --delete --exclude /hotel-settings.json --exclude /plugins --exclude /themes --exclude /configuration apps/hotel/dist/ $H/next/
+rsync -a --delete apps/camera/dist/ $H/camera-page/
 rsync -a dist/plugins/ $H/next/plugins/
+rsync -a dist/themes/ $H/next/themes/
 ```
 
-To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`, and the plugins and themes that you added. Leave out the last command when Plus Manager installs the plugins: it does not update a plugin whose files someone else changed.
+To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`, and the plugins and themes that you added. Leave out the last two commands when Plus Manager installs the plugins and themes: it does not update a folder whose files someone else changed.
 
 ## 4. Write the settings
 
@@ -83,6 +86,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
   "soundUrl": "/hotel-files/assets/sounds",
   "sampleUrl": "/hotel-files/c_images/hof_furni/mp3",
   "plugins.enabled": ["lampglow"],
+  "theme.choices": ["liquid-glass", "cyberpunk"],
   "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }
 ```
@@ -97,7 +101,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `sampleUrl`             | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                                                                                                  |
 | `plugins.enabled`       | Optional: the ids of the plugins in the folder `plugins` to load, such as `["lampglow"]`                                                                                                                                                                                                         |
 | `pluginUrls`            | Optional: addresses of plugins that are somewhere else, each a folder with a `plugin.json`                                                                                                                                                                                                       |
-| `theme.choices`         | Optional: the ids of the themes in the folder `themes` that a player may choose                                                                                                                                                                                                                  |
+| `theme.choices`         | Optional: the ids of the themes in the folder `themes` that a player may choose in Other settings. `dist/themes` holds Liquid glass and Cyberpunk                                                                                                                                                |
 | `theme.active`          | Optional: the id of the theme for players who did not choose one. Without it they get the standard look                                                                                                                                                                                          |
 | `theme.standard`        | Optional: `false` takes the standard look out of the choice. It stays when there is no other theme                                                                                                                                                                                               |
 | `recycler`              | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                                                                                                    |
@@ -158,7 +162,7 @@ With another web server, let browsers keep `next/client` and the `assets` folder
 
 PlusEMU draws every photo and room picture itself, in its `CameraRenderer` service. Without it, the client only says "The hotel did not take this photo" or "The hotel did not save this picture", and the emulator logs `Camera renderer is not configured`.
 
-1. Start the service as `CameraRenderer/README.md` in the emulator's folder says, with `CAMERA_RENDERER_SECRET` set to a random secret of at least 32 characters. Its `CAMERA_PAGE_ROOT` must point at a Volt build, because the service draws with Volt's `camera.html`. Its folder of hotel images must hold `Habbo-Stories` with a picture for every photo effect. While one is missing, the service refuses every photo and logs `Missing camera asset`.
+1. Start the service as `CameraRenderer/README.md` in the emulator's folder says, with `CAMERA_RENDERER_SECRET` set to a random secret of at least 32 characters. Set `CAMERA_ASSET_LAYOUT` to `volt`, `CAMERA_PAGE_ROOT` to the folder `camera-page` of step 3, `CAMERA_ASSET_ROOT` to the folder that the client reads as `assetUrl`, and `CAMERA_ICONS_ROOT` to the folder of `furnitureIconUrl`. This needs a PlusEMU that sends the room as packets; an older one cannot use this page. Restart the service after every update of the page. Its folder of hotel images must hold `Habbo-Stories` with a picture for every photo effect. While one is missing, the service refuses every photo and logs `Missing camera asset`.
 2. In the emulator's `Config/config.json`, set `Camera.Bearer` to the same secret. The emulator refuses every capture while the bearer is shorter than 32 characters. `Camera.RendererUrl` stays `http://127.0.0.1:3921/render` unless the service runs elsewhere: it must be a private `http` address that ends in `/render`.
 3. Restart the emulator.
 4. Serve the emulator's `Camera.OutputDirectory` at `/camera/`, with GET and HEAD only, no directory listing and `X-Content-Type-Options: nosniff`. The client loads photos from `/camera/<id>.png` and room pictures from `/camera/thumbnail/<room id>.png`.
@@ -172,6 +176,15 @@ Plain grey shapes in a room stand for furniture and avatars without art. If some
 ## 7. Fill the hotel view
 
 The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
+
+The plugin `hotelscene` shows a picture of the whole hotel instead, with areas that open rooms. It needs its server part in the emulator and five pictures in the folder `reception/scenes` of `imageUrl`: `sunrise.png`, `day.png`, `sunset.png`, `evening.png` and `night.png`. Each is 3000 by 1185 pixels with a transparent sky, and all five show the same buildings in the same places. Volt's version of the plugin has them in `art/scenes`:
+
+```sh
+mkdir -p $H/hotel-files/c_images/reception
+cp -r <folder of Volt's hotelscene plugin>/art/scenes $H/hotel-files/c_images/reception/
+```
+
+Add `plugins/hotelscene` to `pluginUrls`. When a picture is missing, players see the normal hotel view at that moment of the day, until they load the hotel again.
 
 The playlist editor shows five pictures from the folder `playlist` in `imageUrl`: `title_mymusic.gif`, `title_playlist.gif`, `background_get_more_music.gif`, `background_preview_playing.gif` and `background_add_songs.gif`. They are the official files of the same names. Without the pictures the editor shows its plain colours.
 

@@ -2,7 +2,7 @@
   .note {
     margin: 0;
     padding-inline: var(--text-gutter);
-    color: #666;
+    color: var(--themed-text-quiet, #666);
     overflow-wrap: anywhere;
   }
 }

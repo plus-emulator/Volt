@@ -68,7 +68,7 @@ export const GroupResults = (props: GroupResultsProps) => {
         </Show>
       </div>
       <Show when={props.list === 'invitations'}>
-        <span class={styles['rejectAll']}>
+        <span class={styles['rejectAll']} data-part="danger">
           <ConfirmedButton
             title={readText('groups.invitation.reject_all')}
             question={readText('groups.invitation.reject_all.title')}

@@ -1,6 +1,6 @@
 @layer components {
   .poll {
-    --poll-quiet: #333;
+    --poll-quiet: var(--themed-text, #333);
 
     display: flex;
     flex-direction: column;

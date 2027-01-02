@@ -1,6 +1,6 @@
 @layer components {
   .box {
-    --search-hint: #77776f;
+    --search-hint: var(--themed-text-quiet, #77776f);
 
     display: flex;
     align-items: start;

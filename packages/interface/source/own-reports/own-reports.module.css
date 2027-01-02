@@ -8,7 +8,7 @@
 
   .reports {
     --bubble-gap: 0.0625rem;
-    --color-nameless: #d20000;
+    --color-nameless: var(--themed-alarm, #d20000);
 
     position: relative;
     box-sizing: border-box;

@@ -48,7 +48,7 @@
   }
 
   .instruction {
-    opacity: 0.6;
+    opacity: var(--themed-fade, 0.6);
   }
 
   .mark {

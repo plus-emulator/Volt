@@ -28,10 +28,6 @@
       filter: var(--etching) url("#pressed");
     }
 
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
-
     & > :nth-child(2) {
       position: absolute;
       inset-block-start: 0.0625rem;

@@ -2,9 +2,9 @@
 
 Accepted on 29 December 2026.
 
-PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its CameraRenderer service to draw the room, and answers with the address of a PNG. The client therefore sends numbers and never reads its own canvas.
+PlusEMU accepts no pictures from a client. It accepts a viewpoint, asks its CameraRenderer service to draw the room, and answers with the address of a PNG. The client therefore sends numbers and no picture.
 
-- The viewfinder is a hole in the panel. The room behind it is the real one, so an open camera copies nothing and draws nothing.
+- The viewfinder shows only the room, as in the official client. A window that lies behind the camera does not appear in it. The client copies the framed piece of the room's canvas into the viewfinder after each time it draws the room. Nothing is drawn a second time, and an open camera over a resting room does no work. The viewfinder was a hole in the panel before, and then every window behind it stood in the picture.
 - The viewpoint counts from the corner of the first tile. Volt counts from the middle of the room, but both name the same pixels. The hotel accepts views of 320 to 2048 pixels, so a larger or smaller canvas moves the view and keeps the frame.
 - Effects show in the browser before the hotel applies them. The player pays only for the finished print from the hotel, which is what the poster shows.
 - The camera has five places, as the official client does. PlusEMU also keeps five photos for a player and refuses a sixth. A photo that replaces another one therefore first removes the old one, and the old one stays lost when the hotel refuses the new one.

@@ -5281,6 +5281,7 @@
     "ignoreInvitations",
     "changeInterfaceFlags",
     "chooseOnlineNotice",
+    "chooseKeyboardLayout",
     "requestAchievements",
     "requestQuests",
     "startNextQuest",
@@ -7108,6 +7109,12 @@
       "header": 3054,
       "fields": {
         "choice": "integer"
+      }
+    },
+    "chooseKeyboardLayout": {
+      "header": 3482,
+      "fields": {
+        "layout": "integer"
       }
     },
     "requestAchievements": {

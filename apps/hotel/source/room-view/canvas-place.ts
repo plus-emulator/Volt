@@ -5,6 +5,8 @@ interface Size {
   readonly height: number;
 }
 
+const snapToScreen = (cssPixels: number): number => Math.round(cssPixels * devicePixelRatio) / devicePixelRatio;
+
 export class CanvasPlace {
   readonly #canvas: HTMLCanvasElement;
   readonly #observer: ResizeObserver;
@@ -37,6 +39,11 @@ export class CanvasPlace {
 
   findSpot({ clientX, clientY }: Pick<MouseEvent, 'clientX' | 'clientY'>): Point {
     return { x: clientX - this.#corner.x, y: clientY - this.#corner.y };
+  }
+
+  findPixel(corner: Point, pixelSize: number): Point {
+    const { x, y } = this.findSpot({ clientX: corner.x, clientY: corner.y });
+    return { x: Math.round(snapToScreen(x) / pixelSize), y: Math.round(snapToScreen(y) / pixelSize) };
   }
 
   #measure(): void {

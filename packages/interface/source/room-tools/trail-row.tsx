@@ -23,12 +23,13 @@ export const TrailRow = (props: TrailRowProps) => {
   const hasOtherRooms = () => visitedRooms().length > 1;
   const listsRooms = () => isListOpen() && hasOtherRooms();
   return (
-    <div class={styles['trail']}>
+    <div class={styles['trail']} data-part="trail">
       <LoadedPanel when={listsRooms()}>
         <VisitedRooms rooms={visitedRooms()} onEnter={enterRoom} />
       </LoadedPanel>
       <button
         class={styles['end']}
+        data-part="trail-end"
         type="button"
         data-landmark={'previous-room' satisfies Landmark}
         title={readText('room.history.button.back.tooltip')}
@@ -50,6 +51,7 @@ export const TrailRow = (props: TrailRowProps) => {
       </button>
       <button
         class={styles['end']}
+        data-part="trail-end"
         type="button"
         data-landmark={'next-room' satisfies Landmark}
         title={readText('room.history.button.forward.tooltip')}

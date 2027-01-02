@@ -41,7 +41,7 @@
 
   .note {
     font-weight: normal;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
 
     @media (width < 32rem) {
       display: none;

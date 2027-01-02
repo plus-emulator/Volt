@@ -15,7 +15,7 @@
     justify-self: center;
     gap: 0.1875rem;
     min-block-size: var(--size-control);
-    color: #b20;
+    color: var(--themed-alarm, #b20);
     font-weight: bold;
 
     & > :last-child {

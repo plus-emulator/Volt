@@ -1,6 +1,6 @@
 @layer components {
   .shortcuts {
-    --shortcut-link: #1b79ab;
+    --shortcut-link: var(--themed-link, #1b79ab);
 
     flex: none;
     display: flex;

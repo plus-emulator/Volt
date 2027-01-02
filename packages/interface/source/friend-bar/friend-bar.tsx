@@ -62,6 +62,7 @@ export const FriendBar = (props: FriendBarProps) => {
         observe(element);
       }}
       class={styles['bar']}
+      data-part="friend-bar"
     >
       <FriendTools controls={props.controls.friends} onFindFriends={props.onFindFriends}>
         {props.children}

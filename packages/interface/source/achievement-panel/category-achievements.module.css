@@ -1,6 +1,6 @@
 @layer components {
   .header {
-    --color-achievement-header: #8899a2;
+    --color-achievement-header: var(--themed-band, #8899a2);
 
     position: relative;
     flex: none;
@@ -74,9 +74,9 @@
   }
 
   .cell {
-    --cell-edge: #83827e;
-    --cell-top: #c5c3c0;
-    --cell-bottom: #b0aea9;
+    --cell-edge: var(--themed-edge, #83827e);
+    --cell-top: var(--themed-sheet-low, #c5c3c0);
+    --cell-bottom: var(--themed-sheet-low, #b0aea9);
 
     position: relative;
     inset-block-start: 0.1875rem;
@@ -107,23 +107,19 @@
 
     &[aria-pressed="true"] {
       --cell-edge: #c19d3c;
-      --cell-top: #ffd788;
-      --cell-bottom: #ffc758;
+      --cell-top: var(--themed-pressed, #ffd788);
+      --cell-bottom: var(--themed-pressed, #ffc758);
 
-      border-color: #c5c3c0;
+      border-color: var(--themed-edge, #c5c3c0);
       background: var(--color-field-hovered);
 
       &::before {
-        outline: 0.0625rem solid #c5c3c0;
+        outline: 0.0625rem solid var(--themed-edge, #c5c3c0);
       }
     }
 
     &:not([data-reached]) > * {
       filter: grayscale(1);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
   }
 

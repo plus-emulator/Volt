@@ -7,8 +7,8 @@
     gap: 0.125rem;
     padding: 0.3125rem 0 0.625rem 0.3125rem;
     border-radius: var(--radius-field);
-    background: #24231e;
-    color: rgb(255 255 255 / 80%);
+    background: var(--themed-bar, #24231e);
+    color: var(--themed-text-soft, rgb(255 255 255 / 80%));
     font-size: var(--font-size-dense);
   }
 

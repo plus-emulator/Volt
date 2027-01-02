@@ -1,0 +1,12 @@
+@layer components {
+  .news {
+    display: contents;
+  }
+
+  .title,
+  .pinned {
+    margin: 0;
+    padding: 0 0 0 0.125rem;
+    line-height: 1.0625rem;
+  }
+}

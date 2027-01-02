@@ -25,6 +25,7 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
     <>
       <button
         class={props.openerClass}
+        data-part="purse-settings"
         type="button"
         data-landmark={'settings' satisfies Landmark}
         title={title()}
@@ -32,7 +33,7 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
       >
         <ArtIcon name="settings" title={title()} />
       </button>
-      <div id={menuId} class={styles['menu']} popover="auto">
+      <div id={menuId} class={styles['menu']} data-part="list" popover="auto">
         <For each={SECTIONS}>
           {([section, titleKey]) => (
             <button

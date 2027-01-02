@@ -40,7 +40,7 @@
     grid-template-columns: 1.0625rem minmax(0, 26.8125rem);
     align-items: start;
     padding-block-start: 0.625rem;
-    color: #555;
+    color: var(--themed-text-quiet, #555);
 
     & > :first-child {
       margin-block-start: -0.0625rem;

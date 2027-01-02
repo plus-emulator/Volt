@@ -44,10 +44,16 @@ const findNearShapes = (lamps: readonly Lamp[], shapes: readonly LightShape[], r
     .map((shape) => ({ shape, squaredDistance: measureNearestLamp(lamps, shape) }))
     .filter(({ squaredDistance }) => squaredDistance < reach ** 2);
 
+const compareShapes = (first: NearShape, second: NearShape): number =>
+  first.squaredDistance - second.squaredDistance ||
+  first.shape.place.x - second.shape.place.x ||
+  first.shape.place.y - second.shape.place.y ||
+  first.shape.place.z - second.shape.place.z;
+
 const chooseBlockers = (nearShapes: readonly NearShape[]): readonly LightShape[] =>
   nearShapes
     .filter(({ shape: { kind } }) => kind === 'box' || kind === 'body')
-    .toSorted((first, second) => first.squaredDistance - second.squaredDistance)
+    .toSorted(compareShapes)
     .slice(0, MOST_BLOCKERS)
     .map(({ shape }) => shape);
 
@@ -145,15 +151,17 @@ export class RoomLamps extends Subscribable {
   }
 
   #lightFurniture({ floor, wall }: Furnishings, { reach }: LampSettings, now: number): FurnitureLight {
-    const lamps: Lamp[] = [];
+    const shining = new Map<number, Lamp | undefined>(
+      this.#switches.listShining(MOST_LAMPS).map((id) => [id, undefined]),
+    );
     const shapes: LightShape[] = [];
     for (const placed of floor.placedFurniture) {
       const { furniture, sprites } = placed;
       const position = locate(furniture, now);
       const shape = this.#remember(sprites, () => shapeOnFloor(placed, now));
       const lampSwitch = this.#switches.find(furniture.id);
-      const isLit = lampSwitch !== undefined && lampSwitch.level > 0 && lamps.length < MOST_LAMPS;
-      if (isLit) lamps.push(placeLamp(lampSwitch, position, shape.place));
+      const isLit = lampSwitch !== undefined && shining.has(furniture.id);
+      if (isLit) shining.set(furniture.id, placeLamp(lampSwitch, position, shape.place));
       else shapes.push(shape);
       if (lampSwitch) {
         this.#shine(sprites, isLit ? { ...shape, kind: 'lamp', size: { x: lampSwitch.level, y: 0, z: 0 } } : shape);
@@ -162,6 +170,7 @@ export class RoomLamps extends Subscribable {
     for (const { furniture, sprites } of wall.placedFurniture) {
       this.#remember(sprites, () => shapeWallFurniture(furniture));
     }
+    const lamps = [...shining.values()].filter((lamp) => lamp !== undefined);
     const nearShapes = findNearShapes(lamps, shapes, reach);
     return { lamps, nearShapes, blockers: chooseBlockers(nearShapes) };
   }

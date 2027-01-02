@@ -11,7 +11,7 @@
 
     & > h3 {
       margin: 0 0 0.1875rem;
-      color: #c30000;
+      color: var(--themed-alarm, #c30000);
       font-size: var(--font-size-large);
     }
 

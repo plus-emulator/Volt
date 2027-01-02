@@ -32,10 +32,6 @@
     &:focus-visible {
       background: color-mix(in srgb, var(--habboretros-accent) 16%, transparent);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .picture {

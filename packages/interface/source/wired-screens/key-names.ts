@@ -1,4 +1,4 @@
-import type { ScreenKeyboard } from '@volt/world';
+import type { KeyboardLayout, ScreenKeyboard } from '@volt/world';
 
 interface NamedKey {
   readonly input: string;
@@ -46,22 +46,30 @@ const KEYS_BY_NAME: ReadonlyMap<string, number> = new Map([
   ['ArrowDown', ARROW_KEYS.down],
 ]);
 
-const ARROWS_BY_PLACE: ReadonlyMap<string, number> = new Map([
-  ['KeyA', ARROW_KEYS.left],
-  ['KeyW', ARROW_KEYS.up],
-  ['KeyD', ARROW_KEYS.right],
-  ['KeyS', ARROW_KEYS.down],
-]);
+const AZERTY_KEYS: ReadonlyMap<number, number> = new Map(
+  ['WZ', 'ZW', 'AQ', 'QA'].map((pair) => [pair.charCodeAt(0), pair.charCodeAt(1)]),
+);
+const KEY_CHARACTER = /^[a-z\d]$/i;
+const KEY_PLACE = /^(?:Key|Digit)([A-Z\d])$/;
+
+const readPressedKey = ({ code, key }: KeyboardEvent): number | undefined => {
+  const character = KEY_CHARACTER.test(key) ? key : KEY_PLACE.exec(code)?.[1];
+  return KEYS_BY_NAME.get(key) ?? character?.toUpperCase().charCodeAt(0);
+};
+
+export const findPrintedKey = (code: number, layout: KeyboardLayout): number =>
+  (layout === 'azerty' ? AZERTY_KEYS.get(code) : undefined) ?? code;
 
 export const findMeantKey = (code: number, hasLetterArrows: boolean): number =>
   (hasLetterArrows ? ARROW_CROSS[LETTER_CROSS.indexOf(code)] : undefined) ?? code;
 
 export const findScreenKey = (
   { hasLetterArrows, keys }: ScreenKeyboard,
-  { code, key }: KeyboardEvent,
+  layout: KeyboardLayout,
+  event: KeyboardEvent,
 ): number | undefined => {
-  const arrow = hasLetterArrows ? ARROWS_BY_PLACE.get(code) : undefined;
-  const pressed = arrow ?? KEYS_BY_NAME.get(key) ?? key.toUpperCase().charCodeAt(0);
-  const isNamed = arrow !== undefined || KEYS_BY_NAME.has(key) || key.length === 1;
-  return isNamed && keys.includes(pressed) ? pressed : undefined;
+  const pressed = readPressedKey(event);
+  if (pressed === undefined) return undefined;
+  const key = hasLetterArrows ? findMeantKey(findPrintedKey(pressed, layout), true) : pressed;
+  return keys.includes(key) ? key : undefined;
 };

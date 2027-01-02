@@ -9,7 +9,7 @@ export const directRoom = (roomCanvas: RoomCanvas, cinematic: Cinematic): void =
   scene.addDresser(new DarknessDresser(cinematic, (holder) => locateHolder(scene, holder)), cinematic);
 };
 
-export const disguiseHolders = ({ scene }: RoomCanvas, disguises: Disguises): void =>
+export const disguiseHolders = ({ scene }: Pick<RoomCanvas, 'scene'>, disguises: Disguises): void =>
   scene.addDresser(new DisguiseDresser(disguises), disguises);
 
 export const highlightHolders = ({ scene }: RoomCanvas): void =>

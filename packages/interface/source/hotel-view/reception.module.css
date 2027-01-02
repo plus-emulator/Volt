@@ -1,9 +1,11 @@
 @layer components {
   .reception {
+    --color-below-art: #333;
+
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-block-end: calc(var(--edge-bottom) - 0.5rem) solid var(--color-hotel-backdrop);
+    border-block-end: calc(var(--edge-bottom) - 0.5rem) solid var(--color-below-art);
     background:
       var(--sky) bottom / 100% max(100%, 64rem),
       linear-gradient(#28287f, #130f44);
@@ -12,6 +14,14 @@
 
     & > * {
       pointer-events: none;
+    }
+
+    &::after {
+      position: absolute;
+      inset: auto 0 0;
+      block-size: min(0.75rem, var(--size-bar));
+      background: var(--color-below-art);
+      content: "";
     }
   }
 

@@ -1,6 +1,6 @@
 @layer components {
   .talents {
-    --color-talent-etching: #ffffffb2;
+    --color-talent-etching: var(--themed-shine, #ffffffb2);
 
     position: relative;
     display: grid;

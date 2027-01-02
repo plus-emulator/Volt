@@ -118,7 +118,7 @@
 
       & > [data-main-action] {
         background: var(--color-field-hovered);
-        color: inherit;
+        color: var(--themed-text, inherit);
         font-weight: bold;
       }
     }

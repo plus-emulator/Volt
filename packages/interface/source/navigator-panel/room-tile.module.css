@@ -16,10 +16,6 @@
     block-size: 100%;
     border-radius: inherit;
     text-align: start;
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .picture {
@@ -83,10 +79,6 @@
       inset-inline-end: 0;
       inline-size: var(--size-control);
       block-size: var(--size-control);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
   }
 }

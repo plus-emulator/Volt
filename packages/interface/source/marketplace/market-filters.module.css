@@ -15,7 +15,7 @@
 
   .filters {
     --color-market-search: #fff;
-    --color-market-search-edge: #999;
+    --color-market-search-edge: var(--themed-edge, #999);
 
     position: relative;
     flex: none;

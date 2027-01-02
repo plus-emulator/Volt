@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./source/index.ts",
-    "./open-socket.ts": "./source/open-socket.ts"
+    "./open-socket.ts": "./source/open-socket.ts",
+    "./show-room.ts": "./source/show-room.ts"
   },
   "dependencies": {
     "@volt/protocol": "workspace:*",

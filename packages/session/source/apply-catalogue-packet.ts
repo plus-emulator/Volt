@@ -48,7 +48,11 @@ export const applyCataloguePacket = createPanelApplier<CatalogueWorld>({
       chosenOfferId: findChosenOfferId(mode, chosenOfferId, pageOffers),
     });
   },
-  catalogueOfferFound: ({ catalogue }, { offer }) => catalogue.showOffer(readCatalogueOffer(offer)),
+  catalogueOfferFound: ({ catalogue, warehouse }, { offer }) => {
+    const foundOffer = readCatalogueOffer(offer);
+    catalogue.showOffer(foundOffer);
+    warehouse.stock.showOffer(foundOffer);
+  },
   breedsListed: ({ catalogue }, { breeds, productCode }) =>
     catalogue.listBreeds(
       productCode,

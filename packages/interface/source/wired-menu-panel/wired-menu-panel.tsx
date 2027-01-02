@@ -41,6 +41,20 @@ const NOTHING_CHOSEN: WiredSubject = { holder: FURNITURE_HOLDER, objectId: 0 };
 
 const isPageName = (name: string | undefined): name is PageName => name !== undefined && Object.hasOwn(PAGES, name);
 
+interface ChosenPageProps extends WiredPageProps<keyof HotelControls> {
+  readonly name: PageName;
+}
+
+const ChosenPage = (props: ChosenPageProps) => (
+  <div class={styles['page']}>
+    <Loading>
+      <Show when={PAGES[props.name]} keyed>
+        {(Page) => <Page {...props} />}
+      </Show>
+    </Loading>
+  </div>
+);
+
 const WiredMenu = (props: WiredMenuPanelProps) => {
   loadPanelArt('wired');
   const text = useWiredTexts();
@@ -69,22 +83,17 @@ const WiredMenu = (props: WiredMenuPanelProps) => {
           <div class={styles['tabs']}>
             <TabBar tabs={tabs()} chosen={openPage()} onChoose={setOpenPage} />
           </div>
-          <h3 class={styles['band']}>{text(`wiredmenu.${openPage()}.title`)}</h3>
-          <div class={styles['page']}>
-            <Loading>
-              <Show when={PAGES[openPage()]} keyed>
-                {(OpenPage) => (
-                  <OpenPage
-                    controls={props.controls}
-                    subject={subject()}
-                    wantedVariable={place().variableName}
-                    onInspect={setSubject}
-                    onOpenWindow={change}
-                  />
-                )}
-              </Show>
-            </Loading>
-          </div>
+          <h3 class={styles['band']} data-part="band">
+            {text(`wiredmenu.${openPage()}.title`)}
+          </h3>
+          <ChosenPage
+            name={openPage()}
+            controls={props.controls}
+            subject={subject()}
+            wantedVariable={place().variableName}
+            onInspect={setSubject}
+            onOpenWindow={change}
+          />
         </div>
       </Panel>
       <WiredWindows controls={props.controls} opened={opened()} onChange={change} />

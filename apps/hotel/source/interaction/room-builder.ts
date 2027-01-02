@@ -11,7 +11,7 @@ import {
   NOTE_CATEGORY,
   type OwnedFurniture,
   type Player,
-  readColorVariant,
+  readVariant,
   type Room,
   type Tile,
   type WallFurniture,
@@ -243,7 +243,6 @@ export class RoomBuilder {
       return;
     }
     const { groupLook, id, state, typeId, wrapping } = owned;
-    const properties = readColorVariant(state);
-    void floorCarrier.carry(createCargo({ id, typeId, state, wrapping, groupLook, rotation, properties }));
+    void floorCarrier.carry(createCargo({ id, typeId, wrapping, groupLook, rotation, ...readVariant(state) }));
   }
 }

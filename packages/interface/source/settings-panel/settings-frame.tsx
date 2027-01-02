@@ -23,6 +23,7 @@ export const SettingsFrame = (props: SettingsFrameProps) => {
     <section
       ref={setFrame}
       class={styles['frame']}
+      data-part="small-panel"
       data-name={props.name}
       tabindex={-1}
       aria-label={props.title}

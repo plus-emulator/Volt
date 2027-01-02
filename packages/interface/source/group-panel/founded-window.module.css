@@ -1,6 +1,6 @@
 @layer components {
   .founded {
-    --founded-text: #000;
+    --founded-text: var(--themed-text, #000);
 
     position: relative;
     box-sizing: border-box;

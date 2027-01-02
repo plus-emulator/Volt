@@ -22,7 +22,13 @@ export const StaffButton = (props: StaffButtonProps) => {
     isOpen() ? props.controls.staff.windows.close() : props.controls.staff.windows.open({ kind: 'start' });
   return (
     <Show when={isStaff()}>
-      <props.button icon={<ArtIcon name="staff" title="Staff" />} title="Staff" isPressed={isOpen()} onPress={toggle}>
+      <props.button
+        icon={<ArtIcon name="staff" title="Staff" />}
+        iconAt={[6, 5]}
+        title="Staff"
+        isPressed={isOpen()}
+        onPress={toggle}
+      >
         <CountBadge count={untakenCount()} label="reports that nobody handles" />
       </props.button>
     </Show>

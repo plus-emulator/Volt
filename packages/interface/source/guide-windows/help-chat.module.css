@@ -85,13 +85,8 @@
       min-inline-size: 0;
       padding-inline: 0.4375rem;
       border: 0;
-      outline: none;
       background: none;
       color: var(--color-text-on-bubble);
-    }
-
-    &:focus-within {
-      outline: 0.125rem solid var(--color-focus);
     }
   }
 }

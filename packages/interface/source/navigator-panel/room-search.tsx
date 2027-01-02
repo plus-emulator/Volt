@@ -56,7 +56,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
         </button>
         <TabBar tabs={tabs()} chosen={chosenTab()} onChoose={draft.chooseCategory} />
       </nav>
-      <div class={styles['body']}>
+      <div class={styles['body']} data-part="room-search">
         <Show when={hasSavedSearches()}>
           <SavedSearches controls={props.controls.navigator} />
         </Show>

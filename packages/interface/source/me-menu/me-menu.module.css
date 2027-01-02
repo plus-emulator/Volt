@@ -8,10 +8,6 @@
     &:active > * {
       filter: url("#pressed");
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .face,

@@ -15,6 +15,7 @@ interface RoomToolProps {
 export const RoomTool = (props: RoomToolProps) => (
   <button
     class={styles['tool']}
+    data-part="room-tool"
     type="button"
     data-landmark={props.landmark}
     disabled={props.isDisabled}

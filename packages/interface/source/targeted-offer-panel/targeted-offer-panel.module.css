@@ -20,7 +20,7 @@
     block-size: 2.125rem;
     margin: 0 -0.8125rem;
     padding-block-start: 0.125rem;
-    background: #fc5046;
+    background: var(--themed-red, #fc5046);
     color: var(--color-text-on-backdrop);
     font-size: var(--font-size-title);
     line-height: 2.125rem;
@@ -91,7 +91,7 @@
     block-size: 8.625rem;
     margin: 0 -2.4375rem -1.8125rem 0;
     background: var(--icon-offer-seal) center no-repeat;
-    color: var(--color-text-on-bright);
+    color: var(--themed-band-text, var(--color-text-on-bright));
     font-size: var(--font-size-heading);
     font-weight: normal;
 
@@ -187,7 +187,7 @@
 
   .label {
     min-inline-size: 4.0625rem;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
   }
 
   @media (width < 40rem) {

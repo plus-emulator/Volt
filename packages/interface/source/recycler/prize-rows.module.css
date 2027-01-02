@@ -9,7 +9,7 @@
     box-sizing: border-box;
     max-inline-size: 21.75rem;
     padding-inline: 0.25rem;
-    border: 0 solid #666;
+    border: 0 solid var(--themed-edge, #666);
     border-inline-width: 0.0625rem;
     background: var(--color-field-hovered);
   }
@@ -57,11 +57,11 @@
     grid-template-columns: repeat(auto-fill, max(2.375rem, var(--size-control)));
     grid-auto-rows: max(2.375rem, var(--size-control));
     padding-inline: 0.25rem;
-    background: #eaeaea;
+    background: var(--themed-sheet-low, #eaeaea);
 
     .first > & {
       padding-block-start: 0.25rem;
-      border-block-start: 0.0625rem solid #afafaf;
+      border-block-start: 0.0625rem solid var(--themed-edge, #afafaf);
     }
 
     .last > & {

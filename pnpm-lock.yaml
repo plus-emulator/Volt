@@ -207,6 +207,37 @@ importers:
         specifier: 7.1.2
         version: 7.1.2
 
+  apps/camera:
+    dependencies:
+      '@volt/assets':
+        specifier: workspace:*
+        version: link:../../packages/assets
+      '@volt/hotel':
+        specifier: workspace:*
+        version: link:../hotel
+      '@volt/interface':
+        specifier: workspace:*
+        version: link:../../packages/interface
+      '@volt/scene':
+        specifier: workspace:*
+        version: link:../../packages/scene
+      '@volt/session':
+        specifier: workspace:*
+        version: link:../../packages/session
+      '@volt/webgl':
+        specifier: workspace:*
+        version: link:../../packages/webgl
+      '@volt/world':
+        specifier: workspace:*
+        version: link:../../packages/world
+    devDependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
   apps/hotel:
     dependencies:
       '@fontsource/ubuntu':
@@ -469,6 +500,22 @@ importers:
         version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   plugins/habbo-retros:
+    dependencies:
+      '@solidjs/web':
+        specifier: 2.0.6
+        version: 2.0.6(solid-js@2.0.6)
+      '@volt/plugin-api':
+        specifier: workspace:*
+        version: link:../../packages/plugin-api
+      solid-js:
+        specifier: 2.0.6
+        version: 2.0.6
+    devDependencies:
+      vite:
+        specifier: 8.4.6
+        version: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  plugins/hotel-scene:
     dependencies:
       '@solidjs/web':
         specifier: 2.0.6

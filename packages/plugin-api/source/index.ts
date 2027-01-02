@@ -25,6 +25,7 @@ export type {
   LampSettings,
   FoundFurniture,
   FurnitureSearch,
+  NewsKind,
   PartName,
   PlacedPart,
   ReplacedPart,

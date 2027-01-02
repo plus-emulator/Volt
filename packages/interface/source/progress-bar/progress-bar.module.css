@@ -1,7 +1,7 @@
 @layer components {
   .progress {
-    --bar-track: #5a534f;
-    --bar-rim: #e1e1e1;
+    --bar-track: var(--themed-sheet-sunk, var(--themed-sheet, #5a534f));
+    --bar-rim: var(--themed-sheet-sunk, #e1e1e1);
     --bar-fill: #00a3ae;
     --bar-shine: #00b4c1;
     --bar-fresh: #ff0;
@@ -13,7 +13,7 @@
     min-inline-size: 5rem;
     block-size: 1.4375rem;
     padding: 0.125rem;
-    border: 0.0625rem solid #000;
+    border: 0.0625rem solid var(--themed-edge-strong, #000);
     border-radius: var(--radius-inner);
     background:
       linear-gradient(var(--bar-track), var(--bar-track)) content-box,
@@ -57,7 +57,7 @@
 
   .text {
     position: relative;
-    color: #fff;
+    color: var(--themed-text, #fff);
     font-size: var(--font-size-dense);
     font-weight: bold;
     line-height: 1.0625rem;

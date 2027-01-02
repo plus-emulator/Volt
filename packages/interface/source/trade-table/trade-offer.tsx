@@ -41,7 +41,7 @@ export const TradeOffer = (props: TradeOfferProps) => {
     <section class={styles['offer']}>
       <h3 class={styles['title']}>{props.title}</h3>
       <div class={styles['slots']}>
-        <For each={SLOTS}>{(place) => <span class={styles['slot']} style={place} />}</For>
+        <For each={SLOTS}>{(place) => <span class={styles['slot']} data-part="trade-slot" style={place} />}</For>
         <div class={styles['furniture']}>
           <VirtualGrid entries={offered()} cellWidth={FRAMED_SIZE} cellHeight={FRAMED_SIZE}>
             {(entry) => (

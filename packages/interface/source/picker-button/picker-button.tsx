@@ -20,6 +20,8 @@ export const PickerButton = (props: PickerButtonProps) => {
     <>
       <button
         class={[styles['opener'], styles[props.look]]}
+        data-part="opener"
+        data-look={props.look}
         type="button"
         title={props.label}
         aria-label={props.label}
@@ -35,6 +37,7 @@ export const PickerButton = (props: PickerButtonProps) => {
         ref={setPicker}
         id={pickerId}
         class={styles['picker']}
+        data-part="list"
         data-look={props.look}
         style={{ 'position-anchor': `--${pickerId}` }}
         popover="auto"

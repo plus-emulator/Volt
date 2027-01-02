@@ -39,7 +39,9 @@ export const paintLayers = (layers: readonly SpriteImage[]): TurnedFigure | unde
     painted.putImageData(image, 0, 0);
     picture.globalAlpha = layer.alpha;
     picture.globalCompositeOperation = isGlow ? 'lighter' : 'source-over';
-    picture.drawImage(painted.canvas, layer.offsetX - left, layer.offsetY - top);
+    const shownLeft = layer.offsetX - left + (layer.isFlipped ? image.width : 0);
+    picture.setTransform(layer.isFlipped ? -1 : 1, 0, 0, 1, shownLeft, layer.offsetY - top);
+    picture.drawImage(painted.canvas, 0, 0);
   }
   return { picture: picture.getImageData(0, 0, width, height), x: left, y: top };
 };

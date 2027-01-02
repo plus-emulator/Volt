@@ -15,7 +15,8 @@
     min-inline-size: 0;
     border: 0.0625rem solid var(--color-well);
     border-image: var(--art-wired-slot);
-    background: var(--color-well) content-box;
+    border-radius: calc(0.625rem * var(--themed-round, 0));
+    background: var(--color-well) var(--slot-area, content-box);
     font-size: var(--font-size-dense);
     image-rendering: pixelated;
   }

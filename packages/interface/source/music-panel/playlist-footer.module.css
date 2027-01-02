@@ -27,7 +27,8 @@
     margin: -0.1875rem -0.25rem 0 -0.5rem;
     padding: 0.1875rem 0 0 4.0625rem;
     block-size: 3.5rem;
-    background: var(--invitation-picture) no-repeat;
+    background: var(--invitation-picture) no-repeat var(--themed-paper, transparent);
+    color: var(--color-text-on-bright);
     image-rendering: pixelated;
   }
 

@@ -12,9 +12,9 @@
 
   .plain,
   .choice:not(:hover, [aria-pressed="true"]) {
-    --fill: #f0f0f0;
-    --edge: #bdbdbd;
-    --rim: #d1d1d1;
+    --fill: var(--themed-sheet, #f0f0f0);
+    --edge: var(--themed-edge, #bdbdbd);
+    --rim: var(--themed-edge, #d1d1d1);
   }
 
   .check {

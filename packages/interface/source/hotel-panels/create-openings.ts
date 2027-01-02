@@ -8,7 +8,12 @@ export interface Openings {
   readonly toggle: (name: PanelName, section?: string) => void;
 }
 
-const TAKEN_PLACES: Partial<Record<PanelName, PanelName>> = { catalogue: 'warehouse', warehouse: 'catalogue' };
+const TAKEN_PLACES: Partial<Record<PanelName, PanelName>> = {
+  camera: 'room-picture',
+  'room-picture': 'camera',
+  catalogue: 'warehouse',
+  warehouse: 'catalogue',
+};
 
 const addOpening = (
   openings: ReadonlyMap<PanelName, PanelOpening>,

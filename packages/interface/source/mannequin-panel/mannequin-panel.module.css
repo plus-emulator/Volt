@@ -137,7 +137,7 @@
       font-size: var(--font-size-medium);
 
       &::placeholder {
-        color: #777;
+        color: var(--themed-text-quiet, #777);
         font-style: italic;
       }
 
@@ -147,7 +147,7 @@
     }
 
     &[data-typing] > input {
-      color: #8a8;
+      color: var(--themed-text-quiet, #8a8);
     }
   }
 }

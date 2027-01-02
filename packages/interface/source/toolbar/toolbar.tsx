@@ -28,6 +28,7 @@ export const Toolbar = (props: ToolbarProps) => {
     <nav
       ref={(element) => (bar = element)}
       class={styles['toolbar']}
+      data-part="toolbar"
       aria-label="Hotel"
       onPointerOver={placeLabel}
       onPointerMove={placeLabel}

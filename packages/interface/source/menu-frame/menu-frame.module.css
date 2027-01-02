@@ -5,17 +5,17 @@
     --art-button-pressed: none;
     --art-button-off: none;
     --color-text-on-field: #fff;
-    --color-command: #2b2825;
-    --color-command-shade: #262421;
-    --color-command-hovered: #48a4cd;
-    --color-command-hovered-shade: #4297bd;
-    --color-command-pressed: #4091b5;
-    --color-command-pressed-shade: #2e6983;
-    --color-command-off: #2a2825;
-    --color-command-cell: #2d2a27;
-    --color-command-cell-edge: #24221f;
-    --color-command-cell-hovered-edge: #3a83a4;
-    --color-command-cell-pressed: #2b627a;
+    --color-command: var(--themed-command, #2b2825);
+    --color-command-shade: var(--themed-command, #262421);
+    --color-command-hovered: var(--themed-command-hovered, #48a4cd);
+    --color-command-hovered-shade: var(--themed-command-hovered, #4297bd);
+    --color-command-pressed: var(--themed-command-hovered, #4091b5);
+    --color-command-pressed-shade: var(--themed-command-hovered, #2e6983);
+    --color-command-off: var(--themed-command, #2a2825);
+    --color-command-cell: var(--themed-command, #2d2a27);
+    --color-command-cell-edge: var(--themed-command, #24221f);
+    --color-command-cell-hovered-edge: var(--themed-command-hovered, #3a83a4);
+    --color-command-cell-pressed: var(--themed-command-hovered, #2b627a);
     --color-text-on-command-off: #585553;
 
     inline-size: 8.6875rem;
@@ -102,10 +102,6 @@
 
       &:hover {
         color: var(--color-link-hovered);
-      }
-
-      &:focus-visible {
-        outline-offset: -0.125rem;
       }
     }
   }
@@ -209,7 +205,7 @@
     inset-inline-end: 0.4375rem;
     inline-size: 0.3125rem;
     block-size: 0.625rem;
-    background: #d4d1cd;
+    background: var(--themed-text-soft, #d4d1cd);
     clip-path: polygon(
       0 0,
       20% 0,
@@ -370,10 +366,6 @@
 
     &:hover {
       color: var(--color-command-hovered);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
   }
 }

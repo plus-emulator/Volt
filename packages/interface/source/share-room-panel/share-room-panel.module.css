@@ -1,7 +1,7 @@
 @layer components {
   .share {
     --share-picture-edge: #000;
-    --share-text: #000;
+    --share-text: var(--themed-text, #000);
 
     position: relative;
     box-sizing: border-box;

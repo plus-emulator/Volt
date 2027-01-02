@@ -69,11 +69,15 @@ export class RoomRenderer {
     this.#drawnPicture = undefined;
   }
 
+  forgetShift(): void {
+    this.#drawnShift = undefined;
+  }
+
   resize(width: number, height: number): void {
     const { canvas } = this.#gl;
     canvas.width = width;
     canvas.height = height;
-    this.#drawnShift = undefined;
+    this.forgetShift();
   }
 
   planFrame(deadline: number): FrameBudget {

@@ -1,4 +1,5 @@
 import { createSignal, type Element as SolidElement, onSettled } from 'solid-js';
+import { isNarrowPage } from '../is-phone.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './help-bubble.module.css';
 
@@ -10,7 +11,7 @@ interface BubbleBoxProps {
   readonly onClose?: () => void;
 }
 
-const findClosing = () => (matchMedia('(width < 48rem)').matches ? 'auto' : 'manual');
+const findClosing = () => (isNarrowPage() ? 'auto' : 'manual');
 
 export const BubbleBox = (props: BubbleBoxProps) => {
   loadPanelArt('help-bubble');

@@ -9,7 +9,7 @@
     max-block-size: 13.375rem;
     margin-block-start: 0.125rem;
 
-    & canvas {
+    & > :is(canvas, img) {
       margin-block: 0.4375rem;
     }
 
@@ -25,7 +25,7 @@
         var(--icon-limited-glass) 0 0.3125rem / 100% 7.5rem no-repeat;
       background-origin: content-box;
 
-      & canvas {
+      & > :is(canvas, img) {
         margin-block: 0;
       }
 
@@ -54,7 +54,7 @@
     &[data-music] {
       grid-template-columns: minmax(8.75rem, max-content) 1fr;
 
-      & canvas {
+      & > :is(canvas, img) {
         margin-block: 0.125rem;
       }
     }

@@ -1,11 +1,11 @@
 @layer components {
   .members {
     --member-edge: rgb(0 0 0 / 60%);
-    --member-card: #fff;
-    --member-text: #000;
-    --member-link: #6f6e65;
-    --member-link-hovered: #2aa1fc;
-    --member-since: #666;
+    --member-card: var(--themed-sheet, #fff);
+    --member-text: var(--themed-text, #000);
+    --member-link: var(--themed-text-quiet, #6f6e65);
+    --member-link-hovered: var(--themed-link, #2aa1fc);
+    --member-since: var(--themed-text-quiet, #666);
     --member-field: #000;
 
     display: flex;

@@ -25,7 +25,7 @@
     --color-chat-field: #e5e5e5;
     --color-name: #2c2c2b;
     --color-friend-name: #72893f;
-    --color-focus: #ffd94a;
+    --color-emphasis: #ffd94a;
     --color-accepted: #3f8a3c;
     --color-alert: #b3261e;
     --color-text-on-dark: #fff;
@@ -103,7 +103,7 @@
   }
 
   :focus-visible {
-    outline: 0.125rem solid var(--color-focus);
+    outline: none;
   }
 
   button {

@@ -1,11 +1,11 @@
 @layer components {
   .picker {
-    --habbicon-cell: #1f1f1f;
-    --habbicon-cell-hovered: #2a2a2a;
-    --habbicon-cell-empty: #343434;
-    --habbicon-title: #fff;
-    --habbicon-hint: #777;
-    --habbicon-search: #333;
+    --habbicon-cell: var(--themed-sheet, #1f1f1f);
+    --habbicon-cell-hovered: var(--themed-hovered, #2a2a2a);
+    --habbicon-cell-empty: var(--themed-sheet-low, #343434);
+    --habbicon-title: var(--themed-text, #fff);
+    --habbicon-hint: var(--themed-text-quiet, #777);
+    --habbicon-search: var(--themed-text, #333);
 
     display: grid;
     gap: 0.4375rem;

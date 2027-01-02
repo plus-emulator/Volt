@@ -11,14 +11,14 @@
     display: grid;
     place-items: center;
     border-radius: var(--radius-field);
-    background: #d4c6ad;
+    background: var(--themed-sheet-low, #d4c6ad);
 
     &:hover {
-      background: #e6dcc8;
+      background: var(--themed-sheet-low, #e6dcc8);
     }
 
     &[aria-pressed="true"] {
-      background: #eadfcd;
+      background: var(--themed-sheet-low, #eadfcd);
     }
 
     &[data-owned] {
@@ -29,7 +29,7 @@
       }
 
       &[aria-pressed="true"] {
-        background: #d3e8bd;
+        background: var(--themed-sheet-low, #d3e8bd);
       }
     }
 
@@ -60,6 +60,6 @@
 
   .place {
     border-radius: var(--radius-field);
-    background: #ece1c7;
+    background: var(--themed-sheet-low, #ece1c7);
   }
 }

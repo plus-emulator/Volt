@@ -9,7 +9,7 @@
     margin: 0.25rem 0 0.5625rem 0.9375rem;
     border: 0.0625rem solid rgb(0 0 0 / 60%);
     border-radius: var(--radius-field);
-    background: #ccc padding-box;
+    background: var(--themed-sheet-low, #ccc) padding-box;
     line-height: 1.0625rem;
   }
 

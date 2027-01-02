@@ -73,6 +73,7 @@ export * from './gift-order.ts';
 export * from './effects.ts';
 export * from './friend-lock.ts';
 export * from './furniture.ts';
+export * from './furniture-variant.ts';
 export * from './furniture-loss.ts';
 export * from './furniture-permissions.ts';
 export * from './furniture-source.ts';

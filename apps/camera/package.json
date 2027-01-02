@@ -1,0 +1,23 @@
+{
+  "name": "@volt/camera",
+  "version": "0.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@volt/assets": "workspace:*",
+    "@volt/hotel": "workspace:*",
+    "@volt/interface": "workspace:*",
+    "@volt/scene": "workspace:*",
+    "@volt/session": "workspace:*",
+    "@volt/webgl": "workspace:*",
+    "@volt/world": "workspace:*"
+  },
+  "devDependencies": {
+    "@solidjs/web": "2.0.6",
+    "vite": "8.4.6"
+  }
+}

@@ -1,6 +1,6 @@
 @layer components {
   .heading {
-    --forum-heading: #a6a6a2;
+    --forum-heading: var(--themed-text-quiet, #a6a6a2);
 
     flex: none;
     box-sizing: border-box;

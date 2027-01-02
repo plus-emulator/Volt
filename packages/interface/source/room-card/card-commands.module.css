@@ -22,10 +22,6 @@
       opacity: 0.5;
       cursor: default;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .icon {

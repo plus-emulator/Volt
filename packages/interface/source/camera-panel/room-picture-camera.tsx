@@ -1,5 +1,5 @@
 import { ROOM_PICTURE_SIZE } from '@volt/world';
-import { onSettled, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -9,6 +9,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import styles from './room-picture-camera.module.css';
 import { followRoomPictureCapture } from './follow-room-picture-capture.ts';
+import { ViewfinderPicture } from './viewfinder-picture.tsx';
 
 const THUMBNAIL_CAMERA_RULES: WindowRules = { size: [148, 217] };
 
@@ -26,25 +27,22 @@ export const RoomPictureCamera = (props: RoomPictureCameraProps) => {
   const { camera, viewfinder } = props.controls;
   let frame: HTMLElement | undefined;
   const capture = followRoomPictureCapture(camera, () => props.onClose());
-  const frameSize = () => `${ROOM_PICTURE_SIZE * viewfinder.pixelSize()}px`;
   const save = (): void => {
     if (!frame) return;
     capture.take();
     viewfinder.saveRoomPicture(frame);
   };
-  onSettled(() => {
-    if (frame) viewfinder.open(frame);
-  });
   return (
     <Panel title={readText('navigator.thumbnail.camera.title')} rules={THUMBNAIL_CAMERA_RULES} onClose={props.onClose}>
       <div class={styles['thumbnail']}>
-        <div class={styles['window']}>
-          <div
-            ref={(element) => {
+        <div class={styles['window']} style={{ '--pixel-size': viewfinder.pixelSize() }}>
+          <ViewfinderPicture
+            class={styles['picture']}
+            size={ROOM_PICTURE_SIZE}
+            viewfinder={viewfinder}
+            onFrame={(element) => {
               frame = element;
             }}
-            class={styles['opening']}
-            style={{ 'inline-size': frameSize(), 'block-size': frameSize() }}
           />
         </div>
         <div class={styles['choices']}>

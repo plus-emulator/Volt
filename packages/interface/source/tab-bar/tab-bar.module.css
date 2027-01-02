@@ -25,12 +25,8 @@
 
     &[aria-pressed="true"] {
       border-image: var(--art-tab-chosen);
-      border-block-end-color: var(--color-panel);
-      background: var(--color-panel);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.25rem;
+      border-block-end-color: var(--themed-pressed, var(--color-panel));
+      background: var(--themed-pressed, var(--color-panel));
     }
 
     @container (inline-size < 23rem) {
@@ -52,7 +48,7 @@
       font: var(--font-card);
 
       &[aria-pressed="true"] {
-        background: none;
+        background: var(--themed-pressed, none);
       }
 
       @media not (pointer: coarse) {

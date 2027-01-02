@@ -1,6 +1,6 @@
 @layer components {
   .editor {
-    --clothes-content: #eceae0;
+    --clothes-content: var(--themed-sheet-low, #eceae0);
 
     display: flex;
     block-size: 30.625rem;

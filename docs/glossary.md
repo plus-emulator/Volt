@@ -30,6 +30,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | lobby offer     | The window that invites a beginner to a busy room  | popup              |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
+| hotel scene     | A picture of the hotel with areas that open rooms  | landing, map       |
+| scene area      | A place in the hotel scene that opens one room     | hotspot, region    |
+| moment          | The part of the day that the hotel scene shows     | time, phase        |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
 | etching         | The one-pixel light or dark copy behind news text  | shadow, outline    |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
@@ -321,6 +324,12 @@ Use these words in names. Do not use the words in the last column for the same t
 | badge ranking   | The players with the most badges                   | leaderboard        |
 | earnings        | Currency that waits until the player claims it     | vault, income      |
 | bubble          | The shape around one line of chat                  | balloon            |
+| dark mode       | The dark colours of a theme, switched by a player  | night mode         |
+| glass clarity   | How far windows let the room show through          | opacity, blur      |
+| glass frost     | How opaque glass is, from 0 (clear) to 1           | blur               |
+| themed role     | `--themed-<role>`: a value that only themes set    | theme token        |
+| named part      | `data-part`: what a theme may select on a page     | hook, theme class  |
+| theme values    | The values that make one theme differ from another | palette, colours   |
 | theme           | Colours, art and parts a player chooses to see     | skin, style        |
 | theme contract  | The version of what a theme may set and replace    | theme API          |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
@@ -387,7 +396,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | shot roll       | The five places under the camera that hold shots   | film, slots        |
 | poster          | A print a player bought to hang on a wall          | picture            |
 | viewpoint       | The part of a room that a photo shows              | viewport, crop     |
-| viewfinder      | The hole in the camera through which to aim        | preview            |
+| viewfinder      | The picture of the room in the camera, to aim with | preview, hole      |
 | shutter         | The button that takes the photo                    | trigger            |
 | photo effect    | A colour change, texture or frame for a photo      | filter             |
 | photo layer     | A photo effect with its strength on one photo      | selection          |

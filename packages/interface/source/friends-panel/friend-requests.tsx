@@ -80,7 +80,7 @@ export const FriendRequests = (props: FriendRequestsProps) => {
           </VirtualGrid>
         </Show>
       </div>
-      <footer class={[footerStyles['footer'], footerStyles['answers']]}>
+      <footer class={[footerStyles['footer'], footerStyles['answers']]} data-part="tray">
         <PushButton isDisabled={props.requests.length === 0} onPress={acceptAll}>
           <ArtIcon name="friend-accept" title="" />
           <span>{readText('friendlist.requests.acceptall')}</span>

@@ -1,6 +1,6 @@
 @layer components {
   .gifts {
-    --gift-row: #e3e3e3;
+    --gift-row: var(--themed-sheet-low, #e3e3e3);
     --gift-row-edge: rgb(0 0 0 / 60%);
 
     display: flex;

@@ -11,6 +11,7 @@ import styles from './figure-grid.module.css';
 interface NamedFigure extends Pick<Avatar, 'figure' | 'kind' | 'name'> {
   readonly id: number;
   readonly plantRarity?: number | undefined;
+  readonly petPosture?: string | undefined;
 }
 
 interface FigureGridProps<Figure> {
@@ -38,7 +39,7 @@ export const FigureGrid = <Figure extends NamedFigure>(props: FigureGridProps<Fi
           onPull={props.onPull && (() => props.onPull?.(entry()))}
         >
           <span class={styles['figure']} data-kind={entry().kind}>
-            <FigureImage avatar={entry()} loadFigureImage={loadCompanionHead} />
+            <FigureImage avatar={entry()} petPosture={entry().petPosture} loadFigureImage={loadCompanionHead} />
           </span>
           <Show when={entry().plantRarity !== undefined}>
             <RarityMark level={entry().plantRarity ?? 0} />

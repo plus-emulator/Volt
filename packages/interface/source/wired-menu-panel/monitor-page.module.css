@@ -52,7 +52,7 @@
   }
 
   .statistic {
-    --color-wired-amount: #008000;
+    --color-wired-amount: var(--themed-good, #008000);
 
     margin: 0;
     padding-inline-start: 0.125rem;
@@ -61,11 +61,11 @@
     white-space: nowrap;
 
     &[data-pressure="high"] {
-      --color-wired-amount: #bd7800;
+      --color-wired-amount: var(--themed-alarm, #bd7800);
     }
 
     &[data-pressure="full"] {
-      --color-wired-amount: #ff5733;
+      --color-wired-amount: var(--themed-alarm, #ff5733);
     }
   }
 

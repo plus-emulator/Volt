@@ -7,7 +7,7 @@
   }
 
   .official {
-    --turner-text: #626457;
+    --turner-text: var(--themed-text-quiet, #626457);
 
     align-items: start;
     font-size: var(--font-size-dense);

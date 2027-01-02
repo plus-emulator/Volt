@@ -20,7 +20,7 @@
     box-sizing: border-box;
     padding: 0.25rem;
     border-radius: var(--radius-inner);
-    background: #fff;
+    background: var(--themed-sheet, #fff);
   }
 
   .text {

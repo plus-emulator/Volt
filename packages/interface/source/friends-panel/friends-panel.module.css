@@ -1,6 +1,6 @@
 @layer components {
   .friends {
-    --color-text-on-bubble: #010101;
+    --color-text-on-bubble: var(--themed-text, #010101);
 
     display: flex;
     flex-direction: column;

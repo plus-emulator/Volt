@@ -30,6 +30,10 @@
       background: var(--color-tool) padding-box;
       color: var(--color-text-on-bubble);
 
+      &:disabled {
+        background: none;
+      }
+
       &::after {
         display: none;
       }

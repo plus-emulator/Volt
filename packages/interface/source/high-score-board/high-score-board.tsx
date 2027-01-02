@@ -38,8 +38,8 @@ export const HighScoreBoard = (props: HighScoreBoardProps) => {
       class={styles['place']}
       style={{ translate: pinAbove(props.view.roomShift(), props.view.locatePosition(props.position)) }}
     >
-      <section class={styles['board']} aria-label="High scores">
-        <h2 class={styles['title']}>
+      <section class={styles['board']} data-part="high-scores" aria-label="High scores">
+        <h2 class={styles['title']} data-part="title">
           {text('high.score.display.caption', {
             scoretype: text(RULE_KEYS[props.highScores.rule]),
             cleartype: text(PERIOD_KEYS[props.highScores.period]),

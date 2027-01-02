@@ -39,6 +39,7 @@ export const MeMenu = (props: MeMenuProps) => {
       <div
         id={menuId}
         class={[menuStyles['menu'], styles['menu']]}
+        data-part="small-panel"
         style={{ 'position-anchor': `--${menuId}` }}
         popover="auto"
         onToggle={({ newState }) => {

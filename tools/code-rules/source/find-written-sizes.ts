@@ -1,4 +1,5 @@
 const TOKEN_FILE = /\/(?:design-tokens|window-foundation)\.css$/;
+const THEME_FILE = /^themes\//;
 const TOKEN = /(--(?:font-size|radius)-[a-z-]+):\s*([\d.]+)rem\s*;/g;
 const DECLARATION = /(?<=[;{}]\s*)(--[a-z][a-z\d-]*|font(?:-size)?|border(?:-[a-z]+)*-radius)\s*:\s*([^;{}]+)/g;
 const READ_PROPERTY = /var\(\s*(--[a-z][a-z\d-]*)/g;
@@ -65,7 +66,9 @@ const findSizesOfKind = (
 
 export const findWrittenSizes = (contents: ReadonlyMap<string, string>): readonly string[] => {
   const styles = [...contents].filter(([path]) => path.endsWith('.css'));
-  const declarations = styles.filter(([path]) => !TOKEN_FILE.test(path)).flatMap(listDeclarations);
+  const declarations = styles
+    .filter(([path]) => !TOKEN_FILE.test(path) && !THEME_FILE.test(path))
+    .flatMap(listDeclarations);
   const tokens = listFixedTokens(styles);
   return [
     ...findSizesOfKind(

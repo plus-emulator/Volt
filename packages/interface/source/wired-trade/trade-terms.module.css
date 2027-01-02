@@ -9,7 +9,7 @@
 
   .title {
     padding-block-end: 1.0625rem;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
   }
 
   .sides {
@@ -38,7 +38,7 @@
       position: absolute;
       inset: 1.375rem auto 0 -0.9375rem;
       inline-size: 0.0625rem;
-      background: #ccc;
+      background: var(--themed-sheet-low, #ccc);
       content: "";
     }
   }
@@ -51,7 +51,7 @@
     padding: 1.125rem 0.0625rem;
     border: 0.0625rem solid rgb(0 0 0 / 60%);
     border-radius: var(--radius-field);
-    background: #f7f7f7 padding-box;
+    background: var(--themed-sheet, #f7f7f7) padding-box;
     overflow-wrap: anywhere;
   }
 
@@ -59,7 +59,7 @@
     padding-inline: 0.5625rem;
     line-height: 0.8125rem;
     text-align: center;
-    opacity: 0.6;
+    opacity: var(--themed-fade, 0.6);
   }
 
   .rules {
@@ -83,7 +83,7 @@
 
   .or {
     text-align: center;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
   }
 
   .parts {
@@ -118,7 +118,7 @@
     margin-block-start: 0.5rem;
     inline-size: 0;
     min-inline-size: 100%;
-    background: #d9d9d9;
+    background: var(--themed-sheet-low, #d9d9d9);
 
     & > :first-child {
       justify-self: start;
@@ -137,6 +137,6 @@
   }
 
   .disclaimer {
-    color: #bf272a;
+    color: var(--themed-alarm, #bf272a);
   }
 }

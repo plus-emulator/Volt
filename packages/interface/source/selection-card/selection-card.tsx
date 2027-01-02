@@ -23,13 +23,20 @@ export const SelectionCard = (props: SelectionCardProps) => {
     <aside ref={setStand} class={styles['stand']} tabindex={-1} aria-label={props.label}>
       <div
         class={[styles['card'], cornerStyles['cut']]}
+        data-part="selection-card"
         data-source={props.source}
         data-centred={props.isCentred ? '' : undefined}
         data-keep-clear
       >
         <header class={styles['header']}>
           <strong class={styles['title']}>{props.title}</strong>
-          <button class={styles['close']} type="button" aria-label="Close" onClick={() => props.onClose()}>
+          <button
+            class={styles['close']}
+            data-part="close"
+            type="button"
+            aria-label="Close"
+            onClick={() => props.onClose()}
+          >
             <ArtIcon name="card-close" title="×" />
           </button>
         </header>

@@ -40,6 +40,7 @@ export const ClubButton = (props: ClubButtonProps) => {
     <button
       ref={setButton}
       class={styles['offer']}
+      data-part="purse-offer"
       type="button"
       data-landmark={'club' satisfies Landmark}
       title={readText('catalog.club.hc')}

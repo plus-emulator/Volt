@@ -26,6 +26,7 @@ export const QuestTracker = (props: QuestTrackerProps) => {
   return (
     <aside
       class={styles['tracker']}
+      data-part="side-card"
       aria-label="Your quest"
       data-prompt={hasPrompts() && prompt() !== 'nudge' ? prompt() : undefined}
       data-is-nudging={hasPrompts() && prompt() === 'nudge' ? '' : undefined}

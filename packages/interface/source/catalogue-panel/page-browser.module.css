@@ -9,7 +9,7 @@
   }
 
   .search {
-    --color-typed: #666;
+    --color-typed: var(--themed-text-quiet, #666);
 
     position: relative;
     display: grid;

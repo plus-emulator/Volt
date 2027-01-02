@@ -24,6 +24,7 @@ export const SectionHeading = (props: SectionHeadingProps) => {
   return (
     <div
       class={[styles['line'], styles['heading']]}
+      data-part="section"
       data-extent={section().extent}
       data-last={props.roomLine.isLast ? '' : undefined}
     >

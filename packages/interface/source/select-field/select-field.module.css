@@ -1,6 +1,6 @@
 @layer components {
   .select {
-    --select-box: #ccc;
+    --select-box: var(--themed-sheet-low, #ccc);
     --select-box-light: #e5e5e5;
 
     box-sizing: border-box;
