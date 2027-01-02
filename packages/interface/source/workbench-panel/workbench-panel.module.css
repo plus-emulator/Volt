@@ -1,4 +1,12 @@
 @layer components {
+  .working {
+    box-sizing: border-box;
+    inline-size: 20rem;
+    max-inline-size: 100%;
+    margin: 0;
+    padding: 0.75rem;
+  }
+
   .workbench {
     --sign-text: var(--themed-band-text, #cec7b6);
     --title-text: #9ca1a2;

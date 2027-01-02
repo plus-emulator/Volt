@@ -4,7 +4,6 @@ import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
-import { PanelBody } from './panel-body.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { createPreparation } from './create-preparation.ts';
 import { createWorkshop, type Workshop } from './create-workshop.ts';
@@ -98,7 +97,7 @@ export const WorkbenchPanel = (props: WorkbenchPanelProps) => {
   const text = useWindowTexts();
   return (
     <Panel title={text('crafting.title')} frame="teal" rules={WORKBENCH_RULES} onClose={props.controls.contents.close}>
-      <Loading fallback={<PanelBody>{text('crafting.info.working')}</PanelBody>}>
+      <Loading fallback={<p class={styles['working']}>{text('crafting.info.working')}</p>}>
         <Workbench workbench={props.workbench} controls={props.controls} />
       </Loading>
     </Panel>
