@@ -16,7 +16,7 @@ Most windows write their own official colours, so a theme that sets only the sha
 
 No file of the client sets a themed role. Without a theme every window therefore keeps its official value, and the first room does not pay for a list of tokens. This replaces the advice of decision 0025 to move each such colour into `window-foundation.css`.
 
-A theme that leaves a role out keeps the official colour there, so a hotel's older theme still works.
+A theme that leaves a role out keeps the official colour there, so a hotel's older theme still opens. Six titles and texts that stood on a dark band now follow `--color-text-on-dark` and `--color-text-on-field` instead of `--color-window-title` and `--color-text-on-bubble`, so an older theme that coloured them must set those tokens.
 
 ## Settings of a theme
 

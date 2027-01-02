@@ -1,7 +1,8 @@
 @layer components {
   .field {
     --slider-track:
-      linear-gradient(#000 0.0625rem, #fff 0) 0.125rem 0.9375rem / calc(100% - 0.25rem) 0.1875rem no-repeat border-box;
+      linear-gradient(#0000 0.9375rem, #000 0 1rem, #fff 0 1.125rem, #0000 0) 0.125rem 0 / calc(100% - 0.25rem) 100%
+      no-repeat border-box;
 
     display: grid;
     justify-items: center;
