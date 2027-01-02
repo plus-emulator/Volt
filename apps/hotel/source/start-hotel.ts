@@ -61,7 +61,7 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
     arrowWalking: startArrowWalking({ chatField, session, world }),
     theme: startTheme(settings.themes),
   });
-  startRoomRules({ contributions, session, stage, world });
+  startRoomRules({ campaigns: controls.campaigns, contributions, session, stage, world });
   showHotelInterface(container, controls);
   stage.attachTo(container);
   void openSounds({ ...world, session, music, settings, furnitureSounds: stage.furnitureSounds });

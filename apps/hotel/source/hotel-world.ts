@@ -20,6 +20,7 @@ import {
   GroupMembers,
   Groups,
   Habbicons,
+  HotelCampaigns,
   HotelNews,
   Inventory,
   Music,
@@ -36,11 +37,13 @@ import {
   Purse,
   Quizzes,
   Reports,
+  Resolutions,
   Room,
   Snowstorm,
   SoundCues,
   StaffDesk,
   Recycler,
+  RoomCompetition,
   RoomEvents,
   RoomPolls,
   RoomReputation,
@@ -72,6 +75,15 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
+const createCampaignWorld = (
+  room: Room,
+): Pick<HotelWorld, 'hotelCampaigns' | 'hotelNews' | 'resolutions' | 'roomCompetition'> => ({
+  hotelCampaigns: new HotelCampaigns(),
+  hotelNews: new HotelNews(),
+  resolutions: new Resolutions(room),
+  roomCompetition: new RoomCompetition(room),
+});
+
 const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
   const room = new Room();
   const preferences = new Preferences();
@@ -85,6 +97,7 @@ export const createHotelWorld = (): HotelWorld => {
   return {
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createCampaignWorld(room),
     announcements: new Announcements(),
     badges: new Badges(player),
     blockList: room.blockList,
@@ -103,7 +116,6 @@ export const createHotelWorld = (): HotelWorld => {
     groupMembers: new GroupMembers(),
     groups: new Groups(),
     habbicons: new Habbicons(),
-    hotelNews: new HotelNews(),
     inventory: new Inventory(),
     music: new Music(room),
     navigator: new Navigator(),

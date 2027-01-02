@@ -1,7 +1,10 @@
+import type { CampaignControls } from '@volt/interface';
 import type { ControlSources } from '../controls/hotel-controls.ts';
 import { offerInspection } from './offer-inspection.ts';
 
-export type RuleSources = Pick<ControlSources, 'contributions' | 'session' | 'stage' | 'world'>;
+export interface RuleSources extends Pick<ControlSources, 'contributions' | 'session' | 'stage' | 'world'> {
+  readonly campaigns: CampaignControls;
+}
 
 const askBeforeRemovingVariables = ({ contributions, session, world }: RuleSources): void => {
   const { removal } = world.wiredRoom;
@@ -43,8 +46,20 @@ const askBeforeHiding = ({ contributions, session, world: { warehouse } }: RuleS
   });
 };
 
+const giveNewPlayerQuests = async (sources: RuleSources): Promise<void> => {
+  const { startNewPlayerQuests } = await import('./new-player-quests.ts');
+  await startNewPlayerQuests(sources);
+};
+
+const openFirstCalendar = async (sources: RuleSources): Promise<void> => {
+  const { openCalendarOfDay } = await import('./calendar-of-day.ts');
+  openCalendarOfDay(sources);
+};
+
 export const startRoomRules = (sources: RuleSources): void => {
   askBeforeRemovingVariables(sources);
   askBeforeHiding(sources);
   offerInspection(sources);
+  if (sources.campaigns.hasSeasonalCalendar) void openFirstCalendar(sources);
+  if (sources.campaigns.hasNewPlayerQuests) void giveNewPlayerQuests(sources);
 };

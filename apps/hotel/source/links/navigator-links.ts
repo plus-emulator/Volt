@@ -1,4 +1,4 @@
-import { OWN_ROOMS } from '@volt/world';
+import { COMPETITION_ROOMS, OWN_ROOMS } from '@volt/world';
 import { isId } from './is-id.ts';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
@@ -18,6 +18,7 @@ export const createNavigatorLinks = ({ browsing, navigator, openPanel, session }
     tag: (path) => search(`tag:${path.join('/')}`),
     tab: ([tab = '']) => search('', TABS.has(tab) ? tab : OWN_ROOMS),
     me: () => search('', OWN_ROOMS),
+    competition: ([id = '']) => (isId(id) ? search(`${id}/0`, COMPETITION_ROOMS) : undefined),
     create: () => () => openPanel('create-room'),
   };
   return {

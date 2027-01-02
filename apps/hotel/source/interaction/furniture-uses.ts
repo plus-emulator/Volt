@@ -1,6 +1,6 @@
 import type { LiveTopic } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
-import { readBillboard, readEngraving } from '@volt/world';
+import { readBillboard, readEngraving, readResolution } from '@volt/world';
 import type { FurnitureUser, UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -48,6 +48,7 @@ export class FurnitureUses {
       randomTeleport: (teleport) => switchFurniture(teleport),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),
+      resolution: (statue) => this.#useResolution(statue),
       scoreboard: (scoreboard) => {
         if (!(scoreboard.layerTag in SCORE_STEPS)) switchFurniture(scoreboard, RESET_SCORE);
       },
@@ -72,6 +73,13 @@ export class FurnitureUses {
 
   #show(topic: LiveTopic): (furniture: TouchedFurniture) => void {
     return ({ id }) => this.#options.furniturePanel.open({ kind: 'live', topic, furnitureId: id });
+  }
+
+  #useResolution(statue: TouchedFurniture): void {
+    const placed = this.#options.room.floorFurniture.get(statue.id);
+    if (!placed) return;
+    if (readResolution(placed).stage === 'open') this.#options.session.panelCommands.resolutions.open(statue.id);
+    else this.#show('resolution')(statue);
   }
 
   #openWebsite(id: number): void {

@@ -3,6 +3,7 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from '../hotel-files/add-stylesheet.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
+import { createCampaignControls } from './campaign-controls.ts';
 import { createCommandReader } from '../chat-commands/chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
@@ -146,6 +147,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createConnectionControls(sources),
     badges,
     camera: createCameraControls(sources),
+    campaigns: createCampaignControls(sources),
     chatField: sources.chatField,
     companions,
     contributions: sources.contributions,
