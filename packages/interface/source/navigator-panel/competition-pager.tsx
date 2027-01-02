@@ -25,7 +25,7 @@ export const CompetitionPager = (props: CompetitionPagerProps) => {
             <PageTurner
               pageNumber={shown().page}
               pageCount={shown().pageCount}
-              hotelText={readText('navigator.roomcompetitionspager', {
+              text={readText('navigator.roomcompetitionspager', {
                 page: shown().page + 1,
                 total: shown().pageCount,
               })}

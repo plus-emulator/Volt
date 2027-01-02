@@ -85,7 +85,7 @@ export const GroupResults = (props: GroupResultsProps) => {
           isDisabled={props.isLoading}
           pageNumber={pageNumber()}
           pageCount={pageCount()}
-          hotelText={readText('groups.page', {
+          text={readText('groups.page', {
             page: pageNumber() + 1,
             pages: pageCount(),
             total: props.page?.groupCount ?? 0,

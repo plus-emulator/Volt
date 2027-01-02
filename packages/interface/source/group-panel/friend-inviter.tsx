@@ -65,7 +65,7 @@ export const FriendInviter = (props: FriendInviterProps) => {
           <PageTurner
             pageNumber={pageNumber()}
             pageCount={pageCount()}
-            hotelText={readText('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
+            text={readText('groups.invite_friends.page', { page: pageNumber() + 1, pages: pageCount() })}
             onTurn={setWantedPage}
           />
         </div>
