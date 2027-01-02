@@ -44,6 +44,7 @@ import type { SafetyControls } from './safety-controls.ts';
 import type { SnowstormControls } from './snowstorm-controls.ts';
 import type { StaffControls } from './staff-controls.ts';
 import type { TradeControls } from './trade-controls.ts';
+import type { UpdateControls } from './update-controls.ts';
 import type { WindowTexts } from './window-text-provider.tsx';
 import type { WiredChestControls } from './wired-chest-controls.ts';
 import type { WiredControls } from './wired-controls.ts';
@@ -108,6 +109,7 @@ export interface HotelControls {
   readonly staff: StaffControls;
   readonly targetedOffers: TargetedOfferControls;
   readonly trade: TradeControls;
+  readonly updates: UpdateControls;
   readonly view: RoomView;
   readonly waitingLines: Accessor<readonly string[]>;
   readonly warehouse: WarehouseCatalogueControls;

@@ -6,6 +6,7 @@ import { hideAddress } from './hide-address.ts';
 import { orderLayers } from './order-layers.ts';
 import { shareModules } from './share-modules.ts';
 import { startEarly } from './start-early.ts';
+import { writeVersions } from './write-versions.ts';
 
 const readBuild = (): string => {
   try {
@@ -27,7 +28,7 @@ export default defineConfig({
     'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()),
     'import.meta.env.VITE_VERSION': JSON.stringify(readVersion()),
   },
-  plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers()],
+  plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers(), writeVersions()],
   build: {
     assetsDir: 'client',
     license: { fileName: 'licenses.json' },

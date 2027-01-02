@@ -7,7 +7,9 @@ import type {
   FurnitureDescriber,
   FurniturePainterLoader,
   FurnitureSearch,
+  PartName,
   PlacedPart,
+  ReplacedPart,
   RewardDescriber,
   RoomLighting,
   RoomPicking,
@@ -198,6 +200,14 @@ export interface PluginApi {
   readonly warehouse: PluginWarehouse;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
   readonly repeat: (milliseconds: number, onTurn: () => void) => () => void;
+}
+
+export interface ThemeApi extends PluginApi {
+  readonly replacePart: (name: PartName, component: Component<ReplacedPart>) => () => void;
+}
+
+export interface Theme {
+  readonly activate: (hotel: ThemeApi) => void | Promise<void>;
 }
 
 export interface Plugin {

@@ -1,6 +1,6 @@
 import { dirname, join } from 'node:path';
 
-const PACKAGE_FOLDER = /^(?:apps|packages|plugins|tools)\/[^/]+\//;
+const PACKAGE_FOLDER = /^(?:apps|packages|plugins|themes|tools)\/[^/]+\//;
 const RELATIVE_PATH = /['"`(](\.{1,2}(?:\/[^'"`)]*)?)['"`)]/g;
 
 export const BASE_CONFIGURATION = '../../tsconfig.base.json';

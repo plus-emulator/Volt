@@ -3,14 +3,23 @@ import { createRoot } from 'solid-js';
 import { createPluginApi, type HostSources } from './create-plugin-api.ts';
 import { type LoadedPlugin, loadPlugin } from './load-plugin.ts';
 import { type ServerPart, ServerPartConnection, type ServerPartSources } from './server-part-connection.ts';
+import { purgeValues, type PurgedPlugin, rememberInstall } from './installed-values.ts';
 import { PluginRun } from './plugin-run.ts';
+import { PluginUpdates, type UpdateListener } from './plugin-updates.ts';
 import { runContained } from './run-contained.ts';
+import { runTheme, type ThemeCode } from './run-theme.tsx';
 
 const CLIENT_ONLY_START = 0;
 
 interface PluginOptions extends HostSources, ServerPartSources {
   readonly folderUrls: readonly string[];
+  readonly purgedPlugins: readonly PurgedPlugin[];
   readonly onProblem: (folderUrl: string, error: unknown) => void;
+  readonly onUpdate: UpdateListener;
+}
+
+export interface PluginHost {
+  readonly runTheme: (code: ThemeCode) => void;
 }
 
 class PluginShelf {
@@ -19,20 +28,29 @@ class PluginShelf {
   readonly #loadedPlugins = new Map<string, LoadedPlugin>();
   readonly #claimedFolders = new Map<string, string>();
   readonly #runs = new Map<string, { readonly run: PluginRun; readonly start: number }>();
+  readonly #ranPlugins = new Set<string>();
+  readonly #updates: PluginUpdates;
   #serverParts: ReadonlyMap<string, ServerPart> = new Map();
 
   constructor(options: PluginOptions) {
     this.#options = options;
+    this.#updates = new PluginUpdates(options.onUpdate);
     this.#connection = new ServerPartConnection(options, (serverParts) => {
       this.#serverParts = serverParts;
       for (const plugin of this.#loadedPlugins.values()) this.#follow(plugin);
     });
   }
 
+  runTheme(code: ThemeCode): void {
+    void runTheme(code, this.#options, this.#connection);
+  }
+
   async add(folderUrl: string): Promise<void> {
     try {
       const plugin = await loadPlugin(folderUrl, ({ id }) => this.#claim(id, folderUrl));
-      this.#loadedPlugins.set(plugin.manifest.id, plugin);
+      const { id, install } = plugin.manifest;
+      rememberInstall(id, install);
+      this.#loadedPlugins.set(id, plugin);
       this.#follow(plugin);
     } catch (error) {
       this.#options.onProblem(folderUrl, error);
@@ -51,8 +69,17 @@ class PluginShelf {
     return serverPart?.messages === messages ? serverPart.start : undefined;
   }
 
+  #followUpdate(loaded: LoadedPlugin): void {
+    const { id, messages } = loaded.manifest;
+    const serverMessages = this.#serverParts.get(id)?.messages;
+    const isOutdated = messages !== undefined && serverMessages !== undefined && serverMessages !== messages;
+    if (isOutdated && this.#ranPlugins.has(id)) this.#updates.follow(loaded, serverMessages);
+    else this.#updates.forget(id);
+  }
+
   #follow(loaded: LoadedPlugin): void {
     const { id } = loaded.manifest;
+    this.#followUpdate(loaded);
     const start = this.#findStart(loaded.manifest);
     const known = this.#runs.get(id);
     if (known?.start === start) return;
@@ -61,28 +88,34 @@ class PluginShelf {
     if (start !== undefined) this.#start(loaded, start);
   }
 
-  #start(loaded: LoadedPlugin, start: number): void {
+  async #report(loaded: LoadedPlugin, kind: string, error: unknown): Promise<void> {
     const { folderUrl, manifest } = loaded;
-    const { id, messages, version } = manifest;
+    if (await this.#updates.isLostFile(loaded, error)) return;
+    this.#options.onProblem(folderUrl, error);
+    if (manifest.messages !== undefined) this.#connection.reportError(manifest.id, kind, error);
+  }
+
+  #start(loaded: LoadedPlugin, start: number): void {
+    const { id, version } = loaded.manifest;
+    this.#ranPlugins.add(id);
     createRoot((dispose) => {
       const run = new PluginRun({
         id,
         version,
         onStop: dispose,
-        onError: (kind, error) => {
-          this.#options.onProblem(folderUrl, error);
-          if (messages !== undefined) this.#connection.reportError(id, kind, error);
-        },
+        onError: (kind, error) => void this.#report(loaded, kind, error),
       });
       this.#runs.set(id, { run, start });
       runContained(run, () => void this.#activate(loaded, run, start));
     });
   }
 
-  async #activate({ folderUrl, manifest, plugin }: LoadedPlugin, run: PluginRun, start: number): Promise<void> {
+  async #activate({ filesUrl, manifest, plugin }: LoadedPlugin, run: PluginRun, start: number): Promise<void> {
     const { id, messages, texts, version } = manifest;
     try {
-      await plugin.activate(createPluginApi(run, this.#options, { folderUrl, texts, connection: this.#connection }));
+      await plugin.activate(
+        createPluginApi(run, this.#options, { folderUrl: filesUrl, texts, connection: this.#connection }),
+      );
       if (messages !== undefined && !run.isStopped) this.#connection.reportReady({ id, messages, start }, version);
     } catch (error) {
       run.crash('activate', error);
@@ -90,7 +123,9 @@ class PluginShelf {
   }
 }
 
-export const startPlugins = (options: PluginOptions): void => {
+export const startPlugins = (options: PluginOptions): PluginHost => {
+  for (const purgedPlugin of options.purgedPlugins) purgeValues(purgedPlugin);
   const shelf = new PluginShelf(options);
   for (const folderUrl of options.folderUrls) void shelf.add(folderUrl);
+  return { runTheme: (code) => shelf.runTheme(code) };
 };

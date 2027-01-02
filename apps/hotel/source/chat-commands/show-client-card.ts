@@ -35,12 +35,13 @@ export const showClientCard = (sources: ControlSources): void =>
   });
 
 export const showPluginCard = (sources: ControlSources): void => {
-  const { pluginUrls, themes } = sources.settings;
-  const plugins = pluginUrls.map(nameFolder).join(', ') || 'none';
-  const themeTitles = themes.map(({ title }) => title).join(', ') || 'none';
+  const { hotelParts, settings, theme } = sources;
+  const pluginNames = [...hotelParts.pluginIds, ...(settings.pluginUrls ?? []).map(nameFolder)];
+  const plugins = pluginNames.join(', ') || 'none';
+  const themes = theme.themeIds.join(', ');
   showCard(sources, {
     id: ':clientplugins',
     title: 'Client plugins',
-    text: `Plugins: ${plugins}\nThemes: ${themeTitles}`,
+    text: `Plugins: ${plugins}\nThemes: ${themes}`,
   });
 };

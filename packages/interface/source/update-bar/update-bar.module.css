@@ -1,0 +1,29 @@
+@layer components {
+  .bar {
+    position: fixed;
+    z-index: 2147483647;
+    inset-block-start: calc(var(--edge-top) + 0.5rem);
+    inset-inline: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    box-sizing: border-box;
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 1rem);
+    margin-inline: auto;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: var(--color-card);
+    box-shadow: 0 0.125rem 0.5rem var(--color-shadow-strong);
+    color: var(--color-text-on-dark);
+    text-align: center;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+}

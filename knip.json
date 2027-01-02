@@ -5,6 +5,7 @@
     "apps/hotel": { "entry": ["source/main.tsx", "source/shared-modules/{plugin-api,solid,solid-web}.ts"] },
     "packages/world": { "includeEntryExports": true },
     "plugins/*": { "entry": ["source/plugin.tsx", "source/generated/messages.ts"] },
+    "themes/*": { "entry": ["source/theme.tsx"] },
     "tools/code-rules": { "entry": ["source/check-*.ts"] }
   }
 }

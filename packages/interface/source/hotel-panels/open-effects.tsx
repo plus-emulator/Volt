@@ -10,7 +10,7 @@ interface OpenEffectsProps extends PanelToggles {
 }
 
 export const OpenEffects = (props: OpenEffectsProps) => (
-  <OpenPanel opening={props.openPanels.get('effects')}>
+  <OpenPanel name="effects" opening={props.openPanels.get('effects')}>
     <EffectChooser
       controls={props.controls.effects}
       player={props.controls.player}

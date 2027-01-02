@@ -1,4 +1,5 @@
-import type { NewsColors, RecyclerSettings, Theme } from '@volt/interface';
+import type { NewsColors, RecyclerSettings } from '@volt/interface';
+import { type HotelParts, readHotelParts } from './hotel-parts.ts';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -7,8 +8,7 @@ export interface HotelSettings {
   readonly imageUrl: string;
   readonly soundUrl: string;
   readonly sampleUrl: string;
-  readonly pluginUrls: readonly string[];
-  readonly themes: readonly Theme[];
+  readonly pluginUrls?: readonly string[];
   readonly recycler: RecyclerSettings;
   readonly logoutUrl?: string;
   readonly faqUrl?: string;
@@ -18,6 +18,11 @@ export interface HotelSettings {
   readonly hasDailyTasks?: boolean;
   readonly ducketLimit?: number;
   readonly hotelNews?: NewsColors;
+}
+
+export interface LoadedSettings {
+  readonly settings: HotelSettings;
+  readonly hotelParts: HotelParts;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
@@ -60,14 +65,6 @@ const isRecyclerSettings: Check = (value) =>
   'ducketPrice' in value &&
   isCount(value.ducketPrice);
 
-const isTheme: Check = (value) =>
-  typeof value === 'object' &&
-  value !== null &&
-  'title' in value &&
-  typeof value.title === 'string' &&
-  'stylesheetUrl' in value &&
-  isWebAddress(value.stylesheetUrl);
-
 const isNewsColors: Check = (value) =>
   typeof value === 'object' &&
   value !== null &&
@@ -85,8 +82,7 @@ const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
   imageUrl: isWebAddress,
   soundUrl: isWebAddress,
   sampleUrl: isWebAddress,
-  pluginUrls: (value) => Array.isArray(value) && value.every(isWebAddress),
-  themes: (value) => Array.isArray(value) && value.every(isTheme),
+  pluginUrls: isOptional((value) => Array.isArray(value) && value.every(isWebAddress)),
   recycler: isRecyclerSettings,
   logoutUrl: isOptional(isWebAddress),
   faqUrl: isOptional(isWebAddress),
@@ -107,12 +103,26 @@ const findFault = (value: unknown): string | undefined => {
 
 const isHotelSettings = (value: unknown): value is HotelSettings => findFault(value) === undefined;
 
-export const loadHotelSettings = async (): Promise<HotelSettings> => {
-  const response = await fetch('hotel-settings.json', { signal: AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS) });
+const loadSettingsFile = async (cache: RequestCache): Promise<unknown> => {
+  const signal = AbortSignal.timeout(LONGEST_WAIT_MILLISECONDS);
+  const response = await fetch('hotel-settings.json', { cache, signal });
   if (!response.ok) throw new Error(`hotel-settings.json is missing, the server answered ${response.status}`);
   const settings: unknown = await response.json().catch((cause: unknown) => {
     throw new Error(`hotel-settings.json: ${String(cause)}`, { cause });
   });
-  if (!isHotelSettings(settings)) throw new Error(`hotel-settings.json: ${findFault(settings)}`);
   return settings;
+};
+
+const readParts = (settings: unknown): HotelParts => {
+  const hotelParts = readHotelParts(settings);
+  if (!hotelParts) throw new Error('hotel-settings.json: a setting of the plugins, themes or marketplace is wrong');
+  return hotelParts;
+};
+
+export const loadHotelParts = async (): Promise<HotelParts> => readParts(await loadSettingsFile('no-cache'));
+
+export const loadHotelSettings = async (): Promise<LoadedSettings> => {
+  const settings = await loadSettingsFile('default');
+  if (!isHotelSettings(settings)) throw new Error(`hotel-settings.json: ${findFault(settings)}`);
+  return { settings, hotelParts: readParts(settings) };
 };

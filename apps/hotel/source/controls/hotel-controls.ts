@@ -9,6 +9,7 @@ import { createEffectControls } from './effect-controls.ts';
 import { createGroupControls } from './group-controls.ts';
 import { createHotelNewsControls } from './hotel-news-controls.ts';
 import type { HotelArt } from '../hotel-art.ts';
+import type { HotelParts } from '../hotel-files/hotel-parts.ts';
 import type { HotelSettings } from '../hotel-files/hotel-settings.ts';
 import type { HotelTexts } from '../hotel-files/hotel-texts.ts';
 import { createInterfacePainters } from '../previews/interface-painters.ts';
@@ -22,10 +23,14 @@ import { createShopControls } from './shop-controls.ts';
 import { createSnowstormControls } from './snowstorm-controls.ts';
 import { createWiredToolControls } from './wired-tool-controls.ts';
 
-export interface ControlSources extends HotelArt, Pick<PreferenceControls, 'arrowWalking' | 'theme'> {
+export interface ControlSources
+  extends HotelArt,
+    Pick<PreferenceControls, 'arrowWalking' | 'theme'>,
+    Pick<HotelControls, 'updates'> {
   readonly world: HotelWorld;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
+  readonly hotelParts: HotelParts;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
   readonly figure: FigureControls;
@@ -181,6 +186,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     snowstorm: createSnowstormControls(sources),
     ...createStaffControls(sources),
     trade: { trade: world.trade, commands: session.panelCommands.trade },
+    updates: sources.updates,
     ...createWiredToolControls(sources),
   };
 };

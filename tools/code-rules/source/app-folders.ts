@@ -28,6 +28,8 @@ const ALLOWED_FOLDERS: Readonly<Record<string, readonly string[]>> = {
   'room-view': ['hotel-files'],
   'shared-modules': [],
   sounds: ['hotel-files'],
+  themes: ['hotel-files', 'kept-choices'],
+  updates: ['hotel-files'],
 };
 
 const readTopName = (path: string): string => path.slice(APP_SOURCE.length).split('/')[0] ?? '';

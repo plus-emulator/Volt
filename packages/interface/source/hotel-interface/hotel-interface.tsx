@@ -6,6 +6,7 @@ import { ConnectionScreen } from '../connection-screen/connection-screen.tsx';
 import { FirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
+import { InterfacePart, PartReplacements } from '../interface-part/interface-part.tsx';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
@@ -22,14 +23,36 @@ import { PainterProvider } from '../painters.ts';
 import { WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
+const UpdateBar = lazy(() => import('../update-bar/update-bar.tsx'), { export: 'UpdateBar' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
 
 interface HotelInterfaceProps {
   readonly controls: HotelControls;
 }
 
+const SignedInWindows = (props: HotelInterfaceProps) => (
+  <>
+    <InterfacePart name="profile">
+      <OpenProfile controls={props.controls} />
+    </InterfacePart>
+    <OpenContributions contributions={props.controls.contributions} />
+    <InterfacePart name="group-windows">
+      <OpenGroups controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="forums">
+      <OpenForums controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="report">
+      <OpenReport controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="staff-desk">
+      <OpenStaffDesk controls={props.controls} />
+    </InterfacePart>
+  </>
+);
+
 const SignedInInterface = (props: HotelInterfaceProps) => {
-  const { contributions, room, snowstorm } = props.controls;
+  const { room, snowstorm, updates } = props.controls;
   const canBuild = followSource(room, (source) => source.canBuild);
   const visit = followSource(room, (source): RoomVisit => source.visit);
   const isPlaying = followSource(snowstorm.snowstorm, (source) => source.isPlaying);
@@ -41,20 +64,26 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         </Show>
         <HotelPanels controls={props.controls} canBuild={canBuild()} visit={visit()} />
         <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
-          <HotelView controls={props.controls} />
+          <InterfacePart name="hotel-view">
+            <HotelView controls={props.controls} />
+          </InterfacePart>
         </LoadedPanel>
-        <OpenEntryPanel controls={props.controls} visit={visit()} />
-        <OpenProfile controls={props.controls} />
-        <OpenContributions contributions={contributions} />
-        <OpenGroups controls={props.controls} />
-        <OpenForums controls={props.controls} />
-        <OpenReport controls={props.controls} />
-        <OpenStaffDesk controls={props.controls} />
+        <InterfacePart name="entry">
+          <OpenEntryPanel controls={props.controls} visit={visit()} />
+        </InterfacePart>
+        <SignedInWindows controls={props.controls} />
       </Show>
       <LoadedPanel when={isPlaying()}>
-        <ArenaScreen controls={props.controls} />
+        <InterfacePart name="arena">
+          <ArenaScreen controls={props.controls} />
+        </InterfacePart>
       </LoadedPanel>
-      <OpenAnnouncements controls={props.controls} />
+      <InterfacePart name="announcements">
+        <OpenAnnouncements controls={props.controls} />
+      </InterfacePart>
+      <LoadedPanel when={updates.notice()}>
+        {(notice) => <UpdateBar controls={updates} notice={notice()} />}
+      </LoadedPanel>
     </>
   );
 };
@@ -90,7 +119,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
           <PainterProvider value={controls.painters}>
             <WindowTextProvider load={controls.loadWindowTexts}>
               <FirstRoomTexts value={controls.firstRoomTexts}>
-                <HotelInterface controls={controls} />
+                <PartReplacements value={controls.contributions.partReplacements}>
+                  <HotelInterface controls={controls} />
+                </PartReplacements>
               </FirstRoomTexts>
             </WindowTextProvider>
           </PainterProvider>

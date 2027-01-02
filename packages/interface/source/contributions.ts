@@ -2,6 +2,7 @@ import type { Avatar, Friend, PastSpeech, RoomListing } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
 import { type Contribution, ContributionList, keepAddedOrder } from './contribution-list.ts';
+import type { PartReplacement } from './interface-part/interface-part.tsx';
 import type { Frame } from './panel/frames.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
 import type { Wording } from './window-texts.tsx';
@@ -99,6 +100,7 @@ export interface Contributions {
   readonly chatCommands: ContributionList<ChatCommand>;
   readonly links: ContributionList<HotelLink>;
   readonly panels: ContributionList<ContributedPanel>;
+  readonly partReplacements: ContributionList<PartReplacement>;
   readonly questions: ContributionList<Question>;
   readonly settings: ContributionList<SwitchSetting>;
   readonly meMenuButtons: ContributionList<ToolbarButton>;
@@ -113,6 +115,7 @@ export const createContributions = (): Contributions => ({
   chatCommands: new ContributionList(),
   links: new ContributionList(),
   panels: new ContributionList(),
+  partReplacements: new ContributionList(keepAddedOrder),
   questions: new ContributionList(keepAddedOrder),
   settings: new ContributionList(),
   meMenuButtons: new ContributionList(),

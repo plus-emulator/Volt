@@ -25,7 +25,9 @@ export type {
   LampSettings,
   FoundFurniture,
   FurnitureSearch,
+  PartName,
   PlacedPart,
+  ReplacedPart,
   RewardDescriber,
   RewardDescription,
 } from '@volt/interface';

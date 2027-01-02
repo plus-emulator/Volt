@@ -29,7 +29,7 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
     close();
   };
   return (
-    <OpenPanel opening={props.openPanels.get('room')}>
+    <OpenPanel name="room" opening={props.openPanels.get('room')}>
       <RoomPanel
         controls={props.controls}
         wantedPage={props.openPanels.get('room')?.section}
@@ -48,17 +48,17 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
 
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
-    <OpenPanel opening={props.openPanels.get('camera')}>
+    <OpenPanel name="camera" opening={props.openPanels.get('camera')}>
       <CameraPanel controls={props.controls} onClose={() => props.onToggle('camera')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('share-room')}>
+    <OpenPanel name="share-room" opening={props.openPanels.get('share-room')}>
       <ShareRoomPanel roomId={props.visit.roomId} onClose={() => props.onToggle('share-room')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('room-picture')}>
+    <OpenPanel name="room-picture" opening={props.openPanels.get('room-picture')}>
       <RoomPictureCamera controls={props.controls.camera} onClose={() => props.onToggle('room-picture')} />
     </OpenPanel>
     <OpenRoomPanel {...props} />
-    <OpenPanel opening={props.openPanels.get('floor')}>
+    <OpenPanel name="floor" opening={props.openPanels.get('floor')}>
       <FloorEditor
         controls={props.controls.ownership}
         player={props.controls.player}
@@ -80,14 +80,14 @@ export const RoomPanels = (props: RoomPanelsProps) => (
         />
       )}
     </LoadedPanel>
-    <OpenPanel opening={props.openPanels.get('wired')}>
+    <OpenPanel name="wired" opening={props.openPanels.get('wired')}>
       <WiredMenuPanel
         controls={props.controls}
         opening={props.openPanels.get('wired')}
         onClose={() => props.onToggle('wired')}
       />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('donation')}>
+    <OpenPanel name="donation" opening={props.openPanels.get('donation')}>
       <DonationWindow controls={props.controls} onClose={() => props.onToggle('donation')} />
     </OpenPanel>
   </Show>

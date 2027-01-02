@@ -1,4 +1,5 @@
 import type { PluginStorage } from '@volt/plugin-api';
+import { namePluginValues } from '@volt/plugin-api/description';
 
 const attempt = <Outcome>(work: () => Outcome, fallback: Outcome): Outcome => {
   try {
@@ -14,7 +15,7 @@ const readStored = (name: string): unknown => {
 };
 
 export const createPluginStorage = (pluginId: string): PluginStorage => {
-  const prefix = `plugin.${pluginId}.`;
+  const prefix = namePluginValues(pluginId);
   const nameEntry = (key: string): string => `${prefix}${key}`;
   return {
     listKeys: () =>

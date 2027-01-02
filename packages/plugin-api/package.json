@@ -7,6 +7,8 @@
   "exports": {
     ".": "./source/index.ts",
     "./description": "./source/plugin-description.ts",
+    "./folder-manifest": "./source/folder-manifest.ts",
+    "./theme-description": "./source/theme-description.ts",
     "./guards": "./source/guards.ts"
   },
   "dependencies": {

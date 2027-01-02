@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { createSignal } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
+import { InterfacePart } from '../interface-part/interface-part.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
 import { HotelPurse } from './hotel-purse.tsx';
 import { HotelToolbar } from './hotel-toolbar.tsx';
@@ -10,9 +11,11 @@ import { OpenInventory } from './open-inventory.tsx';
 import { OpenSettings } from './open-settings.tsx';
 import { OpenShop } from './open-shop.tsx';
 import { OpenTargetedOffer } from './open-targeted-offer.tsx';
+import type { PanelName } from '../panel-names.ts';
 import { createOpenPanels } from './create-open-panels.ts';
 import { OpenNamedPanels } from './open-named-panels.tsx';
 import { OpenNavigator } from './open-navigator.tsx';
+import { PanelCloser } from './open-panel.tsx';
 
 interface HotelPanelsProps {
   readonly controls: HotelControls;
@@ -26,9 +29,14 @@ export const HotelPanels = (props: HotelPanelsProps) => {
   const { open, openPanels, toggle } = panels;
   const [isShopWaiting, setIsShopWaiting] = createSignal(false);
   const isShopAside = () => building.isCarrying() && (IS_TOUCH || !building.furnitureTaker());
+  const closePanel = (name: PanelName): void => {
+    if (openPanels.has(name)) toggle(name);
+  };
   return (
-    <>
-      <HotelPurse controls={props.controls} panels={panels} />
+    <PanelCloser value={closePanel}>
+      <InterfacePart name="purse">
+        <HotelPurse controls={props.controls} panels={panels} />
+      </InterfacePart>
       <HotelToolbar
         controls={props.controls}
         visit={props.visit}
@@ -46,7 +54,9 @@ export const HotelPanels = (props: HotelPanelsProps) => {
         onWait={setIsShopWaiting}
         onClose={() => toggle('catalogue')}
       />
-      <OpenTargetedOffer controls={props.controls} />
+      <InterfacePart name="targeted-offer">
+        <OpenTargetedOffer controls={props.controls} />
+      </InterfacePart>
       <OpenInventory
         controls={props.controls}
         canBuild={props.canBuild}
@@ -59,6 +69,6 @@ export const HotelPanels = (props: HotelPanelsProps) => {
       <OpenFriends controls={props.controls} panels={panels} />
       <OpenSettings controls={props.controls} opening={openPanels.get('settings')} onClose={() => toggle('settings')} />
       <OpenNamedPanels controls={props.controls} visit={props.visit} openPanels={openPanels} onToggle={toggle} />
-    </>
+    </PanelCloser>
   );
 };
