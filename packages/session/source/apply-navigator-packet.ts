@@ -1,5 +1,6 @@
 import type { RoomListing as ListingEntry } from '@volt/protocol';
 import type { Navigator, RoomListing, SectionExtent } from '@volt/world';
+import { keepImageName } from './image-names.ts';
 import { createApplier } from './packet-appliers.ts';
 import { ACCESS_BY_NUMBER, TRADE_POLICIES } from './room-policy-numbers.ts';
 import { PICTURE_VIEW } from './section-views.ts';
@@ -36,7 +37,8 @@ export const applyNavigatorPacket = createApplier<Navigator>({
       })),
     }),
   roomDescribed: (navigator, { room }) => navigator.describeRoom(readRoomListing(room)),
-  roomModelsListed: (navigator, { models }) => navigator.listModels(models),
+  roomModelsListed: (navigator, { models }) =>
+    navigator.listModels(models.map((model) => ({ ...model, imageName: keepImageName(model.name) }))),
   roomCategoriesListed: (navigator, { categories }) =>
     navigator.listCategories(categories.filter(({ isAutomatic }) => !isAutomatic)),
   ownRoomLimitDescribed: (navigator, { most, refusal }) => navigator.limitOwnRooms({ most, isReached: refusal !== 0 }),

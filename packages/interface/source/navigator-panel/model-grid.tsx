@@ -24,14 +24,14 @@ export const ModelGrid = (props: ModelGridProps) => {
       <legend class={styles['title']}>{readText('navigator.createroom.chooselayoutcaption')}</legend>
       <div class={[styles['list'], scrollStyles['plain']]}>
         <For each={props.models}>
-          {({ name, requiredClubLevel, tileCount }) => (
+          {({ imageName, name, requiredClubLevel, tileCount }) => (
             <button
               class={styles['model']}
               type="button"
               aria-pressed={name === props.selectedName ? 'true' : 'false'}
               onClick={() => props.onSelect(name)}
             >
-              <img src={props.locateImage(`newroom/${name}.png`)} alt="" decoding="async" />
+              <img src={props.locateImage(`newroom/${imageName}.png`)} alt="" decoding="async" />
               <span class={styles['size']}>
                 {tileCount} {readText('navigator.createroom.tilesize')}
               </span>

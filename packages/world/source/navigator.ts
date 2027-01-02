@@ -3,6 +3,7 @@ import { Subscribable } from './subscribable.ts';
 
 export interface RoomModel {
   readonly name: string;
+  readonly imageName: string;
   readonly tileCount: number;
   readonly requiredClubLevel: number;
 }
