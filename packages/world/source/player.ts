@@ -10,6 +10,7 @@ export interface PlayerDetails {
   readonly scratchesLeft: number;
   readonly canChangeName: boolean;
   readonly respectRefillsLeft: number;
+  readonly dailyRespects: number;
 }
 
 export type NameVerdict = 'free' | 'short' | 'long' | 'invalid' | 'taken';
@@ -79,6 +80,12 @@ export class Player extends Subscribable {
   changeName(name: string): void {
     this.#nameCheck = undefined;
     if (this.#details) this.describe({ ...this.#details, name, canChangeName: false });
+  }
+
+  refillRespects(): void {
+    if (!this.#details) return;
+    const { dailyRespects, respectRefillsLeft } = this.#details;
+    this.describe({ ...this.#details, respectsLeft: dailyRespects, respectRefillsLeft: respectRefillsLeft - 1 });
   }
 
   regainRespect(): void {

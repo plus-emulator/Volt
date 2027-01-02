@@ -64,7 +64,7 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   petCare: new PetCareCommands(world.breeding, send),
   preferences: new PreferenceCommands(world, send),
   progress: new ProgressCommands(world.progress, send),
-  respects: new RespectCommands(send),
+  respects: new RespectCommands(world.player, send),
   trade: new TradeCommands(send),
 });
 
