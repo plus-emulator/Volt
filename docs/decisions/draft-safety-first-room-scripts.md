@@ -1,5 +1,7 @@
 # The first room may load 149 KB of scripts
 
+Accepted on 2 January 2027.
+
 The script budget of the first room goes from 147 KB to 149 KB. The budget of requests does not change. This adds to [0043](0043-first-room-budget.md).
 
 ## Why

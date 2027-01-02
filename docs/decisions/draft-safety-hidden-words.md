@@ -8,4 +8,4 @@ The hotel does not answer a word that is already in the list. The client therefo
 
 ## Three more texts load with the first room
 
-The settings menu and the screen of a ban show before the texts of the windows load. The title of the hidden words, and the reason and the end of a ban, therefore load with the first room. The limit for these texts goes from 66 to 69 and has no room to spare.
+The settings menu and the screen of a ban show before the texts of the windows load. The title of the hidden words, and the reason and the end of a ban, therefore load with the first room. The limit for these texts goes from 67 to 70 and has no room to spare.
