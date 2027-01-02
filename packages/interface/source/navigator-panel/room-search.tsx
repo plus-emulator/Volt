@@ -5,6 +5,7 @@ import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+import { CompetitionPager } from './competition-pager.tsx';
 import { createQueryDraft } from './create-query-draft.ts';
 import type { RunningSearch } from './follow-room-search.ts';
 import { NavigatorFooter } from './navigator-footer.tsx';
@@ -18,7 +19,7 @@ const TABS = ['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS] as const
 interface RoomSearchProps {
   readonly controls: Pick<
     HotelControls,
-    'contributions' | 'groups' | 'links' | 'locateImage' | 'navigator' | 'player' | 'profile'
+    'campaigns' | 'contributions' | 'groups' | 'links' | 'locateImage' | 'navigator' | 'player' | 'profile'
   >;
   readonly running: RunningSearch;
   readonly onCreate: () => void;
@@ -62,6 +63,7 @@ export const RoomSearch = (props: RoomSearchProps) => {
         <div class={styles['search']}>
           <SearchBar draft={draft} onRepeat={() => props.running.start(search())} />
           <RoomResults controls={props.controls} running={props.running} />
+          <CompetitionPager controls={props.controls.navigator} running={props.running} />
           <NavigatorFooter
             controls={props.controls.navigator}
             links={props.controls.links}

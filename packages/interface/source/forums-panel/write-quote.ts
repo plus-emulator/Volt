@@ -1,6 +1,6 @@
 import type { ForumMessage } from '@volt/world';
 import type { TextReader } from '../window-texts.tsx';
-import { describeAge } from './describe-age.ts';
+import { describeAge } from '../describe-age.ts';
 
 const QUOTE_SIGN = /^> ?/;
 

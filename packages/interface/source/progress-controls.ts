@@ -22,6 +22,7 @@ interface ProgressCommands {
   readonly claimTrackReward: (trackId: string, rewardId: string) => void;
   readonly buyPremium: (trackId: string) => void;
   readonly requestTalentTracks: () => void;
+  readonly checkCitizenship: () => void;
   readonly openCalendarDoor: (calendar: Calendar, day: number) => void;
   readonly openCalendarDoorAsStaff: (calendar: Calendar, day: number) => void;
   readonly requestBadgeRanking: (scope: RankingScope, page: number) => void;
@@ -33,6 +34,7 @@ export interface ProgressControls {
   readonly progress: Progress;
   readonly hasQuests: boolean;
   readonly hasDailyTasks: boolean;
+  readonly isCitizenshipPromoted: boolean;
   readonly ducketLimit: number;
   readonly commands: ProgressCommands;
   readonly loadDescriber: () => Promise<ProgressDescriber>;

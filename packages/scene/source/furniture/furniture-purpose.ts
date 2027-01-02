@@ -25,6 +25,7 @@ export type FurniturePurpose =
   | 'recolorable'
   | 'recyclerBox'
   | 'rentableSpace'
+  | 'resolution'
   | 'scoreboard'
   | 'seed'
   | 'skullLock'
@@ -36,6 +37,7 @@ export type FurniturePurpose =
   | 'workbench';
 
 export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
+  furniture_achievement_resolution: 'resolution',
   furniture_area_hide: 'areaHider',
   furniture_background_color: 'backdrop',
   furniture_badge_display: 'badgeDisplay',

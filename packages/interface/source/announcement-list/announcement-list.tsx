@@ -13,7 +13,7 @@ interface AnnouncementListProps {
   readonly shown: readonly Announcement[];
   readonly controls: Pick<
     HotelControls,
-    'announcements' | 'badges' | 'effects' | 'links' | 'locateImage' | 'progress' | 'wiredRoom'
+    'announcements' | 'badges' | 'campaigns' | 'effects' | 'links' | 'locateImage' | 'progress' | 'wiredRoom'
   >;
 }
 

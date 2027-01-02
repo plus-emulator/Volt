@@ -10,6 +10,7 @@ import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx'
 import { followSource } from '../follow-source.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import { OpenResolutions } from './open-resolutions.tsx';
 import { OpenChests } from './open-chests.tsx';
 import { OpenDoorbell } from './open-doorbell.tsx';
 import { OpenFriendRequests } from './open-friend-requests.tsx';
@@ -75,6 +76,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
       <OpenChests controls={props.controls} />
       <OpenRewards controls={props.controls} />
       <OpenHighScores controls={props.controls} />
+      <OpenResolutions controls={props.controls} />
     </>
   );
 };

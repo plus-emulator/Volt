@@ -5,6 +5,7 @@ import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
 import { readCompletedTransaction } from '../completed-transaction.ts';
 import { readCinematicOrder } from '../cinematic-order.ts';
+import { readDailyQuest } from '../daily-quest.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readGroupInvitationAnswer } from '../group-invitation.ts';
 import { readGroupInvitationChange } from '../group-invitation.ts';
@@ -18,7 +19,9 @@ import { readOptionalLinkChoice } from '../link-choice.ts';
 import { readOptionalPackagedPet } from '../packaged-pet.ts';
 import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readPendingCaseAnswer } from '../pending-case.ts';
 import { readQuest } from '../quest.ts';
+import { readRoomListing } from '../room-listing.ts';
 import { readStoredFurniture } from '../stored-furniture.ts';
 import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
@@ -91,10 +94,13 @@ import type {
   TeamResult,
   RankedContestant,
   MatchOffer,
+  HallOfFamePlayer,
+  ResolutionChoice,
   NewcomerGiftProduct,
   NewcomerGift,
   NewcomerGiftStep,
   BotMenuChoice,
+  HelpPartner,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -633,6 +639,22 @@ const readMatchOffer = (reader: PacketReader): MatchOffer => ({
   pointsType: reader.readInteger(),
 });
 
+const readHallOfFamePlayer = (reader: PacketReader): HallOfFamePlayer => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  rank: reader.readInteger(),
+  score: reader.readInteger(),
+});
+
+const readResolutionChoice = (reader: PacketReader): ResolutionChoice => ({
+  achievementId: reader.readInteger(),
+  level: reader.readInteger(),
+  badgeCode: reader.readString(),
+  targetLevel: reader.readInteger(),
+  state: reader.readInteger(),
+});
+
 const readNewcomerGiftProduct = (reader: PacketReader): NewcomerGiftProduct => ({
   code: reader.readString(),
   textKey: reader.readString(),
@@ -652,6 +674,12 @@ const readNewcomerGiftStep = (reader: PacketReader): NewcomerGiftStep => ({
 const readBotMenuChoice = (reader: PacketReader): BotMenuChoice => ({
   skill: reader.readInteger(),
   value: reader.readString(),
+});
+
+const readHelpPartner = (reader: PacketReader): HelpPartner => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2347,4 +2375,225 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   [1744, (reader) => ({ kind: 'requirementMissed', requirement: reader.readInteger() })],
 
   [2414, (reader) => ({ kind: 'linkFollowed', link: reader.readString() })],
+
+  [
+    2079,
+    (reader) => ({
+      kind: 'communityGoalShown',
+      isExpired: reader.readBoolean(),
+      ownScore: reader.readInteger(),
+      ownRank: reader.readInteger(),
+      total: reader.readInteger(),
+      level: reader.readInteger(),
+      scoreToNextLevel: reader.readInteger(),
+      percentToNextLevel: reader.readInteger(),
+      code: reader.readString(),
+      secondsLeft: reader.readInteger(),
+      winnerCounts: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1397,
+    (reader) => ({
+      kind: 'hallOfFameShown',
+      goalCode: reader.readString(),
+      players: reader.readList(readHallOfFamePlayer),
+    }),
+  ],
+
+  [3096, (reader) => ({ kind: 'communityVoteAnswered', isCounted: reader.readBoolean() })],
+
+  [
+    1804,
+    (reader) => ({
+      kind: 'onlineGoalShown',
+      state: reader.readInteger(),
+      playersOnline: reader.readInteger(),
+      playersNeeded: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1525,
+    (reader) => ({
+      kind: 'competitionEntryAnswered',
+      competitionId: reader.readInteger(),
+      code: reader.readString(),
+      result: reader.readInteger(),
+      requiredClassNames: reader.readList((entry) => entry.readString()),
+      missingClassNames: reader.readList((entry) => entry.readString()),
+    }),
+  ],
+
+  [
+    2065,
+    (reader) => ({
+      kind: 'competitionVotingDescribed',
+      competitionId: reader.readInteger(),
+      code: reader.readString(),
+      access: reader.readInteger(),
+      votesLeft: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2264,
+    (reader) => ({
+      kind: 'competitionRoomsCounted',
+      competitionId: reader.readInteger(),
+      page: reader.readInteger(),
+      pageCount: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2446,
+    (reader) => ({ kind: 'competitionEntryDescribed', isEntered: reader.readBoolean(), roomId: reader.readInteger() }),
+  ],
+
+  [
+    2884,
+    (reader) => ({
+      kind: 'roomsListed',
+      searchType: reader.readInteger(),
+      query: reader.readString(),
+      rooms: reader.readList(readRoomListing),
+      hasPromotedRoom: reader.readBoolean(),
+    }),
+  ],
+
+  [696, (reader) => ({ kind: 'dailyQuestShown', offer: readDailyQuest(reader) })],
+
+  [2519, (reader) => ({ kind: 'seasonalQuestsListed', quests: reader.readList(readQuest) })],
+
+  [2901, (reader) => ({ kind: 'dailyOfferShown', pageId: reader.readInteger(), offer: readCatalogueOffer(reader) })],
+
+  [
+    1855,
+    (reader) => ({
+      kind: 'resolutionsListed',
+      furnitureId: reader.readInteger(),
+      choices: reader.readList(readResolutionChoice),
+      secondsToFinish: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2476,
+    (reader) => ({
+      kind: 'resolutionProgressed',
+      furnitureId: reader.readInteger(),
+      achievementId: reader.readInteger(),
+      badgeCode: reader.readString(),
+      progress: reader.readInteger(),
+      goal: reader.readInteger(),
+      secondsLeft: reader.readInteger(),
+    }),
+  ],
+
+  [872, (reader) => ({ kind: 'resolutionCompleted', className: reader.readString(), badgeCode: reader.readString() })],
+
+  [
+    1383,
+    (reader) => ({
+      kind: 'treasureHuntAdvanced',
+      huntName: reader.readString(),
+      foundCount: reader.readInteger(),
+      treasureCount: reader.readInteger(),
+      isFinished: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    1843,
+    (reader) => ({
+      kind: 'treasureHuntRefused',
+      huntName: reader.readString(),
+      requiredLevel: reader.readInteger(),
+      requiredMemberLevel: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3978,
+    (reader) => ({
+      kind: 'treasureHuntWon',
+      huntName: reader.readString(),
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      figure: reader.readString(),
+      gender: reader.readString(),
+    }),
+  ],
+
+  [
+    3922,
+    (reader) => ({
+      kind: 'talentTrackLevelChecked',
+      name: reader.readString(),
+      level: reader.readInteger(),
+      highestLevel: reader.readInteger(),
+    }),
+  ],
+
+  [
+    225,
+    (reader) => ({
+      kind: 'dutyChanged',
+      isOnDuty: reader.readBoolean(),
+      tourGuideCount: reader.readInteger(),
+      questionGuideCount: reader.readInteger(),
+      guardianCount: reader.readInteger(),
+    }),
+  ],
+
+  [
+    706,
+    (reader) => ({
+      kind: 'helpAttached',
+      isGuide: reader.readBoolean(),
+      requestType: reader.readInteger(),
+      text: reader.readString(),
+      waitSeconds: reader.readInteger(),
+    }),
+  ],
+
+  [3514, (reader) => ({ kind: 'helpStarted', asker: readHelpPartner(reader), guide: readHelpPartner(reader) })],
+
+  [2964, (reader) => ({ kind: 'helpMessageReceived', text: reader.readString(), senderId: reader.readInteger() })],
+
+  [529, (reader) => ({ kind: 'helpPartnerTyped', isTyping: reader.readBoolean() })],
+
+  [3580, (reader) => ({ kind: 'askerRoomFound', roomId: reader.readInteger() })],
+
+  [3875, (reader) => ({ kind: 'helpInvitationSent', roomId: reader.readInteger(), roomName: reader.readString() })],
+
+  [3232, (reader) => ({ kind: 'helpEnded', endedBy: reader.readInteger() })],
+
+  [3194, () => ({ kind: 'helpDetached' })],
+
+  [2032, (reader) => ({ kind: 'helpFailed', reason: reader.readInteger() })],
+
+  [3205, (reader) => ({ kind: 'bullyReportJudged', verdict: reader.readInteger() })],
+
+  [162, (reader) => ({ kind: 'pendingCaseChecked', answer: readPendingCaseAnswer(reader) })],
+
+  [904, (reader) => ({ kind: 'chatReviewOffered', answerSeconds: reader.readInteger() })],
+
+  [3100, (reader) => ({ kind: 'chatReviewStarted', voteSeconds: reader.readInteger(), record: reader.readString() })],
+
+  [2082, (reader) => ({ kind: 'chatReviewVotesCounted', votes: reader.readList((entry) => entry.readInteger()) })],
+
+  [
+    3378,
+    (reader) => ({
+      kind: 'chatReviewDecided',
+      verdict: reader.readInteger(),
+      ownVote: reader.readInteger(),
+      votes: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [1776, () => ({ kind: 'chatReviewDetached' })],
 ]);

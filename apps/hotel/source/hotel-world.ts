@@ -22,6 +22,8 @@ import {
   Groups,
   Guidance,
   Habbicons,
+  HelpDesk,
+  HotelCampaigns,
   HotelNews,
   Inventory,
   Music,
@@ -40,12 +42,14 @@ import {
   Quizzes,
   RaidProtection,
   Reports,
+  Resolutions,
   Room,
   Snowstorm,
   SoundCues,
   StaffDesk,
   Recycler,
   Rentals,
+  RoomCompetition,
   RoomEvents,
   RoomPolls,
   RoomReputation,
@@ -78,6 +82,15 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
+const createCampaignWorld = (
+  room: Room,
+): Pick<HotelWorld, 'hotelCampaigns' | 'hotelNews' | 'resolutions' | 'roomCompetition'> => ({
+  hotelCampaigns: new HotelCampaigns(),
+  hotelNews: new HotelNews(),
+  resolutions: new Resolutions(room),
+  roomCompetition: new RoomCompetition(room),
+});
+
 const createGroupWorld = (): Pick<
   HotelWorld,
   'forums' | 'groupInvitations' | 'groupMembers' | 'groups' | 'openForum'
@@ -101,13 +114,20 @@ const createRoomWorld = (): Pick<HotelWorld, 'ownership' | 'preferences' | 'raid
   return { ownership: new Ownership(), preferences, raidProtection: new RaidProtection(), room };
 };
 
+const createSafetyWorld = (): Pick<HotelWorld, 'helpDesk' | 'reports'> => ({
+  helpDesk: new HelpDesk(),
+  reports: new Reports(),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const roomWorld = createRoomWorld();
   const { room } = roomWorld;
   return {
+    ...createSafetyWorld(),
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createCampaignWorld(room),
     ...createGroupWorld(),
     ...createNewcomerWorld(),
     ...roomWorld,
@@ -126,7 +146,6 @@ export const createHotelWorld = (): HotelWorld => {
     firstVisit: new FirstVisit(),
     friends: new Friends(),
     habbicons: new Habbicons(),
-    hotelNews: new HotelNews(),
     inventory: new Inventory(),
     music: new Music(room),
     navigator: new Navigator(),
@@ -137,7 +156,7 @@ export const createHotelWorld = (): HotelWorld => {
     progress: new Progress(),
     purse: new Purse(),
     quizzes: new Quizzes(),
-    reports: new Reports(),
+    room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
     staffDesk: new StaffDesk(),

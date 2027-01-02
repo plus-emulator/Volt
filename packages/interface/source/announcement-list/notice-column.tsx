@@ -19,7 +19,7 @@ import styles from './notice-column.module.css';
 const DescribedNotice = lazy(() => import('./described-notice.tsx'), { export: 'DescribedNotice' });
 
 interface NoticeColumnProps {
-  readonly controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress' | 'wiredRoom'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'badges' | 'campaigns' | 'links' | 'progress' | 'wiredRoom'>;
   readonly notices: readonly Notice[];
   readonly children: SolidElement;
   readonly onFade: (notice: Announcement) => void;

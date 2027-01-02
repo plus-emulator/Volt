@@ -1,9 +1,11 @@
 import type { IncomingPacket } from '@volt/protocol';
 import { BadgeCommands } from './badge-commands.ts';
 import { CameraCommands } from './camera-commands.ts';
+import { CampaignCommands } from './campaign-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
 import { CinematicCommands } from './cinematic-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
+import { CompetitionCommands } from './competition-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { ContestantCommands } from './contestant-commands.ts';
 import { DragonAdoptionCommands } from './dragon-adoption-commands.ts';
@@ -14,6 +16,8 @@ import { ForumCommands } from './forum-commands.ts';
 import { FurnitureSettingsCommands } from './furniture-settings-commands.ts';
 import { GroupCommands } from './group-commands.ts';
 import { HabbiconCommands } from './habbicon-commands.ts';
+import { ChatReviewCommands } from './chat-review-commands.ts';
+import { HelpCommands } from './help-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { InventoryCommands } from './inventory-commands.ts';
 import { LabelCommands } from './label-commands.ts';
@@ -31,6 +35,7 @@ import { PreferenceCommands } from './preference-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
 import { RentalCommands } from './rental-commands.ts';
+import { ResolutionCommands } from './resolution-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ScreenCommands } from './screen-commands.ts';
@@ -74,15 +79,20 @@ const createRoomCommands = ({ send, world }: CommandSources) => ({
   ownership: new OwnershipCommands(world, send),
   polls: new PollCommands(send),
   rentals: new RentalCommands(world, send),
+  resolutions: new ResolutionCommands(world.resolutions, send),
   workbench: new WorkbenchCommands(world.contents, send),
 });
 
 const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
+  campaigns: new CampaignCommands(world.hotelCampaigns, send),
   catalogue: new CatalogueCommands(send),
+  competition: new CompetitionCommands(world, send),
+  chatReview: new ChatReviewCommands(world.helpDesk, send),
   contestant: new ContestantCommands(send),
   dragonAdoption: new DragonAdoptionCommands(world.dragonAdoption, send),
   forums: new ForumCommands(world, send),
   groups: new GroupCommands(world, send),
+  help: new HelpCommands(world.helpDesk, doors, send),
   market: new MarketplaceCommands(world.marketplace, send),
   members: new MemberCommands(world, send),
   recycler: new RecyclerCommands(send),
@@ -124,5 +134,9 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);
+  CampaignCommands.follow(commands.campaigns, packet.kind, packet);
+  CompetitionCommands.follow(commands.competition, packet.kind, packet);
+  ResolutionCommands.follow(commands.resolutions, packet.kind, packet);
+  HelpCommands.follow(commands.help, packet.kind, packet);
   SnowstormCommands.follow(commands.snowstorm, packet.kind, packet);
 };

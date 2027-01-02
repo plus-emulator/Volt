@@ -14,7 +14,7 @@ export const createTourTarget =
   ({ session, texts }: LinkSources): LinkTarget =>
   async () => {
     const words = await texts.loadWindowTexts();
-    session.panelCommands.newcomer.requestTour(words.get(TOUR_MESSAGE) ?? '');
+    session.panelCommands.help.ask({ kind: 'tour', text: words.get(TOUR_MESSAGE) ?? '' });
   };
 
 export const createGuideLinks = ({ signpost, tips }: LinkSources): LinkReaders => {

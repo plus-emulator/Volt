@@ -1,0 +1,97 @@
+@layer components {
+  .talk {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    font-size: var(--font-size-tools);
+    line-height: 1.25;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.3125rem;
+    padding: 0 0.625rem 0.4375rem;
+  }
+
+  .report {
+    margin-inline-start: auto;
+  }
+
+  .lines {
+    flex: 1;
+    display: grid;
+    min-block-size: 0;
+    padding-inline: 0.25rem;
+
+    & button {
+      text-align: start;
+    }
+  }
+
+  .advice,
+  .news,
+  .typing {
+    margin: 0;
+  }
+
+  .advice {
+    display: grid;
+    grid-template-columns: 3.125rem 1fr;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0.125rem 0.25rem 0.25rem 0;
+    padding: 0.5625rem 0.5rem 0.5625rem 0;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-help-sunk);
+    image-rendering: pixelated;
+
+    & > :first-child {
+      justify-self: center;
+    }
+  }
+
+  .news {
+    padding: 0.625rem 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .typing {
+    box-sizing: border-box;
+    min-block-size: 1.3125rem;
+    padding-block: 0.1875rem 0.125rem;
+    color: #555;
+  }
+
+  .talking {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.625rem 0.5625rem 0;
+    border-block-start: 0.0625rem solid #bfbfbf;
+    box-shadow: inset 0 0.0625rem #fff;
+  }
+
+  .entry {
+    display: grid;
+    min-block-size: max(1.75rem, var(--size-control));
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-field);
+    border-radius: var(--radius-bubble);
+    background: var(--color-field-hovered) padding-box;
+    image-rendering: pixelated;
+
+    & > input {
+      min-inline-size: 0;
+      padding-inline: 0.4375rem;
+      border: 0;
+      outline: none;
+      background: none;
+      color: var(--color-text-on-bubble);
+    }
+
+    &:focus-within {
+      outline: 0.125rem solid var(--color-focus);
+    }
+  }
+}

@@ -13,6 +13,8 @@ import type {
   FurnitureContents,
   Guidance,
   Habbicons,
+  HelpDesk,
+  HotelCampaigns,
   HotelNews,
   Inventory,
   Music,
@@ -31,7 +33,9 @@ import type {
   RaidProtection,
   Recycler,
   Rentals,
+  Resolutions,
   Room,
+  RoomCompetition,
   RoomEvents,
   RoomPolls,
   RoomReputation,
@@ -74,6 +78,8 @@ export interface HotelWorld
   readonly firstVisit: FirstVisit;
   readonly guidance: Guidance;
   readonly habbicons: Habbicons;
+  readonly hotelCampaigns: HotelCampaigns;
+  readonly helpDesk: HelpDesk;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;
@@ -92,7 +98,9 @@ export interface HotelWorld
   readonly raidProtection: RaidProtection;
   readonly recycler: Recycler;
   readonly rentals: Rentals;
+  readonly resolutions: Resolutions;
   readonly room: Room;
+  readonly roomCompetition: RoomCompetition;
   readonly roomEvents: RoomEvents;
   readonly roomPolls: RoomPolls;
   readonly roomReputation: RoomReputation;

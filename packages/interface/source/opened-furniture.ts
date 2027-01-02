@@ -35,6 +35,7 @@ export type LiveTopic =
   | 'photo'
   | 'recolorable'
   | 'recyclerBox'
+  | 'resolution'
   | 'seed'
   | 'skullEngraving'
   | 'stackHeight'

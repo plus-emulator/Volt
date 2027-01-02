@@ -1,0 +1,112 @@
+@layer components {
+  .widget {
+    display: grid;
+    gap: 0.8125rem;
+  }
+
+  .header {
+    display: flex;
+    gap: 0.3125rem;
+    align-items: center;
+
+    & > :first-child {
+      flex: 1;
+    }
+  }
+
+  .story {
+    display: grid;
+    justify-items: start;
+    gap: 0.3125rem;
+    max-inline-size: 16.9375rem;
+
+    @container (width >= 30rem) {
+      margin-inline-start: 14.375rem;
+    }
+  }
+
+  .accept {
+    display: grid;
+    min-inline-size: 11.125rem;
+
+    & button {
+      min-block-size: 3.125rem;
+    }
+  }
+
+  .offer {
+    display: grid;
+    justify-items: start;
+    padding-block: 0.125rem;
+    font-weight: normal;
+
+    & strong {
+      font-size: var(--font-size-medium);
+    }
+  }
+
+  .task {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.875rem;
+    padding: 0.125rem 0.1875rem 0.125rem 0.8125rem;
+    border: 0.0625rem solid rgb(0 0 0 / 20%);
+    border-radius: var(--radius-field);
+    background: rgb(255 255 255 / 20%);
+
+    & button {
+      min-inline-size: 5.5rem;
+      min-block-size: 2.5rem;
+    }
+  }
+
+  .words {
+    margin: 0;
+    color: var(--news-text);
+    font-size: var(--font-size-news);
+  }
+
+  .kinds {
+    display: flex;
+    justify-self: end;
+    font-size: var(--font-size-label);
+
+    & button {
+      min-block-size: var(--size-control);
+      padding-inline: 0.3125rem;
+      color: var(--news-text);
+
+      &[aria-pressed="false"] {
+        text-decoration: underline;
+      }
+
+      & + button {
+        border-inline-start: 0.0625rem solid rgb(0 0 0 / 40%);
+      }
+    }
+  }
+
+  .element {
+    display: grid;
+    gap: 0.125rem;
+    inline-size: 15.625rem;
+    max-inline-size: 100%;
+
+    & > :first-child button {
+      inline-size: 100%;
+      min-block-size: 2.4375rem;
+    }
+  }
+
+  .link {
+    min-block-size: var(--size-control);
+    color: var(--news-text);
+    font-size: var(--font-size-label);
+    text-align: start;
+    text-decoration: underline;
+  }
+}

@@ -2,6 +2,8 @@ export type { ConnectionStatus } from './connection-screen/connection-screen.tsx
 export type { AnnouncementControls } from './announcement-controls.ts';
 export type { BadgeControls, BadgeDescriber } from './badge-controls.ts';
 export type { CameraControls, PhotoEffect, Viewfinder } from './camera-controls.ts';
+export type { CampaignControls, CampaignSettings, SeasonalCalendar } from './campaign-controls.ts';
+export type { HotelWidget, WidgetElement } from './hotel-widget.ts';
 export {
   type CatalogueControls,
   createFurnitureChoice,
@@ -91,6 +93,7 @@ export { createEventExtension } from './room-event-controls.ts';
 export type { RoomView, RoomZoom, ScreenPoint } from './room-view.ts';
 export { createRewardWindows, type RewardWindows } from './reward-panel/create-reward-windows.ts';
 export { createForumWindow, type ForumWindow } from './forum-controls.ts';
+export { createGuideWindows, type GuideWindows } from './guide-controls.ts';
 export {
   createSignpost,
   createTips,

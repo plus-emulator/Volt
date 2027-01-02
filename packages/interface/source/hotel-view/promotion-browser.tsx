@@ -5,6 +5,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { isPageStill } from '../is-page-still.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { readPlainText } from '../read-plain-text.ts';
+import { WidgetHeading } from '../widget-heading/widget-heading.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { PromotionArticle } from './promotion-article.tsx';
 import styles from './promotion-browser.module.css';
@@ -31,7 +32,7 @@ export const PromotionBrowser = (props: PromotionBrowserProps) => {
   const { isHeld: isLeaving, shown } = createTimedHold(chosen, holdEarlier, () => FADE_MILLISECONDS);
   return (
     <section class={styles['browser']} aria-label={readText('landing.view.promo.article.header')}>
-      <h2 class={styles['heading']}>{readText('landing.view.promo.article.header')}</h2>
+      <WidgetHeading title={readText('landing.view.promo.article.header')} />
       <Show when={shown()}>
         {(promotion) => (
           <div class={styles['shown']} data-is-leaving={isLeaving() ? '' : undefined}>

@@ -47,6 +47,7 @@ export const readAchievement = (sent: SentAchievement): Achievement => ({
 
 export const readQuest = ({
   category,
+  chainCode,
   imageVersion,
   name,
   rewardAmount,
@@ -58,6 +59,7 @@ export const readQuest = ({
   category: readQuestWord(category),
   name: readQuestWord(name),
   imageVersion: readQuestWord(imageVersion),
+  chainCode: readQuestWord(chainCode),
   reward: { kind: 'currency', pointsType: rewardPointsType, amount: rewardAmount },
   endsAt: secondsLeft === undefined ? undefined : readEnd(secondsLeft),
 });

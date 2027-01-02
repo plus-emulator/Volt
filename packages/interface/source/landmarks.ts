@@ -34,6 +34,7 @@ const LANDMARKS_BY_NAME: ReadonlyMap<string, Landmark> = new Map([
   ['MEMENU_ACHIEVEMENTS', 'progress'],
   ['MEMENU_CLOTHES', 'figure'],
   ['MEMENU_FORUMS', 'forums'],
+  ['MEMENU_GUIDE', 'guide-tool'],
   ['MEMENU_TALENTS', 'talents'],
   ['MEMENU_PROFILE', 'profile'],
   ['MEMENU_ROOMS', 'own-rooms'],

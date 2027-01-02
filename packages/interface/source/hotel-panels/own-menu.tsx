@@ -2,6 +2,7 @@ import { OWN_ROOMS } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { CountBadge } from '../count-badge/count-badge.tsx';
+import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { IconChoice } from '../icon-choice/icon-choice.tsx';
@@ -20,6 +21,21 @@ interface OwnMenuProps extends PanelToggles {
   readonly movedCount?: number;
   readonly children?: SolidElement;
 }
+
+const GuideEntry = (props: Pick<HotelControls, 'player'> & { readonly onPress: () => void }) => {
+  const readText = useFirstRoomTexts();
+  const canBeGuide = followSource(props.player, (player) => player.canBeGuide);
+  return (
+    <Show when={canBeGuide()}>
+      <IconChoice
+        icon={<ArtIcon name="staff" title="" />}
+        landmark="guide-tool"
+        title={readText('widget.memenu.guide')}
+        onPress={() => props.onPress()}
+      />
+    </Show>
+  );
+};
 
 export const OwnMenu = (props: OwnMenuProps) => {
   const ownId = () => props.controls.player.details?.id ?? 0;
@@ -60,6 +76,7 @@ export const OwnMenu = (props: OwnMenuProps) => {
       >
         <CountBadge count={unreadForumCount()} label="unread forums" />
       </MenuEntry>
+      <GuideEntry player={props.controls.player} onPress={() => props.onToggle('guide-tool')} />
       <Show when={props.isInRoom && IS_TOUCH}>
         <IconChoice icon={<ArtIcon name="actions" title="" />} title="Actions" onPress={selectSelf} />
       </Show>

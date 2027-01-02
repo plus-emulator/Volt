@@ -49,6 +49,7 @@ export {
 } from './conversations.ts';
 export type * from './daily-task.ts';
 export * from './earnings.ts';
+export * from './help-desk.ts';
 export type * from './pet-news.ts';
 export * from './plugin-messages.ts';
 export type { ServerField, ServerForm } from './server-forms.ts';
@@ -149,6 +150,10 @@ export * from './staff-desk.ts';
 export * from './stacking-map.ts';
 export * from './workbench.ts';
 export * from './subscribable.ts';
+export type * from './treasure-hunt.ts';
+export * from './hotel-campaigns.ts';
+export * from './room-competition.ts';
+export * from './resolutions.ts';
 export * from './video-screen.ts';
 export * from './share-tile.ts';
 export * from './targeted-offers.ts';

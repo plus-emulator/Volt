@@ -1,4 +1,4 @@
-import { Loading, onSettled, Show } from 'solid-js';
+import { Errored, lazy, Loading, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { NewsColors } from '../hotel-news-controls.ts';
@@ -6,12 +6,17 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
-import { LimitedReleaseCard } from './limited-release-card.tsx';
+import { OpenLimitedRelease } from './open-limited-release.tsx';
 import { PromotionBrowser } from './promotion-browser.tsx';
 import { Reception } from './reception.tsx';
 
+const CampaignSlots = lazy(() => import('../campaign-widgets/campaign-slots.tsx'), { export: 'CampaignSlots' });
+
 interface HotelViewProps {
-  readonly controls: Pick<HotelControls, 'contributions' | 'hotelNews' | 'links' | 'locateImage' | 'player'>;
+  readonly controls: Pick<
+    HotelControls,
+    'badges' | 'campaigns' | 'contributions' | 'hotelNews' | 'links' | 'locateImage' | 'player' | 'profile' | 'progress'
+  >;
 }
 
 const NO_PLACE = {};
@@ -21,7 +26,6 @@ export const HotelView = (props: HotelViewProps) => {
   const { hotelNews: news } = props.controls;
   const promotions = followSource(news.hotelNews, (hotelNews) => hotelNews.promotions);
   const bonusRare = followSource(news.hotelNews, (hotelNews) => hotelNews.bonusRare);
-  const limitedRelease = followSource(news.hotelNews, (hotelNews) => hotelNews.limitedRelease);
   const colors = news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
     news.commands.requestBonusRare();
@@ -30,6 +34,11 @@ export const HotelView = (props: HotelViewProps) => {
     notePromotionRequest();
     news.commands.requestHotelPromotions();
   });
+  const showPromotions = () => (
+    <Show when={promotions().length > 0}>
+      <PromotionBrowser promotions={promotions()} controls={props.controls} />
+    </Show>
+  );
   return (
     <main
       style={{
@@ -39,16 +48,23 @@ export const HotelView = (props: HotelViewProps) => {
       }}
     >
       <Reception player={props.controls.player} locateImage={props.controls.locateImage} />
-      <div class={styles['content']}>
+      <div class={styles['content']} data-has-widgets={props.controls.campaigns.hasWidgets ? '' : undefined}>
         <PlacedParts parts={props.controls.contributions.parts.hotelView} place={NO_PLACE} />
         <Loading>
           <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.controls} />}</Show>
         </Loading>
-        <Show when={limitedRelease()}>
-          {(release) => <LimitedReleaseCard release={release()} controls={props.controls} />}
-        </Show>
-        <Show when={promotions().length > 0}>
-          <PromotionBrowser promotions={promotions()} controls={props.controls} />
+        <OpenLimitedRelease controls={props.controls} />
+        <Show when={props.controls.campaigns.hasWidgets} fallback={showPromotions()}>
+          <Errored
+            fallback={(error) => {
+              reportError(error());
+              return showPromotions();
+            }}
+          >
+            <Loading fallback={showPromotions()}>
+              <CampaignSlots controls={props.controls}>{showPromotions()}</CampaignSlots>
+            </Loading>
+          </Errored>
         </Show>
       </div>
     </main>

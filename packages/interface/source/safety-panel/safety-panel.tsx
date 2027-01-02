@@ -12,7 +12,7 @@ import { HelpStart, type HelpWindow } from './help-start.tsx';
 import type { SafetyPage } from './safety-tab.ts';
 
 interface SafetyPanelProps {
-  readonly controls: Pick<HotelControls, 'contributions' | 'player' | 'safety'>;
+  readonly controls: Pick<HotelControls, 'contributions' | 'guides' | 'player' | 'safety'>;
   readonly onOpen: (name: HelpWindow) => void;
   readonly onClose: () => void;
 }
@@ -42,8 +42,8 @@ export const SafetyPanel = (props: SafetyPanelProps) => {
         <Switch
           fallback={
             <HelpStart
-              chatHistory={props.controls.safety.chatHistory}
-              player={props.controls.player}
+              controls={props.controls}
+              onClose={props.onClose}
               faqUrl={props.controls.safety.faqUrl}
               onChoose={setPage}
               onOpen={props.onOpen}

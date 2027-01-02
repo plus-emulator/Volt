@@ -1069,8 +1069,11 @@ export const encodeSendReport = (packet: {
 
 export const encodeWithdrawReport = (): Uint8Array<ArrayBuffer> => new PacketWriter(981).finish();
 
-export const encodeSendBullyReport = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(796).writeInteger(packet.accountId).finish();
+export const encodeSendBullyReport = (packet: {
+  readonly accountId: number;
+  readonly roomId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(796).writeInteger(packet.accountId).writeInteger(packet.roomId).finish();
 
 export const encodeBlockPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3110).writeInteger(packet.accountId).finish();
@@ -2034,8 +2037,124 @@ export const encodeFinishTips = (): Uint8Array<ArrayBuffer> => new PacketWriter(
 export const encodeAnswerMissedGifts = (packet: { readonly answer: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2208).writeInteger(packet.answer).finish();
 
-export const encodeRequestGuidance = (packet: {
+export const encodeRequestCommunityGoal = (): Uint8Array<ArrayBuffer> => new PacketWriter(3355).finish();
+
+export const encodeRequestHallOfFame = (packet: { readonly goalCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1749).writeString(packet.goalCode).finish();
+
+export const encodeVoteForSide = (packet: { readonly side: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(377).writeInteger(packet.side).finish();
+
+export const encodeRequestOnlineGoal = (): Uint8Array<ArrayBuffer> => new PacketWriter(2105).finish();
+
+export const encodeClaimOnlineGoalBadge = (): Uint8Array<ArrayBuffer> => new PacketWriter(178).finish();
+
+export const encodeEnterCompetition = (packet: {
+  readonly competitionCode: string;
+  readonly step: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3784).writeString(packet.competitionCode).writeInteger(packet.step).finish();
+
+export const encodeVoteForCompetitionRoom = (packet: { readonly competitionCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3701).writeString(packet.competitionCode).finish();
+
+export const encodeVisitCompetitionRoomOf = (packet: {
+  readonly competitionCode: string;
+  readonly accountId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1461).writeString(packet.competitionCode).writeInteger(packet.accountId).finish();
+
+export const encodeVisitRoomToEnter = (): Uint8Array<ArrayBuffer> => new PacketWriter(52).finish();
+
+export const encodeVisitRandomCompetitionRoom = (packet: {
+  readonly competitionCode: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(3839).writeString(packet.competitionCode).finish();
+
+export const encodeRequestCompetitionEntry = (packet: { readonly competitionCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(637).writeString(packet.competitionCode).finish();
+
+export const encodeRequestDailyQuest = (packet: {
+  readonly isEasy: boolean;
+  readonly index: number;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(1141).writeBoolean(packet.isEasy).writeInteger(packet.index).finish();
+
+export const encodeActivateQuest = (packet: { readonly questId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1182).writeInteger(packet.questId).finish();
+
+export const encodeLeaveQuest = (): Uint8Array<ArrayBuffer> => new PacketWriter(811).finish();
+
+export const encodeStartQuestCampaign = (packet: { readonly campaignName: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3413).writeString(packet.campaignName).finish();
+
+export const encodeRequestSeasonalQuests = (): Uint8Array<ArrayBuffer> => new PacketWriter(3488).finish();
+
+export const encodeRequestDailyOffer = (): Uint8Array<ArrayBuffer> => new PacketWriter(3581).finish();
+
+export const encodeOpenResolution = (packet: {
+  readonly furnitureId: number;
+  readonly achievementId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3430).writeInteger(packet.furnitureId).writeInteger(packet.achievementId).finish();
+
+export const encodeResetResolution = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1631).writeInteger(packet.furnitureId).finish();
+
+export const encodeFindTreasure = (packet: {
+  readonly huntName: string;
+  readonly code: string;
+}): Uint8Array<ArrayBuffer> => new PacketWriter(2886).writeString(packet.huntName).writeString(packet.code).finish();
+
+export const encodeCheckTalentTrackLevel = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2238).writeString(packet.name).finish();
+
+export const encodeChangeDuty = (packet: {
+  readonly isOnDuty: boolean;
+  readonly canShowAround: boolean;
+  readonly canAnswer: boolean;
+  readonly canReviewChats: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3547)
+    .writeBoolean(packet.isOnDuty)
+    .writeBoolean(packet.canShowAround)
+    .writeBoolean(packet.canAnswer)
+    .writeBoolean(packet.canReviewChats)
+    .finish();
+
+export const encodeAskForHelp = (packet: {
   readonly requestType: number;
   readonly text: string;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3624).writeInteger(packet.requestType).writeString(packet.text).finish();
+
+export const encodeAnswerHelpOffer = (packet: { readonly isAccepted: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(165).writeBoolean(packet.isAccepted).finish();
+
+export const encodeCancelHelpRequest = (): Uint8Array<ArrayBuffer> => new PacketWriter(2110).finish();
+
+export const encodeSendHelpMessage = (packet: { readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(677).writeString(packet.text).finish();
+
+export const encodeShowHelpTyping = (packet: { readonly isTyping: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1888).writeBoolean(packet.isTyping).finish();
+
+export const encodeRequestAskerRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(1084).finish();
+
+export const encodeInviteAsker = (): Uint8Array<ArrayBuffer> => new PacketWriter(3960).finish();
+
+export const encodeEndHelp = (): Uint8Array<ArrayBuffer> => new PacketWriter(3595).finish();
+
+export const encodeReportHelpPartner = (packet: { readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1350).writeString(packet.text).finish();
+
+export const encodeRateHelp = (packet: { readonly isRecommended: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3906).writeBoolean(packet.isRecommended).finish();
+
+export const encodeCheckPendingCase = (): Uint8Array<ArrayBuffer> => new PacketWriter(3631).finish();
+
+export const encodeAnswerChatReviewOffer = (packet: { readonly isAccepted: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1280).writeBoolean(packet.isAccepted).finish();
+
+export const encodeVoteOnChat = (packet: { readonly vote: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3747).writeInteger(packet.vote).finish();
+
+export const encodeLeaveChatReview = (): Uint8Array<ArrayBuffer> => new PacketWriter(2687).finish();

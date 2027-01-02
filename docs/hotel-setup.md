@@ -80,25 +80,27 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 }
 ```
 
-| Setting            | What it is                                                                                                                                                                                                                  |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `socketUrl`        | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                                  |
-| `assetUrl`         | The folder given as `--assets`                                                                                                                                                                                              |
-| `furnitureIconUrl` | Furniture icons, `<class name>_icon.png`                                                                                                                                                                                    |
-| `imageUrl`         | Hotel images, with `album1584`, `catalogue`, `effects`, `Events`, `furniextras`, `Giftcards`, `guilds`, `newroom`, `playlist`, `reception` and `wallet`                                                                     |
-| `soundUrl`         | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                         |
-| `sampleUrl`        | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                             |
-| `pluginUrls`       | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                               |
-| `themes`           | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                       |
-| `recycler`         | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                               |
-| `logoutUrl`        | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                     |
-| `faqUrl`           | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                        |
-| `botHelpUrl`       | Optional: the hotel's help on bots (`link.format.bots.help`). Without it a bot's speech window shows no such link                                                                                                           |
-| `habboPagesUrl`    | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` with its headings, bullets and links. Without it such links show a message |
-| `hasQuests`        | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                                      |
-| `hasDailyTasks`    | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                              |
-| `ducketLimit`      | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                              |
-| `hotelNews`        | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                    |
+| Setting                 | What it is                                                                                                                                                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `socketUrl`             | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                                  |
+| `assetUrl`              | The folder given as `--assets`                                                                                                                                                                                              |
+| `furnitureIconUrl`      | Furniture icons, `<class name>_icon.png`                                                                                                                                                                                    |
+| `imageUrl`              | Hotel images, with `album1584`, `catalogue`, `effects`, `Events`, `furniextras`, `Giftcards`, `guilds`, `newroom`, `playlist`, `Quests`, `reception` and `wallet`                                                           |
+| `soundUrl`              | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                         |
+| `sampleUrl`             | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                             |
+| `pluginUrls`            | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                               |
+| `themes`                | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                       |
+| `recycler`              | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                               |
+| `logoutUrl`             | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                     |
+| `faqUrl`                | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                        |
+| `botHelpUrl`            | Optional: the hotel's help on bots (`link.format.bots.help`). Without it a bot's speech window shows no such link                                                                                                           |
+| `habboPagesUrl`         | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` with its headings, bullets and links. Without it such links show a message |
+| `hasQuests`             | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                                      |
+| `hasDailyTasks`         | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                              |
+| `isCitizenshipPromoted` | Optional: `true` shows a box under the purse that opens the citizenship talents, as `talentpromo.track: citizenship` does in the official client. The box goes away at the highest level                                    |
+| `ducketLimit`           | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                              |
+| `hotelNews`             | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                    |
+| `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 9                                                                                                      |
 
 All settings marked optional may be left out, the others are required. An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
 
@@ -227,3 +229,57 @@ The client does not draw a picture file of more than 16 million pixels. The bill
 ### The ticket
 
 The client takes the ticket out of the address as soon as it has read it. The first request still carries it, so keep `sso` out of the access logs and let tickets expire soon.
+
+## 9. Run a campaign
+
+The emulator holds the goals, competitions, quests and treasure hunts. Each belongs to a row of the table `campaigns`, and nobody sees it before that campaign runs. The quests of the day have no campaign: they are off until the row `quests.daily_choices` in `server_settings` is more than 0. It is the number of easy and of hard quests for each day, for example 3. The switched off campaigns `example_goal`, `example_vote`, `example_competition` and `example_hunt` show how to fill the tables.
+
+The setting `campaigns` in `hotel-settings.json` says where the client shows them:
+
+```json
+"campaigns": {
+  "widgets": [
+    { "slot": 1, "kind": "communityGoal", "shopPage": "frontpage" },
+    { "slot": 3, "kind": "dailyQuest", "startsAt": "2030-12-01T00:00:00Z", "endsAt": "2030-12-25T00:00:00Z" },
+    { "slot": 4, "kind": "custom", "elements": [
+      { "kind": "title", "text": "Build a temple" },
+      { "kind": "enterRoom", "text": "Enter your room", "enteredText": "You take part", "competitionCode": "africaDesert" }
+    ] }
+  ],
+  "shopPages": { "africaDesert": "frontpage" },
+  "seasonalCalendar": {
+    "campaignPrefix": "xmas2013",
+    "pointsType": 5,
+    "dayCount": 24,
+    "rareTeasers": [{ "day": 1, "pictureName": "xmas13_rareteaser_1", "shopPage": "frontpage" }]
+  },
+  "newPlayerQuests": { "campaign": "introduction", "delaySeconds": 30 }
+}
+```
+
+| Field              | What it is                                                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `widgets`          | The widgets on the hotel view, at most 24. `slot` 1 is above the news, 2 and 4 are in the wide column before and after the promotions, 3 and 5 are in the narrow column, and 6 is at the bottom. `startsAt` and `endsAt` are optional             |
+| `shopPages`        | For each competition, the shop page with the furniture it needs                                                                                                                                                                                   |
+| `seasonalCalendar` | The quest calendar that opens in the place of Quests, and by itself at the first login of a day. `campaignPrefix` starts the category of each quest, `dayCount` is the length, and `pointsType` is the currency shown beside the offer of the day |
+| `newPlayerQuests`  | The quest category that starts by itself for a player who never had a quest, so many seconds after the first room                                                                                                                                 |
+
+These are the kinds of widget. A text is the key of an official text, or your own words.
+
+| Kind            | Shows                                                | Fields                                   |
+| --------------- | ---------------------------------------------------- | ---------------------------------------- |
+| `communityGoal` | The goal the whole hotel works on, with its meter    | `shopPage` (optional)                    |
+| `teamGoal`      | The goal of two teams against each other             |                                          |
+| `goalVote`      | The choice between two sides                         |                                          |
+| `goalPrizes`    | The prizes of the goal and the rank of the player    |                                          |
+| `dailyQuest`    | The quest of the day                                 |                                          |
+| `hallOfFame`    | The ten best players of a goal or a room competition | `goalCode`, `competitionCode` (optional) |
+| `custom`        | Your own list of `elements`, at most 20              | `elements`                               |
+
+An element is one of these: `title`, `caption`, `subcaption`, `text` and `goalTimer` with `text`; `timer` with `text` and `endsAt`; `picture` with a `path` in `imageUrl`; `badge` with `text` and `badgeCode`; `link` and `button` with `text` and `link`; `competitionRoom` with `text` and `competitionCode`; `enterRoom` with `text`, `enteredText` and `competitionCode`; `onlineGoal` with `code` and `badgeCode`; and `dailyQuest`, `goalScore`, `onlineMeter` and `spacing` without fields.
+
+A link `treasurehunt/<hunt>/<step>` finds a step of a treasure hunt, and `navigator/competition/<id>` lists the rooms of a competition. Put them in a button, in the news or in a bot.
+
+The pictures of the meters and prizes are in the folder `reception` in `imageUrl`, and those of a quest calendar in `<campaignPrefix>_quest_calendar`. A picture that is missing is left out.
+
+When a part of `campaigns` is wrong, the hotel opens without that part and the browser console names it.

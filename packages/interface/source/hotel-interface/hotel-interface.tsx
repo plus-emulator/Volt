@@ -9,10 +9,12 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
+import { OpenCompetition } from './open-competition.tsx';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
+import { OpenGuides } from './open-guides.tsx';
 import { OpenLobbyOffer } from './open-lobby-offer.tsx';
 import { OpenGuidance } from './open-guidance.tsx';
 import { OpenReport } from './open-report.tsx';
@@ -50,12 +52,14 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <LoadedPanel when={HOTEL_VIEW_PHASES.has(visit().phase)}>
           <HotelView controls={props.controls} />
         </LoadedPanel>
+        <OpenCompetition controls={props.controls} />
         <OpenEntryPanel controls={props.controls} visit={visit()} />
         <OpenRoomQueue controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />
         <OpenForums controls={props.controls} />
+        <OpenGuides controls={props.controls} />
         <OpenReport controls={props.controls} />
         <OpenStaffDesk controls={props.controls} />
         <OpenLobbyOffer controls={props.controls} />

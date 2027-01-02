@@ -2,7 +2,7 @@ import type { ListedForum } from '@volt/world';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { describeAge } from './describe-age.ts';
+import { describeAge } from '../describe-age.ts';
 import { MessageCounts } from './message-counts.tsx';
 import styles from './row-list.module.css';
 

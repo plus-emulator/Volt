@@ -33,6 +33,7 @@ export type PanelName =
   | 'habbicons'
   | 'habbo-page'
   | 'habbo-way'
+  | 'guide-tool'
   | 'licenses'
   | 'own-reports'
   | 'progress'

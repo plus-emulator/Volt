@@ -1,4 +1,5 @@
 import type { NewsColors, RecyclerSettings, Theme } from '@volt/interface';
+import { type Check, isCount, isOptional } from './setting-checks.ts';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -16,8 +17,10 @@ export interface HotelSettings {
   readonly habboPagesUrl?: string;
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
+  readonly isCitizenshipPromoted?: boolean;
   readonly ducketLimit?: number;
   readonly hotelNews?: NewsColors;
+  readonly campaigns?: object;
 }
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
@@ -26,13 +29,6 @@ const WEB_PROTOCOLS = ['http:', 'https:'];
 const SOCKET_PROTOCOLS = [...WEB_PROTOCOLS, 'ws:', 'wss:'];
 const COLOR_PATTERN = /^#[\da-f]{6}$/i;
 const ETCHING_SIDES = new Set<unknown>(['top', 'bottom']);
-
-type Check = (value: unknown) => boolean;
-
-const isOptional =
-  (isRight: Check): Check =>
-  (value) =>
-    value === undefined || isRight(value);
 
 const isAddressWith =
   (protocols: readonly string[]): Check =>
@@ -45,8 +41,6 @@ const isAddressWith =
 const isWebAddress = isAddressWith(WEB_PROTOCOLS);
 
 const isSwitch: Check = (value) => typeof value === 'boolean';
-
-const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= 0;
 
 const isColor: Check = (value) => typeof value === 'string' && COLOR_PATTERN.test(value);
 
@@ -94,8 +88,10 @@ const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
   habboPagesUrl: isOptional(isWebAddress),
   hasQuests: isOptional(isSwitch),
   hasDailyTasks: isOptional(isSwitch),
+  isCitizenshipPromoted: isOptional(isSwitch),
   ducketLimit: isOptional(isCount),
   hotelNews: isOptional(isNewsColors),
+  campaigns: isOptional((value) => typeof value === 'object' && value !== null),
 };
 
 const findFault = (value: unknown): string | undefined => {

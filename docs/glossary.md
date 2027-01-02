@@ -32,6 +32,12 @@ Use these words in names. Do not use the words in the last column for the same t
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
 | etching         | The one-pixel light or dark copy behind news text  | shadow, outline    |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
+| widget          | One campaign part in a slot of the hotel view      | banner             |
+| community goal  | A goal the whole hotel works on                    | challenge          |
+| online goal     | A number of players online that gives a badge      | record             |
+| hall of fame    | The best players of a goal or a competition        | podium             |
+| competition     | A contest of rooms that players enter and vote for | contest            |
+| entry           | A room in a competition                            | submission         |
 | model           | A floor plan that a new room can start from        | layout, template   |
 | license         | The terms of a library that the client ships       | credit, legal      |
 | capacity        | The most visitors a room lets in                   | limit, max users   |
@@ -288,7 +294,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | archive         | The achievements that the hotel no longer awards   | retired            |
 | quest           | A task that a player starts and may cancel         | mission            |
 | campaign        | All the quests of one category, in their order     | chain              |
-| daily task      | A task the hotel gives a player for one day        | daily quest        |
+| daily task      | A task the hotel gives a player for one day        | chore              |
+| daily quest     | A quest to choose on the hotel view for one day    | quest of the day   |
+| seasonal quest  | A quest with its own day in the quest calendar     | advent quest       |
+| resolution      | Furniture that holds a goal for one achievement    | promise            |
+| treasure hunt   | Secret steps that players find in the hotel        | egg hunt           |
 | reward track    | Rewards that a player unlocks with track points    | path               |
 | track points    | The score of a player on one reward track          | XP                 |
 | premium         | The paid half of a reward track                    | VIP, club          |
@@ -310,7 +320,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | report source   | Where a report was sent from, such as a room or IM | type, channel      |
 | own report      | A report that this player sent                     | my ticket          |
 | verdict         | How staff close a report                           | resolution         |
-| bully report    | A report that names an unkind player, nothing else | guardian case      |
+| bully report    | A report that names an unkind player, nothing else | help request       |
 | suspect         | A player who spoke near you and may be reported    | reported user      |
 | block           | Keeping a player away from your rooms and gifts    | ban, ignore        |
 | past chat       | The lines spoken since the player signed in        | history, log       |
@@ -322,7 +332,16 @@ Use these words in names. Do not use the words in the last column for the same t
 | account ban     | A sanction that keeps a player out of the hotel    | block, kick        |
 | maintenance     | A time the whole hotel is closed for its staff     | downtime, outage   |
 | closing         | What staff do to a room that breaks the rules      | room action        |
-| ambassador      | A player who may warn others for the hotel         | helper, guide      |
+| ambassador      | A player who may warn others for the hotel         | guide, staff       |
+| guide           | A player who helps others through the help desk    | helper, mentor     |
+| duty            | The kinds of requests a guide takes now            | shift, queue       |
+| help desk       | Where players ask guides and guides answer         | guide tool         |
+| help request    | A question or a tour that a player asks for        | ticket, case       |
+| asker           | The player who sent a help request                 | requester, client  |
+| help session    | The talk between an asker and a guide              | conversation, chat |
+| guardian        | A guide who judges the chat of a suspect           | judge, moderator   |
+| chat review     | Guardians vote on the chat a bully report is about | guardian case      |
+| pending case    | A request or bully report that is not answered yet | open ticket        |
 | entry tile      | The tile behind the door, where visitors appear    | door position      |
 | doorway         | An entry tile outside the walls, seen through them | door opening       |
 | floor plan      | The tiles of a room with their heights             | heightmap, layout  |
@@ -419,8 +438,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | newcomer        | A player in the first days at the hotel            | new user, rookie   |
 | newcomer gift   | A present a newcomer picks on one of these days    | starter gift       |
 | missed gifts    | Newcomer gifts that a player never collected       | old gifts          |
-| guide           | The bot that shows a newcomer the hotel            | tutor, mentor      |
-| tour            | A walk through the hotel with a helpful player     | guide session      |
+| bot guide       | The bot that shows a newcomer the hotel            | tutor, mentor      |
+| tour            | A walk through the hotel with a guide              | guide session      |
 | landmark        | A named control that the hotel can point at        | anchor, target     |
 | signpost        | The arrow next to a landmark                       | pointer, marker    |
 | tip             | A text bubble at a landmark, one at a time         | help bubble, hint  |

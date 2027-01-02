@@ -24,6 +24,7 @@ import { GROUP_FORM_TEXT_KEYS } from './group-form-text-keys.ts';
 import { GROUP_TEXT_KEYS } from './group-text-keys.ts';
 import { HABBICON_TEXT_KEYS } from './habbicon-text-keys.ts';
 import { HELP_TEXT_KEYS } from './help-text-keys.ts';
+import { GUIDE_TEXT_KEYS } from './guide-text-keys.ts';
 import { HOTEL_VIEW_TEXT_KEYS } from './hotel-view-text-keys.ts';
 import { INVENTORY_TEXT_KEYS } from './inventory-text-keys.ts';
 import { MARKETPLACE_TEXT_KEYS } from './marketplace-text-keys.ts';
@@ -48,6 +49,7 @@ import { REASON_TEXT_KEYS } from './reason-text-keys.ts';
 import { REFUSAL_TEXT_KEYS } from './refusal-text-keys.ts';
 import { RENTAL_TEXT_KEYS } from './rental-text-keys.ts';
 import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
+import { RESOLUTION_TEXT_KEYS } from './resolution-text-keys.ts';
 import { ROOM_CHOOSER_TEXT_KEYS } from './room-chooser-text-keys.ts';
 import { ROOM_SETTINGS_TEXT_KEYS } from './room-settings-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
@@ -106,6 +108,7 @@ export const WINDOW_TEXT_KEYS = [
   ...GROUP_TEXT_KEYS,
   ...HABBICON_TEXT_KEYS,
   ...HELP_TEXT_KEYS,
+  ...GUIDE_TEXT_KEYS,
   ...HOTEL_VIEW_TEXT_KEYS,
   ...INVENTORY_TEXT_KEYS,
   ...MARKETPLACE_TEXT_KEYS,
@@ -130,6 +133,7 @@ export const WINDOW_TEXT_KEYS = [
   ...REFUSAL_TEXT_KEYS,
   ...RENTAL_TEXT_KEYS,
   ...REPORT_TEXT_KEYS,
+  ...RESOLUTION_TEXT_KEYS,
   ...ROOM_CHOOSER_TEXT_KEYS,
   ...ROOM_SETTINGS_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,

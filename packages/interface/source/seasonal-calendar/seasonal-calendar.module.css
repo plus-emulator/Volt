@@ -1,0 +1,99 @@
+@layer components {
+  .page {
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+
+  .waiting {
+    block-size: 20rem;
+    background: #fff;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    padding: 0.25rem 0.3125rem 0;
+  }
+
+  .promo,
+  .teasers {
+    box-sizing: border-box;
+    min-block-size: 6.0625rem;
+    border: 0.125rem solid var(--edge);
+    background: linear-gradient(var(--upper) 50%, var(--lower) 50%);
+  }
+
+  .promo {
+    --edge: #04bdc8;
+    --upper: #95dfe4;
+    --lower: #70d7dd;
+
+    display: grid;
+    grid-template-columns: 5.8125rem minmax(0, 1fr) auto;
+    gap: 0.6875rem;
+    flex: 1 1 20rem;
+  }
+
+  .preview {
+    display: grid;
+    place-items: center;
+    block-size: 5.8125rem;
+    background: var(--ground) no-repeat;
+    overflow: clip;
+  }
+
+  .offer {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.25rem;
+    padding-block: 0.3125rem;
+  }
+
+  .balance {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .buy {
+    align-self: center;
+    padding-inline-end: 1.25rem;
+
+    & button {
+      min-inline-size: 6.875rem;
+      min-block-size: max(1.4375rem, var(--size-control));
+    }
+  }
+
+  .teasers {
+    --edge: #9cb0b6;
+    --upper: #d4e4e8;
+    --lower: #c6d7dd;
+
+    display: grid;
+    flex: 1 1 14rem;
+    justify-items: center;
+    align-content: space-between;
+    padding-block: 0.25rem;
+    font-size: var(--font-size-news);
+  }
+
+  .rares {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .rare {
+    display: grid;
+    place-items: center;
+    inline-size: max(2.25rem, var(--size-control));
+    block-size: max(2.25rem, var(--size-control));
+    border-radius: var(--radius-inner);
+    background: #fff;
+
+    &:disabled {
+      background: var(--icon-calendar-lock) center no-repeat #9cb0b6;
+    }
+  }
+}

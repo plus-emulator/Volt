@@ -17,10 +17,12 @@ import {
   encodeRequestRoomCategories,
   encodeRequestRoomDetails,
   encodeSaveSearch,
+  encodeSearchCompetitionRooms,
   encodeSearchRooms,
   encodeUnfoldSection,
 } from '@volt/protocol';
 import {
+  COMPETITION_ROOMS,
   joinRoomQuery,
   type Navigator,
   type NavigatorWindow,
@@ -74,6 +76,11 @@ export class NavigatorCommands {
   };
 
   readonly searchRooms = ({ category, query }: RoomSearch): void => {
+    if (category === COMPETITION_ROOMS) {
+      const [competitionId, page] = query.split('/').map(Number);
+      this.#send(encodeSearchCompetitionRooms({ competitionId: competitionId ?? 0, page: page ?? 0 }));
+      return;
+    }
     const { filter, text } = splitRoomQuery(query);
     const sentText = filter === 'tag' ? shortenTag(text) : text;
     this.#send(encodeSearchRooms({ category, query: sentText.trim() && joinRoomQuery({ filter, text: sentText }) }));

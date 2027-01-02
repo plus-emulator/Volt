@@ -18,6 +18,12 @@ export const packMessageTexts = (texts: JsonObject): string =>
 export const packNewcomerTexts = (texts: JsonObject): string =>
   packTexts(texts, /^(?:nux|avatar\.widget\.nux)\.|^(?:generic\.proceed|tooltip\.habboclub)$/);
 
+export const packCampaignTexts = (texts: JsonObject): string =>
+  packTexts(
+    texts,
+    /^(?:landing\.view\.(?:community|community_catalog_button|competition|concurrentusers|quest|vote_(?:one|two)_button)\.|(?:roomcompetition|treasure_hunt)\.|quests\.(?:seasonalcalendar\.|\w+\.title$|\w+\.\w+\.chain(?:caption|info)$))/,
+  );
+
 const readListedText = (texts: JsonObject, key: string): unknown => {
   const text = texts[key];
   if (typeof text === 'string' || key !== 'inventory.marketplace.trading_lock.info') return text;
