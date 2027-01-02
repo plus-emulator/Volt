@@ -54,7 +54,7 @@ const loadDescriberOfOffers = async ({
   return loadOfferDescriber({
     artSources,
     loadDescriber,
-    loadEffectTitles: texts.loadEffectTitles,
+    texts,
     locateImage,
   });
 };

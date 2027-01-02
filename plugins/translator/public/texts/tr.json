@@ -1,0 +1,13 @@
+{
+  "title": "Çeviri",
+  "settings": "Diğer ayarlar",
+  "language": "Dilin",
+  "language.chat": "Sohbet bu dile çevrilir.",
+  "language.ui": "Otel bu dilde gösterilir.",
+  "language.both": "Otel ve sohbet bu dilde gösterilir.",
+  "chat": "Sohbeti çevir",
+  "original.mouse": "Asıl metni görmek için fareyi çevrilmiş satırın üzerinde tut.",
+  "original.touch": "Asıl metni görmek için çevrilmiş bir satıra dokun.",
+  "off": "Bu otel çeviriyi kapattı.",
+  "started": "Çeviri açık. Dilin: %language%. Buradan değiştirebilirsin: %settings% > %title%."
+}

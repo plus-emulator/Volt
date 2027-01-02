@@ -13,6 +13,7 @@ import type { FurniturePainterLoader } from './furniture-painter.ts';
 
 interface FurnitureDescription {
   readonly title: string;
+  readonly searched: string;
   readonly iconUrl: string;
 }
 

@@ -35,8 +35,7 @@ const isKept = ({ code, rarity }: Badge, query: BadgeQuery): boolean => {
 
 export const findBadges = (badges: readonly Badge[], query: BadgeQuery, describe: BadgeDescriber): readonly Badge[] => {
   const wantedText = query.text.trim().toLowerCase();
-  return keepHighestLevels(badges).filter((badge) => {
-    const { text, title } = describe(badge.code);
-    return isKept(badge, query) && [title, text].some((words) => words.toLowerCase().includes(wantedText));
-  });
+  return keepHighestLevels(badges).filter(
+    (badge) => isKept(badge, query) && describe(badge.code).searched.includes(wantedText),
+  );
 };

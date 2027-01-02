@@ -41,11 +41,8 @@ const hasBodyText = (page: CataloguePage): boolean =>
 
 export const findHeaderText = (page: CataloguePage): string => (hasBodyText(page) ? '' : (page.texts[0] ?? ''));
 
-const findArticleText = (page: CataloguePage): string =>
-  page.texts
-    .slice(isLoneArticle(page) ? 0 : 1)
-    .filter(Boolean)
-    .join('\n\n');
+const findArticleTexts = (page: CataloguePage): readonly string[] =>
+  page.texts.slice(isLoneArticle(page) ? 0 : 1).filter(Boolean);
 
 export const PageContent = (props: PageContentProps) => {
   const petOffer = () => (props.page.layout === PET_LAYOUT ? props.page.offers[0] : undefined);
@@ -85,7 +82,7 @@ export const PageContent = (props: PageContentProps) => {
             {(image) => <img src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />}
           </Show>
           <p class={styles['text']}>
-            <PageText markup={findArticleText(props.page)} links={props.controls.links} />
+            <PageText markup={findArticleTexts(props.page)} links={props.controls.links} />
           </p>
         </article>
       </Match>

@@ -3,6 +3,7 @@ import { IS_TOUCH } from '../is-phone.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import { PageText } from '../page-text/page-text.tsx';
+import { useReplacedText } from '../text-replacing.ts';
 import styles from './request-field.module.css';
 
 interface TrophyInscriptionProps {
@@ -14,6 +15,7 @@ interface TrophyInscriptionProps {
 const LONGEST_INSCRIPTION = 300;
 
 export const TrophyInscription = (props: TrophyInscriptionProps) => {
+  const showText = useReplacedText();
   const [text, setText] = createSignal('');
   return (
     <div class={styles['inscription']}>
@@ -21,7 +23,7 @@ export const TrophyInscription = (props: TrophyInscriptionProps) => {
         <PageText markup={props.label} links={props.links} />
       </span>
       <LongTextField
-        label={props.label ?? ''}
+        label={showText(props.label ?? '')}
         text={text()}
         longestText={LONGEST_INSCRIPTION}
         isFocusedAtOpen={!IS_TOUCH}

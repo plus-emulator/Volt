@@ -1,0 +1,155 @@
+{
+  "$comment": "Written by the build from the [Message] records. Do not edit.",
+  "format": 1,
+  "plugin": "translator",
+  "messages": 1,
+  "toClient": [
+    {
+      "name": "translator.line",
+      "type": "LineMessage"
+    },
+    {
+      "name": "translator.state",
+      "type": "StateMessage"
+    },
+    {
+      "name": "translator.texts",
+      "type": "TextsMessage"
+    }
+  ],
+  "fromClient": [
+    {
+      "name": "translator.pick",
+      "type": "PickMessage"
+    },
+    {
+      "name": "translator.texts.ask",
+      "type": "TextsAskMessage"
+    }
+  ],
+  "requests": [],
+  "types": {
+    "ChatKind": {
+      "kind": "enum",
+      "members": ["Talk", "Shout", "Whisper"]
+    },
+    "LineMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "sender",
+          "type": "PlayerId"
+        },
+        {
+          "name": "room",
+          "type": "RoomId"
+        },
+        {
+          "name": "kind",
+          "type": "ChatKind"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "translation",
+          "type": "string"
+        },
+        {
+          "name": "from",
+          "type": "string"
+        }
+      ]
+    },
+    "PickMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "chat",
+          "type": "bool"
+        }
+      ]
+    },
+    "StateMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "mode",
+          "type": "TranslatorMode"
+        },
+        {
+          "name": "languages",
+          "type": "string[]"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "chat",
+          "type": "bool"
+        },
+        {
+          "name": "hotelLanguage",
+          "type": "string"
+        },
+        {
+          "name": "picked",
+          "type": "bool"
+        },
+        {
+          "name": "textsPerMinute",
+          "type": "int"
+        }
+      ]
+    },
+    "TextAnswer": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "hash",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ]
+    },
+    "TextsAskMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "hashes",
+          "type": "string[]"
+        }
+      ]
+    },
+    "TextsMessage": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "hotelLanguage",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "name": "texts",
+          "type": "TextAnswer[]"
+        }
+      ]
+    },
+    "TranslatorMode": {
+      "kind": "enum",
+      "members": ["Off", "Chat", "Ui", "Both"]
+    }
+  }
+}

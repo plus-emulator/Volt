@@ -3,6 +3,7 @@ import type { Badges, BadgeSlots } from '@volt/world';
 export interface BadgeText {
   readonly title: string;
   readonly text: string;
+  readonly searched: string;
 }
 
 export type BadgeDescriber = (code: string) => BadgeText;

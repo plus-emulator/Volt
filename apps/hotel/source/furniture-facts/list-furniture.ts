@@ -23,19 +23,26 @@ export const listFurniture = (names: FurnitureNames, describe: FurnitureDescribe
     for (const [typeId, { className }] of names[kind].entries()) {
       for (const posterId of className === POSTER_CLASS ? listPosterIds() : [NO_POSTER]) {
         const code = posterId ? `${className}*${posterId}` : className;
-        const { title } = describe({ kind, typeId, state: posterId });
+        const described = describe({ kind, typeId, state: posterId });
         listed.push({
           id: `${kind}:${code}`,
           kind,
           typeId,
           posterId,
           code,
-          title,
-          searched: `${title}\n${code}`.toLowerCase(),
+          get title() {
+            return described.title;
+          },
+          get searched() {
+            return `${described.searched}\n${code.toLowerCase()}`;
+          },
         });
       }
     }
   }
   const { compare } = new Intl.Collator();
-  return listed.toSorted((first, second) => compare(first.title, second.title));
+  return listed
+    .map((furniture) => ({ furniture, name: furniture.searched }))
+    .toSorted((first, second) => compare(first.name, second.name))
+    .map(({ furniture }) => furniture);
 };

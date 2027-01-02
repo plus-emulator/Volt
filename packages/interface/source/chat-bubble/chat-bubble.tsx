@@ -12,11 +12,12 @@ export interface FloatingWords extends SpokenWords, Pick<Speech, 'audienceNumber
 
 interface ChatBubbleProps {
   readonly speech: FloatingWords;
+  readonly rewording: string | undefined;
   readonly box: BubbleBox | undefined;
   readonly speakerCenter: number;
   readonly followSpeaker: (onMove: (center: number | undefined) => void) => (() => void) | undefined;
   readonly onMeasure: (size: BubbleSize) => void;
-  readonly onPress: () => void;
+  readonly onPress: (event: PointerEvent) => void;
 }
 
 const hasHiddenName = (bubble: HTMLElement): boolean =>
@@ -52,8 +53,8 @@ export const ChatBubble = (props: ChatBubbleProps) => {
     });
     observer.observe(element);
     const stopFollowing = props.followSpeaker(setPointedCenter);
-    element.addEventListener('click', () => {
-      if (!hasHiddenName(element)) props.onPress();
+    element.addEventListener('click', (event) => {
+      if (!hasHiddenName(element)) props.onPress(event);
     });
     return () => {
       observer.disconnect();
@@ -65,6 +66,7 @@ export const ChatBubble = (props: ChatBubbleProps) => {
     <BubbleWords
       ref={setBubble}
       speech={props.speech}
+      rewording={props.rewording}
       class={[styles['floating'], props.box && styles['placed']]}
       style={describePlace(props, stacking(), pointer())}
     >

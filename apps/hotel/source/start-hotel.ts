@@ -41,11 +41,11 @@ export const startHotel = (container: Element, { earlySocket, hotelParts, loader
       if (newStatus !== 'signedIn') loadingExtras.loadPhoto();
     },
   });
-  const firstRoomTexts = loadFirstRoomTexts(world.room, session, `${assetUrl}/packed`);
-  const hotelArt = createHotelArt({ loader, session, settings, world });
-  const figure = createFigureControls({ ...world, ...hotelArt, session });
   const contributions = createContributions();
-  const texts = createHotelTexts(`${assetUrl}/packed`);
+  const texts = createHotelTexts(`${assetUrl}/packed`, contributions.textReplacing);
+  const firstRoomTexts = loadFirstRoomTexts(world.room, session, texts);
+  const hotelArt = createHotelArt({ loader, session, settings, texts, world });
+  const figure = createFigureControls({ ...world, ...hotelArt, session });
   const parts = { ...hotelArt, session, settings, figure, contributions, texts };
   const stage = createRoomStage({ ...world, ...parts });
   const music = { music: world.music, commands: session.music, previewer: new SongPreviewer(world.room) };

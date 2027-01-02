@@ -73,7 +73,7 @@ export const OwnOffersPage = (props: OwnOffersPageProps) => {
   const [query, setQuery] = createSignal('');
   const takingBack = createTakingBack(props.controls.marketplace);
   const hasQuery = ({ furniture }: OwnMarketOffer): boolean =>
-    `${describer()(furniture).title} ${descriptions()(furniture)}`.toLowerCase().includes(query());
+    `${describer()(furniture).searched}\n${descriptions()(furniture).toLowerCase()}`.includes(query());
   const shown = createMemo(() => (offers() ?? []).filter((offer) => offer.status === status() && hasQuery(offer)));
   const openIds = createMemo(() => (offers() ?? []).filter((offer) => offer.status === 'open').map(({ id }) => id));
   const count = () => {

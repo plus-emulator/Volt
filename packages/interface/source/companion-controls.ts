@@ -10,9 +10,11 @@ import type {
 
 export interface PetNames {
   readonly nameType: (typeId: number) => string;
+  readonly searchType: (typeId: number) => string;
   readonly nameBreed: (typeId: number, breedNumber: number) => string;
   readonly nameFigure: (figure: string) => string;
   readonly nameTrick: (trick: number) => string;
+  readonly findCommand: (trick: number) => string;
 }
 
 export type PetGroomer = (figure: string, productTypeId: number) => string;

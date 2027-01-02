@@ -11,7 +11,7 @@ import { IgnoreQuestion } from './ignore-question.tsx';
 import { PastChatLine } from './past-chat-line.tsx';
 
 interface PastChatLinesProps {
-  readonly controls: Pick<HotelControls, 'clickAvatar' | 'moderation' | 'player' | 'room' | 'safety'>;
+  readonly controls: Pick<HotelControls, 'clickAvatar' | 'contributions' | 'moderation' | 'player' | 'room' | 'safety'>;
   readonly isOpen: boolean;
 }
 
@@ -22,7 +22,7 @@ const isSpokenBy = ({ details }: Player, line: PastLine | undefined): boolean =>
   line !== undefined && asSpeech(line)?.speaker.accountId === details?.id;
 
 export const PastChatLines = (props: PastChatLinesProps) => {
-  const { moderation, player, safety } = props.controls;
+  const { contributions, moderation, player, safety } = props.controls;
   const speeches = followSource(safety.chatHistory, (history) => history.speeches);
   const roomEntries = followSource(safety.chatHistory, (history) => history.roomEntries);
   const lines = createMemo<readonly PastLine[]>((shown) =>
@@ -54,7 +54,7 @@ export const PastChatLines = (props: PastChatLinesProps) => {
         {(position) => (
           <Show when={lines()[position]}>
             {(entry) => (
-              <PastChatLine entry={entry()} onPress={() => press(entry())}>
+              <PastChatLine entry={entry()} rewordings={contributions.chatRewordings} onPress={() => press(entry())}>
                 <Show when={chosen() === entry()}>
                   <IgnoreButton onPress={ask} />
                 </Show>

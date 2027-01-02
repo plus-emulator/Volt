@@ -33,6 +33,7 @@ export type ShapeFinder = (offer: {
 export interface OfferTitle {
   readonly offerId: number;
   readonly title: string;
+  readonly searched: string;
   readonly className: string;
   readonly iconUrl: string;
 }

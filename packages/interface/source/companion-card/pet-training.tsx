@@ -39,7 +39,7 @@ export const PetTraining = (props: PetTrainingProps) => {
           {(trick) => (
             <PushButton
               isDisabled={isPausing() || !training()?.learnedTricks.has(trick)}
-              onPress={() => ask(petNames().nameTrick(trick))}
+              onPress={() => ask(petNames().findCommand(trick))}
             >
               {petNames().nameTrick(trick)}
             </PushButton>

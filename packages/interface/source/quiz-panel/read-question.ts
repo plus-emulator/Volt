@@ -14,7 +14,9 @@ const shuffle = <Entry>(entries: readonly Entry[]): readonly Entry[] =>
     .map(({ entry }) => entry);
 
 const listByAnswer = (texts: ReadonlyMap<string, string>, prefix: string): readonly (readonly [string, string])[] =>
-  [...texts].filter(([key]) => key.startsWith(prefix)).map(([key, text]) => [key.slice(prefix.length), text]);
+  [...texts.keys()]
+    .filter((key) => key.startsWith(prefix))
+    .map((key) => [key.slice(prefix.length), texts.get(key) ?? '']);
 
 export const readQuestion = (texts: ReadonlyMap<string, string>, code: string, id: number): QuizQuestion => ({
   id,

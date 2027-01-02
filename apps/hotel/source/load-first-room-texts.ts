@@ -1,19 +1,16 @@
+import type { HotelTextTable } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Room } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import { keepText } from './hotel-files/keep-loaded.ts';
-import { readMessageTexts } from './hotel-files/message-texts.ts';
-
-type FirstRoomTexts = ReadonlyMap<string, string>;
+import type { HotelTexts } from './hotel-files/hotel-texts.ts';
 
 export const loadFirstRoomTexts = (
   room: Room,
   { announcements }: HotelSession,
-  packedUrl: string,
-): Accessor<FirstRoomTexts | undefined> => {
-  const [texts, setTexts] = createSignal<FirstRoomTexts>();
-  const load = keepText(`${packedUrl}/first-room-texts.txt`, (text) => (text ? readMessageTexts(text) : undefined));
-  const showTexts = async (): Promise<FirstRoomTexts | undefined> => {
+  { loadFirstRoomTexts: load }: HotelTexts,
+): Accessor<HotelTextTable | undefined> => {
+  const [texts, setTexts] = createSignal<HotelTextTable>();
+  const showTexts = async (): Promise<HotelTextTable | undefined> => {
     const loaded = await load();
     if (loaded) setTexts(loaded);
     return loaded;

@@ -1,0 +1,19 @@
+{
+  "id": "translator",
+  "name": "Translator",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "title": "Translation",
+    "settings": "Other settings",
+    "language": "Your language",
+    "language.chat": "Chat is translated into this language.",
+    "language.ui": "The hotel is shown in this language.",
+    "language.both": "The hotel and the chat are shown in this language.",
+    "chat": "Translate chat",
+    "original.mouse": "To see the original text, hold the mouse over a translated line.",
+    "original.touch": "To see the original text, tap a translated line.",
+    "off": "This hotel has turned translation off.",
+    "started": "Translation is on. Your language is %language%. You can change it here: %settings% > %title%."
+  }
+}

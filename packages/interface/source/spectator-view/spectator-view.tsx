@@ -19,6 +19,7 @@ export const SpectatorView = (props: SpectatorViewProps) => {
         isHidden={props.controls.preferences.hasHiddenBubbles()}
         room={props.controls.room}
         preferences={props.controls.preferences.preferences}
+        rewordings={props.controls.contributions.chatRewordings}
         view={props.controls.view}
       />
       <OpenWiredRoom controls={props.controls} />

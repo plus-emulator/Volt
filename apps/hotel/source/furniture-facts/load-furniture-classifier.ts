@@ -1,4 +1,4 @@
-import type { FurnitureClass, FurnitureClassifier } from '@volt/interface';
+import { type FurnitureClass, type FurnitureClassifier, ReplacedTexts, type TextReplacer } from '@volt/interface';
 import type { FurnitureNames } from '../hotel-files/furniture-names.ts';
 import { loadFurnitureTexts, splitFurnitureTexts } from './furniture-texts.ts';
 import { loadText } from '../hotel-files/load-text.ts';
@@ -21,10 +21,13 @@ const writeTitle = (value: string): string => {
 export const loadFurnitureClassifier = async (
   packedUrl: string,
   names: FurnitureNames,
+  replacer: TextReplacer,
 ): Promise<FurnitureClassifier> => {
   const [lines, titles] = await Promise.all([
     loadFurnitureTexts(`${packedUrl}/furniture-classes.txt`, names),
-    loadText(`${packedUrl}/furniture-class-titles.txt`).then((text) => readMessageTexts(text)),
+    loadText(`${packedUrl}/furniture-class-titles.txt`).then(
+      (text) => new ReplacedTexts(readMessageTexts(text), replacer),
+    ),
   ]);
   const classes = splitFurnitureTexts(lines, '|');
   return {

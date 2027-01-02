@@ -3,6 +3,7 @@ import { createMemo, Show } from 'solid-js';
 import type { WarehouseControls } from '../catalogue-controls.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { PageText } from '../page-text/page-text.tsx';
+import { useReplacedText } from '../text-replacing.ts';
 import { findHeaderText } from './page-content.tsx';
 import { WarehouseStatus } from './warehouse-status.tsx';
 import styles from './page-header.module.css';
@@ -19,6 +20,7 @@ const WAREHOUSE_ICON = 193;
 const FIRST_HEADER_IMAGE = 'catalog_header_roombuilder';
 
 export const PageHeader = (props: PageHeaderProps) => {
+  const showText = useReplacedText();
   const image = createMemo<string>((shownImage) => props.page.images[0] || shownImage || FIRST_HEADER_IMAGE);
   const iconNumber = () => (props.warehouse ? WAREHOUSE_ICON : props.node?.iconNumber);
   return (
@@ -32,7 +34,7 @@ export const PageHeader = (props: PageHeaderProps) => {
         keyed
         fallback={
           <>
-            <h3 class={styles['title']}>{props.node?.title}</h3>
+            <h3 class={styles['title']}>{showText(props.node?.title ?? '')}</h3>
             <p class={styles['text']}>
               <PageText markup={findHeaderText(props.page)} links={props.links} />
             </p>

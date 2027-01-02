@@ -62,11 +62,11 @@ const SearchedPreview = (props: {
 
 const createOfferChoice = (props: SearchResultsProps) => {
   const [chosen, setChosen] = createSignal<SearchedOffer | undefined>((previous) =>
-    props.offers.find(({ offerId }) => offerId === previous?.offerId),
+    props.offers.find(({ offer }) => offer.offerId === previous?.offer.offerId),
   );
   const foundOffer = followSource(props.controls.catalogue.catalogue, (catalogue) => catalogue.foundOffer);
   const shownOffer = createMemo<CatalogueOffer | undefined>((shown) => {
-    const chosenId = chosen()?.offerId;
+    const chosenId = chosen()?.offer.offerId;
     if (shown?.id === chosenId) return shown;
     const offer = foundOffer();
     return offer?.id === chosenId ? offer : undefined;
@@ -74,19 +74,19 @@ const createOfferChoice = (props: SearchResultsProps) => {
   const page = createMemo(() => ({ ...SEARCH_PAGE, id: chosen()?.node.pageId ?? 0 }));
   const carry = createOfferPuller({ page: SEARCH_PAGE, controls: props.controls }, (offer) => offer, shownOffer);
   let awaitedOfferId: number | undefined;
-  const choose = (offer: SearchedOffer): void => {
+  const choose = (found: SearchedOffer): void => {
     awaitedOfferId = undefined;
-    setChosen(offer);
-    props.controls.catalogue.commands.requestOffer(offer.offerId);
+    setChosen(found);
+    props.controls.catalogue.commands.requestOffer(found.offer.offerId);
   };
-  const pull = (offer: SearchedOffer): void => {
+  const pull = (found: SearchedOffer): void => {
     const foundChoice = shownOffer();
-    if (foundChoice?.id === offer.offerId) {
+    if (foundChoice?.id === found.offer.offerId) {
       carry(foundChoice);
       return;
     }
-    choose(offer);
-    awaitedOfferId = offer.offerId;
+    choose(found);
+    awaitedOfferId = found.offer.offerId;
   };
   createEffect(shownOffer, (offer) => {
     if (!offer || offer.id !== awaitedOfferId) return;
@@ -104,14 +104,14 @@ export const SearchResults = (props: SearchResultsProps) => {
       <div class={styles['offers']} data-bare>
         <Well>
           <VirtualGrid entries={props.offers} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
-            {(offer) => (
+            {(found) => (
               <IconCell
-                title={offer().title}
-                label={offer().title}
-                iconUrl={offer().iconUrl}
-                isSelected={offer() === chosen()}
-                onSelect={() => choose(offer())}
-                onPull={() => pull(offer())}
+                title={found().offer.title}
+                label={found().offer.title}
+                iconUrl={found().offer.iconUrl}
+                isSelected={found() === chosen()}
+                onSelect={() => choose(found())}
+                onPull={() => pull(found())}
               />
             )}
           </VirtualGrid>

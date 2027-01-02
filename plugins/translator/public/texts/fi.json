@@ -1,0 +1,13 @@
+{
+  "title": "Käännös",
+  "settings": "Muut asetukset",
+  "language": "Kielesi",
+  "language.chat": "Chat käännetään tälle kielelle.",
+  "language.ui": "Hotelli näytetään tällä kielellä.",
+  "language.both": "Hotelli ja chat näytetään tällä kielellä.",
+  "chat": "Käännä chat",
+  "original.mouse": "Näet alkuperäisen tekstin, kun pidät hiirtä käännetyn rivin päällä.",
+  "original.touch": "Näet alkuperäisen tekstin, kun napautat käännettyä riviä.",
+  "off": "Tämä hotelli on poistanut käännöksen käytöstä.",
+  "started": "Käännös on päällä. Kielesi on %language%. Voit vaihtaa sen täällä: %settings% > %title%."
+}

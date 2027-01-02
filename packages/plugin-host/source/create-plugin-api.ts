@@ -37,10 +37,11 @@ import { createPluginStorage } from './plugin-storage.ts';
 import { createPluginTimers } from './plugin-timers.ts';
 import { createPluginWarehouse } from './plugin-warehouse.ts';
 import { createPluginWatchers } from './plugin-watchers.ts';
+import { createPluginWordings, type SharedWordings } from './plugin-wordings.ts';
 import { protectPart } from './protected-part.tsx';
 import type { ServerPartConnection } from './server-part-connection.ts';
 
-export interface HostSources extends RewardSources {
+export interface HostSources extends RewardSources, SharedWordings {
   readonly announcements: Pick<Announcements, 'add'>;
   readonly chatField: ChatField;
   readonly contributions: Contributions;
@@ -185,7 +186,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     notices: createPluginNotices(run, { announcements, questions: contributions.questions }),
     sounds: createPluginSounds(run, sources.soundCues, locateFile),
     storage: createPluginStorage(run.id),
-    warehouse: createPluginWarehouse(run, sources.warehouse),
+    warehouse: createPluginWarehouse(run, sources.warehouse, contributions.textReplacing.show),
     text: (key, values = {}) => fillText(files.texts[key] ?? key, values),
     handleKeys: (handler) => run.keep(handleKeys(run.protectChoice(handler))),
     turnAvatar: run.allowUntilEnd(sources.turnAvatar),
@@ -193,6 +194,7 @@ export const createPluginApi = (run: PluginRun, sources: HostSources, files: Plu
     ...createDescribers(sources),
     ...createPluginTimers(run),
     ...createPluginWatchers(run, sources.room),
+    ...createPluginWordings(run, sources),
     ...createContributionMethods(run, contributions),
   };
 };

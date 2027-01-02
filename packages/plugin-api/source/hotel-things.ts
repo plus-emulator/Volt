@@ -19,7 +19,7 @@ export type SelectedFurniture = Pick<
 >;
 export type WallFurniture = Pick<World.WallFurniture, 'id' | 'ownerId' | 'spot' | 'state' | 'typeId'>;
 
-export interface Speech extends Pick<World.Speech, 'text' | 'volume'> {
+export interface Speech extends Pick<World.Speech, 'id' | 'text' | 'volume'> {
   readonly speaker: Avatar;
 }
 

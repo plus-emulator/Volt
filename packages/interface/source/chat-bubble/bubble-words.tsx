@@ -1,6 +1,7 @@
 import type { Avatar, Speech } from '@volt/world';
 import type { JSX } from '@solidjs/web';
 import { type Element as SolidElement, lazy, Loading, Show } from 'solid-js';
+import { splitWholeColor } from '../marked-text/read-marked-text.ts';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { SpokenText } from './spoken-text.tsx';
 import styles from './chat-bubble.module.css';
@@ -11,6 +12,7 @@ export interface SpokenWords extends Pick<Speech, 'bubbleStyle' | 'isNameHidden'
 
 interface BubbleWordsProps {
   readonly speech: SpokenWords;
+  readonly rewording?: string | undefined;
   readonly class?: JSX.ClassValue;
   readonly style?: Record<string, string>;
   readonly ref?: (element: HTMLElement) => void;
@@ -27,12 +29,16 @@ const SpeakerName = (props: { readonly speech: SpokenWords }) => (
   </Show>
 );
 
+export const describeOriginal = ({ text }: SpokenWords, rewording: string | undefined): string | undefined =>
+  rewording === undefined ? undefined : splitWholeColor(text).body;
+
 export const BubbleWords = (props: BubbleWordsProps) => (
   <p
     ref={props.ref}
     class={[styles['bubble'], styles[props.speech.volume], props.class]}
     data-bubble={props.speech.bubbleStyle}
     style={props.style}
+    title={describeOriginal(props.speech, props.rewording)}
   >
     <Show when={props.speech.speaker.figure}>
       <SpeakerFace speaker={props.speech.speaker} />
@@ -40,9 +46,9 @@ export const BubbleWords = (props: BubbleWordsProps) => (
     {props.children}
     <span data-words>
       <Show
-        when={hasLinks(props.speech)}
+        when={props.rewording === undefined && hasLinks(props.speech)}
         fallback={
-          <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text}>
+          <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text} rewording={props.rewording}>
             <SpeakerName speech={props.speech} />
           </SpokenText>
         }

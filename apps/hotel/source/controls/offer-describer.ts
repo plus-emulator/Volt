@@ -10,7 +10,7 @@ import type { ArtSources } from '../room-view/room-art.ts';
 interface OfferSources {
   readonly artSources: Pick<ArtSources, 'assetUrl' | 'locateBadge' | 'names'>;
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
-  readonly loadEffectTitles: HotelTexts['loadEffectTitles'];
+  readonly texts: HotelTexts;
   readonly locateImage: (path: string) => string;
 }
 
@@ -44,15 +44,16 @@ const createIconLocator = (
 };
 
 export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDescriber> => {
-  const { artSources, locateImage } = sources;
+  const { artSources, locateImage, texts } = sources;
   const [names, describeFurniture, productTitles, effectTitles] = await Promise.all([
     artSources.names,
     sources.loadDescriber(),
     loadText(`${artSources.assetUrl}/packed/product-titles.txt`),
-    sources.loadEffectTitles(),
+    sources.texts.loadEffectTitles(),
   ]);
   const titles = readMessageTexts(productTitles, '|');
   const locateIcon = createIconLocator(names, describeFurniture, sources);
+  const { show } = texts.replacer;
   const nameProduct = (product: CatalogueProduct | undefined): string | undefined => {
     const furniture = findFurniture(product);
     if (furniture) return describeFurniture(furniture).title;
@@ -65,8 +66,12 @@ export const loadOfferDescriber = async (sources: OfferSources): Promise<OfferDe
     const [title, text] = titles.get(productCode)?.split('|') ?? [];
     const icon = product ? locateIcon(product) : '';
     return {
-      text,
-      title: title ?? nameProduct(product) ?? productCode,
+      get text() {
+        return text && show(text);
+      },
+      get title() {
+        return (title && show(title)) ?? nameProduct(product) ?? productCode;
+      },
       iconUrl: imagePath ? locateImage(imagePath) : icon,
       badgeUrl: badge && artSources.locateBadge(badge),
     };

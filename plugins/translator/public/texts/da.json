@@ -1,0 +1,13 @@
+{
+  "title": "Oversættelse",
+  "settings": "Andre indstillinger",
+  "language": "Dit sprog",
+  "language.chat": "Chatten bliver oversat til dette sprog.",
+  "language.ui": "Hotellet bliver vist på dette sprog.",
+  "language.both": "Hotellet og chatten bliver vist på dette sprog.",
+  "chat": "Oversæt chat",
+  "original.mouse": "Hold musen over en oversat linje for at se den originale tekst.",
+  "original.touch": "Tryk på en oversat linje for at se den originale tekst.",
+  "off": "Dette hotel har slået oversættelse fra.",
+  "started": "Oversættelse er slået til. Dit sprog er %language%. Du kan ændre det her: %settings% > %title%."
+}

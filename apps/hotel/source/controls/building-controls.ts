@@ -10,6 +10,7 @@ import type { Inventory, Room } from '@volt/world';
 import { createColumnLoaders } from '../furniture-facts/furniture-columns.ts';
 import type { FurniturePanel } from '../interaction/furniture-panel.ts';
 import type { FurnitureUser } from '../interaction/furniture-user.ts';
+import type { HotelTexts } from '../hotel-files/hotel-texts.ts';
 import type { ArtSources, RoomArt } from '../room-view/room-art.ts';
 import type { RoomBuilder } from '../interaction/room-builder.ts';
 
@@ -24,6 +25,7 @@ interface ControlSources {
   readonly loadDescriber: () => Promise<FurnitureDescriber>;
   readonly art: RoomArt;
   readonly scene: RoomScene;
+  readonly texts: HotelTexts;
 }
 
 const DISC_CLASS = 'song_disk';
@@ -58,7 +60,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
     rearrange: (isWanted) => builder.rearrange(isWanted),
     loadDescriber,
     loadClassName: async ({ kind, typeId }) => (await artSources.names)[kind].get(typeId)?.className ?? '',
-    ...createColumnLoaders(artSources),
+    ...createColumnLoaders(artSources, sources.texts.replacer),
     loadSearch: async () => {
       const { createFurnitureSearch } = await import('../furniture-facts/furniture-facts.ts');
       return createFurnitureSearch(await artSources.names, await loadDescriber());

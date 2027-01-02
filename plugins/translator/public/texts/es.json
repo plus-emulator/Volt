@@ -1,0 +1,13 @@
+{
+  "title": "Traducción",
+  "settings": "Otros ajustes",
+  "language": "Tu idioma",
+  "language.chat": "El chat se traduce a este idioma.",
+  "language.ui": "El hotel se muestra en este idioma.",
+  "language.both": "El hotel y el chat se muestran en este idioma.",
+  "chat": "Traducir el chat",
+  "original.mouse": "Para ver el texto original, pon el ratón sobre una línea traducida.",
+  "original.touch": "Para ver el texto original, toca una línea traducida.",
+  "off": "Este hotel ha desactivado la traducción.",
+  "started": "La traducción está activada. Tu idioma es %language%. Puedes cambiarlo aquí: %settings% > %title%."
+}

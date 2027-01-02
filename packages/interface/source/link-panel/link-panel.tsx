@@ -1,3 +1,4 @@
+import type { HotelTextTable } from '../replaced-texts.ts';
 import type { LinkNetwork, LinkOperation, WiredLink, WiredLinks } from '@volt/world';
 import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
@@ -11,7 +12,7 @@ interface LinkPanelProps {
   readonly link: WiredLink;
   readonly links: WiredLinks;
   readonly controls: WiredLinkControls;
-  readonly loadTexts: () => Promise<ReadonlyMap<string, string>>;
+  readonly loadTexts: () => Promise<HotelTextTable>;
   readonly onVisit: (roomId: number) => void;
 }
 
