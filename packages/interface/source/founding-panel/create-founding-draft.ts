@@ -1,8 +1,8 @@
 import type { NewGroup } from '@volt/world';
 import { createSignal, untrack } from 'solid-js';
+import { findGroupFormPage } from '../group-form/group-form-page.ts';
 import { matchGroupColors } from '../group-form/match-group-colors.ts';
 import type { FoundingPanelProps } from './founding-panel-props.ts';
-import { findStep } from './founding-steps.ts';
 
 const NO_COLOR_ID = 0;
 
@@ -26,7 +26,7 @@ export const createFoundingDraft = (props: FoundingPanelProps) => {
   };
   const changeStep = (chosenIndex: number): void => {
     setStepIndex(chosenIndex);
-    if (findStep(chosenIndex) === 'colors' && draft().firstColorId === NO_COLOR_ID) void matchColorsToBadge();
+    if (findGroupFormPage(chosenIndex) === 'colors' && draft().firstColorId === NO_COLOR_ID) void matchColorsToBadge();
   };
   return { change, changeStep, draft, stepIndex };
 };

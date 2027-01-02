@@ -1,3 +1,4 @@
+import type { Badge } from '@volt/world';
 import { createHelpOpener } from '../help-page-opener.ts';
 import { onSettled, Show, useContext } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
@@ -15,13 +16,15 @@ import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './club-center.module.css';
 import { ClubStatus } from './club-status.tsx';
-import { findClubBadge } from './find-club-badge.ts';
 import { PaydayNote } from './payday-note.tsx';
 
 const CLUB_GIFTS_LINK = 'catalog/open/club_gifts';
 const PAYDAY_PAGE_LINK = 'habbopages/hcpayday';
 const BENEFITS_PAGE_LINK = 'habbopages/habboclub';
 const TOWARDS_THE_COVER = 4;
+const RANKED_BADGES = ['ACH_VipHC', 'HC']
+  .flatMap((group) => [1, 2, 3, 4, 5].map((level) => `${group}${level}`))
+  .toReversed();
 
 interface ClubCenterProps {
   readonly controls: Pick<HotelControls, 'badges' | 'club' | 'links' | 'openHelpPage' | 'player'>;
@@ -97,6 +100,9 @@ const ClubGifts = (props: { readonly giftCount: number; readonly onOpen: () => v
     </section>
   );
 };
+
+const findClubBadge = (owned: readonly Badge[] = []): string | undefined =>
+  RANKED_BADGES.find((code) => owned.some((badge) => badge.code === code));
 
 const CLUB_RULES: WindowRules = { size: [460, 597], place: 'center', margins: [32, 0, -10] };
 

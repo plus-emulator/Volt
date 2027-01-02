@@ -1,8 +1,9 @@
-import { ACHIEVEMENTS_LINK } from './achievements-link.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
+
+const ACHIEVEMENTS_LINK = 'achievements/show';
 
 interface OwnSheetButtonsProps {
   readonly controls: Pick<HotelControls, 'avatar' | 'links' | 'openPanel' | 'profile'>;

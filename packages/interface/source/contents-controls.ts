@@ -1,4 +1,6 @@
 import type {
+  AreaHider,
+  BackdropTone,
   Craftable,
   FriendLockContent,
   FurnitureContents,
@@ -8,13 +10,14 @@ import type {
   OpenedGiftContent,
   OwnedFurniture,
   PoleNoteContent,
+  RecolorScope,
+  SavedFigure,
   SkipDirection,
   VideoScreen,
   WorkbenchContent,
 } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import type { FigureControls } from './figure-controls.ts';
-import type { FurnitureSettings } from './furniture-settings.ts';
 import type { OpenedFurniture } from './opened-furniture.ts';
 
 export type FurnitureFinder = (className: string) => Pick<OwnedFurniture, 'kind' | 'typeId'> | undefined;
@@ -40,6 +43,27 @@ interface ContentsCommands {
   readonly releaseMysteryBox: () => void;
   readonly chooseVideo: (furnitureId: number, videoId: string) => void;
   readonly skipVideo: (furnitureId: number, direction: SkipDirection) => void;
+}
+
+interface FurnitureSettings {
+  readonly changeStackHeight: (change: { readonly furnitureId: number; readonly height: number }) => void;
+  readonly changeWalkHeight: (
+    change: { readonly furnitureId: number; readonly height: number },
+    canShareTile: boolean,
+  ) => void;
+  readonly liftAboveStack: (furnitureId: number) => void;
+  readonly nudgeStackHeight: (furnitureId: number, isDown: boolean) => void;
+  readonly dressMannequin: (furnitureId: number) => void;
+  readonly nameMannequin: (furnitureId: number, name: string) => void;
+  readonly changeGateFigure: (furnitureId: number, figure: SavedFigure) => void;
+  readonly changeBackdrop: (furnitureId: number, tone: BackdropTone) => void;
+  readonly changeAreaHider: (furnitureId: number, hider: AreaHider) => void;
+  readonly pairTeleporters: (furnitureId: number, partnerId: number) => void;
+  readonly recolor: (recoloring: {
+    readonly furnitureId: number;
+    readonly scope: RecolorScope;
+    readonly color: number;
+  }) => void;
 }
 
 export interface ContentsControls {
