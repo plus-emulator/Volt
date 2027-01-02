@@ -1,10 +1,10 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { BannerChoice, BannerHeader } from '../banner-window/banner-window.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { LONGEST_PET_NAME, type PackageForm } from './package-form.ts';
-import { PackagePicture } from './package-picture.tsx';
 import styles from './pet-package-panel.module.css';
 
 const PACKAGE_PATH = 'client_static/petpackage_box.png';
@@ -14,7 +14,7 @@ export const BannerPackage = (props: PackageForm & Pick<HotelControls, 'locateIm
   return (
     <div class={styles['package']}>
       <BannerHeader
-        picture={<PackagePicture path={props.locateImage(PACKAGE_PATH)} />}
+        picture={<HotelPicture url={props.locateImage(PACKAGE_PATH)} />}
         title={text('petpackage.header.title')}
         text={text('widgets.petpackage.name.select')}
       />
