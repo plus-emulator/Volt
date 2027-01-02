@@ -1,10 +1,9 @@
-import { Portal } from '@solidjs/web';
 import type { OwnMarketOffer } from '@volt/world';
 import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
-import { ModalCard } from '../modal-card/modal-card.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -27,16 +26,12 @@ interface RefusalCardProps {
 const RefusalCard = (props: RefusalCardProps) => {
   const readText = useWindowTexts();
   return (
-    <Portal>
-      <ModalCard
-        look="alert"
-        title={readText('catalog.marketplace.operation_failed.topic')}
-        text={readText(props.text)}
-        onClose={props.onClose}
-      >
-        {(close) => <PushButton onPress={close}>{readText('generic.ok')}</PushButton>}
-      </ModalCard>
-    </Portal>
+    <PlainAlert
+      look="alert"
+      title={readText('catalog.marketplace.operation_failed.topic')}
+      text={readText(props.text)}
+      onClose={props.onClose}
+    />
   );
 };
 

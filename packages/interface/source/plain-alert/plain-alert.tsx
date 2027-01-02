@@ -6,6 +6,7 @@ import { useWindowTexts } from '../window-texts.tsx';
 interface PlainAlertProps {
   readonly title?: string;
   readonly text: string;
+  readonly look?: 'alert';
   readonly onConfirm?: () => void;
   readonly onClose: () => void;
 }
@@ -14,7 +15,12 @@ export const PlainAlert = (props: PlainAlertProps) => {
   const readText = useWindowTexts();
   return (
     <Portal>
-      <ModalCard title={props.title ?? readText('generic.alert.title')} text={props.text} onClose={props.onClose}>
+      <ModalCard
+        look={props.look}
+        title={props.title ?? readText('generic.alert.title')}
+        text={props.text}
+        onClose={props.onClose}
+      >
         {(close) => (
           <PushButton
             onPress={() => {

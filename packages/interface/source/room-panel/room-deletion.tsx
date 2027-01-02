@@ -1,8 +1,6 @@
-import { Portal } from '@solidjs/web';
 import { createSignal, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { ModalCard } from '../modal-card/modal-card.tsx';
-import { PushButton } from '../push-button/push-button.tsx';
+import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './general-page.module.css';
@@ -41,11 +39,7 @@ export const RoomDeletion = (props: RoomDeletionProps) => {
       }
     >
       {(refusal) => (
-        <Portal>
-          <ModalCard look="alert" title={text(refusal()[0])} text={text(refusal()[1])} onClose={stopAsking}>
-            {(close) => <PushButton onPress={close}>{text('generic.ok')}</PushButton>}
-          </ModalCard>
-        </Portal>
+        <PlainAlert look="alert" title={text(refusal()[0])} text={text(refusal()[1])} onClose={stopAsking} />
       )}
     </Show>
   );
