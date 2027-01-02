@@ -10,7 +10,7 @@ import type { NoticePlaceProps } from './notice-place.tsx';
 import { WiredNotice } from './wired-notice.tsx';
 
 interface DescribedNoticeProps extends NoticePlaceProps {
-  readonly controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress' | 'wiredRoom'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'badges' | 'campaigns' | 'links' | 'progress' | 'wiredRoom'>;
   readonly content: NoticeContent;
 }
 
