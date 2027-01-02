@@ -14,14 +14,6 @@
     inline-size: 100%;
     padding: 0;
     font-weight: bold;
-
-    &[data-hidden] {
-      position: absolute;
-      inline-size: 0.0625rem;
-      block-size: 0.0625rem;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
   }
 
   .options {

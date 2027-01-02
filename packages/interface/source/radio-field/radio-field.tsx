@@ -1,6 +1,7 @@
 import { createUniqueId, For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import checkStyles from '../check-field/check-field.module.css';
+import hiddenStyles from '../hidden-text/hidden-text.module.css';
 import type { SelectFieldProps } from '../select-field/select-field.tsx';
 import styles from './radio-field.module.css';
 
@@ -8,9 +9,7 @@ export const RadioField = <Value extends string | number>(props: SelectFieldProp
   const name = createUniqueId();
   return (
     <fieldset class={styles['field']} disabled={props.isDisabled}>
-      <legend class={styles['title']} data-hidden={props.isTitleHidden ? '' : undefined}>
-        {props.title}
-      </legend>
+      <legend class={props.isTitleHidden ? hiddenStyles['text'] : styles['title']}>{props.title}</legend>
       <div class={styles['options']} data-has-icons={props.options.some(({ icon }) => icon) ? '' : undefined}>
         <For each={props.options} keyed={({ value }) => value}>
           {(option) => (

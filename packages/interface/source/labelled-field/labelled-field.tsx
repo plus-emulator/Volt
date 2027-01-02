@@ -1,4 +1,5 @@
 import type { Element as SolidElement } from 'solid-js';
+import hiddenStyles from '../hidden-text/hidden-text.module.css';
 import styles from './labelled-field.module.css';
 
 interface LabelledFieldProps {
@@ -9,9 +10,7 @@ interface LabelledFieldProps {
 
 export const LabelledField = (props: LabelledFieldProps) => (
   <label class={styles['field']}>
-    <span class={styles['title']} data-hidden={props.isTitleHidden ? '' : undefined}>
-      {props.title}
-    </span>
+    <span class={props.isTitleHidden ? hiddenStyles['text'] : styles['title']}>{props.title}</span>
     {props.children}
   </label>
 );
