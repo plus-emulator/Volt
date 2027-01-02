@@ -15,7 +15,7 @@ interface InspectionPreviewProps {
   readonly boxIds: readonly number[];
 }
 
-const FRONT = 4;
+const TOWARDS_VIEWER = 4;
 const WIDEST_IMAGE = 134;
 const TALLEST_IMAGE = 219;
 
@@ -29,7 +29,7 @@ const FurniturePreview = (props: Pick<InspectionPreviewProps, 'controls' | 'subj
     if (!furniture) return undefined;
     const { state, typeId } = furniture;
     const painter = await props.controls.building.loadFurniturePainter({ kind: reference.kind, state, typeId });
-    return painter?.paint(FRONT, state);
+    return painter?.paint(TOWARDS_VIEWER, state);
   });
   return (
     <Loading>
