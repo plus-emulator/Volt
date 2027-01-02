@@ -113,5 +113,6 @@ export const PROGRESS_TEXT_KEYS = [
   'talent.track.task.progress.dialog.progress',
   'talent.track.task.progress.dialog.thanks',
   'talent.track.task.progress.dialog.title',
+  'talentpromo.citizenship.title',
   'wiredrewards.desc_default',
 ] as const;

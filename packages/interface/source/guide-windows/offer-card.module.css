@@ -1,0 +1,92 @@
+@layer components {
+  .offer {
+    position: relative;
+    display: grid;
+    grid-template: "picture title" 2.9375rem "picture details" auto "answers answers" auto / 4.375rem 1fr;
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-image: var(--art-guide-light);
+    image-rendering: pixelated;
+    font-size: var(--font-size-tools);
+    line-height: 1.25;
+    overflow: visible;
+  }
+
+  .countdown {
+    position: absolute;
+    inset-block-start: -1.25rem;
+    inset-inline-end: 0.9375rem;
+    display: grid;
+    place-content: center;
+    inline-size: 5rem;
+    block-size: 3.125rem;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-help-sunk);
+    image-rendering: pixelated;
+  }
+
+  .picture {
+    grid-area: picture;
+    display: grid;
+    place-content: end center;
+    align-self: start;
+    block-size: 5rem;
+  }
+
+  .title {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    font-size: var(--font-size-dense);
+  }
+
+  .details {
+    grid-area: details;
+    min-inline-size: 0;
+    min-block-size: 5rem;
+    max-block-size: 8rem;
+    padding-inline-end: 0.5rem;
+    overflow: hidden auto;
+
+    & > p {
+      margin: 0;
+    }
+
+    & > p + p {
+      margin-block-start: 0.625rem;
+    }
+  }
+
+  .kind {
+    color: var(--color-name);
+  }
+
+  .request {
+    overflow-wrap: anywhere;
+  }
+
+  .brief {
+    min-block-size: 0;
+    padding-block-start: 0.625rem;
+  }
+
+  .tour {
+    position: relative;
+    display: block;
+    block-size: 4.375rem;
+    margin-block: -1.1875rem -0.625rem;
+    overflow: hidden;
+
+    & > * {
+      margin-inline-start: -0.625rem;
+    }
+  }
+
+  .answers {
+    grid-area: answers;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding-block: 0.625rem 0.875rem;
+  }
+}

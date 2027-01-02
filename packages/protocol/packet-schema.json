@@ -894,6 +894,11 @@
     "BotMenuChoice": {
       "skill": "integer",
       "value": "string"
+    },
+    "HelpPartner": {
+      "accountId": "integer",
+      "name": "string",
+      "figure": "string"
     }
   },
   "incoming": {
@@ -4508,6 +4513,124 @@
       "fields": {
         "link": "string"
       }
+    },
+    "talentTrackLevelChecked": {
+      "header": 3922,
+      "fields": {
+        "name": "string",
+        "level": "integer",
+        "highestLevel": "integer"
+      }
+    },
+    "dutyChanged": {
+      "header": 225,
+      "fields": {
+        "isOnDuty": "boolean",
+        "tourGuideCount": "integer",
+        "questionGuideCount": "integer",
+        "guardianCount": "integer"
+      }
+    },
+    "helpAttached": {
+      "header": 706,
+      "fields": {
+        "isGuide": "boolean",
+        "requestType": "integer",
+        "text": "string",
+        "waitSeconds": "integer"
+      }
+    },
+    "helpStarted": {
+      "header": 3514,
+      "fields": {
+        "asker": "HelpPartner",
+        "guide": "HelpPartner"
+      }
+    },
+    "helpMessageReceived": {
+      "header": 2964,
+      "fields": {
+        "text": "string",
+        "senderId": "integer"
+      }
+    },
+    "helpPartnerTyped": {
+      "header": 529,
+      "fields": {
+        "isTyping": "boolean"
+      }
+    },
+    "askerRoomFound": {
+      "header": 3580,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "helpInvitationSent": {
+      "header": 3875,
+      "fields": {
+        "roomId": "integer",
+        "roomName": "string"
+      }
+    },
+    "helpEnded": {
+      "header": 3232,
+      "fields": {
+        "endedBy": "integer"
+      }
+    },
+    "helpDetached": {
+      "header": 3194,
+      "fields": {}
+    },
+    "helpFailed": {
+      "header": 2032,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "bullyReportJudged": {
+      "header": 3205,
+      "fields": {
+        "verdict": "integer"
+      }
+    },
+    "pendingCaseChecked": {
+      "header": 162,
+      "fields": {
+        "answer": "PendingCaseAnswer"
+      }
+    },
+    "chatReviewOffered": {
+      "header": 904,
+      "fields": {
+        "answerSeconds": "integer"
+      }
+    },
+    "chatReviewStarted": {
+      "header": 3100,
+      "fields": {
+        "voteSeconds": "integer",
+        "record": "string"
+      }
+    },
+    "chatReviewVotesCounted": {
+      "header": 2082,
+      "fields": {
+        "votes": "integer[]"
+      }
+    },
+    "chatReviewDecided": {
+      "header": 3378,
+      "fields": {
+        "verdict": "integer",
+        "ownVote": "integer",
+        "votes": "integer[]"
+      }
+    },
+    "chatReviewDetached": {
+      "header": 1776,
+      "fields": {}
     }
   },
   "panelPackets": [
@@ -5080,7 +5203,40 @@
     "takeNewcomerGifts",
     "finishTips",
     "answerMissedGifts",
-    "requestGuidance"
+    "talentTrackLevelChecked",
+    "checkTalentTrackLevel",
+    "dutyChanged",
+    "helpAttached",
+    "helpStarted",
+    "helpMessageReceived",
+    "helpPartnerTyped",
+    "askerRoomFound",
+    "helpInvitationSent",
+    "helpEnded",
+    "helpDetached",
+    "helpFailed",
+    "bullyReportJudged",
+    "pendingCaseChecked",
+    "chatReviewOffered",
+    "chatReviewStarted",
+    "chatReviewVotesCounted",
+    "chatReviewDecided",
+    "chatReviewDetached",
+    "changeDuty",
+    "askForHelp",
+    "answerHelpOffer",
+    "cancelHelpRequest",
+    "sendHelpMessage",
+    "showHelpTyping",
+    "requestAskerRoom",
+    "inviteAsker",
+    "endHelp",
+    "reportHelpPartner",
+    "rateHelp",
+    "checkPendingCase",
+    "answerChatReviewOffer",
+    "voteOnChat",
+    "leaveChatReview"
   ],
   "outgoing": {
     "clientHello": {
@@ -6705,7 +6861,8 @@
     "sendBullyReport": {
       "header": 796,
       "fields": {
-        "accountId": "integer"
+        "accountId": "integer",
+        "roomId": "integer"
       }
     },
     "requestBlocked": {
@@ -7938,12 +8095,93 @@
         "answer": "integer"
       }
     },
-    "requestGuidance": {
+    "checkTalentTrackLevel": {
+      "header": 2238,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "changeDuty": {
+      "header": 3547,
+      "fields": {
+        "isOnDuty": "boolean",
+        "canShowAround": "boolean",
+        "canAnswer": "boolean",
+        "canReviewChats": "boolean"
+      }
+    },
+    "askForHelp": {
       "header": 3624,
       "fields": {
         "requestType": "integer",
         "text": "string"
       }
+    },
+    "answerHelpOffer": {
+      "header": 165,
+      "fields": {
+        "isAccepted": "boolean"
+      }
+    },
+    "cancelHelpRequest": {
+      "header": 2110,
+      "fields": {}
+    },
+    "sendHelpMessage": {
+      "header": 677,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "showHelpTyping": {
+      "header": 1888,
+      "fields": {
+        "isTyping": "boolean"
+      }
+    },
+    "requestAskerRoom": {
+      "header": 1084,
+      "fields": {}
+    },
+    "inviteAsker": {
+      "header": 3960,
+      "fields": {}
+    },
+    "endHelp": {
+      "header": 3595,
+      "fields": {}
+    },
+    "reportHelpPartner": {
+      "header": 1350,
+      "fields": {
+        "text": "string"
+      }
+    },
+    "rateHelp": {
+      "header": 3906,
+      "fields": {
+        "isRecommended": "boolean"
+      }
+    },
+    "checkPendingCase": {
+      "header": 3631,
+      "fields": {}
+    },
+    "answerChatReviewOffer": {
+      "header": 1280,
+      "fields": {
+        "isAccepted": "boolean"
+      }
+    },
+    "voteOnChat": {
+      "header": 3747,
+      "fields": {
+        "vote": "integer"
+      }
+    },
+    "leaveChatReview": {
+      "header": 2687,
+      "fields": {}
     }
   }
 }

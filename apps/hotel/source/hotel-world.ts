@@ -22,6 +22,7 @@ import {
   Groups,
   Guidance,
   Habbicons,
+  HelpDesk,
   HotelCampaigns,
   HotelNews,
   Inventory,
@@ -111,11 +112,17 @@ const createRoomWorld = (): Pick<HotelWorld, 'ownership' | 'preferences' | 'raid
   return { ownership: new Ownership(), preferences, raidProtection: new RaidProtection(), room };
 };
 
+const createSafetyWorld = (): Pick<HotelWorld, 'helpDesk' | 'reports'> => ({
+  helpDesk: new HelpDesk(),
+  reports: new Reports(),
+});
+
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
   const roomWorld = createRoomWorld();
   const { room } = roomWorld;
   return {
+    ...createSafetyWorld(),
     ...createShopWorld(),
     ...createWiredWorld(room),
     ...createCampaignWorld(room),
@@ -147,7 +154,7 @@ export const createHotelWorld = (): HotelWorld => {
     progress: new Progress(),
     purse: new Purse(),
     quizzes: new Quizzes(),
-    reports: new Reports(),
+    room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
     staffDesk: new StaffDesk(),

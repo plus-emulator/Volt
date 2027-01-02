@@ -17,6 +17,7 @@ const FavouritesFullCard = lazy(() => import('../navigator-alert/favourites-full
   export: 'FavouritesFullCard',
 });
 const GroupsPanel = lazy(() => import('../groups-panel/groups-panel.tsx'), { export: 'GroupsPanel' });
+const GuideTool = lazy(() => import('../guide-tool/guide-tool.tsx'), { export: 'GuideTool' });
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 
@@ -66,6 +67,13 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       <EarningsPanel controls={props.controls} onClose={() => props.onToggle('earnings')} />
     </OpenPanel>
     <SmallPlayerPanels controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
+    <OpenPanel opening={props.openPanels.get('guide-tool')}>
+      <GuideTool
+        controls={props.controls}
+        onOpenTalents={() => props.onToggle('talents', 'helper')}
+        onClose={() => props.onToggle('guide-tool')}
+      />
+    </OpenPanel>
     <OpenHelp controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
     <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel controls={props.controls.dragonAdoption} onClose={() => props.onToggle('dragon-adoption')} />

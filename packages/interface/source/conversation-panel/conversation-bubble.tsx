@@ -1,5 +1,5 @@
 import type { ConversationLine, MessageRefusal } from '@volt/world';
-import { Match, Show, Switch } from 'solid-js';
+import { type Element as SolidElement, Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -20,6 +20,7 @@ interface ConversationBubbleProps {
   readonly speaker: Speaker;
   readonly isContinued: boolean;
   readonly hasContinuation: boolean;
+  readonly children?: SolidElement;
 }
 
 const REFUSAL_TEXTS: Readonly<Record<MessageRefusal['reason'], WindowTextKey>> = {
@@ -65,7 +66,7 @@ const Bubble = (props: ConversationBubbleProps) => (
         <ArtIcon name="conversation-arrow" title="" />
       </span>
     </Show>
-    <Show when={props.line.habbiconId > 0} fallback={props.line.text}>
+    <Show when={props.line.habbiconId > 0} fallback={props.children ?? props.line.text}>
       <figure class={styles['habbicon']} aria-label="Habbicon">
         <HabbiconImage habbiconId={props.line.habbiconId} isFacingRight={props.line.isOwn} />
       </figure>

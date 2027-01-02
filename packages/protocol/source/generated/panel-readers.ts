@@ -19,6 +19,7 @@ import { readOptionalLinkChoice } from '../link-choice.ts';
 import { readOptionalPackagedPet } from '../packaged-pet.ts';
 import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
+import { readPendingCaseAnswer } from '../pending-case.ts';
 import { readQuest } from '../quest.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStoredFurniture } from '../stored-furniture.ts';
@@ -99,6 +100,7 @@ import type {
   NewcomerGift,
   NewcomerGiftStep,
   BotMenuChoice,
+  HelpPartner,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -672,6 +674,12 @@ const readNewcomerGiftStep = (reader: PacketReader): NewcomerGiftStep => ({
 const readBotMenuChoice = (reader: PacketReader): BotMenuChoice => ({
   skill: reader.readInteger(),
   value: reader.readString(),
+});
+
+const readHelpPartner = (reader: PacketReader): HelpPartner => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2479,4 +2487,74 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   [1744, (reader) => ({ kind: 'requirementMissed', requirement: reader.readInteger() })],
 
   [2414, (reader) => ({ kind: 'linkFollowed', link: reader.readString() })],
+
+  [
+    3922,
+    (reader) => ({
+      kind: 'talentTrackLevelChecked',
+      name: reader.readString(),
+      level: reader.readInteger(),
+      highestLevel: reader.readInteger(),
+    }),
+  ],
+
+  [
+    225,
+    (reader) => ({
+      kind: 'dutyChanged',
+      isOnDuty: reader.readBoolean(),
+      tourGuideCount: reader.readInteger(),
+      questionGuideCount: reader.readInteger(),
+      guardianCount: reader.readInteger(),
+    }),
+  ],
+
+  [
+    706,
+    (reader) => ({
+      kind: 'helpAttached',
+      isGuide: reader.readBoolean(),
+      requestType: reader.readInteger(),
+      text: reader.readString(),
+      waitSeconds: reader.readInteger(),
+    }),
+  ],
+
+  [3514, (reader) => ({ kind: 'helpStarted', asker: readHelpPartner(reader), guide: readHelpPartner(reader) })],
+
+  [2964, (reader) => ({ kind: 'helpMessageReceived', text: reader.readString(), senderId: reader.readInteger() })],
+
+  [529, (reader) => ({ kind: 'helpPartnerTyped', isTyping: reader.readBoolean() })],
+
+  [3580, (reader) => ({ kind: 'askerRoomFound', roomId: reader.readInteger() })],
+
+  [3875, (reader) => ({ kind: 'helpInvitationSent', roomId: reader.readInteger(), roomName: reader.readString() })],
+
+  [3232, (reader) => ({ kind: 'helpEnded', endedBy: reader.readInteger() })],
+
+  [3194, () => ({ kind: 'helpDetached' })],
+
+  [2032, (reader) => ({ kind: 'helpFailed', reason: reader.readInteger() })],
+
+  [3205, (reader) => ({ kind: 'bullyReportJudged', verdict: reader.readInteger() })],
+
+  [162, (reader) => ({ kind: 'pendingCaseChecked', answer: readPendingCaseAnswer(reader) })],
+
+  [904, (reader) => ({ kind: 'chatReviewOffered', answerSeconds: reader.readInteger() })],
+
+  [3100, (reader) => ({ kind: 'chatReviewStarted', voteSeconds: reader.readInteger(), record: reader.readString() })],
+
+  [2082, (reader) => ({ kind: 'chatReviewVotesCounted', votes: reader.readList((entry) => entry.readInteger()) })],
+
+  [
+    3378,
+    (reader) => ({
+      kind: 'chatReviewDecided',
+      verdict: reader.readInteger(),
+      ownVote: reader.readInteger(),
+      votes: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [1776, () => ({ kind: 'chatReviewDetached' })],
 ]);

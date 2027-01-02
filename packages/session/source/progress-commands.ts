@@ -2,6 +2,7 @@ import { encodeRequestEarnings } from '@volt/protocol';
 import {
   encodeBuyPremium,
   encodeCancelQuest,
+  encodeCheckTalentTrackLevel,
   encodeClaimDailyTask,
   encodeClaimEarnings,
   encodeClaimTrackReward,
@@ -84,6 +85,10 @@ export class ProgressCommands {
 
   readonly requestTalentTracks = (): void => {
     for (const name of TALENT_TRACK_NAMES) this.#send(encodeRequestTalentTrack({ name }));
+  };
+
+  readonly checkCitizenship = (): void => {
+    this.#send(encodeCheckTalentTrackLevel({ name: 'citizenship' }));
   };
 
   readonly openCalendarDoor = (calendar: Calendar, day: number): void =>

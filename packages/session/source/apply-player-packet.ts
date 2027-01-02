@@ -4,6 +4,9 @@ import { createApplier } from './packet-appliers.ts';
 
 const CAMERA_PERK = 'CAMERA';
 const LARGE_FLOORS_PERK = 'BUILDER_AT_WORK';
+const ASK_GUIDES_PERK = 'CALL_ON_HELPERS';
+const GUIDE_PERK = 'USE_GUIDE_TOOL';
+const GUARDIAN_PERK = 'JUDGE_CHAT_REVIEWS';
 const IGNORED = 1;
 
 export const applyPlayerPacket = createApplier<Player>({
@@ -14,7 +17,13 @@ export const applyPlayerPacket = createApplier<Player>({
   },
   perksListed: (player, { perks }) => {
     const hasPerk = (wanted: string): boolean => perks.some(({ code, isAllowed }) => code === wanted && isAllowed);
-    player.grantPerks({ canUseCamera: hasPerk(CAMERA_PERK), canBuildLargeFloors: hasPerk(LARGE_FLOORS_PERK) });
+    player.grantPerks({
+      canUseCamera: hasPerk(CAMERA_PERK),
+      canBuildLargeFloors: hasPerk(LARGE_FLOORS_PERK),
+      canAskGuides: hasPerk(ASK_GUIDES_PERK),
+      canBeGuide: hasPerk(GUIDE_PERK),
+      canReviewChats: hasPerk(GUARDIAN_PERK),
+    });
   },
   playerChangedFigure: (player, { figure, gender }) => player.changeFigure(figure, gender),
   nameChecked: (player, { name, outcome, suggestions }) =>

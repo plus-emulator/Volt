@@ -57,6 +57,7 @@ export const FIRST_ROOM_TEXT_KEYS = [
   'widget.memenu.editavatar',
   'widget.memenu.forums',
   'widget.memenu.groups',
+  'widget.memenu.guide',
   'widget.memenu.myrooms',
   'widget.memenu.profile',
   'widget.memenu.settings',

@@ -24,7 +24,7 @@ interface PanelProps {
   readonly phoneForm?: 'screen' | 'sheet' | undefined;
   readonly isModal?: boolean | undefined;
   readonly onHelp?: (() => void) | undefined;
-  readonly onClose: () => void;
+  readonly onClose?: (() => void) | undefined;
 }
 
 const describeArt = (art: string | undefined) =>
@@ -35,14 +35,14 @@ export const Panel = (props: PanelProps) => {
   const canResize = () => props.rules?.resize !== undefined;
   const look = followFrame(() => props.frame, canResize);
   const { body, dragArea, shift, sizeGrip, style, titleGrip } = createPlacement(panel, () => props.rules);
-  const sheetGrip = createSheetGrip(shift, () => props.onClose());
+  const sheetGrip = createSheetGrip(shift, () => props.onClose?.());
   const { layer, raise } = createLayer(panel);
-  holdFocus(panel, () => props.onClose());
+  holdFocus(panel, () => props.onClose?.());
 
   return (
     <>
       <Show when={props.isModal}>
-        <PanelGround layer={layer()} onClose={props.onClose} />
+        <PanelGround layer={layer()} onClose={() => props.onClose?.()} />
       </Show>
       <section
         ref={setPanel}

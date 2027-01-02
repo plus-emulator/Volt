@@ -26,6 +26,7 @@ import type { OptionalRider } from '../roller-rider.ts';
 import type { OptionalText } from '../optional-text.ts';
 import type { OwnMarketOffer } from '../own-market-offer.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { PendingCaseAnswer } from '../pending-case.ts';
 import type { PictureOption } from '../picture-value.ts';
 import type { PictureValue } from '../picture-value.ts';
 import type { Quest } from '../quest.ts';
@@ -1057,6 +1058,12 @@ export interface NewcomerGiftStep {
 export interface BotMenuChoice {
   readonly skill: number;
   readonly value: string;
+}
+
+export interface HelpPartner {
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
 }
 
 export interface LoginAcceptedPacket {
@@ -4240,6 +4247,108 @@ export interface LinkFollowedPacket {
   readonly link: string;
 }
 
+export interface TalentTrackLevelCheckedPacket {
+  readonly kind: 'talentTrackLevelChecked';
+  readonly name: string;
+  readonly level: number;
+  readonly highestLevel: number;
+}
+
+export interface DutyChangedPacket {
+  readonly kind: 'dutyChanged';
+  readonly isOnDuty: boolean;
+  readonly tourGuideCount: number;
+  readonly questionGuideCount: number;
+  readonly guardianCount: number;
+}
+
+export interface HelpAttachedPacket {
+  readonly kind: 'helpAttached';
+  readonly isGuide: boolean;
+  readonly requestType: number;
+  readonly text: string;
+  readonly waitSeconds: number;
+}
+
+export interface HelpStartedPacket {
+  readonly kind: 'helpStarted';
+  readonly asker: HelpPartner;
+  readonly guide: HelpPartner;
+}
+
+export interface HelpMessageReceivedPacket {
+  readonly kind: 'helpMessageReceived';
+  readonly text: string;
+  readonly senderId: number;
+}
+
+export interface HelpPartnerTypedPacket {
+  readonly kind: 'helpPartnerTyped';
+  readonly isTyping: boolean;
+}
+
+export interface AskerRoomFoundPacket {
+  readonly kind: 'askerRoomFound';
+  readonly roomId: number;
+}
+
+export interface HelpInvitationSentPacket {
+  readonly kind: 'helpInvitationSent';
+  readonly roomId: number;
+  readonly roomName: string;
+}
+
+export interface HelpEndedPacket {
+  readonly kind: 'helpEnded';
+  readonly endedBy: number;
+}
+
+export interface HelpDetachedPacket {
+  readonly kind: 'helpDetached';
+}
+
+export interface HelpFailedPacket {
+  readonly kind: 'helpFailed';
+  readonly reason: number;
+}
+
+export interface BullyReportJudgedPacket {
+  readonly kind: 'bullyReportJudged';
+  readonly verdict: number;
+}
+
+export interface PendingCaseCheckedPacket {
+  readonly kind: 'pendingCaseChecked';
+  readonly answer: PendingCaseAnswer;
+}
+
+export interface ChatReviewOfferedPacket {
+  readonly kind: 'chatReviewOffered';
+  readonly answerSeconds: number;
+}
+
+export interface ChatReviewStartedPacket {
+  readonly kind: 'chatReviewStarted';
+  readonly voteSeconds: number;
+  readonly record: string;
+}
+
+export interface ChatReviewVotesCountedPacket {
+  readonly kind: 'chatReviewVotesCounted';
+  readonly votes: readonly number[];
+}
+
+export interface ChatReviewDecidedPacket {
+  readonly kind: 'chatReviewDecided';
+  readonly verdict: number;
+  readonly ownVote: number;
+  readonly votes: readonly number[];
+}
+
+export interface ChatReviewDetachedPacket {
+  readonly kind: 'chatReviewDetached';
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -4689,7 +4798,25 @@ export type IncomingPacket =
   | BotMenuOpenedPacket
   | LandmarkPointedPacket
   | RequirementMissedPacket
-  | LinkFollowedPacket;
+  | LinkFollowedPacket
+  | TalentTrackLevelCheckedPacket
+  | DutyChangedPacket
+  | HelpAttachedPacket
+  | HelpStartedPacket
+  | HelpMessageReceivedPacket
+  | HelpPartnerTypedPacket
+  | AskerRoomFoundPacket
+  | HelpInvitationSentPacket
+  | HelpEndedPacket
+  | HelpDetachedPacket
+  | HelpFailedPacket
+  | BullyReportJudgedPacket
+  | PendingCaseCheckedPacket
+  | ChatReviewOfferedPacket
+  | ChatReviewStartedPacket
+  | ChatReviewVotesCountedPacket
+  | ChatReviewDecidedPacket
+  | ChatReviewDetachedPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -4937,4 +5064,22 @@ export type PanelPacket =
   | BotMenuOpenedPacket
   | LandmarkPointedPacket
   | RequirementMissedPacket
-  | LinkFollowedPacket;
+  | LinkFollowedPacket
+  | TalentTrackLevelCheckedPacket
+  | DutyChangedPacket
+  | HelpAttachedPacket
+  | HelpStartedPacket
+  | HelpMessageReceivedPacket
+  | HelpPartnerTypedPacket
+  | AskerRoomFoundPacket
+  | HelpInvitationSentPacket
+  | HelpEndedPacket
+  | HelpDetachedPacket
+  | HelpFailedPacket
+  | BullyReportJudgedPacket
+  | PendingCaseCheckedPacket
+  | ChatReviewOfferedPacket
+  | ChatReviewStartedPacket
+  | ChatReviewVotesCountedPacket
+  | ChatReviewDecidedPacket
+  | ChatReviewDetachedPacket;

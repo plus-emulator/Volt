@@ -76,6 +76,13 @@ const createSafetyControls = ({ session, settings, stage, texts, world }: Contro
   loadTopicTexts: texts.loadTopicTexts,
 });
 
+const createGuideControls = ({ session, stage, world }: ControlSources): HotelControls['guides'] => ({
+  helpDesk: world.helpDesk,
+  commands: session.panelCommands.help,
+  reviews: session.panelCommands.chatReview,
+  windows: stage.guideWindows,
+});
+
 const createFriendsControls = ({ session, stage, world }: ControlSources): HotelControls['friends'] => ({
   friends: world.friends,
   conversations: world.conversations,
@@ -140,8 +147,14 @@ const createConnectionControls = ({
   waitingLines,
 });
 
+const createHabbiconControls = ({ session, texts, world }: ControlSources): HotelControls['habbicons'] => ({
+  habbicons: world.habbicons,
+  commands: session.panelCommands.habbicons,
+  loadTitles: texts.loadHabbiconTitles,
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { art, artSources, figure, session, settings, stage, texts, world } = sources;
+  const { art, artSources, figure, session, settings, stage, world } = sources;
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   return {
@@ -159,11 +172,8 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     firstVisit: { firstVisit: world.firstVisit, commands: session.panelCommands.firstVisit },
     friends: createFriendsControls(sources),
     groups: createGroupControls({ ...sources, ...world, ...settings, ...artSources }),
-    habbicons: {
-      habbicons: world.habbicons,
-      commands: session.panelCommands.habbicons,
-      loadTitles: texts.loadHabbiconTitles,
-    },
+    habbicons: createHabbiconControls(sources),
+    guides: createGuideControls(sources),
     links: stage.links,
     locateImage: sources.locateImage,
     music: sources.music,
