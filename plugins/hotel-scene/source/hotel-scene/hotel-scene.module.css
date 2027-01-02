@@ -1,0 +1,164 @@
+@layer components {
+  .stage {
+    --scene-top: max(100% - var(--edge-bottom) - 715 * var(--scene-pixel), 100% - 1185 * var(--scene-pixel));
+
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding-block-end: var(--edge-bottom);
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--hotelscene-sky-day);
+    opacity: var(--layer-strength);
+    transition: opacity 0.9s linear;
+    pointer-events: none;
+
+    &:first-child {
+      opacity: 1;
+      transition: none;
+    }
+
+    &[data-moment="Sunrise"] {
+      background: var(--hotelscene-sky-sunrise);
+    }
+
+    &[data-moment="Sunset"] {
+      background: var(--hotelscene-sky-sunset);
+    }
+
+    &[data-moment="Evening"] {
+      background: var(--hotelscene-sky-evening);
+    }
+
+    &[data-moment="Night"] {
+      background: var(--hotelscene-sky-night);
+    }
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 1ms;
+    }
+  }
+
+  .frame {
+    position: absolute;
+    inset-block-start: var(--scene-top);
+    inset-inline-start: calc(50% - 1500 * var(--scene-pixel));
+    inline-size: calc(3000 * var(--scene-pixel));
+    block-size: calc(1185 * var(--scene-pixel));
+    max-inline-size: none;
+    image-rendering: pixelated;
+  }
+
+  .area {
+    clip-path: var(--area-outline);
+  }
+
+  .lift {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0.0625rem 0.1875rem 1.25rem var(--hotelscene-shadow));
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: appear 0.14s ease-out;
+    }
+
+    & > .frame {
+      filter: brightness(1.08);
+      clip-path: var(--area-outline);
+    }
+
+    &[data-moment="Evening"] > .frame,
+    &[data-moment="Night"] > .frame {
+      filter: brightness(1.25);
+    }
+  }
+
+  .picture {
+    position: absolute;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .mark {
+    display: contents;
+  }
+
+  .arrow {
+    position: absolute;
+    inset-block-start: calc(
+      min(var(--scene-top) + var(--area-y) * var(--scene-pixel), 100% - var(--edge-bottom) - 0.25rem) -
+      2.4375rem
+    );
+    inset-inline-start: calc(50% + var(--area-x) * var(--scene-pixel) - 0.9375rem);
+    inline-size: 1.875rem;
+    block-size: 2.4375rem;
+    overflow: visible;
+    fill: var(--hotelscene-arrow);
+    stroke: var(--hotelscene-arrow-edge);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0.125rem var(--color-shadow-strong));
+    translate: 0 -0.1875rem;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: bob 0.85s ease-in-out infinite alternate;
+    }
+  }
+
+  .card {
+    position: absolute;
+    inset-block-start: max(2.5rem, var(--scene-top) + var(--area-top) * var(--scene-pixel) - 0.75rem);
+    inset-inline-start: clamp(7.5rem, 50% + var(--area-x) * var(--scene-pixel), 100% - 7.5rem);
+    box-sizing: border-box;
+    min-block-size: 1.5625rem;
+    padding: 0.0625rem 0.5rem 0;
+    border: solid transparent;
+    border-image: var(--art-avatar-menu);
+    border-radius: var(--radius-inner);
+    background: var(--color-card) padding-box;
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-tools);
+    font-weight: bold;
+    line-height: 1.5rem;
+    white-space: nowrap;
+    translate: -50% -100%;
+    pointer-events: none;
+  }
+
+  .logo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 6.25rem;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  .avatar {
+    position: absolute;
+    inset-block-end: calc(var(--edge-bottom) + 1.625rem);
+    inset-inline-start: 7.375rem;
+    pointer-events: none;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes bob {
+    from {
+      translate: 0 -0.75rem;
+    }
+  }
+}

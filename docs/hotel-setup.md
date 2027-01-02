@@ -168,6 +168,15 @@ Plain grey shapes in a room stand for furniture and avatars without art. If some
 
 The hotel view shows four pictures from the folder `reception` in `imageUrl`: `sky.png` fills the width and is repeated sideways, `left.png` and `right.png` stand in the bottom corners, and `logo.png` hangs from the top. The player's avatar stands 118 pixels from the left and 34 pixels from the bottom of `left.png`. Without the pictures the client draws a plain night sky.
 
+The plugin `hotelscene` shows a picture of the whole hotel instead, with areas that open rooms. It needs its server part in the emulator and five pictures in the folder `reception/scenes` of `imageUrl`: `sunrise.png`, `day.png`, `sunset.png`, `evening.png` and `night.png`. Each is 3000 by 1185 pixels with a transparent sky, and all five show the same buildings in the same places. Volt's version of the plugin has them in `art/scenes`:
+
+```sh
+mkdir -p $H/hotel-files/c_images/reception
+cp -r <folder of Volt's hotelscene plugin>/art/scenes $H/hotel-files/c_images/reception/
+```
+
+Add `plugins/hotelscene` to `pluginUrls`. When a picture is missing, players see the normal hotel view at that moment of the day, until they load the hotel again.
+
 The playlist editor shows five pictures from the folder `playlist` in `imageUrl`: `title_mymusic.gif`, `title_playlist.gif`, `background_get_more_music.gif`, `background_preview_playing.gif` and `background_add_songs.gif`. They are the official files of the same names. Without the pictures the editor shows its plain colours.
 
 The box of a group in its home room needs `guilds/group_bg.png` and `Events/event_bg_contracted.png` in `imageUrl`. Without them its words stand on the room without a background.

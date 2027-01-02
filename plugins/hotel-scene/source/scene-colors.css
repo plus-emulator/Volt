@@ -1,0 +1,12 @@
+@layer tokens {
+  :root {
+    --hotelscene-sky-sunrise: linear-gradient(#8fa6d6, #c9b3d0, #f7c6a3);
+    --hotelscene-sky-day: #84cce6;
+    --hotelscene-sky-sunset: linear-gradient(#4a4c8c, #c46f7a, #f39a5b, #f8c27a);
+    --hotelscene-sky-evening: linear-gradient(#1c1f4a, #3b3166, #6d4a86);
+    --hotelscene-sky-night: linear-gradient(#070b24, #0f1a3c, #1c2c55);
+    --hotelscene-shadow: #000;
+    --hotelscene-arrow: #fff;
+    --hotelscene-arrow-edge: #1b1b1b;
+  }
+}

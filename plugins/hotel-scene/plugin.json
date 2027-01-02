@@ -1,0 +1,29 @@
+{
+  "id": "hotelscene",
+  "version": "2.0.0",
+  "api": "2.0",
+  "texts": {
+    "look": "Look of the hotel view",
+    "interactive": "Interactive",
+    "classic": "Classic",
+    "moment": "Time of day",
+    "auto": "Auto",
+    "Sunrise": "Sunrise",
+    "Day": "Day",
+    "Sunset": "Sunset",
+    "Evening": "Evening",
+    "Night": "Night",
+    "pinned": "Pinned by hotel: %moment%",
+    "news": "News on the hotel view",
+    "promotions": "News articles",
+    "bonusRare": "Bonus rare",
+    "lobby": "Grand Lobby",
+    "rooftop": "Rooftop Terrace",
+    "rooftop_pool": "Rooftop Pool",
+    "lido": "Resort Lido",
+    "cafe": "Waterfront Cafe",
+    "park": "Botanical Park",
+    "diving": "Diving Tower",
+    "users": "%{count|%% users|%% user|%% users} in %name%"
+  }
+}

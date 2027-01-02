@@ -24,6 +24,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | pane            | The side of the navigator with the saved searches  | sidebar, left pane |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
+| hotel scene     | A picture of the hotel with areas that open rooms  | landing, map       |
+| scene area      | A place in the hotel scene that opens one room     | hotspot, region    |
+| moment          | The part of the day that the hotel scene shows     | time, phase        |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
 | etching         | The one-pixel light or dark copy behind news text  | shadow, outline    |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |

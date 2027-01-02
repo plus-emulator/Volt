@@ -71,6 +71,7 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
   '@volt/fishing': PLUGIN_BOUNDARY,
   '@volt/friend-categories': PLUGIN_BOUNDARY,
   '@volt/habbo-retros': PLUGIN_BOUNDARY,
+  '@volt/hotel-scene': PLUGIN_BOUNDARY,
   '@volt/lamp-glow': PLUGIN_BOUNDARY,
   '@volt/plugin-api': {
     canUseBrowser: true,
