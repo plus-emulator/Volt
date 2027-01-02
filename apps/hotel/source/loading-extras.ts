@@ -15,7 +15,7 @@ const READY_PHOTO_KEY = 'loading-photo';
 const LONG_WAIT_MILLISECONDS = 1000;
 const FIRST_ROOM_MILLISECONDS = 10_000;
 const LARGE_FILE_BYTES = 50_000;
-const SLOW_FILE_MILLISECONDS = 200;
+const QUICK_FILE_MILLISECONDS = 200;
 
 const startAnywhere = (lines: readonly string[]): readonly string[] => {
   const start = Math.floor(Math.random() * lines.length);
@@ -24,12 +24,19 @@ const startAnywhere = (lines: readonly string[]): readonly string[] => {
 
 const pickPhoto = (): string => String(Math.ceil(Math.random() * PHOTO_COUNT));
 
-const isSlowFile = (file: PerformanceEntry): boolean =>
+const isLargeDownload = (file: PerformanceEntry): file is PerformanceResourceTiming =>
   file instanceof PerformanceResourceTiming &&
+  file.responseStart > 0 &&
   file.encodedBodySize > LARGE_FILE_BYTES &&
-  file.responseEnd - file.responseStart > SLOW_FILE_MILLISECONDS;
+  file.transferSize > file.encodedBodySize;
 
-const isLineSlow = (): boolean => performance.getEntriesByType('resource').some(isSlowFile);
+const isLineQuick = (): boolean => {
+  const downloads = performance.getEntriesByType('resource').filter(isLargeDownload);
+  return (
+    downloads.length > 0 &&
+    downloads.every(({ responseEnd, responseStart }) => responseEnd - responseStart <= QUICK_FILE_MILLISECONDS)
+  );
+};
 
 export const createLoadingExtras = (packedUrl: string, status: Accessor<ConnectionStatus>): LoadingExtras => {
   const readyPhoto = readChoice(READY_PHOTO_KEY);
@@ -47,17 +54,17 @@ export const createLoadingExtras = (packedUrl: string, status: Accessor<Connecti
     const text = await loadText(`${packedUrl}/waiting-lines.txt`);
     setWaitingLines(startAnywhere(text.split('\n').filter((line) => line.trim() !== '')));
   };
-  const readyNextPhoto = (): void => {
+  const readyNextPhoto = async (): Promise<void> => {
     const nextPhoto = pickPhoto();
-    for (const url of locatePhoto(nextPhoto)) keepStylesheetReady(url);
+    await Promise.all(locatePhoto(nextPhoto).map(keepStylesheetReady));
     keepChoice(READY_PHOTO_KEY, nextPhoto);
   };
-  if (isPhotoReady || !isLineSlow()) loadPhoto();
+  if (isPhotoReady || isLineQuick()) loadPhoto();
   setTimeout(() => {
     if (status() !== 'connecting') return;
     loadPhoto();
     void loadWaitingLines();
   }, LONG_WAIT_MILLISECONDS);
-  setTimeout(readyNextPhoto, FIRST_ROOM_MILLISECONDS);
+  setTimeout(() => void readyNextPhoto(), FIRST_ROOM_MILLISECONDS);
   return { waitingLines, loadPhoto };
 };

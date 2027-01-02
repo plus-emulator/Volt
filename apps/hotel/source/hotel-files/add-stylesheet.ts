@@ -10,10 +10,14 @@ export const addStylesheet = (url: string, priority: HTMLLinkElement['fetchPrior
   document.head.append(sheet);
 };
 
-export const keepStylesheetReady = (url: string): void => {
+export const keepStylesheetReady = async (url: string): Promise<void> => {
   const hint = document.createElement('link');
-  hint.rel = 'prefetch';
+  const { promise, resolve } = Promise.withResolvers<void>();
+  hint.addEventListener('load', () => resolve());
+  hint.rel = hint.relList.supports('prefetch') ? 'prefetch' : 'preload';
   hint.as = 'style';
+  hint.fetchPriority = 'low';
   hint.href = url;
   document.head.append(hint);
+  await promise;
 };
