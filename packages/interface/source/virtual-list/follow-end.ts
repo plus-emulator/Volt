@@ -41,8 +41,8 @@ export const followEnd = (
       keepAnchor(tops, before?.tops ?? tops);
     },
   );
-  createEffect(layout.viewportHeight, (height, formerHeight = 0) => {
-    if (anchor.isAtEnd && height > formerHeight) end();
+  createEffect(layout.viewportHeight, () => {
+    if (anchor.isAtEnd) end();
   });
   return rememberAnchor;
 };
