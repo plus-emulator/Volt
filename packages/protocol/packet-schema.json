@@ -854,6 +854,20 @@
       "credits": "integer",
       "points": "integer",
       "pointsType": "integer"
+    },
+    "HallOfFamePlayer": {
+      "accountId": "integer",
+      "name": "string",
+      "figure": "string",
+      "rank": "integer",
+      "score": "integer"
+    },
+    "ResolutionChoice": {
+      "achievementId": "integer",
+      "level": "integer",
+      "badgeCode": "string",
+      "targetLevel": "integer",
+      "state": "integer"
     }
   },
   "incoming": {
@@ -4193,6 +4207,163 @@
       "fields": {
         "offers": "MatchOffer[]"
       }
+    },
+    "communityGoalShown": {
+      "header": 2079,
+      "fields": {
+        "isExpired": "boolean",
+        "ownScore": "integer",
+        "ownRank": "integer",
+        "total": "integer",
+        "level": "integer",
+        "scoreToNextLevel": "integer",
+        "percentToNextLevel": "integer",
+        "code": "string",
+        "secondsLeft": "integer",
+        "winnerCounts": "integer[]"
+      }
+    },
+    "hallOfFameShown": {
+      "header": 1397,
+      "fields": {
+        "goalCode": "string",
+        "players": "HallOfFamePlayer[]"
+      }
+    },
+    "communityVoteAnswered": {
+      "header": 3096,
+      "fields": {
+        "isCounted": "boolean"
+      }
+    },
+    "onlineGoalShown": {
+      "header": 1804,
+      "fields": {
+        "state": "integer",
+        "playersOnline": "integer",
+        "playersNeeded": "integer"
+      }
+    },
+    "competitionEntryAnswered": {
+      "header": 1525,
+      "fields": {
+        "competitionId": "integer",
+        "code": "string",
+        "result": "integer",
+        "requiredClassNames": "string[]",
+        "missingClassNames": "string[]"
+      }
+    },
+    "competitionVotingDescribed": {
+      "header": 2065,
+      "fields": {
+        "competitionId": "integer",
+        "code": "string",
+        "access": "integer",
+        "votesLeft": "integer"
+      }
+    },
+    "competitionRoomsCounted": {
+      "header": 2264,
+      "fields": {
+        "competitionId": "integer",
+        "page": "integer",
+        "pageCount": "integer"
+      }
+    },
+    "competitionEntryDescribed": {
+      "header": 2446,
+      "fields": {
+        "isEntered": "boolean",
+        "roomId": "integer"
+      }
+    },
+    "roomsListed": {
+      "header": 2884,
+      "fields": {
+        "searchType": "integer",
+        "query": "string",
+        "rooms": "RoomListing[]",
+        "hasPromotedRoom": "boolean"
+      }
+    },
+    "loginOfDayTold": {
+      "header": 613,
+      "fields": {
+        "isFirst": "boolean"
+      }
+    },
+    "dailyQuestShown": {
+      "header": 696,
+      "fields": {
+        "offer": "DailyQuest"
+      }
+    },
+    "seasonalQuestsListed": {
+      "header": 2519,
+      "fields": {
+        "quests": "Quest[]"
+      }
+    },
+    "dailyOfferShown": {
+      "header": 2901,
+      "fields": {
+        "pageId": "integer",
+        "offer": "CatalogueOffer"
+      }
+    },
+    "resolutionsListed": {
+      "header": 1855,
+      "fields": {
+        "furnitureId": "integer",
+        "choices": "ResolutionChoice[]",
+        "secondsToFinish": "integer"
+      }
+    },
+    "resolutionProgressed": {
+      "header": 2476,
+      "fields": {
+        "furnitureId": "integer",
+        "achievementId": "integer",
+        "badgeCode": "string",
+        "progress": "integer",
+        "goal": "integer",
+        "secondsLeft": "integer"
+      }
+    },
+    "resolutionCompleted": {
+      "header": 872,
+      "fields": {
+        "className": "string",
+        "badgeCode": "string"
+      }
+    },
+    "treasureHuntAdvanced": {
+      "header": 1383,
+      "fields": {
+        "huntName": "string",
+        "foundCount": "integer",
+        "treasureCount": "integer",
+        "isFinished": "boolean"
+      }
+    },
+    "treasureHuntRefused": {
+      "header": 1843,
+      "fields": {
+        "huntName": "string",
+        "requiredLevel": "integer",
+        "requiredMemberLevel": "integer"
+      }
+    },
+    "treasureHuntWon": {
+      "header": 3978,
+      "fields": {
+        "huntName": "string",
+        "accountId": "integer",
+        "name": "string",
+        "figure": "string",
+        "gender": "string"
+      }
     }
   },
   "panelPackets": [
@@ -4711,7 +4882,45 @@
     "linkListed",
     "linkAnswered",
     "linkConnectionsListed",
-    "linkNetworkRemoved"
+    "linkNetworkRemoved",
+    "communityGoalShown",
+    "hallOfFameShown",
+    "communityVoteAnswered",
+    "onlineGoalShown",
+    "competitionEntryAnswered",
+    "competitionVotingDescribed",
+    "competitionRoomsCounted",
+    "competitionEntryDescribed",
+    "roomsListed",
+    "dailyQuestShown",
+    "seasonalQuestsListed",
+    "dailyOfferShown",
+    "resolutionsListed",
+    "resolutionProgressed",
+    "resolutionCompleted",
+    "treasureHuntAdvanced",
+    "treasureHuntRefused",
+    "treasureHuntWon",
+    "requestCommunityGoal",
+    "requestHallOfFame",
+    "voteForSide",
+    "requestOnlineGoal",
+    "claimOnlineGoalBadge",
+    "enterCompetition",
+    "voteForCompetitionRoom",
+    "visitCompetitionRoomOf",
+    "visitRoomToEnter",
+    "visitRandomCompetitionRoom",
+    "requestCompetitionEntry",
+    "requestDailyQuest",
+    "activateQuest",
+    "leaveQuest",
+    "startQuestCampaign",
+    "requestSeasonalQuests",
+    "requestDailyOffer",
+    "openResolution",
+    "resetResolution",
+    "findTreasure"
   ],
   "outgoing": {
     "clientHello": {
@@ -7395,6 +7604,128 @@
       "header": 1020,
       "fields": {
         "offerId": "integer"
+      }
+    },
+    "requestCommunityGoal": {
+      "header": 3355,
+      "fields": {}
+    },
+    "requestHallOfFame": {
+      "header": 1749,
+      "fields": {
+        "goalCode": "string"
+      }
+    },
+    "voteForSide": {
+      "header": 377,
+      "fields": {
+        "side": "integer"
+      }
+    },
+    "requestOnlineGoal": {
+      "header": 2105,
+      "fields": {}
+    },
+    "claimOnlineGoalBadge": {
+      "header": 178,
+      "fields": {}
+    },
+    "requestCompetition": {
+      "header": 3202,
+      "fields": {}
+    },
+    "enterCompetition": {
+      "header": 3784,
+      "fields": {
+        "competitionCode": "string",
+        "step": "integer"
+      }
+    },
+    "voteForCompetitionRoom": {
+      "header": 3701,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "searchCompetitionRooms": {
+      "header": 3731,
+      "fields": {
+        "competitionId": "integer",
+        "page": "integer"
+      }
+    },
+    "visitCompetitionRoomOf": {
+      "header": 1461,
+      "fields": {
+        "competitionCode": "string",
+        "accountId": "integer"
+      }
+    },
+    "visitRoomToEnter": {
+      "header": 52,
+      "fields": {}
+    },
+    "visitRandomCompetitionRoom": {
+      "header": 3839,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "requestCompetitionEntry": {
+      "header": 637,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "requestDailyQuest": {
+      "header": 1141,
+      "fields": {
+        "isEasy": "boolean",
+        "index": "integer"
+      }
+    },
+    "activateQuest": {
+      "header": 1182,
+      "fields": {
+        "questId": "integer"
+      }
+    },
+    "leaveQuest": {
+      "header": 811,
+      "fields": {}
+    },
+    "startQuestCampaign": {
+      "header": 3413,
+      "fields": {
+        "campaignName": "string"
+      }
+    },
+    "requestSeasonalQuests": {
+      "header": 3488,
+      "fields": {}
+    },
+    "requestDailyOffer": {
+      "header": 3581,
+      "fields": {}
+    },
+    "openResolution": {
+      "header": 3430,
+      "fields": {
+        "furnitureId": "integer",
+        "achievementId": "integer"
+      }
+    },
+    "resetResolution": {
+      "header": 1631,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "findTreasure": {
+      "header": 2886,
+      "fields": {
+        "huntName": "string",
+        "code": "string"
       }
     }
   }

@@ -18,6 +18,12 @@ export interface OwnRoomLimit {
   readonly isReached: boolean;
 }
 
+export interface CompetitionPages {
+  readonly competitionId: number;
+  readonly page: number;
+  readonly pageCount: number;
+}
+
 export interface NavigatorWindow {
   readonly x: number;
   readonly y: number;
@@ -28,6 +34,7 @@ export interface NavigatorWindow {
 
 export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
 export const OWN_ROOMS = 'myworld_view';
+export const COMPETITION_ROOMS = 'competition';
 
 const MOST_FAVOURITES = 30;
 
@@ -46,6 +53,7 @@ export class Navigator extends Subscribable {
   #savedSearches: readonly SavedSearch[] = [];
   #foldedSections: ReadonlySet<string> = new Set();
   #openedSection = '';
+  #competitionPages: CompetitionPages | undefined;
 
   get window(): NavigatorWindow | undefined {
     return this.#window;
@@ -87,6 +95,10 @@ export class Navigator extends Subscribable {
     return this.#savedSearches;
   }
 
+  get competitionPages(): CompetitionPages | undefined {
+    return this.#competitionPages;
+  }
+
   rememberWindow(window: NavigatorWindow): void {
     this.#window = window;
     this.announce();
@@ -114,6 +126,10 @@ export class Navigator extends Subscribable {
     }
     this.#foundRooms = foundRooms;
     this.announce();
+  }
+
+  countCompetitionRooms(pages: CompetitionPages): void {
+    this.#competitionPages = pages;
   }
 
   listModels(models: readonly RoomModel[]): void {

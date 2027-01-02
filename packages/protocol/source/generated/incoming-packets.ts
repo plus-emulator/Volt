@@ -6,6 +6,7 @@ import type { CataloguePromotion } from '../catalogue-promotion.ts';
 import type { ChatRecord } from '../chat-record.ts';
 import type { CompletedTransaction } from '../completed-transaction.ts';
 import type { CinematicOrder } from '../cinematic-order.ts';
+import type { DailyQuest } from '../daily-quest.ts';
 import type { Friend } from '../friend.ts';
 import type { FriendChange } from '../friend-change.ts';
 import type { FurnitureState } from '../furniture-state.ts';
@@ -1007,6 +1008,22 @@ export interface MatchOffer {
   readonly credits: number;
   readonly points: number;
   readonly pointsType: number;
+}
+
+export interface HallOfFamePlayer {
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly rank: number;
+  readonly score: number;
+}
+
+export interface ResolutionChoice {
+  readonly achievementId: number;
+  readonly level: number;
+  readonly badgeCode: string;
+  readonly targetLevel: number;
+  readonly state: number;
 }
 
 export interface LoginAcceptedPacket {
@@ -3949,6 +3966,144 @@ export interface MatchOffersListedPacket {
   readonly offers: readonly MatchOffer[];
 }
 
+export interface CommunityGoalShownPacket {
+  readonly kind: 'communityGoalShown';
+  readonly isExpired: boolean;
+  readonly ownScore: number;
+  readonly ownRank: number;
+  readonly total: number;
+  readonly level: number;
+  readonly scoreToNextLevel: number;
+  readonly percentToNextLevel: number;
+  readonly code: string;
+  readonly secondsLeft: number;
+  readonly winnerCounts: readonly number[];
+}
+
+export interface HallOfFameShownPacket {
+  readonly kind: 'hallOfFameShown';
+  readonly goalCode: string;
+  readonly players: readonly HallOfFamePlayer[];
+}
+
+export interface CommunityVoteAnsweredPacket {
+  readonly kind: 'communityVoteAnswered';
+  readonly isCounted: boolean;
+}
+
+export interface OnlineGoalShownPacket {
+  readonly kind: 'onlineGoalShown';
+  readonly state: number;
+  readonly playersOnline: number;
+  readonly playersNeeded: number;
+}
+
+export interface CompetitionEntryAnsweredPacket {
+  readonly kind: 'competitionEntryAnswered';
+  readonly competitionId: number;
+  readonly code: string;
+  readonly result: number;
+  readonly requiredClassNames: readonly string[];
+  readonly missingClassNames: readonly string[];
+}
+
+export interface CompetitionVotingDescribedPacket {
+  readonly kind: 'competitionVotingDescribed';
+  readonly competitionId: number;
+  readonly code: string;
+  readonly access: number;
+  readonly votesLeft: number;
+}
+
+export interface CompetitionRoomsCountedPacket {
+  readonly kind: 'competitionRoomsCounted';
+  readonly competitionId: number;
+  readonly page: number;
+  readonly pageCount: number;
+}
+
+export interface CompetitionEntryDescribedPacket {
+  readonly kind: 'competitionEntryDescribed';
+  readonly isEntered: boolean;
+  readonly roomId: number;
+}
+
+export interface RoomsListedPacket {
+  readonly kind: 'roomsListed';
+  readonly searchType: number;
+  readonly query: string;
+  readonly rooms: readonly RoomListing[];
+  readonly hasPromotedRoom: boolean;
+}
+
+export interface LoginOfDayToldPacket {
+  readonly kind: 'loginOfDayTold';
+  readonly isFirst: boolean;
+}
+
+export interface DailyQuestShownPacket {
+  readonly kind: 'dailyQuestShown';
+  readonly offer: DailyQuest;
+}
+
+export interface SeasonalQuestsListedPacket {
+  readonly kind: 'seasonalQuestsListed';
+  readonly quests: readonly Quest[];
+}
+
+export interface DailyOfferShownPacket {
+  readonly kind: 'dailyOfferShown';
+  readonly pageId: number;
+  readonly offer: CatalogueOffer;
+}
+
+export interface ResolutionsListedPacket {
+  readonly kind: 'resolutionsListed';
+  readonly furnitureId: number;
+  readonly choices: readonly ResolutionChoice[];
+  readonly secondsToFinish: number;
+}
+
+export interface ResolutionProgressedPacket {
+  readonly kind: 'resolutionProgressed';
+  readonly furnitureId: number;
+  readonly achievementId: number;
+  readonly badgeCode: string;
+  readonly progress: number;
+  readonly goal: number;
+  readonly secondsLeft: number;
+}
+
+export interface ResolutionCompletedPacket {
+  readonly kind: 'resolutionCompleted';
+  readonly className: string;
+  readonly badgeCode: string;
+}
+
+export interface TreasureHuntAdvancedPacket {
+  readonly kind: 'treasureHuntAdvanced';
+  readonly huntName: string;
+  readonly foundCount: number;
+  readonly treasureCount: number;
+  readonly isFinished: boolean;
+}
+
+export interface TreasureHuntRefusedPacket {
+  readonly kind: 'treasureHuntRefused';
+  readonly huntName: string;
+  readonly requiredLevel: number;
+  readonly requiredMemberLevel: number;
+}
+
+export interface TreasureHuntWonPacket {
+  readonly kind: 'treasureHuntWon';
+  readonly huntName: string;
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+  readonly gender: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -4363,7 +4518,26 @@ export type IncomingPacket =
   | WeeklyFriendScoresListedPacket
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
-  | MatchOffersListedPacket;
+  | MatchOffersListedPacket
+  | CommunityGoalShownPacket
+  | HallOfFameShownPacket
+  | CommunityVoteAnsweredPacket
+  | OnlineGoalShownPacket
+  | CompetitionEntryAnsweredPacket
+  | CompetitionVotingDescribedPacket
+  | CompetitionRoomsCountedPacket
+  | CompetitionEntryDescribedPacket
+  | RoomsListedPacket
+  | LoginOfDayToldPacket
+  | DailyQuestShownPacket
+  | SeasonalQuestsListedPacket
+  | DailyOfferShownPacket
+  | ResolutionsListedPacket
+  | ResolutionProgressedPacket
+  | ResolutionCompletedPacket
+  | TreasureHuntAdvancedPacket
+  | TreasureHuntRefusedPacket
+  | TreasureHuntWonPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -4584,4 +4758,22 @@ export type PanelPacket =
   | LinkListedPacket
   | LinkAnsweredPacket
   | LinkConnectionsListedPacket
-  | LinkNetworkRemovedPacket;
+  | LinkNetworkRemovedPacket
+  | CommunityGoalShownPacket
+  | HallOfFameShownPacket
+  | CommunityVoteAnsweredPacket
+  | OnlineGoalShownPacket
+  | CompetitionEntryAnsweredPacket
+  | CompetitionVotingDescribedPacket
+  | CompetitionRoomsCountedPacket
+  | CompetitionEntryDescribedPacket
+  | RoomsListedPacket
+  | DailyQuestShownPacket
+  | SeasonalQuestsListedPacket
+  | DailyOfferShownPacket
+  | ResolutionsListedPacket
+  | ResolutionProgressedPacket
+  | ResolutionCompletedPacket
+  | TreasureHuntAdvancedPacket
+  | TreasureHuntRefusedPacket
+  | TreasureHuntWonPacket;

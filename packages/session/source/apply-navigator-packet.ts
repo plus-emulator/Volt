@@ -6,7 +6,7 @@ import { PICTURE_VIEW } from './section-views.ts';
 
 const SECTION_EXTENTS: readonly SectionExtent[] = ['complete', 'shortened', 'expanded'];
 
-const readRoomListing = ({
+export const readRoomListing = ({
   access,
   pictureName,
   promotion,

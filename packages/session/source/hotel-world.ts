@@ -11,6 +11,7 @@ import type {
   Effects,
   FurnitureContents,
   Habbicons,
+  HotelCampaigns,
   HotelNews,
   Inventory,
   Music,
@@ -26,7 +27,9 @@ import type {
   StaffDesk,
   Purse,
   Recycler,
+  Resolutions,
   Room,
+  RoomCompetition,
   RoomEvents,
   RoomPolls,
   RoomReputation,
@@ -67,6 +70,7 @@ export interface HotelWorld
   readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
   readonly habbicons: Habbicons;
+  readonly hotelCampaigns: HotelCampaigns;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;
@@ -82,7 +86,9 @@ export interface HotelWorld
   readonly staffDesk: StaffDesk;
   readonly purse: Purse;
   readonly recycler: Recycler;
+  readonly resolutions: Resolutions;
   readonly room: Room;
+  readonly roomCompetition: RoomCompetition;
   readonly roomEvents: RoomEvents;
   readonly roomPolls: RoomPolls;
   readonly roomReputation: RoomReputation;

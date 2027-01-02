@@ -8,6 +8,7 @@ import {
   encodeRequestBadgeParts,
   encodeRequestBadges,
   encodeRequestBlocked,
+  encodeRequestCompetition,
   encodeRequestEarnings,
   encodeRequestIgnored,
   encodeRequestPlayer,
@@ -65,7 +66,10 @@ export class HotelSession {
     roomCreated: (session, { roomId }) => session.enterRoom(roomId),
     doorbellRung: (session, { playerName }) => session.#refuseUnlistedVisitor(playerName),
     doorOpened: (session, packet) => session.#enterOpenedRoom(packet),
-    roomEntered: (session) => session.rankings.requestAll(),
+    roomEntered: (session) => {
+      session.rankings.requestAll();
+      if (!session.#options.world.roomCompetition.isMuted) session.#socket.send(encodeRequestCompetition());
+    },
     groupFounded: (session, { roomId }) => session.navigator.requestRoomDetails(roomId),
     earningsAdded: (session) => session.#requestEarnings(),
     earningsClaimed: (session) => session.#requestEarnings(),
