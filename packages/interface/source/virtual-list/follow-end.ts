@@ -21,7 +21,7 @@ export const followEnd = (
   };
   const keepAnchor = (tops: readonly number[], formerTops: readonly number[]): void => {
     if (keyOf(anchor.position) !== anchor.key) {
-      viewport()?.scrollTo(0, findTop(findPosition(anchor.key) ?? anchor.position) + anchor.offset);
+      viewport()?.scrollTo(0, findTop(findPosition(anchor)) + anchor.offset);
       return;
     }
     const shift = (tops[anchor.position] ?? 0) - (formerTops[anchor.position] ?? 0);
@@ -41,5 +41,8 @@ export const followEnd = (
       keepAnchor(tops, before?.tops ?? tops);
     },
   );
+  createEffect(layout.viewportHeight, (height, formerHeight = 0) => {
+    if (anchor.isAtEnd && height > formerHeight) end();
+  });
   return rememberAnchor;
 };

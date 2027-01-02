@@ -10,8 +10,13 @@ interface RowSources {
   readonly viewportHeight: Accessor<number>;
 }
 
+interface RememberedRow {
+  readonly position: number;
+  readonly key: unknown;
+}
+
 export interface ListLayout extends Omit<RowSources, 'rowHeights'> {
-  readonly findPosition: (key: unknown) => number | undefined;
+  readonly findPosition: (row: RememberedRow) => number;
   readonly findTop: (position: number) => number;
   readonly findEnd: () => number;
   readonly rowTops: Accessor<readonly number[]>;
@@ -53,7 +58,10 @@ export const layOutRows = (rows: ListedRows, { rowHeights, ...sources }: RowSour
     findTop,
     findFirstRow,
     findEnd: () => findTop(rows.count) + (rows.spaceAfter ?? 0),
-    findPosition: (key) => listPositions(0, rows.count).find((position) => keyOf(position) === key),
+    findPosition: ({ key, position }) =>
+      keyOf(position) === key
+        ? position
+        : (listPositions(0, rows.count).find((other) => keyOf(other) === key) ?? position),
     findRowsInView: (top) => {
       const end = rowTops().findIndex((rowTop) => rowTop >= top + viewportHeight());
       return listPositions(findFirstRow(top), end === -1 ? rows.count : end);

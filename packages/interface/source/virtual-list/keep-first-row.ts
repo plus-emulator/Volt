@@ -9,7 +9,7 @@ export const keepFirstRow = (
   const start = untrack(() => props.firstPosition ?? 0);
   let firstRow = { position: start, key: keyOf(start), top: 0, offset: 0 };
   createEffect(rowTops, () => {
-    const top = findTop(findPosition(firstRow.key) ?? firstRow.position) + firstRow.offset;
+    const top = findTop(findPosition(firstRow)) + firstRow.offset;
     if (top !== firstRow.top) viewport()?.scrollTo(0, top);
   });
   return (top) => {

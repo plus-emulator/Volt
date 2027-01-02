@@ -33,7 +33,10 @@ export const measureRows = (rows: ListedRows): RowMeasurements => {
         ? []
         : [[keysByRow.get(target), contentRect.height] as const];
     });
-    if (measuredRows.length > 0) setRowHeights((heights) => keepListed(new Map([...heights, ...measuredRows]), rows));
+    setRowHeights((heights) => {
+      const changedRows = measuredRows.filter(([rowKey, height]) => heights.get(rowKey) !== height);
+      return changedRows.length === 0 ? heights : keepListed(new Map([...heights, ...changedRows]), rows);
+    });
   });
   onCleanup(() => observer.disconnect());
 
