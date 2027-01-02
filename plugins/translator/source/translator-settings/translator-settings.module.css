@@ -3,7 +3,7 @@
     display: grid;
     gap: 0.4375rem;
     min-inline-size: 0;
-    margin: 0;
+    margin: 0.3125rem 0 0;
     padding: 0;
     border: 0;
   }
@@ -18,10 +18,6 @@
   .title {
     float: inline-start;
     font-weight: bold;
-  }
-
-  .note {
-    color: var(--themed-text-quiet, #666);
   }
 
   .touch {
