@@ -78,6 +78,13 @@ const createSafetyControls = ({ session, settings, stage, texts, world }: Contro
   loadTopicTexts: texts.loadTopicTexts,
 });
 
+const createGuideControls = ({ session, stage, world }: ControlSources): HotelControls['guides'] => ({
+  helpDesk: world.helpDesk,
+  commands: session.panelCommands.help,
+  reviews: session.panelCommands.chatReview,
+  windows: stage.guideWindows,
+});
+
 const createFriendsControls = ({ session, stage, world }: ControlSources): HotelControls['friends'] => ({
   friends: world.friends,
   conversations: world.conversations,
@@ -142,6 +149,14 @@ const createConnectionControls = ({
   waitingLines,
 });
 
+const createArrivalControls = ({
+  session,
+  world,
+}: ControlSources): Pick<HotelControls, 'firstVisit' | 'newThings'> => ({
+  firstVisit: { firstVisit: world.firstVisit, commands: session.panelCommands.firstVisit },
+  newThings: { newThings: world.newThings, commands: session.panelCommands.newThings },
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
   const { art, artSources, figure, session, settings, stage, texts, world } = sources;
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
@@ -158,7 +173,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     effects: createEffectControls(sources),
     figure,
     firstRoomTexts: sources.firstRoomTexts,
-    firstVisit: { firstVisit: world.firstVisit, commands: session.panelCommands.firstVisit },
+    ...createArrivalControls(sources),
     friends: createFriendsControls(sources),
     groups: createGroupControls({ ...sources, ...world, ...settings, ...artSources }),
     habbicons: {
@@ -166,12 +181,12 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
       commands: session.panelCommands.habbicons,
       loadTitles: texts.loadHabbiconTitles,
     },
+    guides: createGuideControls(sources),
     links: stage.links,
     locateImage: sources.locateImage,
     music: sources.music,
     navigator: createNavigatorControls({ ...sources, ...world, ...stage }),
     newcomer: createNewcomerControls(sources),
-    newThings: { newThings: world.newThings, commands: session.panelCommands.newThings },
     hotelNews: createHotelNewsControls(sources),
     ownership: createOwnershipControls(sources),
     openHelpPage: settings.habboPagesUrl ? (page) => stage.links.follow(`habbopages/${page}`) : undefined,

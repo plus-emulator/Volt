@@ -21,7 +21,7 @@ interface SafetyCommands {
   readonly hideWord: (word: string) => void;
   readonly showWord: (word: string) => void;
   readonly dismissAnswer: () => void;
-  readonly sendBullyReport: (accountId: number) => void;
+  readonly sendBullyReport: (accountId: number, roomId: number) => void;
   readonly block: (accountId: number) => void;
   readonly unblock: (accountId: number) => void;
   readonly requestBlockedName: (accountId: number) => void;

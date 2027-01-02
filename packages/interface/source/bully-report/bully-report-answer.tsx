@@ -9,8 +9,10 @@ import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './bully-report.module.css';
 
+type AnsweredOutcome = Exclude<BullyReportOutcome, 'undecided'>;
+
 interface BullyReportAnswerProps {
-  readonly outcome: BullyReportOutcome;
+  readonly outcome: AnsweredOutcome;
   readonly onClose: () => void;
 }
 
@@ -20,7 +22,7 @@ interface AnswerKeys {
   readonly note: WindowTextKey;
 }
 
-const ANSWER_KEYS: Readonly<Record<BullyReportOutcome, AnswerKeys>> = {
+const ANSWER_KEYS: Readonly<Record<AnsweredOutcome, AnswerKeys>> = {
   sent: {
     caption: 'guide.bully.request.reporter.sent.caption',
     body: 'guide.bully.request.reporter.sent.body',
@@ -40,6 +42,16 @@ const ANSWER_KEYS: Readonly<Record<BullyReportOutcome, AnswerKeys>> = {
     caption: 'guide.bully.request.reporter.alreadyreported.caption',
     body: 'guide.bully.request.reporter.alreadyreported.body',
     note: 'guide.bully.request.reporter.alreadyreported.note',
+  },
+  tooSoon: {
+    caption: 'guide.bully.request.reporter.tooquick.caption',
+    body: 'guide.bully.request.reporter.tooquick.body',
+    note: 'guide.bully.request.reporter.tooquick.note',
+  },
+  valid: {
+    caption: 'guide.bully.request.reporter.valid.caption',
+    body: 'guide.bully.request.reporter.valid.body',
+    note: 'guide.bully.request.reporter.note',
   },
   invalid: {
     caption: 'guide.bully.request.reporter.invalid.caption',

@@ -8,11 +8,13 @@ export const createProgressControls = (
   badges: HotelControls['badges'],
 ): ProgressControls => {
   const { assetUrl, ducketLimit = Number.POSITIVE_INFINITY, hasDailyTasks = true, hasQuests = true } = settings;
+  const { isCitizenshipPromoted = false } = settings;
   const packedUrl = `${assetUrl}/packed`;
   return {
     progress: world.progress,
     hasQuests,
     hasDailyTasks,
+    isCitizenshipPromoted,
     ducketLimit,
     commands: session.panelCommands.progress,
     loadDescriber: keepText(`${packedUrl}/progress-texts.txt`, createProgressDescriber),

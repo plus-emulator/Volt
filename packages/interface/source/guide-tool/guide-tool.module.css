@@ -1,0 +1,57 @@
+@layer components {
+  .tool {
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--font-size-tools);
+    line-height: 1.25;
+  }
+
+  .status {
+    box-sizing: border-box;
+    min-block-size: 4.0625rem;
+    padding: 0.5625rem 0.875rem;
+    border: 0.0625rem solid transparent;
+    border-image: var(--art-help-sunk);
+    image-rendering: pixelated;
+
+    & > small {
+      color: #666;
+      font-size: var(--font-size-small);
+    }
+  }
+
+  .duties {
+    display: grid;
+    gap: 0.1875rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 0.875rem 0.4375rem;
+    border: 0;
+    border-block-end: 0.0625rem solid #bfbfbf;
+    box-shadow: 0 0.0625rem #fff;
+
+    & > legend {
+      margin-block-end: 0.25rem;
+      padding: 0;
+      font-size: var(--font-size-small);
+      font-weight: bold;
+    }
+  }
+
+  .counts {
+    display: grid;
+    grid-template-columns: 1.6875rem 1fr;
+    align-items: center;
+    padding: 0 0 0.4375rem 0.25rem;
+    border-block-end: 0.0625rem solid #bfbfbf;
+    box-shadow: 0 0.0625rem #fff;
+
+    & > ul {
+      display: grid;
+      gap: 0.1875rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+}

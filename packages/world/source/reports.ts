@@ -74,7 +74,8 @@ export interface SentReport {
   readonly appealDecidedAt: number | undefined;
 }
 
-export type BullyReportOutcome = 'sent' | 'blocked' | 'silent' | 'alreadyReported' | 'invalid';
+export type BullyReportOutcome =
+  'sent' | 'blocked' | 'silent' | 'alreadyReported' | 'tooSoon' | 'valid' | 'invalid' | 'undecided';
 
 interface ReportAnswer {
   readonly outcome: 'waiting' | BullyReportOutcome;

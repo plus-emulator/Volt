@@ -3,6 +3,7 @@ import type { RoomEventControls } from './room-event-controls.ts';
 import type { RecyclerControls } from './recycler-controls.ts';
 import type { DragonAdoptionControls } from './dragon-adoption-controls.ts';
 import type { ClubControls } from './club-controls.ts';
+import type { GuideControls } from './guide-controls.ts';
 import type { LinkControls } from './link-controls.ts';
 import type { Player, Purse, Room } from '@volt/world';
 import type { Accessor } from 'solid-js';
@@ -76,6 +77,7 @@ export interface HotelControls {
   readonly groups: GroupControls;
   readonly habbicons: HabbiconControls;
   readonly habboPages: HabboPageControls;
+  readonly guides: GuideControls;
   readonly hotelNews: HotelNewsControls;
   readonly links: LinkControls;
   readonly loadPanelArt: (name: string) => void;

@@ -14,6 +14,7 @@ import type {
   Guidance,
   Habbicons,
   HiddenWords,
+  HelpDesk,
   HotelNews,
   Inventory,
   Music,
@@ -75,6 +76,7 @@ export interface HotelWorld
   readonly guidance: Guidance;
   readonly habbicons: Habbicons;
   readonly hiddenWords: HiddenWords;
+  readonly helpDesk: HelpDesk;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;

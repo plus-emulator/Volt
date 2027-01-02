@@ -27,12 +27,12 @@ export const BullyReportPanel = (props: BullyReportPanelProps) => {
   };
   const [isMissing, setIsMissing] = createSignal(false);
   const send = (): void => {
-    const accountId = chosenId();
-    if (accountId === undefined) {
+    const suspect = suspects().find(({ accountId }) => accountId === chosenId());
+    if (!suspect) {
       setIsMissing(true);
       return;
     }
-    props.controls.commands.sendBullyReport(accountId);
+    props.controls.commands.sendBullyReport(suspect.accountId, suspect.roomId);
     props.onClose();
   };
   return (

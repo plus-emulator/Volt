@@ -1,0 +1,16 @@
+@layer components {
+  .choice {
+    display: grid;
+
+    & button {
+      min-block-size: max(1.75rem, var(--size-control));
+    }
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+  }
+}

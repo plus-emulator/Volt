@@ -22,6 +22,7 @@ import {
   Groups,
   Guidance,
   Habbicons,
+  HelpDesk,
   HiddenWords,
   HotelNews,
   Inventory,
@@ -103,8 +104,12 @@ const createRoomWorld = (): Pick<HotelWorld, 'ownership' | 'preferences' | 'raid
 
 const createSafetyWorld = (
   room: Room,
-): Pick<HotelWorld, 'blockList' | 'hiddenWords' | 'ownSanctions' | 'quizzes' | 'reports' | 'staffDesk'> => ({
+): Pick<
+  HotelWorld,
+  'blockList' | 'helpDesk' | 'hiddenWords' | 'ownSanctions' | 'quizzes' | 'reports' | 'staffDesk'
+> => ({
   blockList: room.blockList,
+  helpDesk: new HelpDesk(),
   hiddenWords: new HiddenWords(),
   ownSanctions: new OwnSanctions(),
   quizzes: new Quizzes(),

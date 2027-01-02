@@ -1,0 +1,45 @@
+@layer components {
+  .guide {
+    display: grid;
+    grid-template-columns: 1.875rem 1fr auto;
+    align-items: center;
+    column-gap: 0.3125rem;
+    box-sizing: border-box;
+    min-block-size: 4.0625rem;
+    padding: 0.25rem 0.75rem 0.5rem 0.625rem;
+    border: 0 solid transparent;
+    border-image: var(--art-guide-light);
+    image-rendering: pixelated;
+  }
+
+  .badge {
+    display: grid;
+    place-content: center;
+  }
+
+  .who {
+    min-inline-size: 0;
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  .name {
+    max-inline-size: 100%;
+    min-block-size: max(1.0625rem, var(--touch-size, 0rem));
+    overflow: hidden;
+    font-size: var(--font-size-dense);
+    font-weight: bold;
+    text-align: start;
+    text-overflow: ellipsis;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    @media (pointer: coarse) {
+      --touch-size: var(--size-control);
+    }
+  }
+}

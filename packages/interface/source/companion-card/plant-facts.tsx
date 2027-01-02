@@ -1,7 +1,8 @@
 import type { PlantCondition } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { Show } from 'solid-js';
 import { nameRarity } from './name-rarity.ts';
 import { RarityPlate } from '../rarity-plate/rarity-plate.tsx';
+import { UnitClock } from '../unit-clock/unit-clock.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { splitSeconds, writeClockPart } from '../write-duration.ts';
 import { Gauge } from './gauge.tsx';
@@ -11,21 +12,6 @@ const describeWellbeing = (seconds: number): string => {
   const [hours, minutes, rest] = splitSeconds(seconds);
   return `${hours}:${writeClockPart(minutes)}:${writeClockPart(rest)}`;
 };
-
-const CLOCK_UNITS = ['h', 'min', 's'];
-
-const GrowthClock = (props: { readonly seconds: number }) => (
-  <div class={styles['clock']} role="timer">
-    <For each={splitSeconds(props.seconds)}>
-      {(amount, index) => (
-        <span class={styles['cell']}>
-          <b>{writeClockPart(amount)}</b>
-          <small>{CLOCK_UNITS[index()]}</small>
-        </span>
-      )}
-    </For>
-  </div>
-);
 
 export const PlantFacts = (props: { readonly plant: PlantCondition }) => {
   const readText = useWindowTexts();
@@ -40,7 +26,7 @@ export const PlantFacts = (props: { readonly plant: PlantCondition }) => {
       />
       <Show when={props.plant.secondsToGrow > 0}>
         <p class={styles['line']}>{readText('infostand.pet.text.growth')}</p>
-        <GrowthClock seconds={props.plant.secondsToGrow} />
+        <UnitClock seconds={props.plant.secondsToGrow} hasHours />
       </Show>
       <p class={styles['line']}>
         {readText('infostand.pet.text.raritylevel', {

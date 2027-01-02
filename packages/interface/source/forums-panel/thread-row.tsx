@@ -1,7 +1,7 @@
 import type { ForumThread } from '@volt/world';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { describeAge } from './describe-age.ts';
+import { describeAge } from '../describe-age.ts';
 import { canRead, describeModeration } from './describe-moderation.ts';
 import type { OpenForumProps } from './forums-panel-props.ts';
 import { MessageCounts } from './message-counts.tsx';

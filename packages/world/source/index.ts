@@ -49,6 +49,7 @@ export {
 } from './conversations.ts';
 export type * from './daily-task.ts';
 export * from './earnings.ts';
+export * from './help-desk.ts';
 export type * from './pet-news.ts';
 export * from './plugin-messages.ts';
 export type { ServerField, ServerForm } from './server-forms.ts';
