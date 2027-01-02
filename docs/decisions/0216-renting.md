@@ -18,7 +18,7 @@ An answer for another question is ignored. So a slow answer never puts its price
 
 ## The space says who may build
 
-A renter places furniture inside the space in a room where he has no other rights. The client does not check the tiles: it lets the renter try in the whole room, and the hotel refuses a tile outside the space. The room holds one space of the player, because a hotel gives a player one space at a time.
+A renter places furniture inside the space in a room where they have no other rights. The client does not check the tiles: it lets the renter try in the whole room, and the hotel refuses a tile outside the space. The room holds one space of the player, because a hotel gives a player one space at a time.
 
 ## The currency of a space
 
