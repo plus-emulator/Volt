@@ -1,9 +1,9 @@
-import { COMPETITION_ROOMS, OWN_ROOMS } from '@volt/world';
+import { COMPETITION_ROOMS, MAIN_CATEGORIES, OWN_ROOMS } from '@volt/world';
 import { isId } from './is-id.ts';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const SUGGESTIONS: ReadonlySet<string> = new Set(['random_friending_room', 'predefined_noob_lobby']);
-const TABS: ReadonlySet<string> = new Set(['official_view', 'hotel_view', 'roomads_view', OWN_ROOMS]);
+const TABS: ReadonlySet<string> = new Set(MAIN_CATEGORIES);
 
 export const createNavigatorLinks = ({ browsing, navigator, openPanel, room, session }: LinkSources): LinkReaders => {
   const search = (query: string, category?: string) => (): void => browsing.browse(query, category);

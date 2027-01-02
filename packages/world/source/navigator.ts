@@ -33,9 +33,13 @@ export interface NavigatorWindow {
   readonly resultsMode: number;
 }
 
-export const EVERY_ROOM: RoomSearch = { category: 'hotel_view', query: '' };
+const HOTEL_ROOMS = 'hotel_view';
+export const OFFICIAL_ROOMS = 'official_view';
+export const ROOM_EVENTS = 'roomads_view';
 export const OWN_ROOMS = 'myworld_view';
 export const COMPETITION_ROOMS = 'competition';
+export const MAIN_CATEGORIES = [OFFICIAL_ROOMS, HOTEL_ROOMS, ROOM_EVENTS, OWN_ROOMS] as const;
+export const EVERY_ROOM: RoomSearch = { category: HOTEL_ROOMS, query: '' };
 
 const MOST_FAVOURITES = 30;
 

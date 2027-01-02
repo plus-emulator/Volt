@@ -1,4 +1,4 @@
-import type { FoundRooms } from '@volt/world';
+import { type FoundRooms, OFFICIAL_ROOMS, ROOM_EVENTS } from '@volt/world';
 import { type Accessor, createMemo, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { hasSameItems } from '../has-same-items.ts';
@@ -12,10 +12,8 @@ import styles from './room-sections.module.css';
 import { SectionHeading } from './section-heading.tsx';
 import { SectionRooms } from './section-rooms.tsx';
 
-const OFFICIAL_CATEGORY = 'official_view';
-
 const hasEvents = (category: string): boolean =>
-  category === 'roomads_view' || category === 'new_ads' || category.startsWith('eventcategory__');
+  category === ROOM_EVENTS || category === 'new_ads' || category.startsWith('eventcategory__');
 
 interface RoomSectionsProps {
   readonly found: FoundRooms;
@@ -33,7 +31,7 @@ const followRoomLines = (props: RoomSectionsProps): Accessor<readonly RoomLine[]
   const foldedCodes = createMemo(listFoldedCodes, { equals: hasSameItems });
   const canSeePictures = followSource(props.controls.player, (player) => player.canUseCamera);
   const shownSections = createMemo(() =>
-    canSeePictures() || props.found.category === OFFICIAL_CATEGORY
+    canSeePictures() || props.found.category === OFFICIAL_ROOMS
       ? props.found.sections
       : props.found.sections.map((section) => ({ ...section, hasPictures: false })),
   );

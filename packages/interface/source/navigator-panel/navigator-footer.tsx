@@ -1,4 +1,4 @@
-import { OWN_ROOMS } from '@volt/world';
+import { OWN_ROOMS, ROOM_EVENTS } from '@volt/world';
 import { EVENT_SHOP_LINK, type LinkControls } from '../link-controls.ts';
 import { Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -17,7 +17,7 @@ interface FooterButtonProps {
   readonly onPress: () => void;
 }
 
-const EVENT_CATEGORIES = new Set(['roomads_view', OWN_ROOMS]);
+const EVENT_CATEGORIES = new Set<string>([ROOM_EVENTS, OWN_ROOMS]);
 
 const FooterButton = (props: FooterButtonProps) => {
   const readText = useWindowTexts();

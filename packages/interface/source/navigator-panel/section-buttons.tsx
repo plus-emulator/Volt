@@ -1,4 +1,4 @@
-import type { RoomSection } from '@volt/world';
+import { OFFICIAL_ROOMS, type RoomSection } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
@@ -65,7 +65,7 @@ export const SectionButtons = (props: SectionButtonsProps) => {
           <SectionButton icon="fewer-rooms" sign="‹" textKey="navigator.back" onPress={browsing.leaveSection} />
         </Match>
       </Switch>
-      <Show when={browsing.search().category !== 'official_view'}>
+      <Show when={browsing.search().category !== OFFICIAL_ROOMS}>
         <span class={styles['save']}>
           <SectionButton
             icon="save-search"
