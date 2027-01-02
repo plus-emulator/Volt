@@ -2,7 +2,7 @@ import type { PluginApi, RewardDescriber } from '@volt/plugin-api';
 import { For, Show } from 'solid-js';
 import type { RewardLine } from '../generated/messages.ts';
 import { readReward } from '../read-reward.ts';
-import { RewardPicture } from '../reward-picture/reward-picture.tsx';
+import { SmallRewardPicture } from '../reward-picture/reward-picture.tsx';
 import styles from './reward-list.module.css';
 
 interface RewardListProps {
@@ -11,8 +11,6 @@ interface RewardListProps {
   readonly hotel: PluginApi;
   readonly onRemove: (reward: RewardLine) => void;
 }
-
-const PICTURE_ROOM = 32;
 
 export const RewardList = (props: RewardListProps) => {
   const { text } = props.hotel;
@@ -24,9 +22,7 @@ export const RewardList = (props: RewardListProps) => {
         <For each={props.rewards}>
           {(line) => (
             <li class={styles['reward']}>
-              <span class={styles['picture']}>
-                <RewardPicture reward={line} room={PICTURE_ROOM} describe={props.describe} />
-              </span>
+              <SmallRewardPicture reward={line} describe={props.describe} />
               <strong class={styles['title']}>
                 {props.describe(readReward(line)).title}
                 <small>{describeDay(line)}</small>

@@ -19,15 +19,6 @@
     background: var(--habboretros-panel);
   }
 
-  .picture {
-    display: grid;
-    flex: none;
-    grid-template: 100% / 100%;
-    place-items: center;
-    inline-size: 2.25rem;
-    block-size: 2rem;
-  }
-
   .title {
     display: grid;
     flex: 1;

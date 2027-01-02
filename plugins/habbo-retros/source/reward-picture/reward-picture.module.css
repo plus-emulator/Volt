@@ -1,0 +1,10 @@
+@layer components {
+  .small {
+    display: grid;
+    flex: none;
+    grid-template: 100% / 100%;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2rem;
+  }
+}
