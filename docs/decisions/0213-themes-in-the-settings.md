@@ -8,7 +8,7 @@ Decision 0051 said that the client ships one look. It still opens in that look, 
 
 These two themes hold no code, though [a theme may](0025-themes.md). Each is a folder that [a hotel installs](0208-installed-plugins-and-themes.md), and its files load only when a player wears it. The choices stay on the device.
 
-Both themes follow the look of Volt's themes with the same names. They share their shapes in `themes/shared/shapes.css`, which the build copies into each theme. The file [selects named parts](0214-named-parts-for-themes.md).
+Both themes follow the look of Volt's themes with the same names. They share their shapes in `themes/shared/public/shapes.css`, which the build copies into each theme. The file [selects named parts](0214-named-parts-for-themes.md).
 
 ## Themed roles
 
@@ -22,6 +22,8 @@ A theme that leaves a role out keeps the official colour there, so a hotel's old
 
 A `theme.json` may say `hasDarkMode` and `hasGlassClarity`. The client then sets `data-dark` and `--glass-frost` on the page, and the theme decides what they change. A theme without the flags shows no extra settings. Flags are used instead of the title, so a hotel can give its own theme the same settings.
 
+These settings, the themed roles and the named parts came with theme contract 2.1. A client with contract 2.0 refuses a theme that asks for 2.1, because it would show that theme without art and with text that cannot be read.
+
 The theme's stylesheet stands at the end of `body`. Panels add their art to `head` in the same layer when they open, and the later sheet wins.
 
 ## Blur behind glass
@@ -34,7 +36,7 @@ Only players who choose Liquid glass pay this price. Standard and Cyberpunk blur
 
 ## Sizes
 
-A theme may write radii as numbers, because it sets the tokens themselves. The check of decision 0189 therefore skips the folder `themes`.
+A theme may write radii and text sizes as numbers, because it sets the tokens themselves. The check of decision 0189 therefore skips the folder `themes`.
 
 ## Rejected
 

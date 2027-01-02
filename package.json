@@ -40,7 +40,7 @@
     "check:repository": "node tools/code-rules/source/check-repository.ts",
     "check:window-foundation": "node tools/code-rules/source/check-window-foundation.ts",
     "check:download-size": "node tools/code-rules/source/check-download-size.ts",
-    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:protocol && pnpm check:messages && pnpm check:repository && pnpm build && pnpm build:plugins && pnpm check:window-foundation && pnpm check:download-size"
+    "check": "pnpm check:format && pnpm check:types && pnpm check:lint && pnpm check:styles && pnpm check:unused && pnpm check:protocol && pnpm check:messages && pnpm check:repository && pnpm build && pnpm build:plugins && pnpm build:themes && pnpm check:window-foundation && pnpm check:download-size"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

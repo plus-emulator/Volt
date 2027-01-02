@@ -17,7 +17,7 @@ export interface PluginManifest extends PluginDescription {
   readonly messages: number | undefined;
 }
 
-export const API_VERSION = '2.0';
+export const API_VERSION = '2.1';
 const CLIENT_ID = 'volt';
 
 const DESCRIPTION_GUARDS = {

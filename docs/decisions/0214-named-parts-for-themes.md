@@ -8,7 +8,7 @@ A shared component therefore gives its element a `data-part`, such as `panel`, `
 
 A theme may also select the direct children of a part, such as the columns of the purse. Whoever changes those children looks at the part in both themes.
 
-`themes/shared/shapes.css` holds the shapes, and both themes import it. Each theme holds its own values, as `--themed-*` roles and tokens. Cyberpunk also holds its font and the few rules that need it. `--themed-round` is 1 for Liquid glass and 0 for Cyberpunk, and every radius is multiplied by it.
+`themes/shared/public/shapes.css` holds the shapes, and both themes list it in `styles`. Each theme holds its own values, as `--themed-*` roles and tokens. Cyberpunk also holds its font and the few rules that need it. `--themed-round` is 1 for Liquid glass and 0 for Cyberpunk, and every radius is multiplied by it.
 
 The Standard look reads none of this. A player who never chooses a theme downloads only the names.
 

@@ -1,5 +1,5 @@
 import { KEYBOARD_LAYOUTS, type OnlineNotice } from '@volt/world';
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
@@ -83,9 +83,7 @@ const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>
         isChecked={isHiddenFromWired()}
         onChange={(isWiredWhisperDisabled) => commands.changeWired({ isWiredWhisperDisabled })}
       />
-      <Show when={theme.themeIds.length > 1}>
-        <ThemeField controls={theme} />
-      </Show>
+      <ThemeField controls={theme} />
       <For each={settings()}>
         {({ isOn, onChange, title }) => <CheckField title={title} isChecked={isOn()} onChange={onChange} />}
       </For>

@@ -21,12 +21,14 @@ export const ThemeField = (props: ThemeFieldProps) => {
   const options = () => props.controls.themeIds.map((value) => ({ value, title: titles().get(value) ?? value }));
   return (
     <>
-      <SelectField
-        title="Theme"
-        options={options()}
-        value={props.controls.chosenThemeId()}
-        onChange={props.controls.chooseTheme}
-      />
+      <Show when={props.controls.themeIds.length > 1}>
+        <SelectField
+          title="Theme"
+          options={options()}
+          value={props.controls.chosenThemeId()}
+          onChange={props.controls.chooseTheme}
+        />
+      </Show>
       <Show when={props.controls.settings()?.darkMode} keyed>
         {({ isOn, turn }) => <CheckField title="Dark mode" isChecked={isOn()} onChange={turn} />}
       </Show>

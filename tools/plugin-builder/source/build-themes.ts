@@ -1,11 +1,22 @@
-import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  constants,
+  copyFileSync,
+  cpSync,
+  existsSync,
+  globSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readThemeManifest, type ThemeManifest } from '@volt/plugin-api/theme-description';
 import { bundleFolder } from './bundle-folder.ts';
 
 const [targetFolder = 'dist/themes'] = process.argv.slice(2);
 const INPUT = 'source/theme.tsx';
-const SHARED_FOLDER = 'themes/shared';
+const SHARED_FOLDER = 'themes/shared/public';
+const SHARED_SHEET = 'shapes.css';
 
 const copyPublicFiles = (path: string, outputFolder: string): void => {
   rmSync(outputFolder, { recursive: true, force: true });
@@ -31,7 +42,7 @@ const buildTheme = async (manifestPath: string): Promise<void> => {
   const hasCode = existsSync(join(path, INPUT));
   if (!hasCode) copyPublicFiles(path, outputFolder);
   const manifest = hasCode ? await buildCode(path, outputFolder, written) : written;
-  cpSync(SHARED_FOLDER, outputFolder, { recursive: true });
+  copyFileSync(join(SHARED_FOLDER, SHARED_SHEET), join(outputFolder, SHARED_SHEET), constants.COPYFILE_EXCL);
   const missingFile = findMissingFile(outputFolder, manifest);
   if (missingFile) throw new Error(`${manifestPath} names ${missingFile}, which is not in the folder public`);
   writeFileSync(join(outputFolder, 'theme.json'), JSON.stringify(manifest));
