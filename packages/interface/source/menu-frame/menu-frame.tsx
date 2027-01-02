@@ -73,11 +73,7 @@ export const MenuFrame = (props: MenuFrameProps) => {
         ref={setMenu}
         class={[bubbleStyles['bubble'], styles['menu']]}
         data-part="menu"
-        data-bare={props.look === 'bare'}
-        data-own={props.look !== 'other'}
-        data-pet={props.look === 'pet'}
-        data-group={props.look === 'group'}
-        data-wired={props.look === 'wired'}
+        data-look={props.look}
         data-folded={isShownFolded() ? '' : undefined}
         tabindex={-1}
         aria-label={props.label}

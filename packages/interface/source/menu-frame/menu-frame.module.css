@@ -18,20 +18,20 @@
     --color-command-cell-pressed: var(--themed-command-hovered, #2b627a);
     --color-text-on-command-off: #585553;
 
-    inline-size: 8.6875rem;
+    inline-size: 6.4375rem;
     margin-inline-end: 0.0625rem;
     font-size: var(--font-size-tools);
 
-    &[data-own] {
-      inline-size: 6.4375rem;
+    &[data-look="other"] {
+      inline-size: 8.6875rem;
     }
 
-    &[data-bare] {
+    &[data-look="bare"] {
       padding-block: 0.4375rem;
       opacity: 0.8;
     }
 
-    &[data-wired] {
+    &[data-look="wired"] {
       --art-avatar-menu: var(--art-holder-menu);
       --icon-avatar-menu-pointer: var(--icon-holder-menu-pointer);
       --color-command: #2d3e4a;
@@ -46,8 +46,7 @@
     }
 
     @media (pointer: coarse) {
-      &,
-      &[data-own] {
+      &[data-look] {
         inline-size: 10.625rem;
         font-size: var(--font-size-large);
       }
@@ -76,11 +75,11 @@
     min-inline-size: 0;
     overflow: clip visible;
 
-    :where([data-group]) > & {
+    :where([data-look="group"]) > & {
       padding-inline: 0.25rem;
     }
 
-    :where([data-wired]) > & {
+    :where([data-look="wired"]) > & {
       block-size: auto;
       min-block-size: 1.5625rem;
       padding: 0.3125rem 0.4375rem 0.25rem;
@@ -89,7 +88,7 @@
       white-space: normal;
     }
 
-    :where([data-pet]) > & {
+    :where([data-look="pet"]) > & {
       block-size: 1.8125rem;
       line-height: 1.75rem;
     }
@@ -186,15 +185,11 @@
     }
   }
 
-  [data-own] > .commands {
+  :is([data-look="own"], [data-look="bare"]) > .commands {
     margin-inline: 0;
   }
 
-  :is([data-pet], [data-group], [data-wired]) > .commands {
-    margin-inline: 0.0625rem;
-  }
-
-  [data-wired] > .commands {
+  [data-look="wired"] > .commands {
     border-block-end: 0.0625rem solid #000;
     background: #000;
   }
@@ -202,7 +197,7 @@
   .arrow {
     position: absolute;
     inset-block-start: calc(50% - 0.3125rem);
-    inset-inline-end: 0.4375rem;
+    inset-inline-end: 0.5625rem;
     inline-size: 0.3125rem;
     block-size: 0.625rem;
     background: var(--themed-text-soft, #d4d1cd);
@@ -229,8 +224,8 @@
       0 100%
     );
 
-    [data-own] & {
-      inset-inline-end: 0.5625rem;
+    [data-look="other"] & {
+      inset-inline-end: 0.4375rem;
     }
 
     :disabled > & {
@@ -289,14 +284,14 @@
     }
   }
 
-  [data-wired] > .commands button {
+  [data-look="wired"] > .commands button {
     padding: 0.25rem 0.5rem;
     text-align: start;
     overflow-wrap: anywhere;
   }
 
   @media not (pointer: coarse) {
-    [data-own] .cells {
+    .menu:not([data-look="other"]) .cells {
       grid-template-columns: 2.125rem repeat(2, 2.0625rem);
 
       & > button {
@@ -322,7 +317,7 @@
   }
 
   .fold {
-    --triangle-top: 0.5rem;
+    --triangle-top: 0.4375rem;
 
     position: relative;
     display: block;
@@ -340,8 +335,8 @@
       content: "";
     }
 
-    [data-own] > & {
-      --triangle-top: 0.4375rem;
+    [data-look="other"] > & {
+      --triangle-top: 0.5rem;
     }
 
     @media (pointer: coarse) {
