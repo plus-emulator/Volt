@@ -1,5 +1,6 @@
 import { createSignal, onSettled, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
+import { nameOptions } from '../name-options.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -22,9 +23,9 @@ interface HabbiconPanelProps {
 }
 
 const TABS = [
-  { value: undefined, titleKey: 'habbicon_book.tab.all_sets' },
-  { value: 'owned', titleKey: 'habbicon_book.tab.owned' },
-  { value: 'favourites', titleKey: 'habbicon_book.tab.favourited' },
+  { value: undefined, key: 'habbicon_book.tab.all_sets' },
+  { value: 'owned', key: 'habbicon_book.tab.owned' },
+  { value: 'favourites', key: 'habbicon_book.tab.favourited' },
 ] as const;
 
 interface HabbiconHubProps {
@@ -44,11 +45,7 @@ const HabbiconHub = (props: HabbiconHubProps) => {
     <div class={styles['hub']} onWheel={choice.dismiss}>
       <AlbumHeader sets={props.book.sets()} />
       <div class={styles['tabs']}>
-        <TabBar
-          tabs={TABS.map(({ titleKey, value }) => ({ value, title: readText(titleKey) }))}
-          chosen={tab()}
-          onChoose={setTab}
-        />
+        <TabBar tabs={nameOptions(TABS, readText)} chosen={tab()} onChoose={setTab} />
       </div>
       <div class={styles['body']}>
         <Show

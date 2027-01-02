@@ -1,12 +1,12 @@
 import type { FurnitureDescriber } from '../building-controls.ts';
 import type { FurnitureStack } from '../stack-furniture.ts';
-import type { FurnitureOption } from './name-furniture-options.ts';
+import type { NamedOption } from '../name-options.ts';
 
 export type StackOrder = 'default' | 'newest' | 'oldest' | 'mostOwned' | 'leastOwned' | 'nameUp' | 'nameDown';
 
 const LONGEST_RENT = 2 ** 31;
 
-export const ORDER_OPTIONS: readonly FurnitureOption<StackOrder>[] = [
+export const ORDER_OPTIONS: readonly NamedOption<StackOrder>[] = [
   { value: 'default', key: 'inventory.sort.classic' },
   { value: 'newest', title: 'Newest' },
   { value: 'oldest', title: 'Oldest' },

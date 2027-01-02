@@ -3,11 +3,11 @@ import { createMemo, createSignal, Match, Show, Switch } from 'solid-js';
 import { followFavourite } from '../follow-favourite.ts';
 import { createHelpOpener } from '../help-page-opener.ts';
 import type { HotelControls } from '../hotel-controls.ts';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AccessPage } from './access-page.tsx';
 import { ClubPage } from './club-page.tsx';
@@ -28,12 +28,12 @@ interface RoomSettingsProps {
 
 type Tab = 'general' | 'access' | 'rights' | 'club' | 'rules';
 
-const TABS: readonly (readonly [tab: Tab, title: WindowTextKey])[] = [
-  ['general', 'navigator.roomsettings.tab.1'],
-  ['access', 'navigator.roomsettings.tab.2'],
-  ['rights', 'navigator.roomsettings.tab.3'],
-  ['club', 'navigator.roomsettings.tab.4'],
-  ['rules', 'navigator.roomsettings.tab.5'],
+const TABS: readonly NamedOption<Tab>[] = [
+  { value: 'general', key: 'navigator.roomsettings.tab.1' },
+  { value: 'access', key: 'navigator.roomsettings.tab.2' },
+  { value: 'rights', key: 'navigator.roomsettings.tab.3' },
+  { value: 'club', key: 'navigator.roomsettings.tab.4' },
+  { value: 'rules', key: 'navigator.roomsettings.tab.5' },
 ];
 const INSIDE_TABS: ReadonlySet<Tab> = new Set(['access', 'rights']);
 const TAB_OF_FIELD: Readonly<Record<SettingsField, Tab>> = {
@@ -106,10 +106,10 @@ export const RoomSettingsWindow = (props: RoomSettingsProps) => {
     onError: (field) => setTab(TAB_OF_FIELD[field]),
   });
   const tabs = () =>
-    TABS.filter(([value]) => props.friendsInside || value === tab() || !INSIDE_TABS.has(value)).map(([value, key]) => ({
-      value,
-      title: text(key),
-    }));
+    nameOptions(
+      TABS.filter(({ value }) => props.friendsInside || value === tab() || !INSIDE_TABS.has(value)),
+      text,
+    );
 
   return (
     <Panel

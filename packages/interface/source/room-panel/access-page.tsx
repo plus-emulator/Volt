@@ -4,10 +4,10 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { CheckField } from '../check-field/check-field.tsx';
 import { followSource } from '../follow-source.ts';
 import { LabelledField } from '../labelled-field/labelled-field.tsx';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import { FieldWithError } from '../room-basics/field-with-error.tsx';
 import { TextField } from '../text-field/text-field.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './access-page.module.css';
 import { LockedNotice } from './locked-notice.tsx';
@@ -26,11 +26,11 @@ interface PasswordFieldProps extends SettingsPageProps {
 
 const LONGEST_PASSWORD = 30;
 const ENTER_LOCKED_ROOMS = 'room.owner.any';
-const ACCESS_OPTIONS: readonly (readonly [RoomSettings['access'], WindowTextKey])[] = [
-  ['open', 'navigator.roomsettings.doormode.open'],
-  ['doorbell', 'navigator.roomsettings.doormode.doorbell'],
-  ['hidden', 'navigator.roomsettings.doormode.invisible'],
-  ['password', 'navigator.roomsettings.doormode.password'],
+const ACCESS_OPTIONS: readonly NamedOption<RoomSettings['access']>[] = [
+  { value: 'open', key: 'navigator.roomsettings.doormode.open' },
+  { value: 'doorbell', key: 'navigator.roomsettings.doormode.doorbell' },
+  { value: 'hidden', key: 'navigator.roomsettings.doormode.invisible' },
+  { value: 'password', key: 'navigator.roomsettings.doormode.password' },
 ];
 const PET_OPTIONS = [
   ['canPetsEnter', 'navigator.roomsettings.allowpets'],
@@ -60,7 +60,7 @@ const AccessChoice = (props: SettingsPageProps) => {
     <>
       <RadioField
         title={text('navigator.roomsettings.doormode')}
-        options={ACCESS_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
+        options={nameOptions(ACCESS_OPTIONS, text)}
         value={props.draft.access}
         onChange={(access) => props.onChange({ access })}
       />

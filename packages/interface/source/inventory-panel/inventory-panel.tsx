@@ -27,11 +27,11 @@ interface InventoryPanelProps {
 }
 
 const SECTIONS = [
-  { value: 'furniture', title: 'inventory.furni' },
-  { value: 'rental', title: 'inventory.rentables' },
-  { value: 'pet', title: 'inventory.furni.tab.pets' },
-  { value: 'badge', title: 'inventory.badges' },
-  { value: 'bot', title: 'inventory.bots' },
+  { value: 'furniture', key: 'inventory.furni' },
+  { value: 'rental', key: 'inventory.rentables' },
+  { value: 'pet', key: 'inventory.furni.tab.pets' },
+  { value: 'badge', key: 'inventory.badges' },
+  { value: 'bot', key: 'inventory.bots' },
 ] as const;
 
 const INVENTORY_RULES: WindowRules = { size: [490, 342], place: [120, 150], isRefitted: true };

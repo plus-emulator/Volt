@@ -6,7 +6,7 @@ import type {
   FurnitureTraitFinder,
 } from '../building-controls.ts';
 import type { StackOrder } from './sort-stacks.ts';
-import type { FurnitureOption } from './name-furniture-options.ts';
+import type { NamedOption } from '../name-options.ts';
 
 type FurnitureFilter = (furniture: OwnedFurniture, hasTrait?: FurnitureTraitFinder) => boolean;
 
@@ -151,7 +151,7 @@ const TYPE_OPTIONS = {
     { value: 'unclothed', title: 'No clothes' },
   ],
 } as const satisfies Readonly<
-  Record<Exclude<FurniturePlace, FurnitureClass>, readonly FurnitureOption<keyof typeof TYPE_FILTERS>[]>
+  Record<Exclude<FurniturePlace, FurnitureClass>, readonly NamedOption<keyof typeof TYPE_FILTERS>[]>
 >;
 
 export const isClassPlace = (place: FurniturePlace): place is FurnitureClass => !Object.hasOwn(TYPE_OPTIONS, place);
@@ -162,7 +162,7 @@ export const listTypeOptions = (
   place: FurniturePlace,
   furniture: Iterable<OwnedFurniture>,
   classifier: FurnitureClassifier | undefined,
-): readonly FurnitureOption<string>[] => {
+): readonly NamedOption<string>[] => {
   if (!isClassPlace(place)) return TYPE_OPTIONS[place];
   if (!classifier) return [ANY_TYPE];
   const values = new Set(Array.from(furniture, (owned) => classifier.classify(owned, place)));

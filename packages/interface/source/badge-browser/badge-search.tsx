@@ -1,5 +1,5 @@
 import type { BadgeRarity } from '@volt/world';
-import { type KeyedOption, nameOptions } from '../name-options.ts';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { SearchRow } from '../search-row/search-row.tsx';
 import { SelectField } from '../select-field/select-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -11,15 +11,15 @@ interface BadgeSearchProps {
   readonly onChange: (query: BadgeQuery) => void;
 }
 
-const KIND_OPTIONS: readonly KeyedOption<BadgeQuery['kind']>[] = [
-  { value: 'all', title: 'inventory.badges.filter.all' },
-  { value: 'normal', title: 'inventory.badges.filter.normal_badges' },
-  { value: 'achievement', title: 'inventory.badges.filter.achievements' },
+const KIND_OPTIONS: readonly NamedOption<BadgeQuery['kind']>[] = [
+  { value: 'all', key: 'inventory.badges.filter.all' },
+  { value: 'normal', key: 'inventory.badges.filter.normal_badges' },
+  { value: 'achievement', key: 'inventory.badges.filter.achievements' },
 ];
 
-const listRarityOptions = (rarities: readonly BadgeRarity[]): readonly KeyedOption<BadgeQuery['rarity']>[] => [
-  { value: 'all', title: 'inventory.badges.filter.rarity.all' },
-  ...rarities.map((rarity) => ({ value: rarity, title: `badge.rarity.${rarity}` as const })),
+const listRarityOptions = (rarities: readonly BadgeRarity[]): readonly NamedOption<BadgeQuery['rarity']>[] => [
+  { value: 'all', key: 'inventory.badges.filter.rarity.all' },
+  ...rarities.map((rarity) => ({ value: rarity, key: `badge.rarity.${rarity}` as const })),
 ];
 
 export const BadgeSearch = (props: BadgeSearchProps) => {

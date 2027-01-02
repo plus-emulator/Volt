@@ -1,18 +1,18 @@
 import type { RoomSettings } from '@volt/world';
 import { CheckField } from '../check-field/check-field.tsx';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import { ThicknessFields } from '../thickness-fields/thickness-fields.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { IdleField } from './idle-field.tsx';
 import styles from './club-page.module.css';
 import settingsStyles from './room-settings.module.css';
 import type { SettingsPageProps } from './settings-page-props.ts';
 
-const FLOOD_OPTIONS: readonly (readonly [RoomSettings['floodFilter'], WindowTextKey])[] = [
-  ['strict', 'navigator.roomsettings.chat.flood.strict'],
-  ['normal', 'navigator.roomsettings.chat.flood.normal'],
-  ['loose', 'navigator.roomsettings.chat.flood.loose'],
+const FLOOD_OPTIONS: readonly NamedOption<RoomSettings['floodFilter']>[] = [
+  { value: 'strict', key: 'navigator.roomsettings.chat.flood.strict' },
+  { value: 'normal', key: 'navigator.roomsettings.chat.flood.normal' },
+  { value: 'loose', key: 'navigator.roomsettings.chat.flood.loose' },
 ];
 
 const LookFields = (props: SettingsPageProps) => {
@@ -76,7 +76,7 @@ export const ClubPage = (props: SettingsPageProps) => {
       <BehaviourFields {...props} />
       <SelectField
         title={text('navigator.roomsettings.chat.flood_sensitivity')}
-        options={FLOOD_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
+        options={nameOptions(FLOOD_OPTIONS, text)}
         value={props.draft.floodFilter}
         onChange={(floodFilter) => props.onChange({ floodFilter })}
       />

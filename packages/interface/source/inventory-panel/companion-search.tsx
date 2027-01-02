@@ -15,9 +15,9 @@ interface CompanionSearchProps {
 }
 
 const LOCATION_OPTIONS = [
-  { value: 'any', title: 'inventory.placement.option.anywhere' },
-  { value: 'inventory', title: 'inventory.pets.ininventory' },
-  { value: 'room', title: 'inventory.pets.inroom' },
+  { value: 'any', key: 'inventory.placement.option.anywhere' },
+  { value: 'inventory', key: 'inventory.pets.ininventory' },
+  { value: 'room', key: 'inventory.pets.inroom' },
 ] as const;
 
 export const CompanionSearch = (props: CompanionSearchProps) => {

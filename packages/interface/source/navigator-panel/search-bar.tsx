@@ -1,14 +1,14 @@
 import type { RoomFilter } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PushButton } from '../push-button/push-button.tsx';
-import { SelectField, type SelectOption } from '../select-field/select-field.tsx';
+import { SelectField } from '../select-field/select-field.tsx';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { QueryDraft } from './create-query-draft.ts';
 import styles from './navigator-panel.module.css';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 
 const LONGEST_QUERY = 100;
 
@@ -17,12 +17,12 @@ interface SearchBarProps {
   readonly onRepeat: () => void;
 }
 
-const FILTERS: readonly (SelectOption<RoomFilter> & { readonly title: WindowTextKey })[] = [
-  { value: '', title: 'navigator.filter.anything' },
-  { value: 'roomname', title: 'navigator.filter.room.name' },
-  { value: 'owner', title: 'navigator.filter.owner' },
-  { value: 'tag', title: 'navigator.filter.tag' },
-  { value: 'group', title: 'navigator.filter.group' },
+const FILTERS: readonly NamedOption<RoomFilter>[] = [
+  { value: '', key: 'navigator.filter.anything' },
+  { value: 'roomname', key: 'navigator.filter.room.name' },
+  { value: 'owner', key: 'navigator.filter.owner' },
+  { value: 'tag', key: 'navigator.filter.tag' },
+  { value: 'group', key: 'navigator.filter.group' },
 ];
 
 const RepeatButton = (props: { readonly onPress: () => void }) => {
@@ -36,7 +36,7 @@ const RepeatButton = (props: { readonly onPress: () => void }) => {
 
 export const SearchBar = (props: SearchBarProps) => {
   const readText = useWindowTexts();
-  const filters = createMemo(() => FILTERS.map(({ title, value }) => ({ value, title: readText(title) })));
+  const filters = createMemo(() => nameOptions(FILTERS, readText));
   const wanted = () => props.draft.current();
   return (
     <div class={styles['query']}>

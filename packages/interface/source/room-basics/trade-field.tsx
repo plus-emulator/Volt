@@ -1,12 +1,12 @@
 import type { TradePolicy } from '@volt/world';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import { SelectField } from '../select-field/select-field.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
-const TRADE_OPTIONS: readonly (readonly [TradePolicy, WindowTextKey])[] = [
-  ['nobody', 'navigator.roomsettings.trade_not_allowed'],
-  ['owner', 'navigator.roomsettings.trade_not_with_Controller'],
-  ['everyone', 'navigator.roomsettings.trade_allowed'],
+const TRADE_OPTIONS: readonly NamedOption<TradePolicy>[] = [
+  { value: 'nobody', key: 'navigator.roomsettings.trade_not_allowed' },
+  { value: 'owner', key: 'navigator.roomsettings.trade_not_with_Controller' },
+  { value: 'everyone', key: 'navigator.roomsettings.trade_allowed' },
 ];
 
 interface TradeFieldProps {
@@ -20,7 +20,7 @@ export const TradeField = (props: TradeFieldProps) => {
   return (
     <SelectField
       title={props.title}
-      options={TRADE_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
+      options={nameOptions(TRADE_OPTIONS, text)}
       value={props.tradePolicy}
       onChange={props.onChange}
     />

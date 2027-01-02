@@ -1,8 +1,8 @@
 import type { RoomSettings } from '@volt/world';
 import { Show } from 'solid-js';
+import { type NamedOption, nameOptions } from '../name-options.ts';
 import type { OwnershipControls } from '../ownership-controls.ts';
 import { SelectField } from '../select-field/select-field.tsx';
-import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { BannedPlayers } from './banned-players.tsx';
 import settingsStyles from './room-settings.module.css';
@@ -15,18 +15,18 @@ interface RulesPageProps extends SettingsPageProps {
   readonly onOpenProfile: (accountId: number) => void;
 }
 
-const POWER_OPTIONS: readonly (readonly [RoomSettings['mutePolicy'], WindowTextKey])[] = [
-  ['owner', 'navigator.roomsettings.moderation.none'],
-  ['rightsHolders', 'navigator.roomsettings.moderation.rights'],
+const POWER_OPTIONS: readonly NamedOption<RoomSettings['mutePolicy']>[] = [
+  { value: 'owner', key: 'navigator.roomsettings.moderation.none' },
+  { value: 'rightsHolders', key: 'navigator.roomsettings.moderation.rights' },
 ];
-const KICK_OPTIONS: readonly (readonly [RoomSettings['kickPolicy'], WindowTextKey])[] = [
+const KICK_OPTIONS: readonly NamedOption<RoomSettings['kickPolicy']>[] = [
   ...POWER_OPTIONS,
-  ['everyone', 'navigator.roomsettings.moderation.all'],
+  { value: 'everyone', key: 'navigator.roomsettings.moderation.all' },
 ];
 
 export const RulesPage = (props: RulesPageProps) => {
   const text = useWindowTexts();
-  const powers = () => POWER_OPTIONS.map(([value, key]) => ({ value, title: text(key) }));
+  const powers = () => nameOptions(POWER_OPTIONS, text);
   return (
     <div class={[settingsStyles['page'], styles['rules']]}>
       <p>{text('navigator.roomsettings.moderation.header')}</p>
@@ -38,7 +38,7 @@ export const RulesPage = (props: RulesPageProps) => {
       />
       <SelectField
         title={text('navigator.roomsettings.moderation.kick.header')}
-        options={KICK_OPTIONS.map(([value, key]) => ({ value, title: text(key) }))}
+        options={nameOptions(KICK_OPTIONS, text)}
         value={props.draft.kickPolicy}
         onChange={(kickPolicy) => props.onChange({ kickPolicy })}
       />
