@@ -81,15 +81,6 @@
     border: 0;
     background: var(--icon-tray-handle) no-repeat;
     cursor: pointer;
-
-    &::after {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      inline-size: max(100%, var(--size-control));
-      block-size: max(100%, var(--size-control));
-      translate: -50% -50%;
-      content: "";
-    }
   }
 
   .line {

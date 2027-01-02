@@ -6,6 +6,7 @@ import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { PainterProvider } from '../painters.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import touchStyles from '../touch-area/touch-area.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './engraving-panel.module.css';
 
@@ -56,7 +57,7 @@ const EngravedCard = (props: EngravedCardProps) => {
         <span>{right().name}</span>
       </div>
       <button
-        class={styles['close']}
+        class={[touchStyles['wide'], styles['close']]}
         type="button"
         aria-label={text('generic.close')}
         onClick={() => props.onClose()}

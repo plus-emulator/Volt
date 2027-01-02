@@ -82,15 +82,6 @@
     font-size: var(--font-size-fine);
     line-height: 0.8125rem;
 
-    &::after {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      inline-size: max(100%, var(--size-control));
-      block-size: max(100%, var(--size-control));
-      translate: -50% -50%;
-      content: "";
-    }
-
     &:hover {
       color: var(--themed-text, #47a8e6);
     }

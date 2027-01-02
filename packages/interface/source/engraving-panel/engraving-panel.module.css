@@ -106,15 +106,5 @@
     inset: 2.0625rem 1.5rem auto auto;
     inline-size: 1.3125rem;
     block-size: 1.0625rem;
-
-    &::after {
-      position: absolute;
-      inset-block-start: 50%;
-      inset-inline-start: 50%;
-      inline-size: max(100%, var(--size-control));
-      block-size: max(100%, var(--size-control));
-      translate: -50% -50%;
-      content: "";
-    }
   }
 }

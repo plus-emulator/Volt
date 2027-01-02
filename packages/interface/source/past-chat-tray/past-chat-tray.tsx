@@ -5,6 +5,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import type { PanelToggles } from '../panel-names.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
+import touchStyles from '../touch-area/touch-area.module.css';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { dragToScroll } from './drag-to-scroll.ts';
 import { PastChatLines } from './past-chat-lines.tsx';
@@ -44,7 +45,7 @@ export const PastChatTray = (props: PastChatTrayProps) => {
       <div class={styles['bar']}>
         <button
           type="button"
-          class={styles['handle']}
+          class={[touchStyles['wide'], styles['handle']]}
           aria-label="Close chat history"
           onClick={() => props.onToggle('past-chat')}
         />

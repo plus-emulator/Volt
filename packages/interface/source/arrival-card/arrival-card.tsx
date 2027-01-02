@@ -2,6 +2,7 @@ import type { RoomVisit } from '@volt/world';
 import { For, Show } from 'solid-js';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import squeezedStyles from '../squeezed-text/squeezed-text.module.css';
+import touchStyles from '../touch-area/touch-area.module.css';
 import styles from './arrival-card.module.css';
 import { followArrivalFold } from './follow-arrival-fold.ts';
 
@@ -38,7 +39,7 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
               {(tag) => (
                 <li>
                   <button
-                    class={styles['tag']}
+                    class={[touchStyles['wide'], styles['tag']]}
                     type="button"
                     onClick={() => {
                       fold();
