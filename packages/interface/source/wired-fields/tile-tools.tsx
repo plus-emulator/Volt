@@ -1,6 +1,7 @@
 import { For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { TileTool } from './create-tile-painting.ts';
+import buttonStyles from './square-button.module.css';
 import styles from './tile-field.module.css';
 
 interface TileToolsProps {
@@ -22,7 +23,7 @@ export const TileTools = (props: TileToolsProps) => (
     <For each={TOOLS}>
       {({ label, name, sign }) => (
         <button
-          class={styles['tool']}
+          class={buttonStyles['button']}
           type="button"
           aria-label={label}
           aria-pressed={props.chosenTool === name ? 'true' : 'false'}
@@ -33,7 +34,7 @@ export const TileTools = (props: TileToolsProps) => (
       )}
     </For>
     <button
-      class={styles['tool']}
+      class={buttonStyles['button']}
       type="button"
       aria-label={props.isLarge ? 'Fewer tiles' : 'More tiles'}
       disabled={!props.canResize}

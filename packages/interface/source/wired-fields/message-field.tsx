@@ -6,6 +6,7 @@ import type { PreviewLook } from '../message-editor/message-preview.tsx';
 import type { FieldText } from './field-text.ts';
 import type { WiredField, WiredForm } from '../wired-panel/wired-form.ts';
 import { section } from './section.tsx';
+import buttonStyles from './square-button.module.css';
 import { longTextBox } from './text-fields.tsx';
 import styles from './text-fields.module.css';
 
@@ -68,7 +69,7 @@ export const messageField = ({
       <div class={styles['message']}>
         <Field form={props.form} />
         <button
-          class={styles['opener']}
+          class={buttonStyles['button']}
           type="button"
           title={openerTitle()}
           aria-label={openerTitle()}

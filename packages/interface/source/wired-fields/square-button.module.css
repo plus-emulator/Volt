@@ -1,0 +1,21 @@
+@layer components {
+  .button {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: max(1.5625rem, var(--size-touch));
+    block-size: max(1.5625rem, var(--size-touch));
+    border: 0.0625rem solid;
+    border-image: var(--art-button);
+    cursor: pointer;
+
+    &:hover {
+      border-image: var(--art-button-hovered);
+    }
+
+    &:active,
+    &[aria-pressed="true"] {
+      border-image: var(--art-button-pressed);
+    }
+  }
+}
