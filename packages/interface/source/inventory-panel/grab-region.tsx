@@ -1,3 +1,4 @@
+import { pullOnLeave } from '../pull-on-leave.ts';
 import styles from './grab-region.module.css';
 
 interface GrabRegionProps {
@@ -13,8 +14,6 @@ export const GrabRegion = (props: GrabRegionProps) => (
     tabindex={-1}
     aria-label={props.title}
     onClick={() => props.onPress()}
-    onPointerLeave={({ currentTarget, pointerType }) => {
-      if (pointerType === 'mouse' && currentTarget.matches(':active')) props.onPull?.();
-    }}
+    onPointerLeave={pullOnLeave(() => props.onPull?.())}
   />
 );

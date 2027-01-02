@@ -1,4 +1,5 @@
 import { type Element as SolidElement, Show } from 'solid-js';
+import { pullOnLeave } from '../pull-on-leave.ts';
 import styles from './icon-cell.module.css';
 
 interface IconCellProps {
@@ -30,9 +31,7 @@ export const IconCell = (props: IconCellProps) => (
     onDragStart={(event) => {
       if (props.onPull) event.preventDefault();
     }}
-    onPointerLeave={({ currentTarget, pointerType }) => {
-      if (pointerType === 'mouse' && currentTarget.matches(':active')) props.onPull?.();
-    }}
+    onPointerLeave={pullOnLeave(() => props.onPull?.())}
   >
     <Show when={props.iconUrl}>
       {(iconUrl) => <img class={styles['icon']} src={iconUrl()} alt="" decoding="async" />}

@@ -7,6 +7,7 @@ import type {
   StagedProduct,
   TurnStep,
 } from '../product-preview.ts';
+import { pullOnLeave } from '../pull-on-leave.ts';
 import { PlayerButtons } from './player-buttons.tsx';
 import { StageTurns } from './stage-turns.tsx';
 import styles from './product-stage.module.css';
@@ -65,9 +66,7 @@ export const ProductStage = (props: ProductStageProps) => {
           preview = props.openPreview(stage, setTurns);
         }}
         class={styles['stage']}
-        onPointerLeave={({ currentTarget, pointerType }) => {
-          if (pointerType === 'mouse' && currentTarget.matches(':active')) props.onPull?.();
-        }}
+        onPointerLeave={pullOnLeave(() => props.onPull?.())}
       />
       <Show when={props.canTurn && turns() !== 'none'}>
         <StageTurns isBlocked={turns() === 'blocked'} onTurn={turn} />
