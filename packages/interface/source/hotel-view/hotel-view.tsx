@@ -3,7 +3,7 @@ import type { NewsKind } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { NewsColors } from '../hotel-news-controls.ts';
-import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { NO_PLACE, PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
@@ -20,7 +20,6 @@ interface HotelViewProps {
   >;
 }
 
-const NO_PLACE = {};
 const OFFICIAL_COLORS: NewsColors = {
   textColor: '#000000',
   etchingColor: '#ffffff',

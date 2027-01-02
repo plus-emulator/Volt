@@ -3,7 +3,7 @@ import { For } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import type { Contributions } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
-import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { NO_PLACE, PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { PreferenceControls } from '../preference-controls.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -19,7 +19,6 @@ interface OtherSettingsProps {
   readonly onClose: () => void;
 }
 
-const NO_PLACE = {};
 const ONLINE_NOTICES: readonly (readonly [OnlineNotice, WindowTextKey])[] = [
   ['everyone', 'memenu.settings.other.friend.online.notification.0'],
   ['relationships', 'memenu.settings.other.friend.online.notification.1'],

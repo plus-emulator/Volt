@@ -4,7 +4,7 @@ import { followSource } from '../follow-source.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { Landmark } from '../landmarks.ts';
-import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { NO_PLACE, PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
 import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
 import { OpenSeasonalBalances } from '../seasonal-balances/open-seasonal-balances.tsx';
@@ -23,7 +23,6 @@ interface PurseCardProps {
   readonly onOpenSettings: (section: SettingsSection) => void;
 }
 
-const NO_PLACE = {};
 const MysteryKeys = lazy(() => import('../mystery-keys/mystery-keys.tsx'), { export: 'MysteryKeys' });
 
 export const PurseCard = (props: PurseCardProps) => {

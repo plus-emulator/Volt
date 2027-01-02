@@ -4,7 +4,7 @@ import { createCountdown } from '../create-countdown.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { NO_PLACE, PlacedParts } from '../placed-parts/placed-parts.tsx';
 import styles from './chat-bar.module.css';
 import { ChatInput } from './chat-input.tsx';
 import { focusOnTyping } from './focus-on-typing.ts';
@@ -19,8 +19,6 @@ interface ChatBarProps extends ChatControls {
   readonly bubblePicker: SolidElement;
   readonly children: SolidElement;
 }
-
-const NO_PLACE = {};
 
 export const ChatBar = (props: ChatBarProps) => {
   const readText = useFirstRoomTexts();

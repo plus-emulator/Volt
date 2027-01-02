@@ -9,7 +9,7 @@ import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
 import { followSource } from '../follow-source.ts';
 import { InterfacePart } from '../interface-part/interface-part.tsx';
-import { PlacedParts } from '../placed-parts/placed-parts.tsx';
+import { NO_PLACE, PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { OpenResolutions } from './open-resolutions.tsx';
 import { OpenChests } from './open-chests.tsx';
@@ -27,8 +27,6 @@ interface RoomInterfaceProps {
   readonly controls: HotelControls;
   readonly canBuild: boolean;
 }
-
-const NO_PLACE = {};
 
 const RoomChatBar = (props: { readonly controls: HotelControls }) => (
   <ChatBar

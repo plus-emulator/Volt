@@ -3,6 +3,8 @@ import type { ContributionList } from '../contribution-list.ts';
 import type { PlacedPart } from '../contributions.ts';
 import { followSource } from '../follow-source.ts';
 
+export const NO_PLACE = {};
+
 interface PlacedPartsProps<Place extends object> {
   readonly parts: ContributionList<PlacedPart<Place>>;
   readonly place: Place;
