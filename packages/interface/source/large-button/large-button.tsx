@@ -11,7 +11,7 @@ interface LargeButtonProps {
 export const LargeButton = (props: LargeButtonProps) => {
   loadPanelArt('help');
   return (
-    <span class={styles['large']} data-color={props.color}>
+    <span class={styles['large']} data-part={props.color === 'red' ? 'danger' : undefined} data-color={props.color}>
       <PushButton onPress={props.onPress}>{props.children}</PushButton>
     </span>
   );

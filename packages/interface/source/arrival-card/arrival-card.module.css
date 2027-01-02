@@ -11,7 +11,7 @@
     padding: 0.375rem 0.625rem 0 0.75rem;
     border-radius: var(--radius-field);
     background: var(--themed-bar, rgb(36 35 30 / 80%));
-    color: var(--color-text-on-dark);
+    color: var(--themed-text, var(--color-text-on-dark));
     visibility: hidden;
     clip-path: inset(0 0 0 100%);
     translate: -100% 0;
@@ -58,7 +58,7 @@
 
   .owner {
     margin-block-start: 0.25rem;
-    color: #999;
+    color: var(--themed-text-quiet, #999);
     font-size: var(--font-size-title);
     font-weight: bold;
     line-height: 1.3125rem;
@@ -77,8 +77,8 @@
     display: block;
     padding: 0 0.125rem 0 0.1875rem;
     border-radius: var(--radius-row);
-    background: #1c2935;
-    color: #1b79ab;
+    background: var(--themed-pressed, #1c2935);
+    color: var(--themed-link, #1b79ab);
     font-size: var(--font-size-fine);
     line-height: 0.8125rem;
 
@@ -92,7 +92,7 @@
     }
 
     &:hover {
-      color: #47a8e6;
+      color: var(--themed-text, #47a8e6);
     }
   }
 }

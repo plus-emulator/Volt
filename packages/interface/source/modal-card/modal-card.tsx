@@ -41,6 +41,7 @@ export const ModalCard = (props: ModalCardProps) => {
       open={canPlayOn}
       class={[frameStyles['frame'], styles['card']]}
       aria-label={props.title}
+      data-part="modal-card"
       data-look={props.look}
       data-frame={frame()?.shape}
       data-locked={props.isLocked ? '' : undefined}

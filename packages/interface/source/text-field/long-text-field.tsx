@@ -25,6 +25,7 @@ export const LongTextField = (props: LongTextFieldProps) => (
   <textarea
     ref={focusAtOpen(() => props.isFocusedAtOpen)}
     class={[styles['field'], styles['long']]}
+    data-part="field"
     aria-label={props.label}
     placeholder={props.hint}
     rows="3"

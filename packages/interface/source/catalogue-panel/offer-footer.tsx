@@ -43,7 +43,7 @@ export const OfferFooter = (props: OfferFooterProps) => {
         )}
       </Match>
       <Match when={!props.offer}>
-        <footer class={styles['choice']}>
+        <footer class={styles['choice']} data-part="prompt">
           <Well>
             <strong class={styles['hint']}>{readText('catalog.purchase.select.info')}</strong>
           </Well>

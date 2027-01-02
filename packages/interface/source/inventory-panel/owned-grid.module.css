@@ -72,11 +72,12 @@
     }
 
     .shop {
-      --size-control: 3.1875rem;
+      --size-control: var(--themed-button-height, 3.1875rem);
 
       inset: 13.125rem auto auto 14.75rem;
-      justify-items: center;
+      place-items: center;
       inline-size: 9.3125rem;
+      block-size: 3.1875rem;
     }
   }
 }

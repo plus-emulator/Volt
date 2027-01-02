@@ -21,10 +21,10 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
   const title = () => readText('widget.memenu.settings');
   return (
     <>
-      <button class={props.openerClass} type="button" title={title()} popovertarget={menuId}>
+      <button class={props.openerClass} data-part="purse-settings" type="button" title={title()} popovertarget={menuId}>
         <ArtIcon name="settings" title={title()} />
       </button>
-      <div id={menuId} class={styles['menu']} popover="auto">
+      <div id={menuId} class={styles['menu']} data-part="list" popover="auto">
         <For each={SECTIONS}>
           {([section, titleKey]) => (
             <button

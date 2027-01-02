@@ -25,7 +25,7 @@ export const PurchaseFooter = (props: PurchaseFooterProps) => {
   return (
     <footer>
       <PurchaseAlert notice={props.notice} onClose={props.purchase.cancel} />
-      <div class={styles['purchase']} data-stretched={props.isStretched ? '' : undefined}>
+      <div class={styles['purchase']} data-part="purchase" data-stretched={props.isStretched ? '' : undefined}>
         {props.children}
         <Show when={props.price}>
           {(price) => (

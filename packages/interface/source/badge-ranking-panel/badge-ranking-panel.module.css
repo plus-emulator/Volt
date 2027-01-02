@@ -67,14 +67,10 @@
     gap: 0.625rem;
     block-size: 1.75rem;
     translate: -50% 0;
-    color: var(--color-text-on-dark);
+    color: var(--themed-text, var(--color-text-on-dark));
     font-size: var(--font-size-title);
     font-weight: bold;
-    text-shadow:
-      0.0625rem 0 #000,
-      -0.0625rem 0 #000,
-      0 0.0625rem #000,
-      0 -0.0625rem #000;
+    text-shadow: var(--themed-glow, 0.0625rem 0 #000, -0.0625rem 0 #000, 0 0.0625rem #000, 0 -0.0625rem #000);
     white-space: nowrap;
     pointer-events: none;
   }

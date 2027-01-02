@@ -17,6 +17,7 @@ export const QuantityField = (props: QuantityFieldProps) => {
   return (
     <input
       class={styles['quantity']}
+      data-part="field"
       type="number"
       min="1"
       max={most()}

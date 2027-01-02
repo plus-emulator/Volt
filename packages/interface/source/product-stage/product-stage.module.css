@@ -9,6 +9,8 @@
   .stage {
     min-inline-size: 0;
     min-block-size: 0;
+    background: var(--themed-stage, #000);
+    filter: opacity(1);
     overflow: hidden;
 
     [data-view="arrived"] > &,

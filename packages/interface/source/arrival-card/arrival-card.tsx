@@ -23,6 +23,7 @@ export const ArrivalCard = (props: ArrivalCardProps) => {
       {(room) => (
         <aside
           class={styles['card']}
+          data-part="small-panel"
           aria-label={room().name}
           data-open={isOpen() ? '' : undefined}
           onPointerEnter={() => hover(true)}

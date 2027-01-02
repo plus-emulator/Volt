@@ -205,7 +205,7 @@
     inset-inline-end: 0.4375rem;
     inline-size: 0.3125rem;
     block-size: 0.625rem;
-    background: #d4d1cd;
+    background: var(--themed-text-soft, #d4d1cd);
     clip-path: polygon(
       0 0,
       20% 0,

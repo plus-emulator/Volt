@@ -33,7 +33,7 @@ export const PurseCard = (props: PurseCardProps) => {
   );
   return (
     <div class={styles['corner']}>
-      <div class={styles['purse']}>
+      <div class={styles['purse']} data-part="purse">
         <PurseBalances controls={props.controls} />
         <div class={styles['offers']}>
           <ClubButton controls={props.controls.club} onPress={() => props.onTogglePanel('club')} />
@@ -42,6 +42,7 @@ export const PurseCard = (props: PurseCardProps) => {
         <div class={styles['commands']}>
           <button
             class={styles['help']}
+            data-part="purse-help"
             type="button"
             title={readText('toolbar.help')}
             onClick={() => props.onTogglePanel('safety')}
@@ -50,6 +51,7 @@ export const PurseCard = (props: PurseCardProps) => {
           </button>
           <button
             class={styles['logout']}
+            data-part="purse-logout"
             type="button"
             title={readText('toolbar.logout')}
             onClick={props.controls.logOut}

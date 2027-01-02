@@ -23,7 +23,7 @@ export const RoomReloading = (props: { readonly controls: Pick<HotelControls, 'r
         <PushButton isDisabled={!canChange()} onPress={() => commands.reloadRoom(false)}>
           {text('wiredmenu.settings.room_state.reload')}
         </PushButton>
-        <span class={parts['danger']}>
+        <span class={parts['danger']} data-part="danger">
           <PushButton isDisabled={!isOwner()} onPress={() => setIsAsking(true)}>
             {text('wiredmenu.settings.room_state.roll_back')}
           </PushButton>

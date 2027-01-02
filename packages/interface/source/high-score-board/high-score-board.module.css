@@ -58,8 +58,8 @@
     margin: 0 0 0.125rem 0.0625rem;
     padding: 0.25rem 0.125rem 0;
     border-radius: var(--radius-small) var(--radius-small) 0 0;
-    background: #3f3f3f;
-    color: var(--color-text-on-backdrop);
+    background: var(--themed-panel, #3f3f3f);
+    color: var(--themed-text, var(--color-text-on-backdrop));
     font-size: var(--font-size-dense);
     text-align: center;
   }
@@ -109,10 +109,10 @@
     margin: 0;
     padding: 0;
     overflow: hidden auto;
-    border: 0.0625rem solid #676767;
+    border: 0.0625rem solid var(--themed-edge, #676767);
     border-radius: var(--radius-inner);
-    background: #000;
-    color: var(--color-text-on-dark);
+    background: var(--themed-sheet, #000);
+    color: var(--themed-text, var(--color-text-on-dark));
     list-style: none;
   }
 

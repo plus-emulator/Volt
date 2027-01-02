@@ -92,7 +92,7 @@ const ReportButtons = (props: ReportDetailsProps) => {
   };
   return (
     <div class={styles['buttons']}>
-      <span class={styles['useless']}>
+      <span class={styles['useless']} data-part="danger">
         <PushButton onPress={() => close('useless')}>Close as useless</PushButton>
       </span>
       <span class={styles['resolved']}>

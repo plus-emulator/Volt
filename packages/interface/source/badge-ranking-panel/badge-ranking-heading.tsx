@@ -11,7 +11,9 @@ interface BadgeRankingHeadingProps {
 
 export const BadgeRankingHeading = (props: BadgeRankingHeadingProps) => (
   <div class={styles['heading']}>
-    <span aria-hidden="true">{props.title}</span>
+    <span aria-hidden="true" data-part="title">
+      {props.title}
+    </span>
     <span class={styles['opener']}>
       <SelectField
         title={props.title}

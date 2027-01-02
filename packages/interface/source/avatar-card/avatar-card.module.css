@@ -38,6 +38,8 @@
     margin-block-end: 0.125rem;
     border: 0.0625rem solid transparent;
     border-image: var(--art-avatar-well);
+    border-radius: var(--radius-field);
+    background: var(--portrait-fill, none);
 
     & > span {
       place-items: center;
@@ -113,7 +115,7 @@
 
   .ownMotto {
     --color-field-hovered: transparent;
-    --color-selection-hint: #aaa;
+    --color-selection-hint: var(--themed-text-quiet, #aaa);
 
     position: relative;
     display: grid;

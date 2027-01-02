@@ -20,6 +20,7 @@ export const SeasonalBalance = (props: SeasonalBalanceProps) => {
   return (
     <button
       class={styles['balance']}
+      data-part="balance"
       type="button"
       data-currency={findPointsName(props.pointsType)}
       onClick={() => props.controls.links.follow(SHOP_LINK)}

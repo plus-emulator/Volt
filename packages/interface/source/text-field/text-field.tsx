@@ -21,6 +21,7 @@ export const TextField = (props: TextFieldProps) => (
   <input
     ref={focusAtOpen(() => props.isFocusedAtOpen)}
     class={styles['field']}
+    data-part="field"
     type={props.type}
     placeholder={props.hint ?? props.label}
     aria-label={props.label}

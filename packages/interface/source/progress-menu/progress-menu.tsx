@@ -45,6 +45,7 @@ export const ProgressMenu = (props: ProgressMenuProps) => {
         menu = element;
       }}
       class={[menuStyles['menu'], styles['menu']]}
+      data-part="small-panel"
       popover="manual"
     >
       <For each={entries()} keyed={({ title }) => title}>

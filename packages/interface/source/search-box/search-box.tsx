@@ -12,7 +12,7 @@ interface SearchBoxProps {
 export const SearchBox = (props: SearchBoxProps) => {
   loadPanelArt('groups', 'etched-field');
   return (
-    <div class={styles['box']}>
+    <div class={styles['box']} data-part="field">
       <ArtIcon name="group-search" title="" />
       <TextField type="search" label={props.label} longestText={props.longestText} onInput={props.onInput} />
     </div>

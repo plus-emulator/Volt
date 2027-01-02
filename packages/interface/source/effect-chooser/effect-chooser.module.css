@@ -11,7 +11,7 @@
     border-radius: var(--radius-inner);
     background: var(--themed-command, #42403b);
     box-shadow: inset 0 0 0 0.125rem var(--themed-edge, #5b5953);
-    color: #fff;
+    color: var(--themed-text, #fff);
     image-rendering: pixelated;
     translate: var(--shift-x) var(--shift-y);
 

@@ -37,12 +37,16 @@ export const MysteryKeys = (props: MysteryKeysProps) => {
   return (
     <section
       class={styles['tracker']}
+      data-part="side-card"
       data-folded={isFolded() ? '' : undefined}
       aria-label={readText('mysterybox.tracker.title')}
     >
-      <h3 class={styles['title']}>{readText('mysterybox.tracker.title')}</h3>
+      <h3 class={styles['title']} data-part="heading">
+        {readText('mysterybox.tracker.title')}
+      </h3>
       <button
         class={styles['fold']}
+        data-part="fold-button"
         type="button"
         title={isFolded() ? 'Show' : 'Hide'}
         aria-label={isFolded() ? 'Show the mystery box challenge' : 'Hide the mystery box challenge'}

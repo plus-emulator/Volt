@@ -20,6 +20,7 @@
     block-size: 5.125rem;
     margin: 0;
     padding: 0;
+    border-radius: calc(0.625rem * var(--themed-round, 0));
     background: var(--color-strip);
     overflow-y: auto;
     list-style: none;

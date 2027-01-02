@@ -15,8 +15,8 @@ export interface EventCardProps {
 const EventOffer = (props: EventCardProps) => {
   const readText = useWindowTexts();
   return (
-    <aside class={styles['card']} data-folded="">
-      <button class={styles['cover']} type="button" onClick={() => props.onPromote()}>
+    <aside class={styles['card']} data-part="side-card" data-folded="">
+      <button class={styles['cover']} data-part="fold-button" type="button" onClick={() => props.onPromote()}>
         <EventIcon locateImage={props.controls.locateImage} />
         <u class={styles['offer']}>{readText('roomad.get.event')}</u>
       </button>
@@ -34,9 +34,10 @@ export const EventCard = (props: EventCardProps) => {
   return (
     <Show when={running()} fallback={<EventOffer {...props} />}>
       {(event) => (
-        <aside class={styles['card']} data-folded={isUnfolded() ? undefined : ''}>
+        <aside class={styles['card']} data-part="side-card" data-folded={isUnfolded() ? undefined : ''}>
           <button
             class={styles['cover']}
+            data-part="fold-button"
             type="button"
             aria-expanded={isUnfolded() ? 'true' : 'false'}
             onClick={() => setIsUnfolded((wasUnfolded) => !wasUnfolded)}

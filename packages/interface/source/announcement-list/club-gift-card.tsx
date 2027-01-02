@@ -22,6 +22,7 @@ export const ClubGiftCard = (props: ClubGiftCardProps) => {
   return (
     <section
       class={styles['card']}
+      data-part="side-card"
       style={{ 'z-index': layer() }}
       aria-label={readText('notifications.title.club_gift')}
       onPointerDown={() => setLayer(raiseLayer)}

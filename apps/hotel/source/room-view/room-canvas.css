@@ -26,7 +26,3 @@ canvas {
 .hotel > .roomCanvas {
   z-index: -1;
 }
-
-section[tabindex] .roomCanvas {
-  filter: opacity(1);
-}

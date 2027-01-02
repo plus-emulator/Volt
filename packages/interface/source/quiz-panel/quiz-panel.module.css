@@ -4,7 +4,7 @@
     grid-template-rows: 1.0625rem minmax(0, 1fr) auto;
     font-size: var(--font-size-tools);
     line-height: 1.12;
-    text-shadow: 0 0.0625rem 0 rgb(255 255 255 / 70%);
+    text-shadow: 0 0.0625rem 0 var(--themed-shine, rgb(255 255 255 / 70%));
   }
 
   .rule {

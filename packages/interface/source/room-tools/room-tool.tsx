@@ -13,6 +13,7 @@ interface RoomToolProps {
 export const RoomTool = (props: RoomToolProps) => (
   <button
     class={styles['tool']}
+    data-part="room-tool"
     type="button"
     disabled={props.isDisabled}
     aria-pressed={props.isPressed ? 'true' : undefined}

@@ -1,7 +1,7 @@
 @layer components {
   .inventory {
     --board-margin: 0.125rem 0 0;
-    --inventory-page: var(--themed-sheet-low, #eceae0);
+    --inventory-page: var(--themed-panel, #eceae0);
     --tabs-line: inset 0 -0.0625rem 0 #fff, inset 0 -0.125rem 0 var(--color-field-border);
 
     box-sizing: border-box;

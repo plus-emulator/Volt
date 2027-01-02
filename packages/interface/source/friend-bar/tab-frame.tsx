@@ -21,11 +21,12 @@ export const TabFrame = (props: TabFrameProps) => {
     if (newState === 'closed') props.onClose?.();
   };
   return (
-    <div class={[styles['frame'], styles[props.look]]} style={{ 'anchor-name': `--${menuId}` }}>
+    <div class={[styles['frame'], styles[props.look]]} data-part="friend-tab" style={{ 'anchor-name': `--${menuId}` }}>
       {props.header(menuId)}
       <div
         id={menuId}
         class={[styles['frame'], styles[props.look], styles['menu']]}
+        data-part="friend-tab"
         style={{ 'position-anchor': `--${menuId}` }}
         popover="auto"
         role="presentation"

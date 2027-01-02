@@ -47,7 +47,9 @@ export const StackCell = (props: StackCellProps) => {
         <TintedIcon furniture={props.stack.top} iconUrl={description().iconUrl} />
       </Show>
       <Show when={count() > 1}>
-        <span class={styles['size']}>{count()}</span>
+        <span class={styles['size']} data-part="stack-size">
+          {count()}
+        </span>
       </Show>
       <Show when={props.stack.top.limitedEdition}>{(edition) => <LimitedMark value={edition().serialNumber} />}</Show>
       <Show when={props.stack.top.seedRarity !== undefined}>

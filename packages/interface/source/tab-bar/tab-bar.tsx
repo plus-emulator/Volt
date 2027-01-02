@@ -21,6 +21,7 @@ export const TabBar = <Tab,>(props: TabBarProps<Tab>) => {
           {(tab) => (
             <button
               class={styles['tab']}
+              data-part="tab"
               type="button"
               aria-pressed={props.chosen === tab().value ? 'true' : undefined}
               onClick={({ currentTarget }) => {

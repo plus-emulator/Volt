@@ -30,7 +30,6 @@
       inset: 0.0625rem;
       z-index: -1;
       background: var(--footer-art, linear-gradient(var(--color-panel-header) 0 0)) no-repeat;
-      filter: var(--themed-dim, none);
       content: "";
     }
   }

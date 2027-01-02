@@ -55,7 +55,7 @@
     grid-template-columns: max(2.1875rem, var(--size-control)) minmax(0, 1fr);
     padding-block-start: 0.25rem;
     background: var(--color-tab-shelf);
-    box-shadow: inset 0 -0.0625rem 0 var(--color-tab-shelf-edge);
+    box-shadow: var(--themed-tabs-line, inset 0 -0.0625rem 0 var(--color-tab-shelf-edge));
 
     & > [data-tabs] {
       --color-bubble: transparent;

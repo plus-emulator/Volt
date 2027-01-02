@@ -17,7 +17,7 @@ export const ClearVariable = (props: ClearVariableProps) => {
     previous === props.variable?.id ? previous : undefined,
   );
   return (
-    <span class={parts['danger']}>
+    <span class={parts['danger']} data-part="danger">
       <PushButton
         label={text('wiredmenu.variable_overview.delete_all.title')}
         isDisabled={!props.variable}

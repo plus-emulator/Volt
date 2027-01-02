@@ -1,8 +1,8 @@
 @layer components {
   .tray {
     --tray-backdrop: var(--themed-bar, rgb(36 35 30 / 63.5%));
-    --tray-time: #a0a0a0;
-    --tray-room: #f00;
+    --tray-time: var(--themed-text-quiet, #a0a0a0);
+    --tray-room: var(--themed-alarm, #f00);
     --tray-width: min(25.8125rem, 100% - 3rem);
     --tray-easing: cubic-bezier(0.33, 1, 0.68, 1);
 

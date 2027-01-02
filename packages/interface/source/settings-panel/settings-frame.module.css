@@ -2,8 +2,8 @@
   .frame {
     --settings-fill: var(--themed-bar, #58544e);
     --settings-edge: var(--themed-bar-edge, #79756e);
-    --settings-line: #2f2f2f;
-    --settings-text: #fff;
+    --settings-line: var(--themed-edge, #2f2f2f);
+    --settings-text: var(--themed-text, #fff);
 
     position: absolute;
     inset-block-start: 0.0625rem;

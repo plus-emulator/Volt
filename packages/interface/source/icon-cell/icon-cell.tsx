@@ -18,6 +18,7 @@ interface IconCellProps {
 export const IconCell = (props: IconCellProps) => (
   <button
     class={styles[props.isFramed ? 'framed' : 'cell']}
+    data-part="cell"
     type="button"
     title={props.title}
     aria-label={props.isNew ? `${props.label}, new` : props.label}

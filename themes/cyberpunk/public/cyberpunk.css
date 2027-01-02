@@ -1,66 +1,141 @@
+@import url("shapes.css");
+
+@font-face {
+  font-family: "Cyberpunk Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
 @layer theme {
   :root {
-    --color-field: #0f1e30;
-    --color-field-border: rgb(62 243 255 / 50%);
-    --color-field-hovered: #14283d;
+    --themed-round: 0;
+    --themed-key:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%238fb8c4' stroke='%233ef3ff'/%3E%3C/svg%3E")
+      7 fill / 7px;
+    --themed-capitals: uppercase;
+    --themed-press: 1;
+    --themed-glow: 0 0 0.375rem rgb(62 243 255 / 45%);
+    --themed-tab-font: 0.6875rem var(--font-mono);
+    --themed-tab-spacing: 0.1em;
+    --themed-tab-stroke: 0;
+    --themed-tabs-line: inset 0 -0.0625rem rgb(255 255 255 / 8%);
+    --themed-accent: #b7ff3e;
+    --themed-accent-hovered: #c8ff6a;
+    --themed-accent-pressed: #9fe02b;
+    --themed-accent-edge: #b7ff3e;
+    --themed-accent-text: #07070f;
+    --themed-danger: #ff5266;
+    --themed-danger-hovered: #ff6e7f;
+    --themed-danger-pressed: #e63a50;
+    --themed-danger-edge: #ff5266;
+    --themed-danger-text: #07070f;
+    --themed-close: #07070f;
+    --themed-close-hovered: #ff3ea5;
+    --themed-close-pressed: #d92a88;
+    --themed-close-mark: #ff3ea5;
+    --themed-close-mark-hovered: #07070f;
+    --themed-close-edge: inset 0 0 0 0.0625rem #ff3ea5, 0 0 0.375rem rgb(255 62 165 / 35%);
+    --themed-on: #3ef3ff;
+    --themed-on-edge: #3ef3ff;
+    --themed-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.6-5' fill='none' stroke='%2307070f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --themed-chosen-dot: linear-gradient(#3ef3ff 0 0) center / 0.375rem 0.375rem no-repeat #0c0f1d;
+    --themed-chosen-ring: inset 0 0 0 0.0625rem #ff3ea5, 0 0 0.5rem rgb(255 62 165 / 40%);
+    --themed-chosen-edge: #3ef3ff;
+    --themed-field-ring: 0 0 0 0.0625rem rgb(62 243 255 / 35%), 0 0 0.5rem rgb(62 243 255 / 35%);
+    --themed-help-sign:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.6 7.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.7v.4' fill='none' stroke='%233ef3ff' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='9.2' y='13.8' width='1.6' height='1.6' fill='%233ef3ff'/%3E%3C/svg%3E")
+      center / 1.125rem no-repeat;
+    --themed-help-sign-edge: rgb(62 243 255 / 60%);
+    --themed-help: transparent;
+    --themed-help-text: #3ef3ff;
+    --themed-help-edge: inset 0 0 0 0.0625rem rgb(62 243 255 / 70%);
+    --themed-logout: transparent;
+    --themed-logout-edge: inset 0 0 0 0.0625rem #ff5266;
+    --themed-settings: transparent;
+    --themed-pale-icon: none;
+    --themed-chat-shadow: inset 0 0 0 0.0625rem rgb(255 62 165 / 80%), 0 0 0.875rem rgb(255 62 165 / 28%);
+    --themed-item-edge-hovered: inset 0 0 0 0.0625rem rgb(62 243 255 / 70%);
+    --themed-button-edge-hovered: #3ef3ff;
+    --themed-blur: none;
+    --themed-tab: transparent;
+    --themed-tab-hovered: transparent;
+    --themed-tab-chosen: transparent;
+    --themed-tab-shadow: inset 0 -0.125rem #3ef3ff;
+    --themed-tab-text-hovered: #e6e9f2;
+    --themed-tab-text-chosen: #3ef3ff;
+    --themed-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5l3-3' fill='none' stroke='%233ef3ff' stroke-width='1.4' stroke-linecap='square'/%3E%3C/svg%3E");
+    --themed-grip: rgb(62 243 255 / 55%);
+    --themed-light: linear-gradient(transparent 0 0);
+    --themed-window-edge: inset 0 0 0 0.0625rem #ff3ea5;
+    --themed-window-shadow: 0 0 0 0.0625rem rgb(255 62 165 / 16%), 0 0 1.5rem rgb(255 62 165 / 28%);
+    --themed-bar: rgb(4 4 10 / 96%);
+    --themed-bar-light: inset 0 0 0 0.0625rem rgb(62 243 255 / 70%);
+    --themed-bar-shadow: 0 0 1rem rgb(62 243 255 / 22%);
+    --themed-credits: #ffd45e;
+    --themed-diamonds: #7af6ff;
+    --themed-duckets: #ff8fd5;
+    --themed-club: #3ef3ff;
+    --themed-command: #0c0f1d;
+    --themed-dark-icon: invert(0.9);
+    --themed-inverted: none;
+    --themed-page-header:
+      linear-gradient(100deg, rgb(62 243 255 / 13%), rgb(62 243 255 / 2%) 60%, rgb(255 62 165 / 6%)), #0c0f1d;
+    --themed-command-hovered: #0f2533;
+    --themed-text: #e6e9f2;
+    --themed-text-soft: #c0c6d8;
+    --themed-text-quiet: #9aa2ba;
+    --themed-sheet: #0c0f1d;
+    --themed-sheet-low: #0a0c17;
+    --themed-sheet-sunk: #04040a;
+    --themed-edge: rgb(62 243 255 / 16%);
+    --themed-edge-strong: rgb(62 243 255 / 34%);
+    --themed-hovered: #0c1a26;
+    --themed-pressed: #0f2533;
+    --font-mono: "Cyberpunk Mono", ui-monospace, consolas, monospace;
     --color-panel: #07070f;
-    --color-panel-header: #0d5f70;
-    --color-title-bar: #120a1c;
     --color-window-title: #3ef3ff;
     --color-text-on-field: #e6e9f2;
-    --color-placeholder: #a5adc4;
+    --color-field: #0c0f1d;
+    --color-field-hovered: #0c0f1d;
+    --color-field-border: rgb(62 243 255 / 50%);
+    --color-placeholder: #9aa2ba;
+    --color-tab-shelf: transparent;
+    --color-strip: #0a0c17;
+    --color-row: #0c0f1d;
+    --color-row-striped: #0a0c17;
+    --color-row-tools: #0a0c17;
+    --color-name-row-shaded: #0a0c17;
+    --color-name-row-hovered: #0c1a26;
+    --color-name-row-chosen: #0f2533;
+    --color-chosen: #ff3ea5;
+    --color-selection: #04040a;
+    --color-selection-rule: rgb(62 243 255 / 16%);
+    --color-card: #04040a;
     --color-heading: #3ef3ff;
     --color-chat-field: #0c0f1d;
-    --color-strip: #0c0f1d;
-    --color-tab-shelf: #0c0f1d;
     --color-well: #0c0f1d;
     --color-well-edge: rgb(62 243 255 / 34%);
     --color-well-rim: rgb(62 243 255 / 8%);
-    --color-chosen: #a31463;
-    --color-row: #101527;
-    --color-row-striped: #0b0e1a;
-    --color-row-tools: #161d33;
-    --color-name-row-shaded: #0b0e1a;
-    --color-name-row-hovered: #14344a;
-    --color-name-row-chosen: #7d1750;
     --color-profile-note: #a5adc4;
     --color-profile-cover-card: #101527;
     --color-tool: #1b2440;
     --color-bubble: #1b2440;
     --color-picture-backdrop: #1b2440;
     --color-shop-header: #1d0c26;
-    --color-group-header: #1d0c26;
-    --color-group-header-edge: #ff3ea5;
-    --color-selection: #0a0c17;
-    --color-selection-rule: rgb(62 243 255 / 34%);
-    --color-card: #0a0c17;
-    --color-bar-edge: #1a1026;
+    --color-group-header: var(--themed-page-header);
+    --color-group-header-edge: rgb(62 243 255 / 34%);
     --color-link: #3ef3ff;
     --color-link-hovered: #ff8ccb;
     --color-accepted: #0f7a4d;
     --color-alert-text: #ff8c9a;
     --color-scroll-track: #0b0e1a;
     --color-scroll-thumb: #ff3ea5;
-    --themed-text: #e6e9f2;
-    --themed-text-quiet: #a5adc4;
     --themed-link: #3ef3ff;
     --themed-alarm: #ff8c9a;
-    --themed-sheet: #101527;
-    --themed-sheet-low: #0c0f1d;
-    --themed-edge: rgb(62 243 255 / 34%);
     --themed-shine: rgb(62 243 255 / 10%);
-    --themed-pressed: #a31463;
-    --themed-bar: rgb(4 4 10 / 94%);
-    --themed-bar-edge: rgb(255 62 165 / 60%);
-    --themed-command: #0c0f1d;
-    --themed-command-hovered: #a31463;
-    --themed-frame: none;
-    --themed-frame-edge: #ff3ea5;
     --themed-frame-light: 0 0 1rem rgb(255 62 165 / 30%), 0 0.5rem 1.5rem rgb(0 0 0 / 60%);
-    --themed-frame-filter: none;
-    --themed-panel: #07070f;
     --themed-fade: 0.85;
-    --themed-icon-ground: #8fb8c4;
     --themed-dim: brightness(0.6);
     --themed-title-shadow: 0 0 0.1875rem #000, 0 0 0.375rem #000;
     --themed-band: #0d5f70;
@@ -76,118 +151,15 @@
     --color-blue-team: #0a5a85;
     --themed-thumb: linear-gradient(90deg, transparent 0.3125rem, #ff3ea5 0 0.75rem, transparent 0);
     --themed-thumb-horizontal: linear-gradient(transparent 0.3125rem, #ff3ea5 0 0.75rem, transparent 0);
-    --radius-inner: 0;
-    --radius-field: 0;
-    --radius-window: 0;
-    --radius-button: 0;
-    --radius-row: 0;
-    --radius-small: 0;
-    --art-avatar-menu:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%230c0f1d' stroke='%23ff3ea5'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-card:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%230a0c17' stroke='%23ff3ea5'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-finder-tab:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%230d4a58' stroke='%233ef3ff'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-finder-tab-hovered:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%2312606f' stroke='%233ef3ff'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-friend-tab:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%234a1236' stroke='%23ff3ea5'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-friend-tab-hovered:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%23661a4b' stroke='%23ff3ea5'/%3E%3C/svg%3E")
-      7 fill / 7px;
     --icon-ranking-header: linear-gradient(var(--themed-sheet) 0 0);
     --icon-ranking-row-odd: linear-gradient(var(--themed-sheet) 0 0);
     --icon-ranking-row-even: linear-gradient(var(--themed-sheet) 0 0);
     --icon-ranking-row-own: linear-gradient(var(--themed-pressed) 0 0);
-    --art-blue-dragon-button:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%231a6166' stroke='%232f8f96'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-blue-dragon-button-hovered:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%231f7076' stroke='%233fa5ac'/%3E%3C/svg%3E")
-      7 fill / 7px;
     --icon-offer-seal: radial-gradient(circle, var(--themed-gold) 68%, transparent 69%);
     --icon-friend-arrow-down-black: var(--icon-friend-arrow-down-white);
     --icon-friend-arrow-right-black: var(--icon-friend-arrow-right-white);
     --icon-friend-drop: var(--icon-friend-arrow-down-white);
-    --art-button: initial;
-    --art-button-hovered: initial;
-    --art-button-pressed: initial;
-    --art-button-off: initial;
-    --art-alert-button: initial;
-    --art-alert-button-hovered: initial;
-    --art-alert-button-pressed: initial;
-    --art-alert-button-off: initial;
-    --art-thick-button: initial;
-    --art-thick-button-hovered: initial;
-    --art-thick-button-pressed: initial;
-    --art-thick-button-off: initial;
-    --art-plain-button: initial;
-    --art-plain-button-hovered: initial;
-    --art-plain-button-pressed: initial;
-    --art-plain-button-off: initial;
-    --art-plain-thick-button: initial;
-    --art-plain-thick-button-hovered: initial;
-    --art-plain-thick-button-pressed: initial;
-    --art-plain-thick-button-off: initial;
-    --art-gray-button: initial;
-    --art-gray-button-hovered: initial;
-    --art-gray-button-pressed: initial;
-    --art-gray-button-off: initial;
-    --art-forum-button: initial;
-    --art-forum-button-hovered: initial;
-    --art-forum-button-pressed: initial;
-    --art-forum-page-button-off: initial;
-    --art-etched-button: initial;
-    --art-etched-button-hovered: initial;
-    --art-etched-button-pressed: initial;
-    --art-tab: initial;
-    --art-tab-hovered: initial;
-    --art-tab-chosen: initial;
-    --art-low-tab: initial;
-    --art-low-tab-hovered: initial;
-    --art-low-tab-chosen: initial;
-    --art-group-tab: initial;
-    --art-group-tab-hovered: initial;
-    --art-group-tab-chosen: initial;
-    --art-field: initial;
-    --art-select: initial;
-    --art-light-select: initial;
-    --art-etched-field: initial;
-    --art-conversation-bubble: initial;
-    --art-conversation-face: initial;
-    --art-profile-group: initial;
-    --art-group-slot: initial;
-    --art-group-slot-previewed: initial;
-    --art-group-grid: initial;
-    --art-group-edged: initial;
-    --art-search-bar: initial;
-    --art-item-cell: initial;
-    --art-description: initial;
-    --art-offer-table: initial;
-    --art-navigator-box: initial;
-    --art-navigator-sharp-box: initial;
-    --art-room-card: initial;
-    --art-model: initial;
-    --art-help-sunk: initial;
-    --art-help-bubble: initial;
-    --art-staff-tool-hovered: initial;
-    --art-forum-list: initial;
-    --art-shot-roll: initial;
-    --icon-scroll-track: initial;
-    --icon-scroll-track-horizontal: initial;
-    --icon-scroll-up: initial;
-    --icon-scroll-down: initial;
-    --icon-scroll-left: initial;
-    --icon-scroll-right: initial;
-    --art-chosen-model: initial;
     --icon-keyboard-pattern: initial;
-    --icon-plain-scroll-up: initial;
-    --icon-plain-scroll-down: initial;
     --icon-talent-achieved: linear-gradient(var(--themed-band) 0 0);
     --icon-talent-unachieved: linear-gradient(var(--themed-sheet) 0 0);
     --icon-talent-unachieved-left: linear-gradient(transparent 0 0);
@@ -195,111 +167,38 @@
     --icon-talent-task-fill: linear-gradient(var(--themed-good) 0 0);
     --icon-talent-mask-left: initial;
     --icon-talent-mask-right: initial;
-    --icon-frame-blue-close: initial;
-    --icon-frame-blue-close-hovered: initial;
-    --icon-frame-blue-close-pressed: initial;
-    --icon-frame-music-blue-close: initial;
-    --icon-frame-music-blue-close-hovered: initial;
-    --icon-frame-music-blue-close-pressed: initial;
-    --icon-frame-black-close: initial;
-    --icon-frame-black-close-hovered: initial;
-    --icon-frame-black-close-pressed: initial;
-    --icon-frame-charcoal-close: initial;
-    --icon-frame-charcoal-close-hovered: initial;
-    --icon-frame-charcoal-close-pressed: initial;
-    --icon-frame-yellow-close: initial;
-    --icon-frame-yellow-close-hovered: initial;
-    --icon-frame-yellow-close-pressed: initial;
-    --icon-frame-illumina-close: initial;
-    --icon-frame-illumina-close-hovered: initial;
-    --icon-frame-illumina-close-pressed: initial;
-    --icon-frame-illumina-conversations-close: initial;
-    --icon-frame-illumina-conversations-close-hovered: initial;
-    --icon-frame-illumina-conversations-close-pressed: initial;
-    --art-main-button: initial;
-    --art-main-button-hovered: initial;
-    --art-main-button-pressed: initial;
-    --art-main-button-off: initial;
-    --art-thick-main-button: initial;
-    --art-thick-main-button-hovered: initial;
-    --art-thick-main-button-pressed: initial;
-    --art-thick-main-button-off: initial;
-    --art-club-buy-button: initial;
-    --art-club-buy-button-hovered: initial;
-    --art-club-buy-button-pressed: initial;
-    --art-club-button: initial;
-    --art-club-button-hovered: initial;
-    --art-club-button-pressed: initial;
-    --art-save-button: initial;
-    --art-save-button-hovered: initial;
-    --art-save-button-pressed: initial;
-    --art-save-button-off: initial;
-    --art-plan-button: initial;
-    --art-plan-button-hovered: initial;
-    --art-plan-button-pressed: initial;
-    --art-forum-main-button: initial;
-    --art-forum-main-button-hovered: initial;
-    --art-forum-main-button-pressed: initial;
-    --art-forum-main-button-off: initial;
-    --art-label-ready-button: initial;
-    --art-label-ready-button-hovered: initial;
-    --art-label-ready-button-pressed: initial;
-    --art-label-ready-button-off: initial;
-    --art-help-green-button: initial;
-    --art-help-green-button-hovered: initial;
-    --art-help-green-button-pressed: initial;
-    --art-music-start-button: initial;
-    --art-music-start-button-hovered: initial;
-    --art-music-start-button-pressed: initial;
-    --art-place-one: initial;
-    --art-place-one-hovered: initial;
-    --art-place-one-pressed: initial;
-    --art-place-one-off: initial;
-    --art-place-many: initial;
-    --art-place-many-hovered: initial;
-    --art-place-many-pressed: initial;
-    --art-place-many-off: initial;
-    --art-offer-button: initial;
-    --art-offer-button-hovered: initial;
-    --art-offer-button-pressed: initial;
-    --art-offer-button-off: initial;
-    --art-play-button: initial;
-    --art-play-button-hovered: initial;
-    --art-play-button-pressed: initial;
-    --art-play-button-off: initial;
-    --art-thumbnail-capture: initial;
-    --art-thumbnail-capture-hovered: initial;
-    --art-thumbnail-capture-pressed: initial;
-    --art-thumbnail-capture-off: initial;
-    --art-confirmation-button: initial;
-    --art-confirmation-button-hovered: initial;
-    --art-confirmation-button-pressed: initial;
-    --art-wired-note: initial;
-    --art-wired-paper: initial;
-    --art-wired-slot: initial;
-    --art-wired-select: initial;
-    --art-wired-select-end: initial;
-    --art-wired-bubble: initial;
-    --art-high-score-bubble: initial;
-    --icon-high-score-pointer: initial;
-    --icon-friend-sheet: initial;
-    --icon-friend-tray: initial;
-    --icon-friend-search-tray: initial;
-    --icon-friend-tool: initial;
-    --icon-friend-tool-hovered: initial;
-    --icon-friend-tool-pressed: initial;
-    --icon-friend-tool-off: initial;
 
     color-scheme: dark;
   }
 
-  [data-key] {
-    --art-key:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect x='.5' y='.5' width='23' height='23' rx='0' fill='%238fb8c4' stroke='%233ef3ff'/%3E%3C/svg%3E")
-      7 fill / 7px;
-    --art-button: var(--art-key);
-    --art-button-hovered: var(--art-key);
-    --art-button-off: var(--art-key);
-    --color-text-on-field: #151515;
+  [data-part="title"] {
+    font: bold 0.75rem var(--font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: var(--themed-glow);
+    word-spacing: 0;
+  }
+
+  :is([data-part="panel"], [data-part="modal-card"]):has([data-key]) > header > [data-part="title"] {
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+
+  [data-part="page-header"] {
+    border-color: rgb(62 243 255 / 34%);
+
+    & > img:first-child {
+      filter: grayscale(1) sepia(1) hue-rotate(140deg) saturate(3);
+      mask-image: linear-gradient(90deg, transparent 38%, #000 72%);
+      opacity: 0.16;
+    }
+  }
+
+  [data-part="stage"]:not([data-bundle], [data-unstaged])::after {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 0.0625rem rgb(62 243 255 / 34%);
+    content: "";
+    pointer-events: none;
   }
 }

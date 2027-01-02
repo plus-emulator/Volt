@@ -7,6 +7,7 @@ import { AskForTexts } from '../window-text-provider.tsx';
 const CloseButton = (props: { readonly onPress: () => void }) => (
   <button
     class={[styles['button'], styles['close']]}
+    data-part="close"
     type="button"
     aria-label="Close"
     onPointerDown={(event) => event.stopPropagation()}
@@ -37,7 +38,9 @@ export const PanelHeader = (props: PanelHeaderProps) => {
       <Show when={props.subtitle}>
         <p class={styles['subtitle']}>{props.subtitle}</p>
       </Show>
-      <h2 class={styles['title']}>{props.title}</h2>
+      <h2 class={styles['title']} data-part="title">
+        {props.title}
+      </h2>
       <Show when={props.onHelp}>
         {(showHelp) => <HelpButton class={[styles['button'], styles['help']]} onPress={() => showHelp()()} />}
       </Show>

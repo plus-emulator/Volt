@@ -14,6 +14,7 @@ interface PushButtonProps {
 export const PushButton = (props: PushButtonProps) => (
   <button
     class={styles['button']}
+    data-part="button"
     type="button"
     aria-label={props.label}
     title={props.label}

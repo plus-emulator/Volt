@@ -8,7 +8,7 @@ A theme is a folder in `themes`, with a `theme.json` ([how a hotel installs one]
 
 ## Tokens first, code when a part must look different
 
-The two official themes of the first Volt needed 22,000 lines of CSS, because they select its elements one by one. Here a theme sets tokens first, so it does not depend on how a component is built.
+The two official themes of the first Volt needed 22,000 lines of CSS, because they select its elements one by one. Here a theme sets tokens first. It may also style [parts that the components name](0214-named-parts-for-themes.md), so it does not depend on how a component is built.
 
 A first version of this decision kept code out of themes. That made the first Volt the client with more possibilities, and a hotel that wants its own toolbar expects it from a theme, because it must go when the player chooses another theme. So a theme may name an `entry`. Its code gets the API of a plugin and `replacePart`, which puts a component in the place of one named part of the interface. The component receives the standard part, so it can also keep it and add something.
 

@@ -34,9 +34,10 @@ export const RoomTools = (props: RoomToolsProps) => {
     props.controls.commands.showRoomTools(true);
   };
   return (
-    <section class={styles['tools']} aria-label="Room tools">
+    <section class={styles['tools']} data-part="room-tools" aria-label="Room tools">
       <button
         class={styles['handle']}
+        data-part="handle"
         type="button"
         title={isOpen() ? 'Hide the room tools' : 'Show the room tools'}
         aria-expanded={isOpen() ? 'true' : 'false'}

@@ -23,6 +23,7 @@ export const PageField = (props: PageFieldProps) => {
   return (
     <input
       class={styles['number']}
+      data-part="field"
       aria-label="Page"
       inputmode="numeric"
       value={typed() ?? String(props.pageNumber)}

@@ -82,6 +82,7 @@
     grid-template-columns: var(--entry-commands);
     align-items: center;
     min-block-size: var(--entry-commands-height);
+    border-radius: calc(0.625rem * var(--themed-round, 0));
     background: var(--color-strip);
 
     & > :first-child {

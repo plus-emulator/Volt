@@ -72,6 +72,7 @@ export const MenuFrame = (props: MenuFrameProps) => {
       <nav
         ref={setMenu}
         class={[bubbleStyles['bubble'], styles['menu']]}
+        data-part="menu"
         data-bare={props.look === 'bare'}
         data-own={props.look !== 'other'}
         data-pet={props.look === 'pet'}

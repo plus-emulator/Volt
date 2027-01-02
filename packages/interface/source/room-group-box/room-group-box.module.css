@@ -3,7 +3,7 @@
     position: relative;
     inline-size: 12.1875rem;
     block-size: 1.5625rem;
-    background-repeat: no-repeat;
+    background: var(--picture) no-repeat;
     color: var(--color-text-on-dark);
     font-size: var(--font-size-medium);
     font-weight: bold;

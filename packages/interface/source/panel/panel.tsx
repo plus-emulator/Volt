@@ -51,6 +51,7 @@ export const Panel = (props: PanelProps) => {
         class={[frameStyles['frame'], styles['panel'], props.phoneForm && phoneStyles['form']]}
         tabindex={-1}
         aria-label={props.title}
+        data-part="panel"
         data-see-through={props.isSeeThrough ? '' : undefined}
         data-art={props.art}
         data-phone={props.phoneForm}

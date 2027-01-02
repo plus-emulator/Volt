@@ -13,6 +13,7 @@ interface PageRowProps {
 export const PageRow = (props: PageRowProps) => (
   <button
     class={styles['row']}
+    data-part="row"
     type="button"
     data-nested={props.isNested ? '' : undefined}
     aria-current={props.isOpen ? 'page' : undefined}

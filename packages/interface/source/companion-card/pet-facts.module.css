@@ -38,7 +38,7 @@
 
   .skill {
     margin-block: 0.5rem 0.125rem;
-    color: #a4a4a4;
+    color: var(--themed-text-quiet, #a4a4a4);
   }
 
   .status {

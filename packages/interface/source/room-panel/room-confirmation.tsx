@@ -19,7 +19,7 @@ export const RoomConfirmation = (props: RoomConfirmationProps) => {
   return (
     <Portal>
       <Panel title={props.title} rules={CONFIRMATION_RULES} onClose={props.onClose}>
-        <div class={styles['confirmation']}>
+        <div class={styles['confirmation']} data-part="danger">
           <p class={styles['text']}>{props.text}</p>
           <PushButton
             isMainAction

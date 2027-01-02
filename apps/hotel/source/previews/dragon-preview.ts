@@ -47,7 +47,6 @@ export const openDragonPreview = async (
   await art.loadPetArt(DRAGON_TYPE);
   const room = new Room();
   const roomCanvas = new RoomCanvas(room, art, { isSeeThrough: true, zoom: ZOOM });
-  roomCanvas.element.style.filter = 'none';
   for (const { breedNumber, roomIndex, rotation } of DRAGONS) {
     room.addAvatar({
       ...poseAvatar({ kind: 'pet', figure: `${DRAGON_TYPE} ${breedNumber} ${DRAGON_TINT}` }),

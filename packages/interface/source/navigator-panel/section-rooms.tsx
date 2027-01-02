@@ -25,6 +25,7 @@ export const SectionRooms = (props: SectionRoomsProps) => {
   return (
     <div
       class={[styles['line'], styles['rooms']]}
+      data-part="section-rooms"
       data-tiles={props.roomLine.section.hasPictures ? '' : undefined}
       data-first={props.roomLine.position === 0 ? '' : undefined}
       data-last={props.roomLine.isLast ? '' : undefined}

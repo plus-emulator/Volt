@@ -94,6 +94,7 @@ export const OfferPreview = (props: OfferPreviewProps) => {
   return (
     <section
       class={styles['preview']}
+      data-part="stage"
       data-bundle={props.contents ? '' : undefined}
       data-unstaged={findStagedProduct(props.offer) && !props.isWorn ? undefined : ''}
       data-worn={props.isWorn ? '' : undefined}

@@ -52,6 +52,7 @@ class ProductRoom implements ProductPreview {
   constructor(container: Element, options: PreviewOptions) {
     this.#options = options;
     this.#canvas = new RoomCanvas(this.#room, new RoomArt(options.artSources), {
+      isSeeThrough: true,
       onShift: () => this.#followDrawing(),
     });
     const spot = { room: this.#room, position: STAGE_CENTER, roomIndex: SHOWN_ID };

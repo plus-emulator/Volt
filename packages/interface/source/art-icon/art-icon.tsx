@@ -6,7 +6,7 @@ interface ArtIconProps {
 }
 
 export const ArtIcon = (props: ArtIconProps) => (
-  <span class={styles['icon']} style={{ '--icon': `var(--icon-${props.name})` }}>
+  <span class={styles['icon']} data-icon={props.name} style={{ '--icon': `var(--icon-${props.name})` }}>
     {props.title}
   </span>
 );

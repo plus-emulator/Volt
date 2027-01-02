@@ -200,7 +200,7 @@
     padding: 0.1875rem 0 0;
     border: 0;
     background: none;
-    color: #23c5ff;
+    color: var(--themed-link, #23c5ff);
     font: inherit;
     font-weight: bold;
     text-decoration: underline;

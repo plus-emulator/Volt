@@ -53,7 +53,8 @@
     padding: 0.25rem 0.5625rem;
     border: 0.0625rem solid var(--color-well);
     border-image: var(--art-wired-slot);
-    background: var(--color-well) content-box;
+    border-radius: calc(0.625rem * var(--themed-round, 0));
+    background: var(--color-well) var(--slot-area, content-box);
     box-shadow: inset 0 0 0 0.5625rem var(--color-well);
     image-rendering: pixelated;
   }

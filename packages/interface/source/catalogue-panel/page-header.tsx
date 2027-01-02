@@ -22,7 +22,7 @@ export const PageHeader = (props: PageHeaderProps) => {
   const image = createMemo<string>((shownImage) => props.page.images[0] || shownImage || FIRST_HEADER_IMAGE);
   const iconNumber = () => (props.warehouse ? WAREHOUSE_ICON : props.node?.iconNumber);
   return (
-    <header class={styles['header']}>
+    <header class={styles['header']} data-part="page-header">
       <img class={styles['backdrop']} src={props.locateImage(`catalogue/${image()}.gif`)} alt="" />
       <Show when={iconNumber()}>
         {(number) => <img class={styles['icon']} src={props.locateImage(`catalogue/icon_${number()}.png`)} alt="" />}
