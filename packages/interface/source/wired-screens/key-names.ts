@@ -10,6 +10,7 @@ const ARROW_KEYS = { left: 37, up: 38, right: 39, down: 40 };
 export const ENTER_KEY = 13;
 export const SPACE_KEY = 32;
 export const CHAT_KEY = 84;
+export const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
 
 const listCodes = (characters: string): readonly number[] =>
   Array.from(characters, (character) => character.charCodeAt(0));

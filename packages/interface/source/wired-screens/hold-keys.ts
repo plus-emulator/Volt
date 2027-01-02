@@ -2,7 +2,7 @@ import type { KeyboardLayout, ScreenKeyboard } from '@volt/world';
 import { createSignal, onCleanup } from 'solid-js';
 import type { ChatField } from '../chat-field.ts';
 import { isTyping } from '../is-typing.ts';
-import { CHAT_KEY, findScreenKey, SCREEN_KEYS } from './key-names.ts';
+import { CHAT_KEY, findScreenKey, PRESS_KEYS, SCREEN_KEYS } from './key-names.ts';
 import { visitChat } from './visit-chat.ts';
 
 const MILLISECONDS_BEFORE_REPEAT = 500;
@@ -10,7 +10,6 @@ const MILLISECONDS_BETWEEN_REPEATS = 100;
 
 const CHAT_LETTER = String.fromCharCode(CHAT_KEY);
 const PRESS_KEY_TAKERS = 'a, button:focus-visible';
-const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
 
 const isMeantForPage = ({ altKey, ctrlKey, key, metaKey }: KeyboardEvent): boolean => {
   const hasShortcut = altKey || ctrlKey || metaKey;

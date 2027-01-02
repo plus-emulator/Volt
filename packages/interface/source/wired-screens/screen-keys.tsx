@@ -9,6 +9,7 @@ import {
   findPrintedKey,
   LETTER_CROSS,
   LETTER_ROWS,
+  PRESS_KEYS,
   SPACE_KEY,
 } from './key-names.ts';
 import styles from './screen-keys.module.css';
@@ -22,8 +23,6 @@ interface ScreenKeysProps {
 }
 
 type KeyGroupProps = ScreenKeysProps & { readonly codes: readonly number[]; readonly look: 'row' | 'cross' | 'wide' };
-
-const PRESS_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
 
 const KeyGroup = (props: KeyGroupProps) => {
   const findKey = (code: number): number => findMeantKey(code, props.keyboard.hasLetterArrows);
