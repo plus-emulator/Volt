@@ -1,5 +1,6 @@
 import { type PluginApi, VirtualGrid } from '@volt/plugin-api';
 import { Errored, Loading, Show } from 'solid-js';
+import slotStyles from '../slot-cell/slot-cell.module.css';
 import styles from './offer-list.module.css';
 import type { PickerOffer, PickerOffers } from './picker-offers.ts';
 
@@ -26,7 +27,7 @@ export const OfferList = (props: OfferListProps) => (
                 aria-label={offer().title}
                 onClick={() => props.onPick(offer())}
               >
-                <img class={styles['icon']} src={offer().iconUrl} alt="" loading="lazy" draggable={false} />
+                <img class={slotStyles['icon']} src={offer().iconUrl} alt="" loading="lazy" draggable={false} />
               </button>
             )}
           </VirtualGrid>

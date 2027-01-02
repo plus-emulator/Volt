@@ -28,14 +28,6 @@
     }
   }
 
-  .icon {
-    max-inline-size: 88%;
-    max-block-size: 88%;
-    object-fit: contain;
-    image-rendering: pixelated;
-    pointer-events: none;
-  }
-
   .note {
     margin: 0;
     padding: 1rem 0.5rem;
