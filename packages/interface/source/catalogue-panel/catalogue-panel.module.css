@@ -1,6 +1,7 @@
 @layer components {
   .catalogue {
     --color-chosen-edge: #82d1ed;
+    --color-chosen-cell: var(--color-chosen);
     --color-top-page: #666;
     --color-child-page: #52819a;
     --color-page-etching: #b4b4ae;
@@ -23,6 +24,7 @@
     &[data-warehouse] {
       --color-chosen: #ff8d00;
       --color-chosen-edge: #ffb53c;
+      --color-chosen-cell: var(--color-chosen-edge);
       --color-child-page: #b77734;
       --color-page-etching: #cf7200;
       --color-header-edge: #4e4844;

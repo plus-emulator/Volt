@@ -1,4 +1,5 @@
 import { cutLargeButtons } from '../sheet-names.ts';
+import { omitOffState } from '../skin-parts.ts';
 import type { PanelArt } from './panel-art.ts';
 
 const ANSWER_SHEET = 'illumina_light_radio_button_png';
@@ -27,9 +28,9 @@ export const HELP_ART: PanelArt = {
     { name: 'help-page-shown', sheet: PAGE_SHEET, region: [10, 0, 10, 11] },
   ],
   parts: [
-    ...cutLargeButtons('help-gray-button', [0xaa, 0xaa, 0xaa]),
-    ...cutLargeButtons('help-green-button', [0x00, 0xaa, 0x00]),
-    ...cutLargeButtons('help-red-button', [0xaa, 0x00, 0x00]),
+    ...omitOffState(cutLargeButtons('help-gray-button', [0xaa, 0xaa, 0xaa])),
+    ...omitOffState(cutLargeButtons('help-green-button', [0x00, 0xaa, 0x00])),
+    ...omitOffState(cutLargeButtons('help-red-button', [0xaa, 0x00, 0x00])),
     { name: 'help-sunk', sheet: 'illumina_light_border_sunk_png', region: [0, 0, 30, 30], slices: [14, 6, 4, 12] },
   ],
 };

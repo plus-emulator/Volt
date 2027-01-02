@@ -58,6 +58,7 @@
     --art-button: var(--art-turn-button);
     --art-button-hovered: var(--art-turn-button-hovered);
     --art-button-pressed: var(--art-turn-button-pressed);
+    --art-button-off: var(--art-turn-button-off);
 
     position: absolute;
     inset-block-start: var(--turn-top, 0.5rem);
