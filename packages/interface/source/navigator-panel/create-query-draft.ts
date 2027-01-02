@@ -1,4 +1,11 @@
-import { joinRoomQuery, type RoomFilter, type RoomSearch, splitRoomQuery } from '@volt/world';
+import {
+  COMPETITION_ROOMS,
+  EVERY_ROOM,
+  joinRoomQuery,
+  type RoomFilter,
+  type RoomSearch,
+  splitRoomQuery,
+} from '@volt/world';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
 import type { RoomBrowsing } from '../navigator-controls.ts';
 
@@ -21,7 +28,7 @@ export const createQueryDraft = ({ changeSearch, search }: RoomBrowsing): QueryD
   const current = createMemo<Draft>(() => {
     const draft = typed();
     if (draft?.over === search()) return draft;
-    const query = splitRoomQuery(search().query);
+    const query = splitRoomQuery(search().category === COMPETITION_ROOMS ? '' : search().query);
     return { ...query, isLeftOver: false, canRepeat: query.text !== '' };
   });
   const write = (over: RoomSearch, draft: Draft): void => {
@@ -30,7 +37,11 @@ export const createQueryDraft = ({ changeSearch, search }: RoomBrowsing): QueryD
   return {
     current,
     change: (change) => write(search(), { ...current(), ...change }),
-    search: () => changeSearch({ category: search().category, query: joinRoomQuery(current()) }),
+    search: () => {
+      const { category } = search();
+      const searched = category === COMPETITION_ROOMS ? EVERY_ROOM.category : category;
+      changeSearch({ category: searched, query: joinRoomQuery(current()) });
+    },
     chooseCategory: (category) => {
       const next = { category, query: '' };
       const { text } = current();

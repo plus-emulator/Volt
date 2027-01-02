@@ -9,6 +9,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPanels } from '../hotel-panels/hotel-panels.tsx';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { RoomInterface } from '../room-interface/room-interface.tsx';
+import { OpenCompetition } from './open-competition.tsx';
 import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
@@ -43,6 +44,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
           <HotelView controls={props.controls} />
         </LoadedPanel>
+        <OpenCompetition controls={props.controls} />
         <OpenEntryPanel controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />

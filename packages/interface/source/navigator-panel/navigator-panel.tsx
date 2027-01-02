@@ -13,6 +13,7 @@ import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 export interface NavigatorPanelProps {
   readonly controls: Pick<
     HotelControls,
+    | 'campaigns'
     | 'contributions'
     | 'groups'
     | 'links'

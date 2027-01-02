@@ -8,6 +8,7 @@ const NavigatorPanel = lazy(() => import('../navigator-panel/navigator-panel.tsx
 interface OpenNavigatorProps {
   readonly controls: Pick<
     HotelControls,
+    | 'campaigns'
     | 'contributions'
     | 'groups'
     | 'links'
