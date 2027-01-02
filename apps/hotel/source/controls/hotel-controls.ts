@@ -75,6 +75,13 @@ const createSafetyControls = ({ session, settings, stage, texts, world }: Contro
   loadTopicTexts: texts.loadTopicTexts,
 });
 
+const createGuideControls = ({ session, stage, world }: ControlSources): HotelControls['guides'] => ({
+  helpDesk: world.helpDesk,
+  commands: session.panelCommands.help,
+  reviews: session.panelCommands.chatReview,
+  windows: stage.guideWindows,
+});
+
 const createFriendsControls = ({ session, stage, world }: ControlSources): HotelControls['friends'] => ({
   friends: world.friends,
   conversations: world.conversations,
@@ -162,6 +169,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
       commands: session.panelCommands.habbicons,
       loadTitles: texts.loadHabbiconTitles,
     },
+    guides: createGuideControls(sources),
     links: stage.links,
     locateImage: sources.locateImage,
     music: sources.music,

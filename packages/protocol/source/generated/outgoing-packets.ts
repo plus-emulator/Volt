@@ -15,9 +15,6 @@ export const encodeEnterOpenedRoom = (packet: { readonly roomId: number }): Uint
 
 export const encodeLeaveRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(941).finish();
 
-export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(2789).writeInteger(packet.target).finish();
-
 export const encodeSearchRooms = (packet: {
   readonly category: string;
   readonly query: string;
@@ -371,9 +368,6 @@ export const encodeRateRoom = (packet: { readonly rating: number }): Uint8Array<
 export const encodeToggleStaffPick = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(561).writeInteger(packet.roomId).finish();
 
-export const encodeEnterSuggestedRoom = (packet: { readonly suggestion: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3579).writeString(packet.suggestion).finish();
-
 export const encodeRequestNavigatorChoices = (): Uint8Array<ArrayBuffer> => new PacketWriter(103).finish();
 
 export const encodeSaveSearch = (packet: {
@@ -417,3 +411,9 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
+
+export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2789).writeInteger(packet.target).finish();
+
+export const encodeEnterSuggestedRoom = (packet: { readonly suggestion: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3579).writeString(packet.suggestion).finish();

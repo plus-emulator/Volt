@@ -13,6 +13,7 @@ import type {
   FurnitureContents,
   Guidance,
   Habbicons,
+  HelpDesk,
   HotelNews,
   Inventory,
   Music,
@@ -73,6 +74,7 @@ export interface HotelWorld
   readonly firstVisit: FirstVisit;
   readonly guidance: Guidance;
   readonly habbicons: Habbicons;
+  readonly helpDesk: HelpDesk;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;

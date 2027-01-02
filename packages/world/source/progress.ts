@@ -5,7 +5,7 @@ import type { DailyTask } from './daily-task.ts';
 import type { Earning } from './earnings.ts';
 import type { Quest, QuestCategory } from './quest.ts';
 import type { RewardTrack, TrackTask } from './reward-track.ts';
-import type { ReachedLevel, TalentLevel } from './talent-track.ts';
+import type { ReachedLevel, TalentLevel, TrackStanding } from './talent-track.ts';
 import { Subscribable } from './subscribable.ts';
 
 export type ProgressNews =
@@ -29,6 +29,7 @@ export class Progress extends Subscribable {
   #rewardTracks: ReadonlyMap<string, RewardTrack> = new Map();
   #talentTracks: ReadonlyMap<string, readonly TalentLevel[]> = new Map();
   #reachedLevel: ReachedLevel | undefined;
+  #citizenshipStanding: TrackStanding | undefined;
   #calendar: Calendar | undefined;
   #openingDay: number | undefined;
   #premiumTrackId: string | undefined;
@@ -70,6 +71,10 @@ export class Progress extends Subscribable {
 
   get reachedLevel(): ReachedLevel | undefined {
     return this.#reachedLevel;
+  }
+
+  get citizenshipStanding(): TrackStanding | undefined {
+    return this.#citizenshipStanding;
   }
 
   get calendar(): Calendar | undefined {
@@ -174,6 +179,14 @@ export class Progress extends Subscribable {
 
   reachLevel(level: ReachedLevel): void {
     this.#reachedLevel = level;
+    if (this.#citizenshipStanding && level.trackName === 'citizenship') {
+      this.#citizenshipStanding = { ...this.#citizenshipStanding, level: level.level };
+    }
+    this.announce();
+  }
+
+  showCitizenshipStanding(standing: TrackStanding): void {
+    this.#citizenshipStanding = standing;
     this.announce();
   }
 

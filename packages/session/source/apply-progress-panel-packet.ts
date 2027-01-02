@@ -55,6 +55,9 @@ export const applyProgressPanelPacket = createPanelApplier<PremiumWorld>({
     const isPartOfCitizenship = trackName === 'helper' && reached.level === 1;
     if (trackName && !isPartOfCitizenship) progress.reachLevel({ ...reached, trackName });
   },
+  talentTrackLevelChecked: ({ progress }, { highestLevel, level, name }) => {
+    if (name === 'citizenship') progress.showCitizenshipStanding({ level, highestLevel });
+  },
   calendarShown: ({ progress }, packet) => progress.showCalendar(readCalendar(packet)),
   calendarDoorOpened: ({ progress }, { className, image, isOpened, productCode }) => {
     if (isOpened) progress.openDoor({ className: className || productCode, imagePath: keepImagePath(image) });

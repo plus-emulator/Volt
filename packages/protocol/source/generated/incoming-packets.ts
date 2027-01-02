@@ -25,6 +25,7 @@ import type { OptionalRider } from '../roller-rider.ts';
 import type { OptionalText } from '../optional-text.ts';
 import type { OwnMarketOffer } from '../own-market-offer.ts';
 import type { OwnedFurniture } from '../owned-furniture.ts';
+import type { PendingCaseAnswer } from '../pending-case.ts';
 import type { PictureOption } from '../picture-value.ts';
 import type { PictureValue } from '../picture-value.ts';
 import type { Quest } from '../quest.ts';
@@ -1010,6 +1011,12 @@ export interface MatchOffer {
   readonly pointsType: number;
 }
 
+export interface HelpPartner {
+  readonly accountId: number;
+  readonly name: string;
+  readonly figure: string;
+}
+
 export interface RoomQueuePlace {
   readonly name: string;
   readonly placesBefore: number;
@@ -1049,17 +1056,6 @@ export interface LoginAcceptedPacket {
   readonly identityId: number;
 }
 
-export interface ExperienceGivenPacket {
-  readonly kind: 'experienceGiven';
-  readonly level: number;
-}
-
-export interface FirstRoomChosenPacket {
-  readonly kind: 'firstRoomChosen';
-  readonly outcome: number;
-  readonly roomId: number;
-}
-
 export interface LoginRefusedPacket {
   readonly kind: 'loginRefused';
   readonly reason: number;
@@ -1073,33 +1069,6 @@ export interface RoomRefusedPacket {
   readonly kind: 'roomRefused';
   readonly reason: number;
   readonly detail: TrailingText;
-}
-
-export interface RoomConnectedPacket {
-  readonly kind: 'roomConnected';
-  readonly roomId: number;
-}
-
-export interface RoomQueueShownPacket {
-  readonly kind: 'roomQueueShown';
-  readonly roomId: number;
-  readonly lines: readonly RoomQueueLine[];
-}
-
-export interface WatchingStartedPacket {
-  readonly kind: 'watchingStarted';
-  readonly roomId: number;
-}
-
-export interface WatchingEndedPacket {
-  readonly kind: 'watchingEnded';
-  readonly roomId: number;
-}
-
-export interface RaidProtectionOfferedPacket {
-  readonly kind: 'raidProtectionOffered';
-  readonly roomId: number;
-  readonly canManage: boolean;
 }
 
 export interface HotelErrorPacket {
@@ -1876,35 +1845,6 @@ export interface RoomSettingsRefusedPacket {
   readonly roomId: number;
   readonly reason: number;
   readonly detail: string;
-}
-
-export interface RaidProtectionDescribedPacket {
-  readonly kind: 'raidProtectionDescribed';
-  readonly roomId: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isRaidActive: boolean;
-  readonly lastRaidTime: number;
-}
-
-export interface RaidProtectionAnsweredPacket {
-  readonly kind: 'raidProtectionAnswered';
-  readonly roomId: number;
-  readonly result: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isRaidActive: boolean;
-  readonly lastRaidTime: number;
 }
 
 export interface RightsHoldersListedPacket {
@@ -2954,6 +2894,13 @@ export interface TalentLevelReachedPacket {
   readonly level: number;
   readonly perks: readonly string[];
   readonly rewards: readonly TalentReward[];
+}
+
+export interface TalentTrackLevelCheckedPacket {
+  readonly kind: 'talentTrackLevelChecked';
+  readonly name: string;
+  readonly level: number;
+  readonly highestLevel: number;
 }
 
 export interface CalendarShownPacket {
@@ -4050,6 +3997,168 @@ export interface MatchOffersListedPacket {
   readonly offers: readonly MatchOffer[];
 }
 
+export interface DutyChangedPacket {
+  readonly kind: 'dutyChanged';
+  readonly isOnDuty: boolean;
+  readonly tourGuideCount: number;
+  readonly questionGuideCount: number;
+  readonly guardianCount: number;
+}
+
+export interface HelpAttachedPacket {
+  readonly kind: 'helpAttached';
+  readonly isGuide: boolean;
+  readonly requestType: number;
+  readonly text: string;
+  readonly waitSeconds: number;
+}
+
+export interface HelpStartedPacket {
+  readonly kind: 'helpStarted';
+  readonly asker: HelpPartner;
+  readonly guide: HelpPartner;
+}
+
+export interface HelpMessageReceivedPacket {
+  readonly kind: 'helpMessageReceived';
+  readonly text: string;
+  readonly senderId: number;
+}
+
+export interface HelpPartnerTypedPacket {
+  readonly kind: 'helpPartnerTyped';
+  readonly isTyping: boolean;
+}
+
+export interface AskerRoomFoundPacket {
+  readonly kind: 'askerRoomFound';
+  readonly roomId: number;
+}
+
+export interface HelpInvitationSentPacket {
+  readonly kind: 'helpInvitationSent';
+  readonly roomId: number;
+  readonly roomName: string;
+}
+
+export interface HelpEndedPacket {
+  readonly kind: 'helpEnded';
+  readonly endedBy: number;
+}
+
+export interface HelpDetachedPacket {
+  readonly kind: 'helpDetached';
+}
+
+export interface HelpFailedPacket {
+  readonly kind: 'helpFailed';
+  readonly reason: number;
+}
+
+export interface BullyReportJudgedPacket {
+  readonly kind: 'bullyReportJudged';
+  readonly verdict: number;
+}
+
+export interface PendingCaseCheckedPacket {
+  readonly kind: 'pendingCaseChecked';
+  readonly answer: PendingCaseAnswer;
+}
+
+export interface ChatReviewOfferedPacket {
+  readonly kind: 'chatReviewOffered';
+  readonly answerSeconds: number;
+}
+
+export interface ChatReviewStartedPacket {
+  readonly kind: 'chatReviewStarted';
+  readonly voteSeconds: number;
+  readonly record: string;
+}
+
+export interface ChatReviewVotesCountedPacket {
+  readonly kind: 'chatReviewVotesCounted';
+  readonly votes: readonly number[];
+}
+
+export interface ChatReviewDecidedPacket {
+  readonly kind: 'chatReviewDecided';
+  readonly verdict: number;
+  readonly ownVote: number;
+  readonly votes: readonly number[];
+}
+
+export interface ChatReviewDetachedPacket {
+  readonly kind: 'chatReviewDetached';
+}
+
+export interface ExperienceGivenPacket {
+  readonly kind: 'experienceGiven';
+  readonly level: number;
+}
+
+export interface FirstRoomChosenPacket {
+  readonly kind: 'firstRoomChosen';
+  readonly outcome: number;
+  readonly roomId: number;
+}
+
+export interface RoomConnectedPacket {
+  readonly kind: 'roomConnected';
+  readonly roomId: number;
+}
+
+export interface RoomQueueShownPacket {
+  readonly kind: 'roomQueueShown';
+  readonly roomId: number;
+  readonly lines: readonly RoomQueueLine[];
+}
+
+export interface WatchingStartedPacket {
+  readonly kind: 'watchingStarted';
+  readonly roomId: number;
+}
+
+export interface WatchingEndedPacket {
+  readonly kind: 'watchingEnded';
+  readonly roomId: number;
+}
+
+export interface RaidProtectionOfferedPacket {
+  readonly kind: 'raidProtectionOffered';
+  readonly roomId: number;
+  readonly canManage: boolean;
+}
+
+export interface RaidProtectionDescribedPacket {
+  readonly kind: 'raidProtectionDescribed';
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface RaidProtectionAnsweredPacket {
+  readonly kind: 'raidProtectionAnswered';
+  readonly roomId: number;
+  readonly result: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
 export interface NewcomerGiftsOfferedPacket {
   readonly kind: 'newcomerGiftsOffered';
   readonly steps: readonly NewcomerGiftStep[];
@@ -4087,16 +4196,9 @@ export interface LinkFollowedPacket {
 
 export type IncomingPacket =
   | LoginAcceptedPacket
-  | ExperienceGivenPacket
-  | FirstRoomChosenPacket
   | LoginRefusedPacket
   | PingPacket
   | RoomRefusedPacket
-  | RoomConnectedPacket
-  | RoomQueueShownPacket
-  | WatchingStartedPacket
-  | WatchingEndedPacket
-  | RaidProtectionOfferedPacket
   | HotelErrorPacket
   | NoticeShownPacket
   | ServerFailedPacket
@@ -4207,8 +4309,6 @@ export type IncomingPacket =
   | RoomSettingsDescribedPacket
   | RoomSettingsSavedPacket
   | RoomSettingsRefusedPacket
-  | RaidProtectionDescribedPacket
-  | RaidProtectionAnsweredPacket
   | RightsHoldersListedPacket
   | RightsGivenPacket
   | RightsRemovedPacket
@@ -4359,6 +4459,7 @@ export type IncomingPacket =
   | PremiumBoughtPacket
   | TalentTrackListedPacket
   | TalentLevelReachedPacket
+  | TalentTrackLevelCheckedPacket
   | CalendarShownPacket
   | CalendarDoorOpenedPacket
   | BadgeRankingListedPacket
@@ -4509,6 +4610,32 @@ export type IncomingPacket =
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
   | MatchOffersListedPacket
+  | DutyChangedPacket
+  | HelpAttachedPacket
+  | HelpStartedPacket
+  | HelpMessageReceivedPacket
+  | HelpPartnerTypedPacket
+  | AskerRoomFoundPacket
+  | HelpInvitationSentPacket
+  | HelpEndedPacket
+  | HelpDetachedPacket
+  | HelpFailedPacket
+  | BullyReportJudgedPacket
+  | PendingCaseCheckedPacket
+  | ChatReviewOfferedPacket
+  | ChatReviewStartedPacket
+  | ChatReviewVotesCountedPacket
+  | ChatReviewDecidedPacket
+  | ChatReviewDetachedPacket
+  | ExperienceGivenPacket
+  | FirstRoomChosenPacket
+  | RoomConnectedPacket
+  | RoomQueueShownPacket
+  | WatchingStartedPacket
+  | WatchingEndedPacket
+  | RaidProtectionOfferedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
   | NewcomerGiftsOfferedPacket
   | MissedGiftsOfferedPacket
   | BotMenuChangedPacket
@@ -4547,8 +4674,6 @@ export type PanelPacket =
   | RoomSettingsDescribedPacket
   | RoomSettingsSavedPacket
   | RoomSettingsRefusedPacket
-  | RaidProtectionDescribedPacket
-  | RaidProtectionAnsweredPacket
   | RightsHoldersListedPacket
   | RightsGivenPacket
   | RightsRemovedPacket
@@ -4620,6 +4745,7 @@ export type PanelPacket =
   | PremiumBoughtPacket
   | TalentTrackListedPacket
   | TalentLevelReachedPacket
+  | TalentTrackLevelCheckedPacket
   | CalendarShownPacket
   | CalendarDoorOpenedPacket
   | BadgeRankingListedPacket
@@ -4739,6 +4865,25 @@ export type PanelPacket =
   | LinkAnsweredPacket
   | LinkConnectionsListedPacket
   | LinkNetworkRemovedPacket
+  | DutyChangedPacket
+  | HelpAttachedPacket
+  | HelpStartedPacket
+  | HelpMessageReceivedPacket
+  | HelpPartnerTypedPacket
+  | AskerRoomFoundPacket
+  | HelpInvitationSentPacket
+  | HelpEndedPacket
+  | HelpDetachedPacket
+  | HelpFailedPacket
+  | BullyReportJudgedPacket
+  | PendingCaseCheckedPacket
+  | ChatReviewOfferedPacket
+  | ChatReviewStartedPacket
+  | ChatReviewVotesCountedPacket
+  | ChatReviewDecidedPacket
+  | ChatReviewDetachedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
   | NewcomerGiftsOfferedPacket
   | MissedGiftsOfferedPacket
   | BotMenuChangedPacket

@@ -5,7 +5,7 @@ interface SafetyCommands {
   readonly sendReport: (report: Report) => void;
   readonly withdrawReport: () => void;
   readonly dismissAnswer: () => void;
-  readonly sendBullyReport: (accountId: number) => void;
+  readonly sendBullyReport: (accountId: number, roomId: number) => void;
   readonly block: (accountId: number) => void;
   readonly unblock: (accountId: number) => void;
   readonly requestBlockedName: (accountId: number) => void;

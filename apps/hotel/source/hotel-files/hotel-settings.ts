@@ -16,6 +16,7 @@ export interface HotelSettings {
   readonly habboPagesUrl?: string;
   readonly hasQuests?: boolean;
   readonly hasDailyTasks?: boolean;
+  readonly isCitizenshipPromoted?: boolean;
   readonly ducketLimit?: number;
   readonly hotelNews?: NewsColors;
 }
@@ -94,6 +95,7 @@ const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
   habboPagesUrl: isOptional(isWebAddress),
   hasQuests: isOptional(isSwitch),
   hasDailyTasks: isOptional(isSwitch),
+  isCitizenshipPromoted: isOptional(isSwitch),
   ducketLimit: isOptional(isCount),
   hotelNews: isOptional(isNewsColors),
 };

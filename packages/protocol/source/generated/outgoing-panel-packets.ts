@@ -163,32 +163,6 @@ export const encodeSaveRoomSettings = (packet: {
     .writeBoolean(packet.hasSilentPets)
     .finish();
 
-export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(2491).writeInteger(packet.roomId).finish();
-
-export const encodeSaveRaidProtection = (packet: {
-  readonly roomId: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isConfirmed: boolean;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(1629)
-    .writeInteger(packet.roomId)
-    .writeBoolean(packet.isEnabled)
-    .writeInteger(packet.sensitivity)
-    .writeInteger(packet.action)
-    .writeInteger(packet.banSeconds)
-    .writeBoolean(packet.isGuardEnabled)
-    .writeInteger(packet.guardSeconds)
-    .writeInteger(packet.guardSensitivity)
-    .writeBoolean(packet.isConfirmed)
-    .finish();
-
 export const encodeDeleteRoom = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2134).writeInteger(packet.roomId).finish();
 
@@ -1031,6 +1005,9 @@ export const encodeBuyPremium = (packet: { readonly trackId: string }): Uint8Arr
 export const encodeRequestTalentTrack = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1055).writeString(packet.name).finish();
 
+export const encodeCheckTalentTrackLevel = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2238).writeString(packet.name).finish();
+
 export const encodeOpenCalendarDoor = (packet: {
   readonly calendarName: string;
   readonly day: number;
@@ -1095,8 +1072,11 @@ export const encodeSendReport = (packet: {
 
 export const encodeWithdrawReport = (): Uint8Array<ArrayBuffer> => new PacketWriter(981).finish();
 
-export const encodeSendBullyReport = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(796).writeInteger(packet.accountId).finish();
+export const encodeSendBullyReport = (packet: {
+  readonly accountId: number;
+  readonly roomId: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(796).writeInteger(packet.accountId).writeInteger(packet.roomId).finish();
 
 export const encodeBlockPlayer = (packet: { readonly accountId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3110).writeInteger(packet.accountId).finish();
@@ -1531,9 +1511,6 @@ export const encodeAnswerPoll = (packet: {
     .writeInteger(packet.questionId)
     .writeStringList(packet.answers)
     .finish();
-
-export const encodeChooseFirstRoom = (packet: { readonly roomType: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3800).writeString(packet.roomType).finish();
 
 export const encodeKeepCameraStill = (packet: { readonly isStill: boolean }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1951).writeBoolean(packet.isStill).finish();
@@ -1989,6 +1966,87 @@ export const encodeRequestMatchOffers = (): Uint8Array<ArrayBuffer> => new Packe
 export const encodeBuyMatches = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1020).writeInteger(packet.offerId).finish();
 
+export const encodeChangeDuty = (packet: {
+  readonly isOnDuty: boolean;
+  readonly canShowAround: boolean;
+  readonly canAnswer: boolean;
+  readonly canReviewChats: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3547)
+    .writeBoolean(packet.isOnDuty)
+    .writeBoolean(packet.canShowAround)
+    .writeBoolean(packet.canAnswer)
+    .writeBoolean(packet.canReviewChats)
+    .finish();
+
+export const encodeAskForHelp = (packet: {
+  readonly requestType: number;
+  readonly text: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3624).writeInteger(packet.requestType).writeString(packet.text).finish();
+
+export const encodeAnswerHelpOffer = (packet: { readonly isAccepted: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(165).writeBoolean(packet.isAccepted).finish();
+
+export const encodeCancelHelpRequest = (): Uint8Array<ArrayBuffer> => new PacketWriter(2110).finish();
+
+export const encodeSendHelpMessage = (packet: { readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(677).writeString(packet.text).finish();
+
+export const encodeShowHelpTyping = (packet: { readonly isTyping: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1888).writeBoolean(packet.isTyping).finish();
+
+export const encodeRequestAskerRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(1084).finish();
+
+export const encodeInviteAsker = (): Uint8Array<ArrayBuffer> => new PacketWriter(3960).finish();
+
+export const encodeEndHelp = (): Uint8Array<ArrayBuffer> => new PacketWriter(3595).finish();
+
+export const encodeReportHelpPartner = (packet: { readonly text: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1350).writeString(packet.text).finish();
+
+export const encodeRateHelp = (packet: { readonly isRecommended: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3906).writeBoolean(packet.isRecommended).finish();
+
+export const encodeCheckPendingCase = (): Uint8Array<ArrayBuffer> => new PacketWriter(3631).finish();
+
+export const encodeAnswerChatReviewOffer = (packet: { readonly isAccepted: boolean }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1280).writeBoolean(packet.isAccepted).finish();
+
+export const encodeVoteOnChat = (packet: { readonly vote: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3747).writeInteger(packet.vote).finish();
+
+export const encodeLeaveChatReview = (): Uint8Array<ArrayBuffer> => new PacketWriter(2687).finish();
+
+export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2491).writeInteger(packet.roomId).finish();
+
+export const encodeSaveRaidProtection = (packet: {
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isConfirmed: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1629)
+    .writeInteger(packet.roomId)
+    .writeBoolean(packet.isEnabled)
+    .writeInteger(packet.sensitivity)
+    .writeInteger(packet.action)
+    .writeInteger(packet.banSeconds)
+    .writeBoolean(packet.isGuardEnabled)
+    .writeInteger(packet.guardSeconds)
+    .writeInteger(packet.guardSensitivity)
+    .writeBoolean(packet.isConfirmed)
+    .finish();
+
+export const encodeChooseFirstRoom = (packet: { readonly roomType: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3800).writeString(packet.roomType).finish();
+
 export const encodeTakeNewcomerGifts = (packet: { readonly choices: readonly number[] }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(943).writeIntegerList(packet.choices).finish();
 
@@ -1996,9 +2054,3 @@ export const encodeFinishTips = (): Uint8Array<ArrayBuffer> => new PacketWriter(
 
 export const encodeAnswerMissedGifts = (packet: { readonly answer: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2208).writeInteger(packet.answer).finish();
-
-export const encodeRequestGuidance = (packet: {
-  readonly requestType: number;
-  readonly text: string;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3624).writeInteger(packet.requestType).writeString(packet.text).finish();

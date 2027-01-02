@@ -4,6 +4,7 @@ import {
   createForumWindow,
   createGiftOrder,
   createGroupWindows,
+  createGuideWindows,
   createPanelRequests,
   createReportWindow,
   createRewardWindows,
@@ -14,6 +15,7 @@ import {
   type ForumWindow,
   type GiftControls,
   type GroupControls,
+  type GuideWindows,
   type PanelRequests,
   type ReportWindow,
   type RewardWindows,
@@ -40,6 +42,7 @@ export interface InterfaceRequests extends PanelRequests {
   readonly gifts: GiftControls;
   readonly groupWindows: GroupControls['windows'];
   readonly hasHiddenBubbles: Accessor<boolean>;
+  readonly guideWindows: GuideWindows;
   readonly hideBubbles: (isHidden: boolean) => void;
   readonly reportWindow: ReportWindow;
   readonly rewardWindows: RewardWindows;
@@ -66,6 +69,7 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     gifts: createGiftOrder(),
     groupWindows: createGroupWindows(groups),
     hasHiddenBubbles,
+    guideWindows: createGuideWindows(),
     hideBubbles,
     ...panels,
     reportWindow: createReportWindow(reports),
