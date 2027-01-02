@@ -2,6 +2,8 @@
 
 The client is a folder of static files. This guide adds it to a hotel that already runs PlusEMU with Volt, at `/next/`, so both clients work side by side. The paths are those of the PlusEMU installer: the hotel is in `/var/www/hotel`, with Volt in `client` and the art in `hotel-files`. Replace them if yours differ.
 
+The client needs PlusEMU 1.26.0 or newer. With an older emulator a player cannot use their own avatar. Update the emulator first, or both at the same time.
+
 ## 1. Get the sources
 
 You need Git, Node 26.15.1 or later, pnpm 12 and `rsync`. You can also do everything on your own computer and upload the results. Run all commands of this guide in the folder `volt-next`.
