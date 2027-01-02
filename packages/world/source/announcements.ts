@@ -8,6 +8,7 @@ import type { ProgressNews } from './progress.ts';
 import type { ReportNews, ReportVerdict } from './reports.ts';
 import type { Requirement } from './requirement.ts';
 import { Subscribable } from './subscribable.ts';
+import type { TreasureHuntNews } from './treasure-hunt.ts';
 import type { ChestNews } from './wired-chests.ts';
 
 export interface HotelMessage {
@@ -89,6 +90,7 @@ export type Announcement =
   | { readonly kind: 'blockChanged'; readonly isBlocked: boolean }
   | { readonly kind: 'arrived'; readonly news: ArrivalNews }
   | { readonly kind: 'pet'; readonly news: PetNews }
+  | { readonly kind: 'treasureHunt'; readonly news: TreasureHuntNews }
   | { readonly kind: 'group'; readonly news: GroupNews }
   | { readonly kind: 'wiredReward'; readonly result: number | undefined }
   | { readonly kind: 'progress'; readonly news: ProgressNews };

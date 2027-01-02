@@ -11,6 +11,7 @@ import type { LiveContent, LiveTopic } from '../opened-furniture.ts';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
 import { RecolorPanel } from '../recolor-panel/recolor-panel.tsx';
 import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';
+import { ResolutionPlaque } from '../resolution-panel/resolution-plaque.tsx';
 import { SeedPanel } from '../seed-panel/seed-panel.tsx';
 import { StackHeightPanel } from '../stack-height-panel/stack-height-panel.tsx';
 import { WalkHeightPanel } from '../stack-height-panel/walk-height-panel.tsx';
@@ -29,6 +30,7 @@ const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof Hot
   photo: PhotoPanel,
   recolorable: RecolorPanel,
   recyclerBox: RecyclerBoxPanel,
+  resolution: ResolutionPlaque,
   seed: SeedPanel,
   stackHeight: StackHeightPanel,
   treatment: TreatmentPanel,

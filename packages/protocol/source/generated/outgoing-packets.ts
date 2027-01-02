@@ -412,6 +412,14 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
 
+export const encodeRequestCompetition = (): Uint8Array<ArrayBuffer> => new PacketWriter(3202).finish();
+
+export const encodeSearchCompetitionRooms = (packet: {
+  readonly competitionId: number;
+  readonly page: number;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3731).writeInteger(packet.competitionId).writeInteger(packet.page).finish();
+
 export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2789).writeInteger(packet.target).finish();
 

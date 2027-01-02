@@ -10,13 +10,21 @@
     gap: 0.4375rem;
     inline-size: min(37.5rem, 100% - 25.5rem);
     overflow-y: auto;
+
+    &[data-has-widgets] {
+      inline-size: min(50rem, 100% - 25.5rem);
+    }
   }
 
   @media (width < 40rem) {
     .content {
       inset-block-start: 14.75rem;
       inset-inline-start: 1rem;
-      inline-size: calc(100% - 2rem);
+
+      &,
+      &[data-has-widgets] {
+        inline-size: calc(100% - 2rem);
+      }
 
       @supports (inset-block-start: anchor(end)) {
         position-anchor: --purse-column;

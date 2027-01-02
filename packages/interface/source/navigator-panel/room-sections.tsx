@@ -22,7 +22,7 @@ interface RoomSectionsProps {
   readonly tileCount: number;
   readonly controls: Pick<
     HotelControls,
-    'contributions' | 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'
+    'campaigns' | 'contributions' | 'groups' | 'locateImage' | 'navigator' | 'player' | 'profile'
   >;
 }
 

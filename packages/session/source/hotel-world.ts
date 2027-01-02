@@ -14,6 +14,7 @@ import type {
   Guidance,
   Habbicons,
   HelpDesk,
+  HotelCampaigns,
   HotelNews,
   Inventory,
   Music,
@@ -31,7 +32,9 @@ import type {
   Purse,
   RaidProtection,
   Recycler,
+  Resolutions,
   Room,
+  RoomCompetition,
   RoomEvents,
   RoomPolls,
   RoomReputation,
@@ -74,6 +77,7 @@ export interface HotelWorld
   readonly firstVisit: FirstVisit;
   readonly guidance: Guidance;
   readonly habbicons: Habbicons;
+  readonly hotelCampaigns: HotelCampaigns;
   readonly helpDesk: HelpDesk;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
@@ -92,7 +96,9 @@ export interface HotelWorld
   readonly purse: Purse;
   readonly raidProtection: RaidProtection;
   readonly recycler: Recycler;
+  readonly resolutions: Resolutions;
   readonly room: Room;
+  readonly roomCompetition: RoomCompetition;
   readonly roomEvents: RoomEvents;
   readonly roomPolls: RoomPolls;
   readonly roomReputation: RoomReputation;

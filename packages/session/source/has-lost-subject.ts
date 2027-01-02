@@ -1,8 +1,10 @@
 import type { IncomingPacket } from '@volt/protocol';
 import { applyBreedingPacket } from './apply-breeding-packet.ts';
 import { applyCinematicPacket } from './apply-cinematic-packet.ts';
+import { applyCompetitionPacket } from './apply-competition-packet.ts';
 import { applyContentsPacket } from './apply-contents-packet.ts';
 import { applyLinksPacket } from './apply-links-packet.ts';
+import { applyResolutionsPacket } from './apply-resolutions-packet.ts';
 import { applyRoomPollsPacket } from './apply-room-polls-packet.ts';
 import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
 import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
@@ -17,8 +19,10 @@ export type RoomLoss = { readonly kind: 'room' } | { readonly kind: 'furniture';
 const ROOM_APPLIERS = [
   applyBreedingPacket,
   applyCinematicPacket,
+  applyCompetitionPacket,
   applyContentsPacket,
   applyLinksPacket,
+  applyResolutionsPacket,
   applyRoomPollsPacket,
   applyWiredPacket,
   applyWiredChestsPacket,

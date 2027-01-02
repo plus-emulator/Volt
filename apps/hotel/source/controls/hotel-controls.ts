@@ -3,6 +3,7 @@ import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from '../hotel-files/add-stylesheet.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
+import { createCampaignControls } from './campaign-controls.ts';
 import { createCommandReader } from '../chat-commands/chat-commands.ts';
 import { createCompanionControls } from './companion-controls.ts';
 import { createEffectControls } from './effect-controls.ts';
@@ -146,8 +147,14 @@ const createConnectionControls = ({
   waitingLines,
 });
 
+const createHabbiconControls = ({ session, texts, world }: ControlSources): HotelControls['habbicons'] => ({
+  habbicons: world.habbicons,
+  commands: session.panelCommands.habbicons,
+  loadTitles: texts.loadHabbiconTitles,
+});
+
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { art, artSources, figure, session, settings, stage, texts, world } = sources;
+  const { art, artSources, figure, session, settings, stage, world } = sources;
   const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
   const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
   return {
@@ -155,6 +162,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     ...createConnectionControls(sources),
     badges,
     camera: createCameraControls(sources),
+    campaigns: createCampaignControls(sources),
     chatField: sources.chatField,
     companions,
     contributions: sources.contributions,
@@ -164,11 +172,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
     firstVisit: { firstVisit: world.firstVisit, commands: session.panelCommands.firstVisit },
     friends: createFriendsControls(sources),
     groups: createGroupControls({ ...sources, ...world, ...settings, ...artSources }),
-    habbicons: {
-      habbicons: world.habbicons,
-      commands: session.panelCommands.habbicons,
-      loadTitles: texts.loadHabbiconTitles,
-    },
+    habbicons: createHabbiconControls(sources),
     guides: createGuideControls(sources),
     links: stage.links,
     locateImage: sources.locateImage,

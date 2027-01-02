@@ -1,0 +1,89 @@
+@layer components {
+  .hall {
+    display: flex;
+    box-sizing: border-box;
+    min-block-size: 13.75rem;
+    max-inline-size: 50rem;
+    margin: 0;
+    padding: 4.375rem 3.5rem 0 9.375rem;
+    list-style: none;
+
+    @media (width < 60rem) {
+      padding-inline: 3.5rem;
+      overflow-x: auto;
+    }
+
+    @container (width < 50rem) {
+      padding-inline: 3.5rem;
+      overflow-x: auto;
+    }
+  }
+
+  .place {
+    position: relative;
+    flex: none;
+    inline-size: 3rem;
+    block-size: 9.25rem;
+  }
+
+  .player {
+    --zoom: 0.0625rem;
+    --middle: 1.5rem;
+    --floor: 6.5625rem;
+
+    position: absolute;
+    inset: calc(var(--drop) * 0.0625rem) 0 auto;
+    block-size: 7.25rem;
+  }
+
+  .visit {
+    position: absolute;
+    inset: 7rem auto auto 50%;
+    inline-size: var(--size-control);
+    block-size: var(--size-control);
+    background: var(--icon-goal-visit) center no-repeat;
+    translate: -50%;
+  }
+
+  .card {
+    position: absolute;
+    inset: -4.375rem auto auto 50%;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    box-sizing: border-box;
+    inline-size: 9.625rem;
+    min-block-size: 4.3125rem;
+    padding: 0.5rem 0.5rem 0.3125rem 0.8125rem;
+    border-radius: var(--radius-window);
+    background: var(--color-field);
+    color: #666;
+    translate: -50%;
+    pointer-events: none;
+  }
+
+  .name {
+    display: flex;
+    gap: 0.125rem;
+    align-items: center;
+    color: var(--color-text-on-field);
+    font-size: var(--font-size-news);
+  }
+
+  .points {
+    font-size: var(--font-size-news);
+    font-weight: bold;
+  }
+
+  .rank {
+    margin: 0;
+    font-size: var(--font-size-label);
+    line-height: 0.75rem;
+  }
+
+  .tip {
+    position: absolute;
+    inset: 100% auto auto 50%;
+    translate: -50%;
+  }
+}

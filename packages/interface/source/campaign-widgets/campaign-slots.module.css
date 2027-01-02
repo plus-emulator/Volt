@@ -1,0 +1,30 @@
+@layer components {
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.125rem;
+  }
+
+  .wide,
+  .narrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 3.125rem;
+    min-inline-size: 0;
+    container-type: inline-size;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .wide {
+    flex: 1 1 20rem;
+    max-inline-size: 31.25rem;
+  }
+
+  .narrow {
+    flex: 0 1 15.625rem;
+  }
+}

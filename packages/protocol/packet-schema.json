@@ -855,10 +855,19 @@
       "points": "integer",
       "pointsType": "integer"
     },
-    "HelpPartner": {
+    "HallOfFamePlayer": {
       "accountId": "integer",
       "name": "string",
-      "figure": "string"
+      "figure": "string",
+      "rank": "integer",
+      "score": "integer"
+    },
+    "ResolutionChoice": {
+      "achievementId": "integer",
+      "level": "integer",
+      "badgeCode": "string",
+      "targetLevel": "integer",
+      "state": "integer"
     },
     "RoomQueuePlace": {
       "name": "string",
@@ -885,6 +894,11 @@
     "BotMenuChoice": {
       "skill": "integer",
       "value": "string"
+    },
+    "HelpPartner": {
+      "accountId": "integer",
+      "name": "string",
+      "figure": "string"
     }
   },
   "incoming": {
@@ -2985,14 +2999,6 @@
         "rewards": "TalentReward[]"
       }
     },
-    "talentTrackLevelChecked": {
-      "header": 3922,
-      "fields": {
-        "name": "string",
-        "level": "integer",
-        "highestLevel": "integer"
-      }
-    },
     "calendarShown": {
       "header": 1091,
       "fields": {
@@ -4234,115 +4240,162 @@
         "offers": "MatchOffer[]"
       }
     },
-    "dutyChanged": {
-      "header": 225,
+    "communityGoalShown": {
+      "header": 2079,
       "fields": {
-        "isOnDuty": "boolean",
-        "tourGuideCount": "integer",
-        "questionGuideCount": "integer",
-        "guardianCount": "integer"
+        "isExpired": "boolean",
+        "ownScore": "integer",
+        "ownRank": "integer",
+        "total": "integer",
+        "level": "integer",
+        "scoreToNextLevel": "integer",
+        "percentToNextLevel": "integer",
+        "code": "string",
+        "secondsLeft": "integer",
+        "winnerCounts": "integer[]"
       }
     },
-    "helpAttached": {
-      "header": 706,
+    "hallOfFameShown": {
+      "header": 1397,
       "fields": {
-        "isGuide": "boolean",
-        "requestType": "integer",
-        "text": "string",
-        "waitSeconds": "integer"
+        "goalCode": "string",
+        "players": "HallOfFamePlayer[]"
       }
     },
-    "helpStarted": {
-      "header": 3514,
+    "communityVoteAnswered": {
+      "header": 3096,
       "fields": {
-        "asker": "HelpPartner",
-        "guide": "HelpPartner"
+        "isCounted": "boolean"
       }
     },
-    "helpMessageReceived": {
-      "header": 2964,
+    "onlineGoalShown": {
+      "header": 1804,
       "fields": {
-        "text": "string",
-        "senderId": "integer"
+        "state": "integer",
+        "playersOnline": "integer",
+        "playersNeeded": "integer"
       }
     },
-    "helpPartnerTyped": {
-      "header": 529,
+    "competitionEntryAnswered": {
+      "header": 1525,
       "fields": {
-        "isTyping": "boolean"
+        "competitionId": "integer",
+        "code": "string",
+        "result": "integer",
+        "requiredClassNames": "string[]",
+        "missingClassNames": "string[]"
       }
     },
-    "askerRoomFound": {
-      "header": 3580,
+    "competitionVotingDescribed": {
+      "header": 2065,
       "fields": {
+        "competitionId": "integer",
+        "code": "string",
+        "access": "integer",
+        "votesLeft": "integer"
+      }
+    },
+    "competitionRoomsCounted": {
+      "header": 2264,
+      "fields": {
+        "competitionId": "integer",
+        "page": "integer",
+        "pageCount": "integer"
+      }
+    },
+    "competitionEntryDescribed": {
+      "header": 2446,
+      "fields": {
+        "isEntered": "boolean",
         "roomId": "integer"
       }
     },
-    "helpInvitationSent": {
-      "header": 3875,
+    "roomsListed": {
+      "header": 2884,
       "fields": {
-        "roomId": "integer",
-        "roomName": "string"
+        "searchType": "integer",
+        "query": "string",
+        "rooms": "RoomListing[]",
+        "hasPromotedRoom": "boolean"
       }
     },
-    "helpEnded": {
-      "header": 3232,
+    "loginOfDayTold": {
+      "header": 613,
       "fields": {
-        "endedBy": "integer"
+        "isFirst": "boolean"
       }
     },
-    "helpDetached": {
-      "header": 3194,
-      "fields": {}
-    },
-    "helpFailed": {
-      "header": 2032,
+    "dailyQuestShown": {
+      "header": 696,
       "fields": {
-        "reason": "integer"
+        "offer": "DailyQuest"
       }
     },
-    "bullyReportJudged": {
-      "header": 3205,
+    "seasonalQuestsListed": {
+      "header": 2519,
       "fields": {
-        "verdict": "integer"
+        "quests": "Quest[]"
       }
     },
-    "pendingCaseChecked": {
-      "header": 162,
+    "dailyOfferShown": {
+      "header": 2901,
       "fields": {
-        "answer": "PendingCaseAnswer"
+        "pageId": "integer",
+        "offer": "CatalogueOffer"
       }
     },
-    "chatReviewOffered": {
-      "header": 904,
+    "resolutionsListed": {
+      "header": 1855,
       "fields": {
-        "answerSeconds": "integer"
+        "furnitureId": "integer",
+        "choices": "ResolutionChoice[]",
+        "secondsToFinish": "integer"
       }
     },
-    "chatReviewStarted": {
-      "header": 3100,
+    "resolutionProgressed": {
+      "header": 2476,
       "fields": {
-        "voteSeconds": "integer",
-        "record": "string"
+        "furnitureId": "integer",
+        "achievementId": "integer",
+        "badgeCode": "string",
+        "progress": "integer",
+        "goal": "integer",
+        "secondsLeft": "integer"
       }
     },
-    "chatReviewVotesCounted": {
-      "header": 2082,
+    "resolutionCompleted": {
+      "header": 872,
       "fields": {
-        "votes": "integer[]"
+        "className": "string",
+        "badgeCode": "string"
       }
     },
-    "chatReviewDecided": {
-      "header": 3378,
+    "treasureHuntAdvanced": {
+      "header": 1383,
       "fields": {
-        "verdict": "integer",
-        "ownVote": "integer",
-        "votes": "integer[]"
+        "huntName": "string",
+        "foundCount": "integer",
+        "treasureCount": "integer",
+        "isFinished": "boolean"
       }
     },
-    "chatReviewDetached": {
-      "header": 1776,
-      "fields": {}
+    "treasureHuntRefused": {
+      "header": 1843,
+      "fields": {
+        "huntName": "string",
+        "requiredLevel": "integer",
+        "requiredMemberLevel": "integer"
+      }
+    },
+    "treasureHuntWon": {
+      "header": 3978,
+      "fields": {
+        "huntName": "string",
+        "accountId": "integer",
+        "name": "string",
+        "figure": "string",
+        "gender": "string"
+      }
     },
     "experienceGiven": {
       "header": 2039,
@@ -4460,6 +4513,124 @@
       "fields": {
         "link": "string"
       }
+    },
+    "talentTrackLevelChecked": {
+      "header": 3922,
+      "fields": {
+        "name": "string",
+        "level": "integer",
+        "highestLevel": "integer"
+      }
+    },
+    "dutyChanged": {
+      "header": 225,
+      "fields": {
+        "isOnDuty": "boolean",
+        "tourGuideCount": "integer",
+        "questionGuideCount": "integer",
+        "guardianCount": "integer"
+      }
+    },
+    "helpAttached": {
+      "header": 706,
+      "fields": {
+        "isGuide": "boolean",
+        "requestType": "integer",
+        "text": "string",
+        "waitSeconds": "integer"
+      }
+    },
+    "helpStarted": {
+      "header": 3514,
+      "fields": {
+        "asker": "HelpPartner",
+        "guide": "HelpPartner"
+      }
+    },
+    "helpMessageReceived": {
+      "header": 2964,
+      "fields": {
+        "text": "string",
+        "senderId": "integer"
+      }
+    },
+    "helpPartnerTyped": {
+      "header": 529,
+      "fields": {
+        "isTyping": "boolean"
+      }
+    },
+    "askerRoomFound": {
+      "header": 3580,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "helpInvitationSent": {
+      "header": 3875,
+      "fields": {
+        "roomId": "integer",
+        "roomName": "string"
+      }
+    },
+    "helpEnded": {
+      "header": 3232,
+      "fields": {
+        "endedBy": "integer"
+      }
+    },
+    "helpDetached": {
+      "header": 3194,
+      "fields": {}
+    },
+    "helpFailed": {
+      "header": 2032,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "bullyReportJudged": {
+      "header": 3205,
+      "fields": {
+        "verdict": "integer"
+      }
+    },
+    "pendingCaseChecked": {
+      "header": 162,
+      "fields": {
+        "answer": "PendingCaseAnswer"
+      }
+    },
+    "chatReviewOffered": {
+      "header": 904,
+      "fields": {
+        "answerSeconds": "integer"
+      }
+    },
+    "chatReviewStarted": {
+      "header": 3100,
+      "fields": {
+        "voteSeconds": "integer",
+        "record": "string"
+      }
+    },
+    "chatReviewVotesCounted": {
+      "header": 2082,
+      "fields": {
+        "votes": "integer[]"
+      }
+    },
+    "chatReviewDecided": {
+      "header": 3378,
+      "fields": {
+        "verdict": "integer",
+        "ownVote": "integer",
+        "votes": "integer[]"
+      }
+    },
+    "chatReviewDetached": {
+      "header": 1776,
+      "fields": {}
     }
   },
   "panelPackets": [
@@ -4563,7 +4734,6 @@
     "premiumBought",
     "talentTrackListed",
     "talentLevelReached",
-    "talentTrackLevelChecked",
     "calendarShown",
     "calendarDoorOpened",
     "badgeRankingListed",
@@ -4835,7 +5005,6 @@
     "claimTrackReward",
     "buyPremium",
     "requestTalentTrack",
-    "checkTalentTrackLevel",
     "openCalendarDoor",
     "openCalendarDoorAsStaff",
     "requestBadgeRanking",
@@ -4981,6 +5150,61 @@
     "linkAnswered",
     "linkConnectionsListed",
     "linkNetworkRemoved",
+    "communityGoalShown",
+    "hallOfFameShown",
+    "communityVoteAnswered",
+    "onlineGoalShown",
+    "competitionEntryAnswered",
+    "competitionVotingDescribed",
+    "competitionRoomsCounted",
+    "competitionEntryDescribed",
+    "roomsListed",
+    "dailyQuestShown",
+    "seasonalQuestsListed",
+    "dailyOfferShown",
+    "resolutionsListed",
+    "resolutionProgressed",
+    "resolutionCompleted",
+    "treasureHuntAdvanced",
+    "treasureHuntRefused",
+    "treasureHuntWon",
+    "requestCommunityGoal",
+    "requestHallOfFame",
+    "voteForSide",
+    "requestOnlineGoal",
+    "claimOnlineGoalBadge",
+    "enterCompetition",
+    "voteForCompetitionRoom",
+    "visitCompetitionRoomOf",
+    "visitRoomToEnter",
+    "visitRandomCompetitionRoom",
+    "requestCompetitionEntry",
+    "requestDailyQuest",
+    "activateQuest",
+    "leaveQuest",
+    "startQuestCampaign",
+    "requestSeasonalQuests",
+    "requestDailyOffer",
+    "openResolution",
+    "resetResolution",
+    "findTreasure",
+    "raidProtectionDescribed",
+    "raidProtectionAnswered",
+    "requestRaidProtection",
+    "saveRaidProtection",
+    "chooseFirstRoom",
+    "newcomerGiftsOffered",
+    "missedGiftsOffered",
+    "botMenuChanged",
+    "botMenuOpened",
+    "landmarkPointed",
+    "requirementMissed",
+    "linkFollowed",
+    "takeNewcomerGifts",
+    "finishTips",
+    "answerMissedGifts",
+    "talentTrackLevelChecked",
+    "checkTalentTrackLevel",
     "dutyChanged",
     "helpAttached",
     "helpStarted",
@@ -5012,22 +5236,7 @@
     "checkPendingCase",
     "answerChatReviewOffer",
     "voteOnChat",
-    "leaveChatReview",
-    "raidProtectionDescribed",
-    "raidProtectionAnswered",
-    "requestRaidProtection",
-    "saveRaidProtection",
-    "chooseFirstRoom",
-    "newcomerGiftsOffered",
-    "missedGiftsOffered",
-    "botMenuChanged",
-    "botMenuOpened",
-    "landmarkPointed",
-    "requirementMissed",
-    "linkFollowed",
-    "takeNewcomerGifts",
-    "finishTips",
-    "answerMissedGifts"
+    "leaveChatReview"
   ],
   "outgoing": {
     "clientHello": {
@@ -6586,12 +6795,6 @@
         "name": "string"
       }
     },
-    "checkTalentTrackLevel": {
-      "header": 2238,
-      "fields": {
-        "name": "string"
-      }
-    },
     "openCalendarDoor": {
       "header": 2705,
       "fields": {
@@ -7716,6 +7919,188 @@
         "offerId": "integer"
       }
     },
+    "requestCommunityGoal": {
+      "header": 3355,
+      "fields": {}
+    },
+    "requestHallOfFame": {
+      "header": 1749,
+      "fields": {
+        "goalCode": "string"
+      }
+    },
+    "voteForSide": {
+      "header": 377,
+      "fields": {
+        "side": "integer"
+      }
+    },
+    "requestOnlineGoal": {
+      "header": 2105,
+      "fields": {}
+    },
+    "claimOnlineGoalBadge": {
+      "header": 178,
+      "fields": {}
+    },
+    "requestCompetition": {
+      "header": 3202,
+      "fields": {}
+    },
+    "enterCompetition": {
+      "header": 3784,
+      "fields": {
+        "competitionCode": "string",
+        "step": "integer"
+      }
+    },
+    "voteForCompetitionRoom": {
+      "header": 3701,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "searchCompetitionRooms": {
+      "header": 3731,
+      "fields": {
+        "competitionId": "integer",
+        "page": "integer"
+      }
+    },
+    "visitCompetitionRoomOf": {
+      "header": 1461,
+      "fields": {
+        "competitionCode": "string",
+        "accountId": "integer"
+      }
+    },
+    "visitRoomToEnter": {
+      "header": 52,
+      "fields": {}
+    },
+    "visitRandomCompetitionRoom": {
+      "header": 3839,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "requestCompetitionEntry": {
+      "header": 637,
+      "fields": {
+        "competitionCode": "string"
+      }
+    },
+    "requestDailyQuest": {
+      "header": 1141,
+      "fields": {
+        "isEasy": "boolean",
+        "index": "integer"
+      }
+    },
+    "activateQuest": {
+      "header": 1182,
+      "fields": {
+        "questId": "integer"
+      }
+    },
+    "leaveQuest": {
+      "header": 811,
+      "fields": {}
+    },
+    "startQuestCampaign": {
+      "header": 3413,
+      "fields": {
+        "campaignName": "string"
+      }
+    },
+    "requestSeasonalQuests": {
+      "header": 3488,
+      "fields": {}
+    },
+    "requestDailyOffer": {
+      "header": 3581,
+      "fields": {}
+    },
+    "openResolution": {
+      "header": 3430,
+      "fields": {
+        "furnitureId": "integer",
+        "achievementId": "integer"
+      }
+    },
+    "resetResolution": {
+      "header": 1631,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "findTreasure": {
+      "header": 2886,
+      "fields": {
+        "huntName": "string",
+        "code": "string"
+      }
+    },
+    "changeQueue": {
+      "header": 2789,
+      "fields": {
+        "target": "integer"
+      }
+    },
+    "requestRaidProtection": {
+      "header": 2491,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "saveRaidProtection": {
+      "header": 1629,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isConfirmed": "boolean"
+      }
+    },
+    "enterSuggestedRoom": {
+      "header": 3579,
+      "fields": {
+        "suggestion": "string"
+      }
+    },
+    "chooseFirstRoom": {
+      "header": 3800,
+      "fields": {
+        "roomType": "string"
+      }
+    },
+    "takeNewcomerGifts": {
+      "header": 943,
+      "fields": {
+        "choices": "integer[]"
+      }
+    },
+    "finishTips": {
+      "header": 412,
+      "fields": {}
+    },
+    "answerMissedGifts": {
+      "header": 2208,
+      "fields": {
+        "answer": "integer"
+      }
+    },
+    "checkTalentTrackLevel": {
+      "header": 2238,
+      "fields": {
+        "name": "string"
+      }
+    },
     "changeDuty": {
       "header": 3547,
       "fields": {
@@ -7797,60 +8182,6 @@
     "leaveChatReview": {
       "header": 2687,
       "fields": {}
-    },
-    "changeQueue": {
-      "header": 2789,
-      "fields": {
-        "target": "integer"
-      }
-    },
-    "requestRaidProtection": {
-      "header": 2491,
-      "fields": {
-        "roomId": "integer"
-      }
-    },
-    "saveRaidProtection": {
-      "header": 1629,
-      "fields": {
-        "roomId": "integer",
-        "isEnabled": "boolean",
-        "sensitivity": "integer",
-        "action": "integer",
-        "banSeconds": "integer",
-        "isGuardEnabled": "boolean",
-        "guardSeconds": "integer",
-        "guardSensitivity": "integer",
-        "isConfirmed": "boolean"
-      }
-    },
-    "enterSuggestedRoom": {
-      "header": 3579,
-      "fields": {
-        "suggestion": "string"
-      }
-    },
-    "chooseFirstRoom": {
-      "header": 3800,
-      "fields": {
-        "roomType": "string"
-      }
-    },
-    "takeNewcomerGifts": {
-      "header": 943,
-      "fields": {
-        "choices": "integer[]"
-      }
-    },
-    "finishTips": {
-      "header": 412,
-      "fields": {}
-    },
-    "answerMissedGifts": {
-      "header": 2208,
-      "fields": {
-        "answer": "integer"
-      }
     }
   }
 }

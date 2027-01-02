@@ -1,0 +1,73 @@
+@layer components {
+  .widget {
+    display: grid;
+    justify-items: start;
+    gap: 0.3125rem;
+    max-inline-size: 15.625rem;
+
+    & button {
+      min-inline-size: 12.5rem;
+      min-block-size: 2.625rem;
+    }
+
+    & > h2 {
+      justify-self: stretch;
+    }
+  }
+
+  .spacing {
+    block-size: 0.625rem;
+  }
+
+  .picture {
+    max-inline-size: 100%;
+    image-rendering: pixelated;
+  }
+
+  .badge {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.25rem;
+    align-items: center;
+    margin: 0;
+    padding-inline-start: 0.5rem;
+    color: var(--news-text);
+    font-size: var(--font-size-news);
+    font-weight: bold;
+    text-shadow: 0 var(--news-etching-y) var(--news-etching);
+
+    & img {
+      place-self: center;
+      image-rendering: pixelated;
+    }
+  }
+
+  .widget .link {
+    min-inline-size: 0;
+    min-block-size: max(1.0625rem, var(--size-control));
+    color: var(--news-text);
+    font-size: var(--font-size-news);
+    text-align: start;
+    text-decoration: underline;
+  }
+
+  .timer {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    color: var(--news-text);
+    font-size: var(--font-size-label);
+    font-weight: bold;
+  }
+
+  .digits {
+    padding: 0.125rem 0.5rem;
+    border: 0.125rem solid var(--color-field-border);
+    border-radius: var(--radius-field);
+    background: #222;
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-heading-large);
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+  }
+}

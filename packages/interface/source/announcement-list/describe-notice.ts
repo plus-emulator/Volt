@@ -6,6 +6,7 @@ import { describeMessage } from './describe-message.ts';
 import { describePetNews } from './describe-pet-news.ts';
 import { describeProgressNews } from './describe-progress-news.ts';
 import { describeMute, describeReportNews } from './describe-safety-news.ts';
+import { describeTreasureNews } from './describe-treasure-news.ts';
 import { describeWiredNews } from './describe-wired-news.ts';
 import type { NoticePictureContent } from './notice-picture.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -28,7 +29,7 @@ type ContentByKind = { readonly [Content in NoticeContent as Content['kind']]: C
 type NoticeDescribers = {
   readonly [Kind in keyof ContentByKind]: (
     content: ContentByKind[Kind],
-    controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress'>,
+    controls: Pick<HotelControls, 'announcements' | 'badges' | 'campaigns' | 'links' | 'progress'>,
   ) => NoticeDescription | Promise<NoticeDescription>;
 };
 
@@ -97,6 +98,7 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
     const { link, ...description } = describeProgressNews(news.kind, news);
     return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
   },
+  treasureHunt: ({ news }, { campaigns }) => describeTreasureNews(news, campaigns),
   achieved: async ({ badgeCode, category }, controls) => {
     const { title } = (await controls.badges.loadAchievementDescriber())(badgeCode);
     return {
@@ -110,5 +112,5 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
 export const describeNotice = <Kind extends keyof ContentByKind>(
   kind: Kind,
   content: ContentByKind[Kind],
-  controls: Pick<HotelControls, 'announcements' | 'badges' | 'links' | 'progress'>,
+  controls: Pick<HotelControls, 'announcements' | 'badges' | 'campaigns' | 'links' | 'progress'>,
 ): NoticeDescription | Promise<NoticeDescription> => NOTICE_DESCRIBERS[kind](content, controls);
