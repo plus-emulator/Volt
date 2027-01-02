@@ -84,7 +84,7 @@ const SearchedPreview = (props: {
           offer={offer()}
           description={describer()(offer())}
           controls={props.controls}
-          price={offer().canChooseQuantity ? undefined : offer()}
+          price={offer().canChooseQuantity || props.controls.catalogue.warehouse ? undefined : offer()}
         />
       )}
     </Show>
