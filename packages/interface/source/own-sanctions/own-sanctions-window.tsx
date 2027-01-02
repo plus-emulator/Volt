@@ -29,7 +29,9 @@ const SanctionFacts = (props: { readonly sanction: OwnSanction }) => {
           {readText('help.sanction.probation.days.left')} {countProbationDays(props.sanction.probationHours ?? 0)}
         </p>
       </Show>
-      <p>{describeNextStep(props.sanction.nextStep, readText)}</p>
+      <Show when={props.sanction.nextStep.name}>
+        <p>{describeNextStep(props.sanction.nextStep, readText)}</p>
+      </Show>
     </li>
   );
 };

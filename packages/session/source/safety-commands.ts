@@ -92,7 +92,10 @@ export class SafetyCommands {
     if (isEndingContact(report.topicId)) this.#avoid(findReportedId(report.subject));
   };
 
-  readonly withdrawReport = (): void => this.#send(encodeWithdrawReport());
+  readonly withdrawReport = (): void => {
+    this.#send(encodeWithdrawReport());
+    this.#reports.finishWaiting();
+  };
 
   readonly requestSentReports = (): void => this.#send(encodeRequestSentReports());
 

@@ -31,8 +31,8 @@ export const ReportWindows = (props: ReportWindowsProps) => {
       <Show when={newSubject()} keyed>
         {(shown) => <ReportPanel subject={shown} controls={props.controls} />}
       </Show>
-      <Show when={shownWaitingText()}>
-        {(text) => <WaitingReportPanel text={text()} onKeep={keep} onWithdraw={commands.withdrawReport} />}
+      <Show when={shownWaitingText() !== undefined}>
+        <WaitingReportPanel text={shownWaitingText() ?? ''} onKeep={keep} onWithdraw={commands.withdrawReport} />
       </Show>
       <Show when={openAnswer() === 'undecided'}>
         <PlainAlert
