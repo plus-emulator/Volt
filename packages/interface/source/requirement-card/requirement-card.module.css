@@ -1,0 +1,56 @@
+@layer components {
+  .hopper {
+    display: grid;
+    justify-items: center;
+    padding: 0 0.625rem 0.375rem;
+
+    & > h3 {
+      justify-self: start;
+      margin: 0;
+      color: #c30000;
+      font-weight: bold;
+      font-size: var(--font-size-large);
+      line-height: 1.1875rem;
+    }
+
+    & > p {
+      justify-self: stretch;
+      margin: 0 0 0.25rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 0.0625rem solid #cfcfcf;
+    }
+
+    & button:first-of-type {
+      min-inline-size: 8.3125rem;
+      min-block-size: max(2rem, var(--size-control));
+    }
+  }
+
+  .respect {
+    display: grid;
+    grid-template: minmax(6.25rem, auto) auto / minmax(0, 15.625rem) 6.25rem;
+    justify-content: space-between;
+    padding: 0.75rem 0 0.5rem 0.625rem;
+
+    & h3 {
+      margin: 0;
+      color: #333;
+      font-weight: bold;
+      font-size: var(--font-size-title);
+    }
+
+    & p {
+      margin: 0.625rem 0 0;
+    }
+
+    & > img {
+      align-self: end;
+      max-inline-size: 100%;
+    }
+
+    & > span {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
+}

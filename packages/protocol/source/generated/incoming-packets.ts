@@ -1021,6 +1021,27 @@ export interface RoomQueueLine {
   readonly places: readonly RoomQueuePlace[];
 }
 
+export interface NewcomerGiftProduct {
+  readonly code: string;
+  readonly textKey: string;
+}
+
+export interface NewcomerGift {
+  readonly picture: string;
+  readonly products: readonly NewcomerGiftProduct[];
+}
+
+export interface NewcomerGiftStep {
+  readonly day: number;
+  readonly step: number;
+  readonly gifts: readonly NewcomerGift[];
+}
+
+export interface BotMenuChoice {
+  readonly skill: number;
+  readonly value: string;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -4029,6 +4050,41 @@ export interface MatchOffersListedPacket {
   readonly offers: readonly MatchOffer[];
 }
 
+export interface NewcomerGiftsOfferedPacket {
+  readonly kind: 'newcomerGiftsOffered';
+  readonly steps: readonly NewcomerGiftStep[];
+}
+
+export interface MissedGiftsOfferedPacket {
+  readonly kind: 'missedGiftsOffered';
+}
+
+export interface BotMenuChangedPacket {
+  readonly kind: 'botMenuChanged';
+  readonly botId: number;
+  readonly choices: readonly BotMenuChoice[];
+}
+
+export interface BotMenuOpenedPacket {
+  readonly kind: 'botMenuOpened';
+  readonly botId: number;
+}
+
+export interface LandmarkPointedPacket {
+  readonly kind: 'landmarkPointed';
+  readonly name: string;
+}
+
+export interface RequirementMissedPacket {
+  readonly kind: 'requirementMissed';
+  readonly requirement: number;
+}
+
+export interface LinkFollowedPacket {
+  readonly kind: 'linkFollowed';
+  readonly link: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | ExperienceGivenPacket
@@ -4452,7 +4508,14 @@ export type IncomingPacket =
   | WeeklyFriendScoresListedPacket
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
-  | MatchOffersListedPacket;
+  | MatchOffersListedPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -4675,4 +4738,11 @@ export type PanelPacket =
   | LinkListedPacket
   | LinkAnsweredPacket
   | LinkConnectionsListedPacket
-  | LinkNetworkRemovedPacket;
+  | LinkNetworkRemovedPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket;

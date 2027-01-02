@@ -3,6 +3,7 @@ import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import type { Landmark } from '../landmarks.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { SettingsMenu } from '../settings-menu/settings-menu.tsx';
 import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
@@ -43,6 +44,7 @@ export const PurseCard = (props: PurseCardProps) => {
           <button
             class={styles['help']}
             type="button"
+            data-landmark={'help' satisfies Landmark}
             title={readText('toolbar.help')}
             onClick={() => props.onTogglePanel('safety')}
           >
@@ -51,6 +53,7 @@ export const PurseCard = (props: PurseCardProps) => {
           <button
             class={styles['logout']}
             type="button"
+            data-landmark={'logout' satisfies Landmark}
             title={readText('toolbar.logout')}
             onClick={props.controls.logOut}
           >

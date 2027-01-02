@@ -14,6 +14,7 @@ import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
 import { OpenLobbyOffer } from './open-lobby-offer.tsx';
+import { OpenGuidance } from './open-guidance.tsx';
 import { OpenReport } from './open-report.tsx';
 import { OpenRoomQueue } from './open-room-queue.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
@@ -58,6 +59,7 @@ const SignedInInterface = (props: HotelInterfaceProps) => {
         <OpenReport controls={props.controls} />
         <OpenStaffDesk controls={props.controls} />
         <OpenLobbyOffer controls={props.controls} />
+        <OpenGuidance controls={props.controls} />
       </Show>
       <LoadedPanel when={isFirstVisit()}>
         <FirstVisit controls={props.controls} />

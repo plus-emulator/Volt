@@ -20,12 +20,14 @@ import {
   GroupInvitations,
   GroupMembers,
   Groups,
+  Guidance,
   Habbicons,
   HotelNews,
   Inventory,
   Music,
   Marketplace,
   Navigator,
+  NewcomerGifts,
   NewThings,
   OpenForum,
   Ownership,
@@ -85,6 +87,11 @@ const createGroupWorld = (): Pick<
   openForum: new OpenForum(),
 });
 
+const createNewcomerWorld = (): Pick<HotelWorld, 'guidance' | 'newcomerGifts'> => ({
+  guidance: new Guidance(),
+  newcomerGifts: new NewcomerGifts(),
+});
+
 const createRoomWorld = (): Pick<HotelWorld, 'ownership' | 'preferences' | 'raidProtection' | 'room'> => {
   const room = new Room();
   const preferences = new Preferences();
@@ -100,6 +107,7 @@ export const createHotelWorld = (): HotelWorld => {
     ...createShopWorld(),
     ...createWiredWorld(room),
     ...createGroupWorld(),
+    ...createNewcomerWorld(),
     ...roomWorld,
     announcements: new Announcements(),
     badges: new Badges(player),

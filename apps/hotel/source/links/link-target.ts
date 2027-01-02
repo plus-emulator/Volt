@@ -6,9 +6,12 @@ import type {
   PanelName,
   ReportWindow,
   RoomBrowsing,
+  Signpost,
   StaffControls,
+  Tips,
 } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
+import type { HotelTexts } from '../hotel-files/hotel-texts.ts';
 import type { HotelSettings } from '../hotel-files/hotel-settings.ts';
 
 export interface LinkSources extends HotelWorld {
@@ -23,7 +26,10 @@ export interface LinkSources extends HotelWorld {
   readonly hideBubbles: (isHidden: boolean) => void;
   readonly openPanel: (name: PanelName, section?: string) => void;
   readonly reportWindow: ReportWindow;
+  readonly signpost: Signpost;
   readonly staff: Pick<StaffControls, 'commands' | 'windows'>;
+  readonly texts: Pick<HotelTexts, 'loadWindowTexts'>;
+  readonly tips: Tips;
 }
 
 export type LinkTarget = () => void;

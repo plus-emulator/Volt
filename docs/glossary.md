@@ -409,3 +409,13 @@ Use these words in names. Do not use the words in the last column for the same t
 | ranking part    | Up to 50 rows of a ranking, sent together          | chunk              |
 | benchmark       | The page that measures how fast rooms are drawn    | speed test         |
 | trial           | One room and activity that the benchmark measures  | scenario, scene    |
+| newcomer        | A player in the first days at the hotel            | new user, rookie   |
+| newcomer gift   | A present a newcomer picks on one of these days    | starter gift       |
+| missed gifts    | Newcomer gifts that a player never collected       | old gifts          |
+| guide           | The bot that shows a newcomer the hotel            | tutor, mentor      |
+| tour            | A walk through the hotel with a helpful player     | guide session      |
+| landmark        | A named control that the hotel can point at        | anchor, target     |
+| signpost        | The arrow next to a landmark                       | pointer, marker    |
+| tip             | A text bubble at a landmark, one at a time         | help bubble, hint  |
+| requirement     | What a player must do before a door lets them in   | condition          |
+| bot menu        | The choices a bot offers, such as its next line    | bot skills         |

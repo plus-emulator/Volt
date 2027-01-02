@@ -11,12 +11,14 @@ import type {
   Effects,
   FirstVisit,
   FurnitureContents,
+  Guidance,
   Habbicons,
   HotelNews,
   Inventory,
   Music,
   Marketplace,
   Navigator,
+  NewcomerGifts,
   NewThings,
   Ownership,
   Player,
@@ -69,12 +71,14 @@ export interface HotelWorld
   readonly dragonAdoption: DragonAdoption;
   readonly effects: Effects;
   readonly firstVisit: FirstVisit;
+  readonly guidance: Guidance;
   readonly habbicons: Habbicons;
   readonly hotelNews: HotelNews;
   readonly inventory: Inventory;
   readonly music: Music;
   readonly marketplace: Marketplace;
   readonly navigator: Navigator;
+  readonly newcomerGifts: NewcomerGifts;
   readonly newThings: NewThings;
   readonly ownership: Ownership;
   readonly player: Player;

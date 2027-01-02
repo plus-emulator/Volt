@@ -1,4 +1,5 @@
 import type { ControlSources } from '../controls/hotel-controls.ts';
+import { followGuide } from './follow-guide.ts';
 import { offerInspection } from './offer-inspection.ts';
 
 export type RuleSources = Pick<ControlSources, 'contributions' | 'session' | 'stage' | 'world'>;
@@ -46,5 +47,6 @@ const askBeforeHiding = ({ contributions, session, world: { warehouse } }: RuleS
 export const startRoomRules = (sources: RuleSources): void => {
   askBeforeRemovingVariables(sources);
   askBeforeHiding(sources);
+  followGuide(sources);
   offerInspection(sources);
 };

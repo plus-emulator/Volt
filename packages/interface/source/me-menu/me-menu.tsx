@@ -2,7 +2,7 @@ import type { Player } from '@volt/world';
 import { createUniqueId, type Element as SolidElement } from 'solid-js';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import menuStyles from '../icon-menu/icon-menu.module.css';
-import type { FlightGoal } from '../toolbar-flight/fly-to-toolbar.ts';
+import type { Landmark } from '../landmarks.ts';
 import styles from './me-menu.module.css';
 import { OwnPortrait } from './own-portrait.tsx';
 
@@ -25,7 +25,7 @@ export const MeMenu = (props: MeMenuProps) => {
         class={styles['opener']}
         style={{ 'anchor-name': `--${menuId}`, '--label-anchor': `--${menuId}` }}
         type="button"
-        data-flight-goal={'me' satisfies FlightGoal}
+        data-landmark={'me' satisfies Landmark}
         data-label={readText('toolbar.icon.label.memenu')}
         aria-label={readText('toolbar.icon.label.memenu')}
         aria-labelledby={`${openerId} ${countId}`}

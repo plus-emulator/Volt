@@ -91,6 +91,10 @@ import type {
   TeamResult,
   RankedContestant,
   MatchOffer,
+  NewcomerGiftProduct,
+  NewcomerGift,
+  NewcomerGiftStep,
+  BotMenuChoice,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -627,6 +631,27 @@ const readMatchOffer = (reader: PacketReader): MatchOffer => ({
   credits: reader.readInteger(),
   points: reader.readInteger(),
   pointsType: reader.readInteger(),
+});
+
+const readNewcomerGiftProduct = (reader: PacketReader): NewcomerGiftProduct => ({
+  code: reader.readString(),
+  textKey: reader.readString(),
+});
+
+const readNewcomerGift = (reader: PacketReader): NewcomerGift => ({
+  picture: reader.readString(),
+  products: reader.readList(readNewcomerGiftProduct),
+});
+
+const readNewcomerGiftStep = (reader: PacketReader): NewcomerGiftStep => ({
+  day: reader.readInteger(),
+  step: reader.readInteger(),
+  gifts: reader.readList(readNewcomerGift),
+});
+
+const readBotMenuChoice = (reader: PacketReader): BotMenuChoice => ({
+  skill: reader.readInteger(),
+  value: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2266,4 +2291,21 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [3133, (reader) => ({ kind: 'matchOffersListed', offers: reader.readList(readMatchOffer) })],
+
+  [632, (reader) => ({ kind: 'newcomerGiftsOffered', steps: reader.readList(readNewcomerGiftStep) })],
+
+  [1254, () => ({ kind: 'missedGiftsOffered' })],
+
+  [
+    2700,
+    (reader) => ({ kind: 'botMenuChanged', botId: reader.readInteger(), choices: reader.readList(readBotMenuChoice) }),
+  ],
+
+  [1536, (reader) => ({ kind: 'botMenuOpened', botId: reader.readInteger() })],
+
+  [99, (reader) => ({ kind: 'landmarkPointed', name: reader.readString() })],
+
+  [1744, (reader) => ({ kind: 'requirementMissed', requirement: reader.readInteger() })],
+
+  [2414, (reader) => ({ kind: 'linkFollowed', link: reader.readString() })],
 ]);

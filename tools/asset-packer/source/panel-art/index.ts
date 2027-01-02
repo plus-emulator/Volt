@@ -72,6 +72,7 @@ export { SNOWSTORM_PLAY_ART } from './snowstorm.ts';
 export { SHOP_ART } from './shop.ts';
 export { SOUND_SETTINGS_ART } from './sound-settings.ts';
 export { STAFF_ART } from './staff.ts';
+export { TIPS_ART } from './tips.ts';
 export { WIRED_CITY_ART, WIRED_SKY_ART } from './wired-holidays.ts';
 export { WIRED_CHEST_ART } from './wired-chests.ts';
 export { WIRED_PROJECTILE_ART } from './wired-projectile.ts';

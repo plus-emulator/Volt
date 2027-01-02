@@ -21,6 +21,7 @@ import { LinkCommands } from './link-commands.ts';
 import { MarketplaceCommands } from './marketplace-commands.ts';
 import { MemberCommands } from './member-commands.ts';
 import { ModerationCommands } from './moderation-commands.ts';
+import { NewcomerCommands } from './newcomer-commands.ts';
 import { NewThingsCommands } from './new-things-commands.ts';
 import { OwnershipCommands } from './ownership-commands.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -57,6 +58,7 @@ const createPlayerCommands = ({ send, world }: CommandSources) => ({
   firstVisit: new FirstVisitCommands(send),
   habbicons: new HabbiconCommands(send),
   inventory: new InventoryCommands(world.inventory, send),
+  newcomer: new NewcomerCommands(world.newcomerGifts, send),
   newThings: new NewThingsCommands(world.newThings, send),
   petCare: new PetCareCommands(world.breeding, send),
   preferences: new PreferenceCommands(world, send),

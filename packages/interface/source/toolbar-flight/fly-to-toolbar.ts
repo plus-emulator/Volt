@@ -18,7 +18,7 @@ const measureFlight = (across: number, down: number): number =>
   Math.max(0, LONGEST_MILLISECONDS - MILLISECONDS_SAVED_PER_NEARNESS / Math.max(1, Math.hypot(across, down)));
 
 export const flyToToolbar = async (picture: HTMLElement, start: ScreenPoint, goal: FlightGoal): Promise<void> => {
-  const icon = document.querySelector(`[data-flight-goal="${goal}"]`);
+  const icon = document.querySelector(`[data-landmark="${goal}"]`);
   if (!icon?.checkVisibility() || isPageStill()) return;
   const { left, top } = icon.getBoundingClientRect();
   const across = left - start.x;

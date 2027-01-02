@@ -30,6 +30,7 @@ import type { MarketplaceControls } from './marketplace-controls.ts';
 import type { ModerationControls } from './moderation-controls.ts';
 import type { MusicControls } from './music-controls.ts';
 import type { NavigatorControls } from './navigator-controls.ts';
+import type { NewcomerControls } from './newcomer-controls.ts';
 import type { NewThingsControls } from './new-things-controls.ts';
 import type { OwnershipControls } from './ownership-controls.ts';
 import type { Painters } from './painters.ts';
@@ -86,6 +87,7 @@ export interface HotelControls {
   readonly moderation: ModerationControls;
   readonly music: MusicControls;
   readonly navigator: NavigatorControls;
+  readonly newcomer: NewcomerControls;
   readonly newThings: NewThingsControls;
   readonly openHelpPage: ((page: string) => void) | undefined;
   readonly openPanel: (name: PanelName, section?: string) => void;

@@ -21,7 +21,7 @@ export const PanelButton = (props: PanelButtonProps) => {
       icon={<ArtIcon name={props.name} title="" />}
       iconAt={props.iconAt}
       title={readText(props.titleKey)}
-      flightGoal={props.name === 'inventory' ? 'inventory' : undefined}
+      landmark={props.name}
       isPressed={props.toggles.openPanels.has(props.name)}
       isWaiting={props.isWaiting}
       onApproach={() => props.toggles.onApproach(props.name)}

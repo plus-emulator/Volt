@@ -1,8 +1,10 @@
 import type { Element as SolidElement } from 'solid-js';
+import type { Landmark } from '../landmarks.ts';
 import styles from './icon-choice.module.css';
 
 interface IconChoiceProps {
   readonly icon: SolidElement;
+  readonly landmark?: Landmark | undefined;
   readonly title: string;
   readonly isPressed?: boolean;
   readonly children?: SolidElement;
@@ -13,6 +15,7 @@ export const IconChoice = (props: IconChoiceProps) => (
   <button
     class={styles['choice']}
     type="button"
+    data-landmark={props.landmark}
     aria-pressed={props.isPressed ? 'true' : undefined}
     onClick={({ currentTarget }) => {
       currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
