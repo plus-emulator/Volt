@@ -1,5 +1,5 @@
 import type { OwnedBot, OwnedPet } from '@volt/protocol';
-import type { Companions, OwnedCompanion } from '@volt/world';
+import { choosePlantPosture, type Companions, type OwnedCompanion } from '@volt/world';
 import { BOT_SETTINGS } from './bot-settings.ts';
 import { readBotSpeech } from './bot-speech.ts';
 import { createPanelApplier } from './packet-appliers.ts';
@@ -8,17 +8,26 @@ import { writePetFigure } from './write-pet-figure.ts';
 
 const BREEDING_TRICK = 46;
 
-const readPet = (pet: OwnedPet): OwnedCompanion => ({
-  kind: 'pet',
-  id: pet.id,
-  name: pet.name,
-  figure: writePetFigure(pet),
-  gender: '',
-  motto: '',
-  plantRarity: pet.rarity < 0 ? undefined : pet.rarity,
-});
+const readPet = (pet: OwnedPet): OwnedCompanion => {
+  const figure = writePetFigure(pet);
+  return {
+    kind: 'pet',
+    id: pet.id,
+    name: pet.name,
+    figure,
+    gender: '',
+    motto: '',
+    plantRarity: pet.rarity < 0 ? undefined : pet.rarity,
+    petPosture: choosePlantPosture({ figure, petLevel: pet.level }),
+  };
+};
 
-const readBot = (bot: OwnedBot): OwnedCompanion => ({ ...bot, kind: 'bot', plantRarity: undefined });
+const readBot = (bot: OwnedBot): OwnedCompanion => ({
+  ...bot,
+  kind: 'bot',
+  plantRarity: undefined,
+  petPosture: undefined,
+});
 
 export const applyCompanionsPacket = createPanelApplier<Companions>({
   petsListed: (companions, { pets }) => companions.list('pet', pets.map(readPet)),

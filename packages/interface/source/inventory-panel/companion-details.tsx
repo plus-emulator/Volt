@@ -1,4 +1,4 @@
-import type { OwnedCompanion } from '@volt/world';
+import { findPetSpecies, type OwnedCompanion } from '@volt/world';
 import { createMemo, Show, useContext } from 'solid-js';
 import type { CompanionControls } from '../companion-controls.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
@@ -19,6 +19,10 @@ interface CompanionDetailsProps {
 
 const PLACE_TITLES = { pet: 'inventory.pets.placetoroom', bot: 'inventory.bot.placetoroom' } as const;
 const PREVIEW_DIRECTION = 4;
+const PLANT_DIRECTION = 2;
+
+const chooseDirection = (companion: Pick<OwnedCompanion, 'figure'>): number =>
+  findPetSpecies(companion) === 'plant' ? PLANT_DIRECTION : PREVIEW_DIRECTION;
 
 export const CompanionDetails = (props: CompanionDetailsProps) => {
   const readText = useWindowTexts();
@@ -32,7 +36,8 @@ export const CompanionDetails = (props: CompanionDetailsProps) => {
       <div class={styles['figure']}>
         <FigureImage
           avatar={props.companion}
-          loadFigureImage={(companion) => loadFigureImage(companion, PREVIEW_DIRECTION)}
+          petPosture={props.companion.petPosture}
+          loadFigureImage={(companion) => loadFigureImage(companion, chooseDirection(companion))}
         />
         <Show when={!IS_TOUCH}>
           <GrabRegion
