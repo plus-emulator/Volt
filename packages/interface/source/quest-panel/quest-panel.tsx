@@ -35,7 +35,7 @@ const QuestList = (props: QuestListProps) => {
   return (
     <ProgressWindow title={text('quests.list.caption')} rules={QUEST_RULES} onClose={props.onClose}>
       <div class={[styles['entries'], scrollStyles['steady']]}>
-        <Show when={categories()} fallback={<p>Loading the quests…</p>}>
+        <Show when={categories()} fallback={<p>{text('generic.loading')}</p>}>
           {(listed) => (
             <For
               each={listed().filter(isListed)}
