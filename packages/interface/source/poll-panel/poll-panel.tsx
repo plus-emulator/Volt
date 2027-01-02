@@ -37,11 +37,7 @@ export const PollPanel = (props: PollPanelProps) => {
           <div class={styles['question']}>
             <Show when={question()} keyed>
               {(asked) => (
-                <PollQuestionForm
-                  question={asked}
-                  answerTitle={readText('generic.ok')}
-                  onAnswer={(chosen) => answer(asked.id, chosen)}
-                >
+                <PollQuestionForm question={asked} onAnswer={(chosen) => answer(asked.id, chosen)}>
                   <span class={styles['number']}>
                     {readText('poll_question_number', {
                       number: findQuestionNumber(props.poll, asked.id),

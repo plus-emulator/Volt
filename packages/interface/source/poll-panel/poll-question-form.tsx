@@ -1,21 +1,21 @@
 import type { PollQuestion } from '@volt/world';
 import { createSignal, type Element as SolidElement, Match, Switch } from 'solid-js';
-import { ButtonRow } from './button-row.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { RadioField } from '../radio-field/radio-field.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
+import { useWindowTexts } from '../window-texts.tsx';
 import { SeveralChoices } from './several-choices.tsx';
 
 interface PollQuestionFormProps {
   readonly question: PollQuestion;
-  readonly answerTitle: string;
-  readonly children?: SolidElement;
+  readonly children: SolidElement;
   readonly onAnswer: (answers: readonly string[]) => void;
 }
 
 const LONGEST_ANSWER = 500;
 
 export const PollQuestionForm = (props: PollQuestionFormProps) => {
+  const readText = useWindowTexts();
   const [answers, setAnswers] = createSignal<readonly string[]>([]);
   const isSingleChoice = () => props.question.kind === 'single' && props.question.choices.length > 0;
   return (
@@ -50,7 +50,7 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
           />
         </Match>
       </Switch>
-      <ButtonRow>
+      <div>
         {props.children}
         <LookButton
           look="thick"
@@ -58,9 +58,9 @@ export const PollQuestionForm = (props: PollQuestionFormProps) => {
           isDisabled={isSingleChoice() && answers().length === 0}
           onPress={() => props.onAnswer(answers())}
         >
-          {props.answerTitle}
+          {readText('generic.ok')}
         </LookButton>
-      </ButtonRow>
+      </div>
     </>
   );
 };
