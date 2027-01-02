@@ -57,7 +57,7 @@ export const OwnSanctionsWindow = (props: OwnSanctionsWindowProps) => {
         </ul>
         <div class={styles['bottom']}>
           <div>
-            <p class={styles['disclaimer']}>{readText('help.sanction.info.disclaimer')}</p>
+            <p class={styles['disclaimer']}>{readText('help.sanction.info.disclaimer').replaceAll('<br>', '\n')}</p>
             <Show when={faqUrl}>
               {(address) => (
                 <span class={styles['link']}>
