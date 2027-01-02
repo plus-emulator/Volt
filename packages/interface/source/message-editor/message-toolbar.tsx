@@ -19,44 +19,22 @@ interface TextStyle {
   readonly piece: 'start' | 'middle' | 'end';
 }
 
-interface TextColor {
-  readonly tag: string;
-  readonly title: WiredTextKey;
-  readonly swatch: string;
-  readonly color: string;
-}
-
 const TEXT_STYLES: readonly TextStyle[] = [
   { tag: 'b', title: 'wiredfurni.params.message_editor.bold.tooltip', piece: 'start' },
   { tag: 'i', title: 'wiredfurni.params.message_editor.italic.tooltip', piece: 'middle' },
   { tag: 'u', title: 'wiredfurni.params.message_editor.underline.tooltip', piece: 'end' },
 ];
 
-const TEXT_COLORS: readonly TextColor[] = [
-  { tag: 'red', title: 'wiredfurni.params.message_editor.color.red.tooltip', swatch: '#9c3c3c', color: '#8b1919' },
-  {
-    tag: 'orange',
-    title: 'wiredfurni.params.message_editor.color.orange.tooltip',
-    swatch: '#ab581f',
-    color: '#9c3b00',
-  },
-  {
-    tag: 'yellow',
-    title: 'wiredfurni.params.message_editor.color.yellow.tooltip',
-    swatch: '#857426',
-    color: '#6f5b00',
-  },
-  { tag: 'green', title: 'wiredfurni.params.message_editor.color.green.tooltip', swatch: '#269326', color: '#008000' },
-  { tag: 'cyan', title: 'wiredfurni.params.message_editor.color.cyan.tooltip', swatch: '#269292', color: '#007f7f' },
-  { tag: 'blue', title: 'wiredfurni.params.message_editor.color.blue.tooltip', swatch: '#2667a8', color: '#004c99' },
-  {
-    tag: 'purple',
-    title: 'wiredfurni.params.message_editor.color.purple.tooltip',
-    swatch: '#672667',
-    color: '#4c004c',
-  },
-  { tag: 'pink', title: 'wiredfurni.params.message_editor.color.pink.tooltip', swatch: '#ab3674', color: '#9c145b' },
-];
+const TEXT_COLORS = [
+  { tag: 'red', swatch: '#9c3c3c', color: '#8b1919' },
+  { tag: 'orange', swatch: '#ab581f', color: '#9c3b00' },
+  { tag: 'yellow', swatch: '#857426', color: '#6f5b00' },
+  { tag: 'green', swatch: '#269326', color: '#008000' },
+  { tag: 'cyan', swatch: '#269292', color: '#007f7f' },
+  { tag: 'blue', swatch: '#2667a8', color: '#004c99' },
+  { tag: 'purple', swatch: '#672667', color: '#4c004c' },
+  { tag: 'pink', swatch: '#ab3674', color: '#9c145b' },
+] as const;
 
 const ColorMenu = (props: Pick<MessageToolbarProps, 'lastColor' | 'onTag'>) => {
   const text = useWiredTexts();
@@ -75,12 +53,12 @@ const ColorMenu = (props: Pick<MessageToolbarProps, 'lastColor' | 'onTag'>) => {
       </button>
       <div id={menuId} class={[styles['menu'], styles['swatches']]} popover="auto">
         <For each={TEXT_COLORS}>
-          {({ color, swatch, tag, title }) => (
+          {({ color, swatch, tag }) => (
             <button
               class={styles['swatch']}
               type="button"
-              title={text(title)}
-              aria-label={text(title)}
+              title={text(`wiredfurni.params.message_editor.color.${tag}.tooltip`)}
+              aria-label={text(`wiredfurni.params.message_editor.color.${tag}.tooltip`)}
               popovertarget={menuId}
               popovertargetaction="hide"
               style={{ '--color': swatch }}
