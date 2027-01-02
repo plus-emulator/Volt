@@ -1,7 +1,7 @@
 import type { Reward } from '@volt/plugin-api';
 import type { RewardLine } from './generated/messages.ts';
 
-const SECONDS_PER_MINUTE = 60;
+export const SECONDS_PER_MINUTE = 60;
 
 export const readReward = (line: RewardLine): Reward => {
   const { amount, badge, currency, effectId, effectSeconds, furniClientId, kind, wallFurni } = line;

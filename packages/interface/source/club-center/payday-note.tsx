@@ -4,11 +4,9 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
-import { SECONDS_PER_MINUTE } from '../write-duration.ts';
+import { MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './club-center.module.css';
 import { describeTimeSpan } from '../measure-age.ts';
-
-const MINUTES_PER_HOUR = 60;
 
 interface PaydayBreakdownProps {
   readonly payday: Payday;

@@ -2,10 +2,7 @@ import type { TargetedOffer } from '@volt/world';
 import type { Accessor } from 'solid-js';
 import { createCountdown } from '../create-countdown.ts';
 import type { TextReader } from '../window-texts.tsx';
-import { writeDuration } from '../write-duration.ts';
-
-const SECONDS_PER_HOUR = 3600;
-const HOURS_PER_DAY = 24;
+import { HOURS_PER_DAY, SECONDS_PER_HOUR, writeDuration } from '../write-duration.ts';
 
 const findStep = (secondsLeft: number): number => (secondsLeft < SECONDS_PER_HOUR ? 1 : SECONDS_PER_HOUR);
 

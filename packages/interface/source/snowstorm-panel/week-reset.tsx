@@ -1,11 +1,8 @@
 import { createCountdown } from '../create-countdown.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import outlineStyles from '../outlined-text/outlined-text.module.css';
+import { HOURS_PER_DAY, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './match-ranking-window.module.css';
-
-const SECONDS_PER_MINUTE = 60;
-const MINUTES_PER_HOUR = 60;
-const HOURS_PER_DAY = 24;
 
 export const WeekReset = (props: { readonly resetsAt: number }) => {
   const readText = useWindowTexts();

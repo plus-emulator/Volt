@@ -1,8 +1,6 @@
 import type { ReportNews } from '@volt/world';
-import { SECONDS_PER_MINUTE } from '../write-duration.ts';
+import { MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from '../write-duration.ts';
 import type { Wording } from '../window-texts.tsx';
-
-const MINUTES_PER_HOUR = 60;
 
 const REPORT_NEWS_MESSAGES: Readonly<Record<ReportNews, Wording>> = {
   tooSoon: 'You sent a report a moment ago. Wait a minute before you send another.',

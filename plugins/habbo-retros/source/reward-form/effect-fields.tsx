@@ -1,10 +1,10 @@
 import { NumberField } from '../number-field/number-field.tsx';
+import { SECONDS_PER_MINUTE } from '../read-reward.ts';
 import type { KindFieldsProps } from './reward-fields.tsx';
 import styles from './reward-form.module.css';
 
 const HIGHEST_EFFECT_ID = 99_999;
 const LONGEST_MINUTES = 525_600;
-const SECONDS_PER_MINUTE = 60;
 
 export const EffectFields = (props: KindFieldsProps) => (
   <div class={styles['row']}>

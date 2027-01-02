@@ -11,7 +11,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import { TabBar } from '../tab-bar/tab-bar.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
-import { splitSeconds } from '../write-duration.ts';
+import { HOURS_PER_DAY, splitSeconds } from '../write-duration.ts';
 import styles from './report-browser.module.css';
 import type { StaffWindowProps } from './staff-window-props.ts';
 
@@ -19,7 +19,6 @@ type ReportTab = 'open' | 'mine' | 'picked';
 
 const REPORT_BROWSER_RULES: WindowRules = { size: [585, 273], place: 'center', margins: [25, 6, 7] };
 const ROW_HEIGHT = IS_TOUCH ? 44 : 24;
-const HOURS_PER_DAY = 24;
 const LONGEST_PAIRED_UNIT = 2;
 const TABS: readonly { readonly value: ReportTab; readonly title: string }[] = [
   { value: 'open', title: 'Open Issues' },

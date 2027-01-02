@@ -13,13 +13,13 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { HOURS_PER_DAY } from '../write-duration.ts';
 import { createSale, type Sale } from './create-sale.ts';
 import { SaleFields } from './sale-fields.tsx';
 import { SaleTerms } from './sale-terms.tsx';
 import styles from './sell-panel.module.css';
 
 const SELL_RULES: WindowRules = { size: [300, 'auto'], place: 'center', margins: [30, 6, 6] };
-const HOURS_PER_DAY = 24;
 
 interface SellPanelProps {
   readonly stack: FurnitureStack;
