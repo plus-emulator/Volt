@@ -1,15 +1,29 @@
-# The loading screen loads its photo and lines only when the wait is long
+# The loading screen shows its photo at once when that costs no time
 
-Accepted on 29 December 2026.
+Accepted on 29 December 2026. Changed on 2 January 2027.
 
 Volt shows a photo in a frame and a changing line of text while the hotel loads. Volt 2 shows both in the same place. Both belong to the hotel:
 
 - `pnpm pack:panel-art` cuts the art from the bundle `habbo-air.hab`. `loading-screen.css` holds the frame, 61 KB. `loading-photo-1.css` to `loading-photo-8.css` hold one photo each, 33 to 68 KB. The larger photos of the bundle are not packed.
 - `pnpm pack:assets` writes `waiting-lines.txt` from the text `client.starting.revolving`, where `/` separates the lines. A hotel without that text shows the bar without a line.
 
-The client asks for these files after one second of connecting. When signing in fails sooner, it asks only for the photo. Loaded at once on a line of 4 Mbit/s, the art arrived after the room was already open, and made the last file of the room arrive about 250 ms later. A quick start therefore shows only the bar.
+## When the photo loads
+
+The photo is decoration, so it must not make the room later. The client therefore decides per start:
+
+- Ten seconds after each start the client fetches the photo of the next start in the background, and remembers its number. That next start takes the photo from the browser's cache and shows it at once. When the browser has dropped the photo in the meantime, that start loads it again.
+- A start without such a photo, such as a first visit, loads one at once with a low priority when the line is quick.
+- On a slow line that start loads the photo after one second of connecting, and only when it is still connecting. The line is slow when a file above 50 KB, in practice the client's own script, took more than 200 ms to arrive.
+
+When signing in fails, the client loads the photo for the screen that says so.
+
+The waiting lines load after one second of connecting, because nobody can read them in less.
+
+The frame, the photo and the tape are one background, which the browser draws only when all three are there. So the player never sees half a picture.
 
 The client picks one photo per start. A start that waits and then fails keeps its photo.
+
+## Left out
 
 One part of Volt's screen is left out. Its percentage starts at 60 and does not say how much is left.
 
