@@ -78,10 +78,6 @@
         1 88.9% 100%
       );
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .size {

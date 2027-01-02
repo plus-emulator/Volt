@@ -129,10 +129,6 @@
     padding: 0.1875rem;
     overflow-y: auto;
 
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
-
     .card[data-look="stop"] > & {
       min-block-size: 0;
       margin-inline: 0.4375rem;

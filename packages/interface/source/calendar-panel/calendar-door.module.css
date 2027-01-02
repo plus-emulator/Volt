@@ -71,10 +71,6 @@
         animation: none;
       }
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .reward {

@@ -19,10 +19,6 @@
     &:disabled {
       cursor: default;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .picture {

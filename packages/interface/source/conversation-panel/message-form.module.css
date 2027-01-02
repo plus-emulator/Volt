@@ -55,7 +55,6 @@
       margin-block-end: 0.125rem;
       padding: 0 0.25rem 0 0.4375rem;
       border: 0;
-      outline: none;
       background: none;
       color: var(--color-text-on-bubble);
 
@@ -96,10 +95,6 @@
       padding-inline: 0.75rem;
       border: 0.0625rem solid var(--color-field-border);
       background: var(--color-field-hovered);
-
-      &:focus-visible {
-        outline: 0.125rem solid var(--color-focus);
-      }
     }
 
     & [data-look] > button {

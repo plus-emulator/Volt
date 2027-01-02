@@ -121,10 +121,6 @@
     &:not([data-reached]) > * {
       filter: grayscale(1);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   @media (pointer: coarse) {

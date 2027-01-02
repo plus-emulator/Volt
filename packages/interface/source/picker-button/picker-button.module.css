@@ -3,10 +3,6 @@
     flex: none;
     font-weight: bold;
     image-rendering: pixelated;
-
-    &:focus-visible {
-      outline-offset: 0.0625rem;
-    }
   }
 
   .field {
@@ -84,7 +80,6 @@
   }
 
   .picker {
-    outline: none;
     inset-block: auto calc(var(--edge-bottom) + 3.5rem);
     max-inline-size: calc(100% - 1rem);
     padding: 0;

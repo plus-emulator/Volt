@@ -135,10 +135,6 @@
         background: var(--color-disc-chosen);
       }
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .tracks {

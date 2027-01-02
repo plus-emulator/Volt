@@ -31,10 +31,7 @@
       block-size: var(--select-height, max(1.5625rem, var(--size-control)));
       min-block-size: 0;
       padding-inline-start: 0.375rem;
-
-      &:not(:focus-visible) {
-        clip-path: inset(0 0.375rem 0 0);
-      }
+      clip-path: inset(0 0.375rem 0 0);
     }
   }
 }

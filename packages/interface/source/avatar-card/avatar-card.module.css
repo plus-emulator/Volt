@@ -43,10 +43,6 @@
       place-items: center;
       block-size: 100%;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .portrait > .crocodile {
@@ -130,7 +126,6 @@
       min-block-size: 1.5rem;
       padding: 0.1875rem 0.625rem 0.125rem 1.375rem;
       border: 0;
-      outline: none;
       background: none;
       font: inherit;
       line-height: 0.625rem;
@@ -152,10 +147,6 @@
     &[data-unsent] > textarea,
     & > textarea:focus {
       color: var(--color-selection-hint);
-    }
-
-    &:has(> textarea:focus-visible) {
-      outline: 0.125rem solid var(--color-focus);
     }
   }
 

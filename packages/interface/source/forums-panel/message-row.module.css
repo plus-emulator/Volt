@@ -83,10 +83,6 @@
     line-height: 0.875rem;
     text-align: start;
     overflow: hidden;
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .name {

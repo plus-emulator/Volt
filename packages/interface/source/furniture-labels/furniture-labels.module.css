@@ -63,7 +63,6 @@
     field-sizing: content;
     scrollbar-gutter: stable;
     resize: none;
-    outline: none;
 
     &:placeholder-shown {
       inline-size: 0;

@@ -92,10 +92,6 @@
     padding: 0.3125rem 0.1875rem 0 0;
     color: var(--color-heading);
 
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
-
     @media (pointer: coarse) {
       min-block-size: var(--size-control);
     }

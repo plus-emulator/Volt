@@ -88,15 +88,6 @@
       content: "";
     }
 
-    &:focus-visible {
-      outline: 0;
-
-      &::after {
-        outline: 0.125rem solid var(--color-focus);
-        outline-offset: -0.125rem;
-      }
-    }
-
     [data-unread] & {
       font-weight: bold;
     }

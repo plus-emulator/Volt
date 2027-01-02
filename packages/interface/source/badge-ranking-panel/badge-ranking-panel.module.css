@@ -77,11 +77,6 @@
       translate: -50% -50%;
       opacity: 0;
     }
-
-    &:focus-within {
-      outline: 0.0625rem solid var(--color-text-on-dark);
-      outline-offset: 0.125rem;
-    }
   }
 
   .info {

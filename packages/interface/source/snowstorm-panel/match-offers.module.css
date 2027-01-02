@@ -37,10 +37,6 @@
     display: grid;
     justify-items: center;
     gap: 0.125rem;
-
-    &:focus-visible {
-      outline-offset: 0.125rem;
-    }
   }
 
   .picture {

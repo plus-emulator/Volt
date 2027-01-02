@@ -65,10 +65,6 @@
       block-size: 0.625rem;
       clip-path: polygon(100% 0, 100% 100%, 0 50%);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .card:not([data-folded]) > .cover {

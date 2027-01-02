@@ -17,10 +17,6 @@
     image-rendering: pixelated;
 
     & button {
-      &:focus-visible {
-        outline-offset: -0.125rem;
-      }
-
       &:disabled {
         pointer-events: none;
       }

@@ -7,7 +7,6 @@
     --friendcategories-danger: #a81a12;
     --friendcategories-field: #fff;
     --friendcategories-field-edge: #d7e0e8;
-    --friendcategories-field-focused-edge: #6b7280;
     --friendcategories-typing-surface: rgb(223 223 223 / 85%);
     --friendcategories-typing-text: var(--friendcategories-text);
   }

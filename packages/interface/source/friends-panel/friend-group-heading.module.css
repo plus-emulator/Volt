@@ -22,10 +22,6 @@
         content: var(--icon-friend-arrow-right-black);
       }
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   @media not (pointer: coarse) {

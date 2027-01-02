@@ -85,10 +85,6 @@
     &[data-icon="misc"] > * {
       translate: 0 0.125rem;
     }
-
-    &:focus-visible {
-      outline-offset: -0.25rem;
-    }
   }
 
   .garments {

@@ -51,10 +51,6 @@
     [data-folded] > &::before {
       content: var(--icon-mystery-maximize, "+");
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .description {

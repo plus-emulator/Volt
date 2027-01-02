@@ -9,6 +9,5 @@
     --deleteitem-radius: var(--radius-inner);
     --deleteitem-field: #fff;
     --deleteitem-field-edge: #d7e0e8;
-    --deleteitem-field-focused-edge: #6b7280;
   }
 }

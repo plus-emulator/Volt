@@ -25,7 +25,7 @@
     &:active,
     &[aria-pressed="true"] {
       border-image: var(--art-button-pressed);
-      background: var(--color-focus);
+      background: var(--color-emphasis);
     }
 
     &:disabled {
@@ -53,10 +53,6 @@
         border-image: var(--art-main-button-off);
         background: none;
       }
-    }
-
-    &:focus-visible {
-      outline-offset: 0.0625rem;
     }
   }
 }

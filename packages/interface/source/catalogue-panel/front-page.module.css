@@ -23,10 +23,6 @@
       grid-column: 1;
       margin-inline-end: 0;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .image {

@@ -36,10 +36,6 @@
     &:hover {
       --edge: 0rem;
     }
-
-    &:focus-visible {
-      outline-offset: 0.0625rem;
-    }
   }
 
   .title {

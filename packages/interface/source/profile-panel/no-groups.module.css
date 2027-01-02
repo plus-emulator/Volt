@@ -49,10 +49,6 @@
       border-image: var(--art-plain-button-pressed);
     }
 
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-focus);
-    }
-
     @media (not (pointer: coarse)) and (width >= 34rem) {
       align-items: start;
       gap: 0;

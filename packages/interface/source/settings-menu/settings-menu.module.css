@@ -38,9 +38,5 @@
       background: var(--color-bar-edge);
       text-decoration: underline;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 }

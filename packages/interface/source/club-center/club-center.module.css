@@ -294,7 +294,7 @@
     block-size: 9.375rem;
     padding: 1rem 0.8125rem 1rem 0.9375rem;
     anchor-name: --club-note;
-    background: var(--icon-club-note, var(--color-focus)) center / 100% 100% no-repeat;
+    background: var(--icon-club-note, var(--color-emphasis)) center / 100% 100% no-repeat;
     color: var(--club-note-text);
 
     & h4 {

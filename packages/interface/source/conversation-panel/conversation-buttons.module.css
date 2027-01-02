@@ -53,10 +53,6 @@
       &:active {
         --icon: var(--icon-conversation-end-pressed);
       }
-
-      &:focus-visible {
-        outline: 0.125rem solid var(--color-focus);
-      }
     }
 
     @media (pointer: coarse) {

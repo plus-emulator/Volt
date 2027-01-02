@@ -24,10 +24,6 @@
         margin: 0;
       }
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .menu {

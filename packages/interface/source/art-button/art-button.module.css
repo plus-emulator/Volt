@@ -21,9 +21,5 @@
       translate: 0;
       filter: brightness(0.8);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 }

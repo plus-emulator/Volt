@@ -93,10 +93,6 @@
     &[aria-selected="true"]:focus-within {
       background: var(--color-wired-row-chosen);
     }
-
-    &:focus {
-      outline: none;
-    }
   }
 
   .cell {
@@ -131,7 +127,6 @@
     background: var(--color-field-hovered);
     color: inherit;
     font: inherit;
-    outline: none;
 
     @media (pointer: coarse) {
       block-size: 2.75rem;

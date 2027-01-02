@@ -103,10 +103,6 @@
       &:hover {
         color: var(--color-link-hovered);
       }
-
-      &:focus-visible {
-        outline-offset: -0.125rem;
-      }
     }
   }
 
@@ -370,10 +366,6 @@
 
     &:hover {
       color: var(--color-command-hovered);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
   }
 }

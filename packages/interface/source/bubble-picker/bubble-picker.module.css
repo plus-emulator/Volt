@@ -34,10 +34,6 @@
         background: var(--picker-chosen-hovered);
       }
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .sizes {

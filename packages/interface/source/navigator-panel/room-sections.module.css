@@ -59,10 +59,6 @@
     :where([data-extent="expanded"]) > &[aria-expanded="true"]::before {
       visibility: hidden;
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   @media not (pointer: coarse) {

@@ -28,10 +28,6 @@
       pointer-events: none;
       content: "";
     }
-
-    &:focus-visible {
-      outline: none;
-    }
   }
 
   [data-beside] > .bubble::after {

@@ -21,15 +21,6 @@
       inset: 0;
       content: "";
     }
-
-    &:focus-visible {
-      outline: none;
-
-      &::after {
-        outline: 0.125rem solid var(--color-focus);
-        outline-offset: -0.125rem;
-      }
-    }
   }
 
   .friend > div + button > span {

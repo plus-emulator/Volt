@@ -44,7 +44,6 @@
     background: none;
     font: inherit;
     font-size: var(--font-size-title-large);
-    outline: none;
 
     &::placeholder {
       color: #999;

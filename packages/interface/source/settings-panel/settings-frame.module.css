@@ -37,10 +37,6 @@
       }
     }
 
-    &:focus-visible {
-      outline: none;
-    }
-
     @media (width < 48rem) or (pointer: coarse) {
       inset-block-start: calc(var(--edge-top) + 0.5rem);
       inset-inline: 0;

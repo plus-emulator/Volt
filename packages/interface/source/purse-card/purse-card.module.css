@@ -97,7 +97,7 @@
       position: absolute;
       inset-block-start: 0.0625rem;
       inset-inline-start: 0.0625rem;
-      color: var(--color-focus);
+      color: var(--color-emphasis);
       content: var(--icon-unseen, "●");
     }
 

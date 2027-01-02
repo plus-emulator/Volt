@@ -14,10 +14,6 @@
     @media (pointer: coarse) {
       inline-size: var(--size-control);
     }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
-    }
   }
 
   .earlier {
@@ -44,10 +40,6 @@
     &[aria-pressed="true"] {
       border-color: var(--color-shadow);
       border-image: var(--art-conversation-face);
-    }
-
-    &:focus-visible {
-      outline-offset: -0.125rem;
     }
 
     & > :nth-child(2) {
