@@ -50,18 +50,18 @@ export class GroupCommands {
     groupMemberChanged: (groups, { groupId }) => groups.#refresh(groupId),
     groupMemberRefused: (groups, { groupId }) => groups.#refresh(groupId),
     groupMembershipRequested: (groups, { groupId }) => groups.#refresh(groupId),
-    groupJoinRefused: (groups) => groups.#refreshFollowed(),
+    groupJoinRefused: (groups) => groups.#refreshWatched(),
     favouriteGroupChanged: (groups, { accountId }) => {
-      groups.#refreshFollowed();
+      groups.#refreshWatched();
       groups.#refreshProfile((shown) => shown.accountId === accountId);
     },
-    ownGroupsListed: (groups) => groups.#refreshFollowed(),
+    ownGroupsListed: (groups) => groups.#refreshWatched(),
     groupMemberRemoved: (groups, { groupId }) => {
       groups.#refresh(groupId);
       groups.#searchAgain();
     },
     groupInvitationAnswered: (groups) => {
-      groups.#refreshFollowed();
+      groups.#refreshWatched();
       groups.#searchAgain();
     },
     groupInvitationChanged: (groups) => groups.#searchAgain(),
@@ -74,7 +74,7 @@ export class GroupCommands {
   readonly #groups: Groups;
   readonly #profile: Profile;
   readonly #send: PacketSender;
-  readonly #followedIds: number[] = [];
+  readonly #watchedIds: number[] = [];
   #lastSearch: GroupSearch | undefined;
 
   constructor({ groups, profile }: GroupWorld, send: PacketSender) {
@@ -83,14 +83,14 @@ export class GroupCommands {
     this.#send = send;
   }
 
-  readonly follow = (groupId: number): void => {
-    this.#followedIds.push(groupId);
+  readonly watch = (groupId: number): void => {
+    this.#watchedIds.push(groupId);
     this.#describe(groupId);
   };
 
-  readonly unfollow = (groupId: number): void => {
-    const place = this.#followedIds.indexOf(groupId);
-    if (place >= 0) this.#followedIds.splice(place, 1);
+  readonly stopWatching = (groupId: number): void => {
+    const place = this.#watchedIds.indexOf(groupId);
+    if (place >= 0) this.#watchedIds.splice(place, 1);
   };
 
   readonly search = (search: GroupSearch): void => {
@@ -172,7 +172,7 @@ export class GroupCommands {
   }
 
   #refresh(groupId: number): void {
-    if (this.#followedIds.includes(groupId)) this.#describe(groupId);
+    if (this.#watchedIds.includes(groupId)) this.#describe(groupId);
   }
 
   #refreshProfile(isOutdated: (shown: PlayerProfile) => boolean): void {
@@ -180,7 +180,7 @@ export class GroupCommands {
     if (shown && isOutdated(shown)) this.#send(encodeOpenProfile({ accountId: shown.accountId, canOpen: true }));
   }
 
-  #refreshFollowed(): void {
-    for (const groupId of new Set(this.#followedIds)) this.#describe(groupId);
+  #refreshWatched(): void {
+    for (const groupId of new Set(this.#watchedIds)) this.#describe(groupId);
   }
 }

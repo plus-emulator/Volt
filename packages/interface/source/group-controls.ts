@@ -17,8 +17,8 @@ import { type Accessor, createSignal } from 'solid-js';
 import type { ForumControls } from './forum-controls.ts';
 
 interface GroupCommands {
-  readonly follow: (groupId: number) => void;
-  readonly unfollow: (groupId: number) => void;
+  readonly watch: (groupId: number) => void;
+  readonly stopWatching: (groupId: number) => void;
   readonly search: (search: GroupSearch) => void;
   readonly stopSearching: () => void;
   readonly requestOwn: () => void;

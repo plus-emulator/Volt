@@ -9,8 +9,8 @@ export const followGroupDetails = (
 ): Accessor<GroupDetails | undefined> => {
   createEffect(readGroupId, (groupId) => {
     if (groupId === undefined) return undefined;
-    commands.follow(groupId);
-    return () => commands.unfollow(groupId);
+    commands.watch(groupId);
+    return () => commands.stopWatching(groupId);
   });
   return followSource(groups, ({ detailsById }) => {
     const groupId = readGroupId();
