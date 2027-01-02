@@ -55,6 +55,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   StackingChanges: '../stacking-changes.ts',
   StoredFurniture: '../stored-furniture.ts',
   TradeSide: '../trade-side.ts',
+  TrailingText: '../trailing-text.ts',
   WarehousePlacement: '../warehouse-placement.ts',
   WiredContext: '../wired-context.ts',
   WiredContract: '../wired-contract.ts',

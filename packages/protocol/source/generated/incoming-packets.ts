@@ -33,6 +33,7 @@ import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 import type { StoredFurniture } from '../stored-furniture.ts';
 import type { TradeSide } from '../trade-side.ts';
+import type { TrailingText } from '../trailing-text.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
 import type { WiredContext } from '../wired-context.ts';
 import type { WiredContract } from '../wired-contract.ts';
@@ -1009,6 +1010,17 @@ export interface MatchOffer {
   readonly pointsType: number;
 }
 
+export interface RoomQueuePlace {
+  readonly name: string;
+  readonly placesBefore: number;
+}
+
+export interface RoomQueueLine {
+  readonly name: string;
+  readonly target: number;
+  readonly places: readonly RoomQueuePlace[];
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1039,6 +1051,34 @@ export interface PingPacket {
 export interface RoomRefusedPacket {
   readonly kind: 'roomRefused';
   readonly reason: number;
+  readonly detail: TrailingText;
+}
+
+export interface RoomConnectedPacket {
+  readonly kind: 'roomConnected';
+  readonly roomId: number;
+}
+
+export interface RoomQueueShownPacket {
+  readonly kind: 'roomQueueShown';
+  readonly roomId: number;
+  readonly lines: readonly RoomQueueLine[];
+}
+
+export interface WatchingStartedPacket {
+  readonly kind: 'watchingStarted';
+  readonly roomId: number;
+}
+
+export interface WatchingEndedPacket {
+  readonly kind: 'watchingEnded';
+  readonly roomId: number;
+}
+
+export interface RaidProtectionOfferedPacket {
+  readonly kind: 'raidProtectionOffered';
+  readonly roomId: number;
+  readonly canManage: boolean;
 }
 
 export interface HotelErrorPacket {
@@ -1815,6 +1855,35 @@ export interface RoomSettingsRefusedPacket {
   readonly roomId: number;
   readonly reason: number;
   readonly detail: string;
+}
+
+export interface RaidProtectionDescribedPacket {
+  readonly kind: 'raidProtectionDescribed';
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface RaidProtectionAnsweredPacket {
+  readonly kind: 'raidProtectionAnswered';
+  readonly roomId: number;
+  readonly result: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
 }
 
 export interface RightsHoldersListedPacket {
@@ -3967,6 +4036,11 @@ export type IncomingPacket =
   | LoginRefusedPacket
   | PingPacket
   | RoomRefusedPacket
+  | RoomConnectedPacket
+  | RoomQueueShownPacket
+  | WatchingStartedPacket
+  | WatchingEndedPacket
+  | RaidProtectionOfferedPacket
   | HotelErrorPacket
   | NoticeShownPacket
   | ServerFailedPacket
@@ -4077,6 +4151,8 @@ export type IncomingPacket =
   | RoomSettingsDescribedPacket
   | RoomSettingsSavedPacket
   | RoomSettingsRefusedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
   | RightsHoldersListedPacket
   | RightsGivenPacket
   | RightsRemovedPacket
@@ -4408,6 +4484,8 @@ export type PanelPacket =
   | RoomSettingsDescribedPacket
   | RoomSettingsSavedPacket
   | RoomSettingsRefusedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
   | RightsHoldersListedPacket
   | RightsGivenPacket
   | RightsRemovedPacket

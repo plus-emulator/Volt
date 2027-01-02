@@ -13,6 +13,9 @@ const RoomPictureCamera = lazy(() => import('../camera-panel/room-picture-camera
 });
 const DonationWindow = lazy(() => import('../donation-window/donation-window.tsx'), { export: 'DonationWindow' });
 const FloorEditor = lazy(() => import('../floor-editor/floor-editor.tsx'), { export: 'FloorEditor' });
+const RaidProtectionWindow = lazy(() => import('../raid-protection/raid-protection-window.tsx'), {
+  export: 'RaidProtectionWindow',
+});
 const RoomPanel = lazy(() => import('../room-panel/room-panel.tsx'), { export: 'RoomPanel' });
 const VideoPanel = lazy(() => import('../video-panel/video-panel.tsx'), { export: 'VideoPanel' });
 const WiredMenuPanel = lazy(() => import('../wired-menu-panel/wired-menu-panel.tsx'), { export: 'WiredMenuPanel' });
@@ -40,11 +43,26 @@ const OpenRoomPanel = (props: RoomPanelsProps) => {
         onEditFloor={closeAfter(() => {
           if (!props.openPanels.has('floor')) props.onToggle('floor');
         })}
+        onOpenRaidProtection={() => {
+          if (!props.openPanels.has('raid-protection')) props.onToggle('raid-protection');
+        }}
         onClose={close}
       />
     </OpenPanel>
   );
 };
+
+const OpenRaidProtection = (props: RoomPanelsProps) => (
+  <OpenPanel opening={props.openPanels.get('raid-protection')}>
+    <RaidProtectionWindow
+      controls={props.controls}
+      roomId={props.visit.roomId}
+      onClose={() => {
+        if (props.openPanels.has('raid-protection')) props.onToggle('raid-protection');
+      }}
+    />
+  </OpenPanel>
+);
 
 export const RoomPanels = (props: RoomPanelsProps) => (
   <Show when={props.visit.phase === 'inside'}>
@@ -58,6 +76,7 @@ export const RoomPanels = (props: RoomPanelsProps) => (
       <RoomPictureCamera controls={props.controls.camera} onClose={() => props.onToggle('room-picture')} />
     </OpenPanel>
     <OpenRoomPanel {...props} />
+    <OpenRaidProtection {...props} />
     <OpenPanel opening={props.openPanels.get('floor')}>
       <FloorEditor
         controls={props.controls.ownership}

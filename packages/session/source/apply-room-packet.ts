@@ -14,6 +14,7 @@ import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
 import { readAvatarStatus } from './read-avatar-status.ts';
 import { readRoomPolicies } from './read-room-policies.ts';
+import { readRoomQueue } from './read-room-queue.ts';
 import { readSpeech } from './read-speech.ts';
 import { boundRoomTags } from './room-tags.ts';
 
@@ -21,11 +22,16 @@ const JUMP_EXPRESSION = 10;
 const WRONG_PASSWORD_ERROR = -100_002;
 const KICKED_ERROR = 4008;
 const REFUSALS_BY_REASON: Readonly<Record<number, RoomRefusal>> = { 1: 'full', 4: 'banned', 5: 'blocked' };
+const QUEUE_REASON = 3;
+const QUEUE_REFUSALS: Readonly<Record<string, RoomRefusal>> = { queue_full: 'queueFull', na: 'queueClosed' };
 const DECORATED_PARTS = ['floor', 'wallpaper', 'landscape'] as const;
 const THINNEST = -2;
 const THICKEST = 1;
 const ZOOMED_WALL_STEPS = 16;
 const STANDARD_WALL_STEPS = 32;
+
+const readRefusal = (reason: number, detail: string): RoomRefusal =>
+  reason === QUEUE_REASON ? (QUEUE_REFUSALS[detail] ?? 'queueFailed') : (REFUSALS_BY_REASON[reason] ?? 'denied');
 
 const readPetState = (details: AvatarEntry['details']): Partial<Avatar> =>
   details.kind === 'pet'
@@ -90,9 +96,27 @@ const keepActivity = (avatar: Avatar, known: Avatar | undefined): Avatar => {
 
 export const applyRoomPacket = createApplier<Room>({
   playerDescribed: (room, { id }) => room.recognizePlayer(id),
-  roomReady: (room, { roomId }) => room.startEntry(roomId),
+  roomReady: (room, { roomId }) => {
+    if (room.visit.phase !== 'spectating') room.startEntry(roomId);
+  },
+  roomConnected: (room, { roomId }) => {
+    if (room.visit.phase === 'spectating') room.startEntry(roomId);
+  },
+  roomQueueShown: (room, { lines, roomId }) => {
+    const queue = readRoomQueue(lines);
+    if (queue && roomId === room.visit.roomId) room.standInQueue(queue);
+  },
+  watchingStarted: (room, { roomId }) => {
+    if (roomId === room.visit.roomId) room.startWatching();
+  },
+  watchingEnded: (room, { roomId }) => {
+    if (room.visit.phase === 'spectating') room.startEntry(roomId);
+  },
+  raidProtectionOffered: (room, { canManage, roomId }) => {
+    if (roomId === room.visit.roomId) room.applyPolicies({ canManageRaidProtection: canManage });
+  },
   roomClosed: (room) => room.leave(),
-  roomRefused: (room, { reason }) => room.refuseEntry(REFUSALS_BY_REASON[reason] ?? 'denied'),
+  roomRefused: (room, { detail, reason }) => room.refuseEntry(readRefusal(reason, detail)),
   hotelError: (room, { code }) => {
     if (code === WRONG_PASSWORD_ERROR) room.refuseEntry('wrongPassword');
     if (code === KICKED_ERROR) room.refuseEntry('kicked');

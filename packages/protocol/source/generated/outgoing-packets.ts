@@ -15,6 +15,9 @@ export const encodeEnterOpenedRoom = (packet: { readonly roomId: number }): Uint
 
 export const encodeLeaveRoom = (): Uint8Array<ArrayBuffer> => new PacketWriter(941).finish();
 
+export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2789).writeInteger(packet.target).finish();
+
 export const encodeSearchRooms = (packet: {
   readonly category: string;
   readonly query: string;

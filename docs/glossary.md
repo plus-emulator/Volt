@@ -39,9 +39,13 @@ Use these words in names. Do not use the words in the last column for the same t
 | favourite       | A room, group or habbicon a player keeps at hand   | bookmark, star     |
 | home room       | The one room a player returns to with one press    | start room         |
 | ownership       | What a room's owner sees and changes about it      | administration     |
+| raid            | Many strangers who enter a room at the same time   | attack, flood      |
+| raid guard      | The part that stops visitors after a raid          | shield, block      |
 | filtered word   | A word the chat of a room replaces                 | banned word        |
 | club            | The paid membership with extra choices             | HC, VIP            |
 | visit           | How far the player is into entering a room         | session            |
+| room queue      | The line of players who wait for a full room       | waiting line       |
+| spectator       | A player who sees a room without an avatar in it   | viewer, watcher    |
 | room trail      | The rooms visited one after another since login    | history            |
 | zoom level      | How large a room is drawn, 0 to 5, usually 1       | scale              |
 | room shift      | The distance from the canvas corner to the room    | camera, offset     |

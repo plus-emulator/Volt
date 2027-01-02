@@ -56,6 +56,7 @@ export { ROOM_EVENT_ART } from './room-event.ts';
 export { ROOM_SETTINGS_ART } from './room-settings.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
+export { SPECTATOR_ART } from './spectator.ts';
 export {
   CLEAR_SEARCH_ART,
   CREDIT_COIN_ART,

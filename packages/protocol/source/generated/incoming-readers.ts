@@ -12,6 +12,7 @@ import { readQuest } from '../quest.ts';
 import { readRewardTrack } from '../reward-track.ts';
 import { readRoomListing } from '../room-listing.ts';
 import { readStackingChanges } from '../stacking-changes.ts';
+import { readTrailingText } from '../trailing-text.ts';
 import { readWiredMove } from '../wired-move.ts';
 import { readWiredScreen } from '../wired-screen.ts';
 import type { PacketReader } from '../packet-reader.ts';
@@ -68,6 +69,8 @@ import type {
   NewThingsCategory,
   OwnedEffect,
   SavedSearch,
+  RoomQueuePlace,
+  RoomQueueLine,
   IncomingPacket,
 } from './incoming-packets.ts';
 
@@ -500,6 +503,17 @@ const readSavedSearch = (reader: PacketReader): SavedSearch => ({
   unused: reader.readString(),
 });
 
+const readRoomQueuePlace = (reader: PacketReader): RoomQueuePlace => ({
+  name: reader.readString(),
+  placesBefore: reader.readInteger(),
+});
+
+const readRoomQueueLine = (reader: PacketReader): RoomQueueLine => ({
+  name: reader.readString(),
+  target: reader.readInteger(),
+  places: reader.readList(readRoomQueuePlace),
+});
+
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
 
 export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = new Map<number, IncomingPacketReader>(
@@ -522,7 +536,23 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [2881, () => ({ kind: 'ping' })],
 
-    [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger() })],
+    [3697, (reader) => ({ kind: 'roomRefused', reason: reader.readInteger(), detail: readTrailingText(reader) })],
+
+    [1675, (reader) => ({ kind: 'roomConnected', roomId: reader.readInteger() })],
+
+    [
+      1828,
+      (reader) => ({ kind: 'roomQueueShown', roomId: reader.readInteger(), lines: reader.readList(readRoomQueueLine) }),
+    ],
+
+    [2987, (reader) => ({ kind: 'watchingStarted', roomId: reader.readInteger() })],
+
+    [3438, (reader) => ({ kind: 'watchingEnded', roomId: reader.readInteger() })],
+
+    [
+      1961,
+      (reader) => ({ kind: 'raidProtectionOffered', roomId: reader.readInteger(), canManage: reader.readBoolean() }),
+    ],
 
     [680, (reader) => ({ kind: 'hotelError', code: reader.readInteger() })],
 
@@ -1783,14 +1813,14 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
 export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   34, 1748, 2957, 1825, 2856, 1880, 3224, 3377, 1513, 3594, 2658, 3458, 2083, 1367, 2191, 1434, 1223, 2503, 2280, 3601,
-  24, 1746, 1262, 139, 2699, 2153, 3979, 748, 462, 2282, 1462, 2667, 2545, 1949, 106, 105, 3863, 1874, 700, 3725, 3787,
-  386, 903, 3667, 2154, 1133, 423, 3763, 2281, 2767, 15, 3872, 3616, 3071, 2317, 179, 869, 1806, 2593, 1487, 18, 1779,
-  1549, 2366, 3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 112, 1577, 2864, 947, 1199,
-  1851, 2824, 321, 2444, 1584, 59, 1300, 268, 3200, 615, 940, 1020, 799, 3878, 2001, 891, 2590, 1174, 2915, 3118, 3679,
-  2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309, 3153, 197, 1788, 2730, 2729, 912, 2980, 918, 1643, 634, 2680,
-  2526, 2404, 3760, 3793, 2086, 1483, 2243, 2876, 1271, 2581, 3178, 447, 599, 3658, 42, 1538, 2569, 3011, 734, 2295,
-  2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 473, 44, 881, 3261, 2210, 2895, 1122, 2228, 2381, 3468, 2936,
-  1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315,
-  2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222,
-  334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
+  24, 1746, 1262, 139, 2699, 2153, 2828, 1665, 3979, 748, 462, 2282, 1462, 2667, 2545, 1949, 106, 105, 3863, 1874, 700,
+  3725, 3787, 386, 903, 3667, 2154, 1133, 423, 3763, 2281, 2767, 15, 3872, 3616, 3071, 2317, 179, 869, 1806, 2593, 1487,
+  18, 1779, 1549, 2366, 3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 112, 1577, 2864,
+  947, 1199, 1851, 2824, 321, 2444, 1584, 59, 1300, 268, 3200, 615, 940, 1020, 799, 3878, 2001, 891, 2590, 1174, 2915,
+  3118, 3679, 2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309, 3153, 197, 1788, 2730, 2729, 912, 2980, 918, 1643,
+  634, 2680, 2526, 2404, 3760, 3793, 2086, 1483, 2243, 2876, 1271, 2581, 3178, 447, 599, 3658, 42, 1538, 2569, 3011,
+  734, 2295, 2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 473, 44, 881, 3261, 2210, 2895, 1122, 2228, 2381, 3468,
+  2936, 1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915,
+  2315, 2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968,
+  3222, 334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133,
 ]);

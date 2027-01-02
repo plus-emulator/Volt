@@ -8,7 +8,6 @@ import type { HiddenArea } from './hidden-area.ts';
 import {
   type AvatarAct,
   DEFAULT_APPEARANCE,
-  NO_VISIT,
   type RoomAppearance,
   type RoomChange,
   type RoomPolicies,
@@ -19,6 +18,7 @@ import {
 } from './room-change.ts';
 import { RoomAvatars } from './room-avatars.ts';
 import { RoomFloor } from './room-floor.ts';
+import { NO_VISIT, placeInQueue, startVisit } from './room-visit.ts';
 import { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 import { VisitorsAtDoor } from './visitors-at-door.ts';
@@ -118,9 +118,17 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   startEntry(roomId: number, hasTriedPassword = false): void {
-    const details = roomId === this.#visit.roomId ? this.#visit.details : undefined;
     this.clear();
-    this.#changeVisit({ phase: 'entering', roomId, details, refusal: undefined, hasTriedPassword });
+    this.#changeVisit(startVisit(this.#visit, roomId, hasTriedPassword));
+  }
+
+  standInQueue(queue: RoomVisit['queue']): void {
+    this.#changeVisit(placeInQueue(this.#visit, queue));
+  }
+
+  startWatching(): void {
+    this.clear();
+    this.#changeVisit({ ...this.#visit, phase: 'spectating' });
   }
 
   waitAtDoor(): void {
@@ -128,7 +136,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   refuseEntry(refusal: RoomRefusal): void {
-    this.#changeVisit({ ...this.#visit, phase: 'outside', refusal });
+    this.#changeVisit({ ...this.#visit, phase: 'outside', queue: undefined, refusal });
   }
 
   forgetRefusal(): void {
@@ -136,12 +144,12 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   finishEntry(): void {
-    this.#changeVisit({ ...this.#visit, phase: 'inside' });
+    if (this.#visit.phase !== 'spectating') this.#changeVisit({ ...this.#visit, phase: 'inside' });
   }
 
   leave(): void {
     this.clear();
-    this.#changeVisit({ ...this.#visit, phase: 'outside' });
+    this.#changeVisit({ ...this.#visit, phase: 'outside', queue: undefined });
   }
 
   markEntryTile(entryTile: EntryTile): void {

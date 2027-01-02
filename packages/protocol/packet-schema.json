@@ -854,6 +854,15 @@
       "credits": "integer",
       "points": "integer",
       "pointsType": "integer"
+    },
+    "RoomQueuePlace": {
+      "name": "string",
+      "placesBefore": "integer"
+    },
+    "RoomQueueLine": {
+      "name": "string",
+      "target": "integer",
+      "places": "RoomQueuePlace[]"
     }
   },
   "incoming": {
@@ -891,7 +900,40 @@
     "roomRefused": {
       "header": 3697,
       "fields": {
-        "reason": "integer"
+        "reason": "integer",
+        "detail": "TrailingText"
+      }
+    },
+    "roomConnected": {
+      "header": 1675,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomQueueShown": {
+      "header": 1828,
+      "fields": {
+        "roomId": "integer",
+        "lines": "RoomQueueLine[]"
+      }
+    },
+    "watchingStarted": {
+      "header": 2987,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "watchingEnded": {
+      "header": 3438,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "raidProtectionOffered": {
+      "header": 1961,
+      "fields": {
+        "roomId": "integer",
+        "canManage": "boolean"
       }
     },
     "hotelError": {
@@ -1771,6 +1813,37 @@
         "roomId": "integer",
         "reason": "integer",
         "detail": "string"
+      }
+    },
+    "raidProtectionDescribed": {
+      "header": 2828,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
+      }
+    },
+    "raidProtectionAnswered": {
+      "header": 1665,
+      "fields": {
+        "roomId": "integer",
+        "result": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
       }
     },
     "rightsHoldersListed": {
@@ -4238,6 +4311,8 @@
     "roomSettingsDescribed",
     "roomSettingsSaved",
     "roomSettingsRefused",
+    "raidProtectionDescribed",
+    "raidProtectionAnswered",
     "rightsHoldersListed",
     "rightsGiven",
     "rightsRemoved",
@@ -4449,6 +4524,8 @@
     "wearBadges",
     "requestRoomSettings",
     "saveRoomSettings",
+    "requestRaidProtection",
+    "saveRaidProtection",
     "deleteRoom",
     "requestRightsHolders",
     "removeAllRights",
@@ -4777,6 +4854,12 @@
     "leaveRoom": {
       "header": 941,
       "fields": {}
+    },
+    "changeQueue": {
+      "header": 2789,
+      "fields": {
+        "target": "integer"
+      }
     },
     "searchRooms": {
       "header": 361,
@@ -5262,6 +5345,26 @@
         "hasIdleKick": "boolean",
         "secondsToIdleKick": "integer",
         "hasSilentPets": "boolean"
+      }
+    },
+    "requestRaidProtection": {
+      "header": 2491,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "saveRaidProtection": {
+      "header": 1629,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isConfirmed": "boolean"
       }
     },
     "deleteRoom": {
