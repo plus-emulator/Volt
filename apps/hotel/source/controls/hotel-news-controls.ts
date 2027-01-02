@@ -11,6 +11,6 @@ export const describeByClassName =
 export const createHotelNewsControls = (sources: ControlSources): HotelNewsControls => ({
   hotelNews: sources.world.hotelNews,
   colors: sources.settings.hotelNews,
-  commands: sources.session.navigator,
+  commands: sources.session.panelCommands.hotelNews,
   describeRare: describeByClassName(sources),
 });

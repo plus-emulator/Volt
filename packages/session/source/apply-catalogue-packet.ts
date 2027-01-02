@@ -57,18 +57,18 @@ export const applyCataloguePacket = createPanelApplier<CatalogueWorld>({
   petNameChecked: ({ catalogue }, answer) => catalogue.answerPetName(readPetNameRefusal(answer)),
   purchaseCompleted: ({ catalogue }) => catalogue.completePurchase(),
   purchaseRefused: ({ catalogue }, { reason }) => catalogue.refusePurchase(REFUSALS_BY_NUMBER[reason] ?? 'rejected'),
-  raffleEntered: ({ catalogue }) => catalogue.enterRaffle(),
+  raffleEntered: ({ catalogue }) => catalogue.settlePurchase({ kind: 'raffleEntered' }),
   raffleDrawn: ({ announcements, catalogue }, { outcome }) => {
     const isWon = outcome === RAFFLE_WON;
-    catalogue.drawRaffle(isWon);
+    catalogue.settlePurchase({ kind: 'raffleDrawn', isWon });
     announcements.add({ kind: 'arrived', news: { kind: 'raffle', outcome: isWon ? 'won' : 'lost' } });
   },
   limitedEditionSoldOut: ({ announcements, catalogue }) => {
-    catalogue.withdrawPurchase();
+    catalogue.settlePurchase({ kind: 'purchaseWithdrawn' });
     announcements.add({ kind: 'limitedEditionSoldOut' });
   },
   purchaseForbidden: ({ announcements, catalogue }, { reason }) => {
-    catalogue.withdrawPurchase();
+    catalogue.settlePurchase({ kind: 'purchaseWithdrawn' });
     announcements.add({ kind: 'purchaseForbidden', isClubNeeded: reason === CLUB_NEEDED });
   },
   recipientUnknown: ({ catalogue }) => catalogue.refusePurchase('recipient'),

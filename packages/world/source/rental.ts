@@ -14,11 +14,6 @@ export interface RentQuestion {
   readonly isBuyout: boolean;
 }
 
-type RentOffer = Pick<RentQuestion, 'className' | 'isBuyout'> & {
-  readonly kind: FurnitureReference['kind'];
-  readonly price: Price;
-};
-
 const RENTER_PROPERTY = 'renterId';
 
 export const isRentableSpace = ({ properties }: Pick<FloorFurniture, 'properties'>): boolean =>
@@ -26,9 +21,6 @@ export const isRentableSpace = ({ properties }: Pick<FloorFurniture, 'properties
 
 export const readRenterId = ({ properties }: Pick<FloorFurniture, 'properties'>): number =>
   Number(properties.get(RENTER_PROPERTY)) || 0;
-
-const isOfferFor = ({ className, furniture, isBuyout }: RentQuestion, offer: RentOffer): boolean =>
-  offer.className === className && offer.isBuyout === isBuyout && offer.kind === furniture.kind;
 
 export class Rentals extends Subscribable {
   #question: RentQuestion | undefined;
@@ -48,9 +40,8 @@ export class Rentals extends Subscribable {
     this.announce();
   }
 
-  receiveOffer(offer: RentOffer): void {
-    if (!this.#question || !isOfferFor(this.#question, offer)) return;
-    this.#price = offer.price;
+  quote(price: Price): void {
+    this.#price = price;
     this.announce();
   }
 }

@@ -18,6 +18,7 @@ import { GroupCommands } from './group-commands.ts';
 import { HabbiconCommands } from './habbicon-commands.ts';
 import { ChatReviewCommands } from './chat-review-commands.ts';
 import { HelpCommands } from './help-commands.ts';
+import { HotelNewsCommands } from './hotel-news-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { InventoryCommands } from './inventory-commands.ts';
 import { LabelCommands } from './label-commands.ts';
@@ -93,6 +94,7 @@ const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
   forums: new ForumCommands(world, send),
   groups: new GroupCommands(world, send),
   help: new HelpCommands(world.helpDesk, doors, send),
+  hotelNews: new HotelNewsCommands(send),
   market: new MarketplaceCommands(world.marketplace, send),
   members: new MemberCommands(world, send),
   recycler: new RecyclerCommands(send),

@@ -72,6 +72,11 @@ export interface PetNameRefusal {
   readonly detail: string;
 }
 
+type LimitedPurchaseChange =
+  | { readonly kind: 'purchaseWithdrawn' }
+  | { readonly kind: 'raffleEntered' }
+  | { readonly kind: 'raffleDrawn'; readonly isWon: boolean };
+
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
@@ -80,9 +85,7 @@ export type CatalogueChange =
   | { readonly kind: 'breedsListed' }
   | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
   | { readonly kind: 'purchaseCompleted' }
-  | { readonly kind: 'purchaseWithdrawn' }
-  | { readonly kind: 'raffleEntered' }
-  | { readonly kind: 'raffleDrawn'; readonly isWon: boolean }
+  | LimitedPurchaseChange
   | { readonly kind: 'purchaseRefused'; readonly reason: PurchaseRefusal }
   | { readonly kind: 'voucherAnswered'; readonly isAccepted: boolean };
 
@@ -163,16 +166,8 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
     this.announce({ kind: 'purchaseRefused', reason });
   }
 
-  withdrawPurchase(): void {
-    this.announce({ kind: 'purchaseWithdrawn' });
-  }
-
-  enterRaffle(): void {
-    this.announce({ kind: 'raffleEntered' });
-  }
-
-  drawRaffle(isWon: boolean): void {
-    this.announce({ kind: 'raffleDrawn', isWon });
+  settlePurchase(change: LimitedPurchaseChange): void {
+    this.announce(change);
   }
 
   answerVoucher(isAccepted: boolean): void {

@@ -5110,6 +5110,9 @@ export type PanelPacket =
   | RentableSpaceRentedPacket
   | RentableSpaceRefusedPacket
   | RentOfferDescribedPacket
+  | LimitedReleaseAnnouncedPacket
+  | HotelPromotionsListedPacket
+  | BonusRareShownPacket
   | RaffleEnteredPacket
   | RaffleDrawnPacket
   | LimitedEditionSoldOutPacket

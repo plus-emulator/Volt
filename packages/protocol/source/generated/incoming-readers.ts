@@ -65,7 +65,6 @@ import type {
   OwnReport,
   ReportPattern,
   StaffReport,
-  HotelPromotion,
   NewThingsCategory,
   OwnedEffect,
   SavedSearch,
@@ -470,16 +469,6 @@ const readStaffReport = (reader: PacketReader): StaffReport => ({
   text: reader.readString(),
   chatRecordId: reader.readInteger(),
   patterns: reader.readList(readReportPattern),
-});
-
-const readHotelPromotion = (reader: PacketReader): HotelPromotion => ({
-  id: reader.readInteger(),
-  title: reader.readString(),
-  text: reader.readString(),
-  buttonText: reader.readString(),
-  linkType: reader.readInteger(),
-  link: reader.readString(),
-  imagePath: reader.readString(),
 });
 
 const readNewThingsCategory = (reader: PacketReader): NewThingsCategory => ({
@@ -1590,19 +1579,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
 
     [855, (reader) => ({ kind: 'clubGiftsCounted', giftCount: reader.readInteger() })],
 
-    [27, (reader) => ({ kind: 'hotelPromotionsListed', promotions: reader.readList(readHotelPromotion) })],
-
-    [
-      2031,
-      (reader) => ({
-        kind: 'bonusRareShown',
-        className: reader.readString(),
-        typeId: reader.readInteger(),
-        credits: reader.readInteger(),
-        creditsLeft: reader.readInteger(),
-      }),
-    ],
-
     [
       1087,
       (reader) => ({
@@ -1789,17 +1765,6 @@ export const INCOMING_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> 
       }),
     ],
 
-    [
-      3685,
-      (reader) => ({
-        kind: 'limitedReleaseAnnounced',
-        seconds: reader.readInteger(),
-        pageId: reader.readInteger(),
-        offerId: reader.readInteger(),
-        productCode: reader.readString(),
-      }),
-    ],
-
     [2039, (reader) => ({ kind: 'experienceGiven', level: reader.readInteger() })],
 
     [240, (reader) => ({ kind: 'firstRoomChosen', outcome: reader.readShort(), roomId: reader.readInteger() })],
@@ -1831,12 +1796,12 @@ export const PANEL_PACKET_HEADERS: ReadonlySet<number> = new Set([
   1549, 2366, 3181, 49, 3447, 2661, 2241, 2896, 3015, 2913, 2125, 2783, 3692, 2638, 3220, 112, 1577, 2864, 947, 1199,
   1851, 2824, 321, 2444, 1584, 59, 1300, 268, 3200, 615, 940, 1020, 799, 3878, 2001, 891, 2590, 1174, 2915, 3118, 3679,
   2242, 437, 1571, 1816, 3675, 3917, 847, 1091, 1309, 3153, 197, 1788, 2730, 2729, 912, 2980, 918, 1643, 634, 2680,
-  2526, 2404, 3760, 3793, 2086, 1483, 2243, 2876, 1271, 2581, 3178, 447, 599, 3658, 42, 1538, 2569, 3011, 734, 2295,
-  2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 473, 44, 881, 3261, 2210, 2895, 1122, 2228, 2381, 3468, 2936,
-  1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915, 2315,
-  2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968, 3222,
-  334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133, 3963, 3937, 359, 3528,
-  2610, 1207, 3600, 1284, 2828, 1665, 632, 1254, 2700, 1536, 99, 1744, 2414, 2079, 1397, 3096, 1804, 1525, 2065, 2264,
-  2446, 2884, 696, 2519, 2901, 1855, 2476, 872, 1383, 1843, 3978, 3922, 225, 706, 3514, 2964, 529, 3580, 3875, 3232,
-  3194, 2032, 3205, 162, 904, 3100, 2082, 3378, 1776,
+  2526, 2404, 3760, 3793, 2086, 1483, 2243, 2876, 1271, 2581, 3178, 447, 599, 3658, 42, 27, 2031, 1538, 2569, 3011, 734,
+  2295, 2626, 3977, 1711, 10, 1075, 1496, 3299, 1127, 1690, 473, 44, 881, 3261, 2210, 2895, 1122, 2228, 2381, 3468,
+  2936, 1292, 1987, 3940, 1323, 1929, 161, 2496, 291, 1269, 2488, 2246, 3136, 389, 3866, 3099, 3008, 1511, 1319, 1915,
+  2315, 2013, 1228, 1732, 2478, 1873, 198, 3772, 2553, 2778, 116, 2466, 1984, 569, 1719, 3240, 2732, 3488, 2353, 2968,
+  3222, 334, 1515, 2189, 3294, 3270, 3070, 1315, 2644, 827, 862, 3628, 3882, 1048, 127, 1461, 3133, 3963, 3937, 359,
+  3528, 3685, 2610, 1207, 3600, 1284, 2828, 1665, 632, 1254, 2700, 1536, 99, 1744, 2414, 2079, 1397, 3096, 1804, 1525,
+  2065, 2264, 2446, 2884, 696, 2519, 2901, 1855, 2476, 872, 1383, 1843, 3978, 3922, 225, 706, 3514, 2964, 529, 3580,
+  3875, 3232, 3194, 2032, 3205, 162, 904, 3100, 2082, 3378, 1776,
 ]);

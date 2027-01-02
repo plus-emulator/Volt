@@ -1269,6 +1269,10 @@ export const encodeRecycle = (packet: { readonly furnitureIds: readonly number[]
 
 export const encodeRequestWrappings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3711).finish();
 
+export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
+
+export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
+
 export const encodeRequestPromotableRooms = (): Uint8Array<ArrayBuffer> => new PacketWriter(210).finish();
 
 export const encodeRequestEventCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(2280).finish();
@@ -1999,6 +2003,8 @@ export const encodeExtendOwnedRent = (packet: {
   readonly isBuyout: boolean;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2444).writeInteger(packet.furnitureId).writeBoolean(packet.isBuyout).finish();
+
+export const encodeRequestLimitedRelease = (): Uint8Array<ArrayBuffer> => new PacketWriter(1274).finish();
 
 export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2491).writeInteger(packet.roomId).finish();

@@ -332,10 +332,6 @@ export const encodeTakeClubGift = (packet: { readonly productCode: string }): Ui
 
 export const encodeRequestPayday = (): Uint8Array<ArrayBuffer> => new PacketWriter(642).finish();
 
-export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
-
-export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
-
 export const encodeRequestTargetedOffer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1032).finish();
 
 export const encodeBuyTargetedOffer = (packet: {
@@ -411,8 +407,6 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
-
-export const encodeRequestLimitedRelease = (): Uint8Array<ArrayBuffer> => new PacketWriter(1274).finish();
 
 export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2789).writeInteger(packet.target).finish();

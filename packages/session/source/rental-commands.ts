@@ -1,4 +1,4 @@
-import type { RentableSpaceDescribedPacket } from '@volt/protocol';
+import type { RentableSpaceDescribedPacket, RentOfferDescribedPacket } from '@volt/protocol';
 import {
   encodeEndSpaceRent,
   encodeExtendOwnedRent,
@@ -34,18 +34,20 @@ const readRefusal = (number: number): SpaceRefusal | undefined =>
 const readPrice = ({ pointsType, price }: RentableSpaceDescribedPacket): Price =>
   pointsType === CREDITS ? { credits: price, points: 0, pointsType: 0 } : { credits: 0, points: price, pointsType };
 
+const isOfferFor = (offer: RentOfferDescribedPacket, question: RentQuestion | undefined): boolean =>
+  offer.className === question?.className &&
+  offer.isBuyout === question.isBuyout &&
+  offer.isWallFurniture === (question.furniture.kind === 'wall');
+
 export class RentalCommands {
   static readonly follow = createPanelApplier<RentalCommands>({
     rentableSpaceDescribed: (rentals, packet) => rentals.#showSpace(packet),
     rentableSpaceRented: (rentals) => rentals.openSpace(rentals.#spaceId),
     rentableSpaceRefused: (rentals, { refusal }) => rentals.#refuse(readRefusal(refusal)),
-    rentOfferDescribed: (rentals, { className, credits, isBuyout, isWallFurniture, points, pointsType }) =>
-      rentals.#rentals.receiveOffer({
-        className,
-        isBuyout,
-        kind: isWallFurniture ? 'wall' : 'floor',
-        price: { credits, points, pointsType },
-      }),
+    rentOfferDescribed: (rentals, offer) => {
+      const { credits, points, pointsType } = offer;
+      if (isOfferFor(offer, rentals.#rentals.question)) rentals.#rentals.quote({ credits, points, pointsType });
+    },
   });
   readonly #rentals: Rentals;
   readonly #contents: FurnitureContents;

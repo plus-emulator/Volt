@@ -1,10 +1,10 @@
 import type { HotelNews } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const NO_LINK = 2;
 
-export const applyHotelNewsPacket = createApplier<HotelNews>({
+export const applyHotelNewsPacket = createPanelApplier<HotelNews>({
   hotelPromotionsListed: (hotelNews, { promotions }) =>
     hotelNews.listPromotions(
       promotions.map(({ link, linkType, ...promotion }) => ({

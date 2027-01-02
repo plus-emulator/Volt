@@ -10,7 +10,6 @@ import { applyFirstVisitPacket } from './apply-first-visit-packet.ts';
 import { applyFriendsPacket } from './apply-friends-packet.ts';
 import { applyFurniturePacket } from './apply-furniture-packet.ts';
 import { applyLoginOfDayPacket } from './apply-login-of-day-packet.ts';
-import { applyHotelNewsPacket } from './apply-hotel-news-packet.ts';
 import { applyMusicPacket } from './apply-music-packet.ts';
 import { applyNavigatorPacket } from './apply-navigator-packet.ts';
 import { applyNewThingsPacket } from './apply-new-things-packet.ts';
@@ -50,7 +49,6 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyEffectsPacket(world.effects, packet.kind, packet);
   applyPetsPacket(world, packet.kind, packet);
   applyFriendsPacket(world, packet.kind, packet);
-  applyHotelNewsPacket(world.hotelNews, packet.kind, packet);
   applyLoginOfDayPacket(world.hotelCampaigns, packet.kind, packet);
   applyRoomEventsPacket(world.roomEvents, packet.kind, packet);
   applyRoomReputationPacket(world, packet.kind, packet);
