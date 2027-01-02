@@ -23,16 +23,18 @@ export interface DrawCosts {
   readonly grownHeapBytes: number;
 }
 
-const readNumber = (value: unknown): number => (typeof value === 'number' ? value : 0);
+type Sums<Facts> = { -readonly [Name in keyof Facts]: Facts[Name] };
 
-const startFrameWork = (): FrameWork => ({
+const NO_WORK: FrameWork = {
   frameMilliseconds: 0,
   scriptMilliseconds: 0,
   sceneMilliseconds: 0,
   drawingMilliseconds: 0,
   uploadedPixels: 0,
   madeTextureCount: 0,
-});
+};
+
+const readNumber = (value: unknown): number => (typeof value === 'number' ? value : 0);
 
 export class DrawProbe {
   #drawCallCount = 0;
@@ -41,8 +43,8 @@ export class DrawProbe {
   #lastDrawAt = 0;
   #frameStartedAt: number | undefined;
   #heapBytes = 0;
-  #frameWork = startFrameWork();
-  #costs: DrawCosts = this.#forgetCosts();
+  readonly #frameWork: Sums<FrameWork> = { ...NO_WORK };
+  #costs = this.#startCosts();
 
   constructor() {
     for (const name of DRAW_FUNCTIONS) {
@@ -51,12 +53,14 @@ export class DrawProbe {
       });
     }
     watchCalls(WebGL2RenderingContext.prototype, 'texSubImage3D', (_context, [, , , , , width, height, depth]) => {
-      this.#addWork({ uploadedPixels: readNumber(width) * readNumber(height) * readNumber(depth) });
+      this.#frameWork.uploadedPixels += readNumber(width) * readNumber(height) * readNumber(depth);
     });
-    watchCalls(WebGL2RenderingContext.prototype, 'texStorage3D', () => this.#addWork({ madeTextureCount: 1 }));
+    watchCalls(WebGL2RenderingContext.prototype, 'texStorage3D', () => {
+      this.#frameWork.madeTextureCount += 1;
+    });
     watchCalls(RoomRenderer.prototype, 'draw', (renderer, _input, drawingMilliseconds) => {
       if (renderer instanceof RoomRenderer) this.#textureBytes = renderer.textureBytes;
-      this.#addWork({ drawingMilliseconds });
+      this.#frameWork.drawingMilliseconds += drawingMilliseconds;
     });
     this.#watchFrames();
   }
@@ -70,11 +74,13 @@ export class DrawProbe {
   }
 
   watchScene(scene: RoomCanvas['scene']): void {
-    watchCalls(scene, 'update', (_scene, _input, sceneMilliseconds) => this.#addWork({ sceneMilliseconds }));
+    watchCalls(scene, 'update', (_scene, _input, sceneMilliseconds) => {
+      this.#frameWork.sceneMilliseconds += sceneMilliseconds;
+    });
   }
 
   restart(): void {
-    this.#costs = this.#forgetCosts();
+    this.#costs = this.#startCosts();
   }
 
   measure(work: () => void): void {
@@ -83,55 +89,38 @@ export class DrawProbe {
     work();
     const endedAt = performance.now();
     const drawCalls = this.#drawCallCount - previousCount;
-    const hasDrawn = drawCalls > 0;
-    if (hasDrawn) {
+    const costs = this.#costs;
+    if (drawCalls > 0) {
       this.#frameDrawCalls = drawCalls;
       this.#lastDrawAt = endedAt;
+      costs.drawnFrameCount += 1;
     }
-    this.#addWork({ scriptMilliseconds: endedAt - startedAt });
-    const { drawnFrameCount, mostDrawCalls, mostTextureBytes, scriptMilliseconds } = this.#costs;
-    this.#costs = {
-      ...this.#costs,
-      drawnFrameCount: drawnFrameCount + Number(hasDrawn),
-      scriptMilliseconds: scriptMilliseconds + endedAt - startedAt,
-      mostDrawCalls: Math.max(mostDrawCalls, drawCalls),
-      mostTextureBytes: Math.max(mostTextureBytes, this.#textureBytes),
-    };
-  }
-
-  #addWork(work: Partial<FrameWork>): void {
-    const sum = this.#frameWork;
-    this.#frameWork = {
-      ...sum,
-      scriptMilliseconds: sum.scriptMilliseconds + (work.scriptMilliseconds ?? 0),
-      sceneMilliseconds: sum.sceneMilliseconds + (work.sceneMilliseconds ?? 0),
-      drawingMilliseconds: sum.drawingMilliseconds + (work.drawingMilliseconds ?? 0),
-      uploadedPixels: sum.uploadedPixels + (work.uploadedPixels ?? 0),
-      madeTextureCount: sum.madeTextureCount + (work.madeTextureCount ?? 0),
-    };
+    this.#frameWork.scriptMilliseconds += endedAt - startedAt;
+    costs.scriptMilliseconds += endedAt - startedAt;
+    costs.mostDrawCalls = Math.max(costs.mostDrawCalls, drawCalls);
+    costs.mostTextureBytes = Math.max(costs.mostTextureBytes, this.#textureBytes);
   }
 
   #startFrame(now: number): void {
-    if (this.#frameStartedAt !== undefined) {
-      const finished = { ...this.#frameWork, frameMilliseconds: now - this.#frameStartedAt };
-      const { longestFrame } = this.#costs;
-      if (!longestFrame || finished.frameMilliseconds > longestFrame.frameMilliseconds) {
-        this.#costs = { ...this.#costs, longestFrame: finished };
-      }
-    }
+    if (this.#frameStartedAt !== undefined) this.#compareFrame(now - this.#frameStartedAt);
     this.#frameStartedAt = now;
-    this.#frameWork = startFrameWork();
+    Object.assign(this.#frameWork, NO_WORK);
     this.#followHeap();
+  }
+
+  #compareFrame(frameMilliseconds: number): void {
+    const { longestFrame } = this.#costs;
+    if (longestFrame && frameMilliseconds <= longestFrame.frameMilliseconds) return;
+    this.#costs.longestFrame = { ...this.#frameWork, frameMilliseconds };
   }
 
   #followHeap(): void {
     const heapBytes = readHeapBytes() ?? 0;
-    const grownHeapBytes = this.#costs.grownHeapBytes + Math.max(0, heapBytes - this.#heapBytes);
-    this.#costs = { ...this.#costs, grownHeapBytes };
+    this.#costs.grownHeapBytes += Math.max(0, heapBytes - this.#heapBytes);
     this.#heapBytes = heapBytes;
   }
 
-  #forgetCosts(): DrawCosts {
+  #startCosts(): Sums<DrawCosts> {
     return {
       drawnFrameCount: 0,
       scriptMilliseconds: 0,
