@@ -333,6 +333,7 @@
     --icon-talent-mask-right: initial;
     --icon-friend-arrow-down-black: var(--icon-friend-arrow-down-white);
     --icon-friend-arrow-right-black: var(--icon-friend-arrow-right-white);
+    --icon-friend-drop: var(--icon-friend-arrow-down-white);
     --themed-sheet: #2b3141;
     --themed-sheet-low: #252a38;
     --themed-edge: rgb(220 228 245 / 24%);

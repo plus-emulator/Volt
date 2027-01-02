@@ -113,6 +113,7 @@
     --icon-offer-seal: radial-gradient(circle, var(--themed-gold) 68%, transparent 69%);
     --icon-friend-arrow-down-black: var(--icon-friend-arrow-down-white);
     --icon-friend-arrow-right-black: var(--icon-friend-arrow-right-white);
+    --icon-friend-drop: var(--icon-friend-arrow-down-white);
     --art-button: initial;
     --art-button-hovered: initial;
     --art-button-pressed: initial;

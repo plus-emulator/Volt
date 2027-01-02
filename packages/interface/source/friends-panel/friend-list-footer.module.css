@@ -30,6 +30,10 @@
       background: var(--themed-icon-ground, var(--color-tool)) padding-box;
       color: var(--color-text-on-bubble);
 
+      &:disabled {
+        background: color-mix(in srgb, var(--themed-icon-ground, transparent) 45%, transparent) padding-box;
+      }
+
       &::after {
         display: none;
       }
