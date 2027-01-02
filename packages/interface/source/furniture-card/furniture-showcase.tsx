@@ -23,7 +23,7 @@ export const FurnitureShowcase = (props: FurnitureShowcaseProps) => {
       data-music={building.isMusicPlayer(props.furniture) ? '' : undefined}
     >
       <Loading>
-        <FurniturePicture furniture={props.furniture} loadFurniturePainter={building.loadFurniturePainter} />
+        <FurniturePicture furniture={props.furniture} building={building} />
       </Loading>
       <Show when={props.furniture.limitedEdition}>
         {(edition) => <LimitedPlate serialNumber={edition().serialNumber} seriesSize={edition().seriesSize} />}
