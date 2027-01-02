@@ -29,7 +29,7 @@ export const createBadgeChoice = (props: BadgeSources) => {
   );
   const writeNotice = (): string => {
     const { kind, rarity, text } = query();
-    if (!owned()) return 'Loading your badges…';
+    if (!owned()) return readText('generic.loading');
     if (owned()?.length === 0) return '';
     return text !== '' || kind !== 'all' || rarity !== 'all' ? readText('inventory.search.notfound') : '';
   };

@@ -31,7 +31,7 @@ export const AchievementPanel = (props: ProgressPanelProps) => {
   onSettled(commands.requestAchievements);
   return (
     <ProgressWindow title={text('inventory.achievements')} rules={ACHIEVEMENT_RULES} onClose={props.onClose}>
-      <Show when={achievements()} fallback={<p>Loading your achievements…</p>}>
+      <Show when={achievements()} fallback={<p>{text('generic.loading')}</p>}>
         <Show
           when={chosen()}
           fallback={
