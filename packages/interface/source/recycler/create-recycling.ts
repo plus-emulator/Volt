@@ -1,7 +1,6 @@
-import type { OwnedFurniture, Price } from '@volt/world';
+import { DUCKETS, type OwnedFurniture, type Price } from '@volt/world';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
-import { DUCKETS } from '../currency.ts';
 import { type Confirmation, createConfirmation } from '../create-confirmation.ts';
 import { createShortage, type Shortage } from '../purchase/create-shortage.ts';
 import type { HotelControls } from '../hotel-controls.ts';

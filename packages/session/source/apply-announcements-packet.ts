@@ -1,16 +1,16 @@
 import type { CatalogueProduct } from '@volt/protocol';
-import type {
-  Announcements,
-  ArrivalNews,
-  Conversations,
-  HotelMessage,
-  Player,
-  Preferences,
-  Reward,
-  Room,
+import {
+  type Announcements,
+  type ArrivalNews,
+  type Conversations,
+  DIAMONDS,
+  type HotelMessage,
+  type Player,
+  type Preferences,
+  type Reward,
+  type Room,
 } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-import { DIAMONDS } from './points-types.ts';
 
 export interface AnnouncementsWorld {
   readonly announcements: Announcements;

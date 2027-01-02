@@ -1,8 +1,6 @@
 import { encodeFollowRanking } from '@volt/protocol';
-import type { Rankings, ShownRanking } from '@volt/world';
+import { NO_VARIABLE, type Rankings, type ShownRanking } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
-
-const NO_VARIABLE = '0';
 
 export class RankingCommands {
   readonly #rankings: Rankings;

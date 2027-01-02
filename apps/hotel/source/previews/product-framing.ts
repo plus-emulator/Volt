@@ -1,4 +1,12 @@
-import { type Bounds, joinBounds, measureBounds, type Point, projectPosition } from '@volt/scene';
+import {
+  type Bounds,
+  joinBounds,
+  measureBounds,
+  type Point,
+  projectPosition,
+  TILE_HALF_HEIGHT,
+  TILE_HALF_WIDTH,
+} from '@volt/scene';
 import type { Position } from '@volt/world';
 import type { RoomCanvas } from '../room-view/room-canvas.ts';
 import type { StageSpot } from './staged-player.ts';
@@ -10,8 +18,6 @@ const DROP_MARGIN = 10;
 const TIGHT_DROP = 5;
 const RAISE = 15;
 const GLIDE_STEP = 10;
-const TILE_HALF_WIDTH = 32;
-const TILE_HALF_HEIGHT = 16;
 const AVATAR_HALF_WIDTH = 32;
 const AVATAR_HEIGHT = 100;
 const AVATAR_FOOT = 8;

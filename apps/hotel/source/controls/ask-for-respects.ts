@@ -1,4 +1,4 @@
-import { DUCKETS } from '@volt/interface';
+import { DUCKETS } from '@volt/world';
 import { askRoomQuestion } from '../chat-commands/ask-room-question.ts';
 import type { ControlSources } from './hotel-controls.ts';
 

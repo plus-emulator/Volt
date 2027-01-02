@@ -1,12 +1,12 @@
 import type { HighlightStyle } from '@volt/world';
 import type { Glow } from './silhouettes.ts';
+import { WHITE } from '../sprite.ts';
 
 export interface HighlightGlow extends Glow {
   readonly color?: number;
   readonly isInFront?: boolean;
 }
 
-const WHITE = 0xffffff;
 const BLACK = 0;
 
 const cover = (opacity: number): HighlightGlow => ({ reach: 0, fade: () => opacity, isInFront: true });

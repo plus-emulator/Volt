@@ -1,6 +1,6 @@
 import { type Disguise, type Disguises, type Highlight, type HolderReference, isFading, readFade } from '@volt/world';
 import { findFrameStart, readClockFrame } from '../animation-clock.ts';
-import type { Dresser } from '../dressers.ts';
+import { DEPTH_STEP, type Dresser } from '../dressers.ts';
 import type { Sprite } from '../sprite.ts';
 import { HIGHLIGHT_GLOWS } from './highlight-glows.ts';
 import { Silhouettes } from './silhouettes.ts';
@@ -14,7 +14,6 @@ interface DisguisedSprites {
 
 const FULL_STRENGTH = 100;
 const PULSE_MILLISECONDS = 1000;
-const DEPTH_STEP = 0.0005;
 
 const readStrength = (
   { pulseStartedAt, strength }: Pick<Highlight, 'pulseStartedAt' | 'strength'>,

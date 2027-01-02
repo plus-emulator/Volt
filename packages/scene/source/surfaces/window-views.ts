@@ -6,8 +6,8 @@ import { PIXELS_PER_TILE, type Surface, TILE_RADIUS } from './surface.ts';
 import { PLAIN_PATTERN } from './surface-patterns.ts';
 import { findWallRuns, type WallRun, type WallSide } from './wall-runs.ts';
 import { buildFace } from './wall-surfaces.ts';
+import { WHITE } from '../sprite.ts';
 
-const WHITE = 0xffffff;
 const MILLISECONDS_PER_SECOND = 1000;
 const WALL_SLOPES: Readonly<Record<WallSide, number>> = { west: -0.5, north: 0.5 };
 

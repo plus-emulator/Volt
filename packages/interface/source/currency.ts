@@ -1,3 +1,4 @@
+import { CREDITS, DIAMONDS, DUCKETS } from '@volt/world';
 import type { FirstRoomTextKey } from './window-text-keys/first-room-text-keys.ts';
 
 interface Currency {
@@ -5,10 +6,6 @@ interface Currency {
   readonly titleKey: FirstRoomTextKey;
   readonly pageLink?: string;
 }
-
-export const CREDITS = -1;
-export const DUCKETS = 0;
-export const DIAMONDS = 5;
 
 const CURRENCIES: Readonly<Record<number, Currency>> = {
   [CREDITS]: { name: 'credits', titleKey: 'purse_coins' },

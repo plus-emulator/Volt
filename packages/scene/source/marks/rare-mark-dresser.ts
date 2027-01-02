@@ -1,10 +1,9 @@
 import type { Avatar, HolderReference, Player, Room } from '@volt/world';
 import type { AvatarMarks } from '../avatar/avatar-marks.ts';
 import { shiftMark, STANDARD_LAYING_DROP } from '../avatar/place-avatar.ts';
-import type { Dresser } from '../dressers.ts';
+import { DEPTH_STEP, type Dresser } from '../dressers.ts';
 import type { Sprite, SpriteImage } from '../sprite.ts';
 
-const DEPTH_STEP = 0.0005;
 const IGNORED_PLACE = { offsetX: -15, offsetY: -110 };
 const NUMBER_PLACE = { offsetX: -8, offsetY: -105 };
 const NUMBER_MILLISECONDS = 3000;

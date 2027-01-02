@@ -1,6 +1,5 @@
-import type { Conversations, Player, Purse, Room, SoundCues } from '@volt/world';
+import { type Conversations, DUCKETS, type Player, type Purse, type Room, type SoundCues } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-import { DUCKETS } from './points-types.ts';
 
 export interface SoundCuesWorld {
   readonly conversations: Conversations;

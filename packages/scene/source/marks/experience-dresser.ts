@@ -1,9 +1,8 @@
 import type { HolderReference } from '@volt/world';
-import type { Dresser } from '../dressers.ts';
+import { DEPTH_STEP, type Dresser } from '../dressers.ts';
 import type { Sprite } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 
-const DEPTH_STEP = 0.0005;
 const SHOWN_MILLISECONDS = 1000;
 const FRAME_MILLISECONDS = 1000 / 24;
 const PLACE = { offsetX: -20, offsetY: -80 };

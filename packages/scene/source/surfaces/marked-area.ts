@@ -1,6 +1,6 @@
 import type { TileArea } from '@volt/world';
 import { ChangedFrames } from '../changed-frames.ts';
-import type { Frame, PixelSheet } from '../sprite.ts';
+import { type Frame, type PixelSheet, WHITE } from '../sprite.ts';
 import { tintPalette } from '../tint-palette.ts';
 import type { Surface } from './surface.ts';
 
@@ -16,7 +16,6 @@ interface ToneChange {
   readonly added: readonly [red: number, green: number, blue: number];
 }
 
-const WHITE = 0xffffff;
 const FULL_CHANNEL = 0xff;
 const ALPHA_MASK = 0xff000000;
 const CHANGES: Readonly<Record<AreaTone, ToneChange>> = {

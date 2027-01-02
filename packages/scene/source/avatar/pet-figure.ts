@@ -1,5 +1,6 @@
+import { WHITE } from '../sprite.ts';
+
 const HEX_RADIX = 16;
-const WHITE = 0xffffff;
 const CUSTOM_PARTS_START = 4;
 const CUSTOM_PART_LENGTH = 3;
 

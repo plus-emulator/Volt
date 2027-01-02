@@ -1,6 +1,5 @@
-import type { Camera } from '@volt/world';
+import { type Camera, DUCKETS } from '@volt/world';
 import { createApplier } from './packet-appliers.ts';
-import { DUCKETS } from './points-types.ts';
 
 export const applyCameraPacket = createApplier<Camera>({
   cameraPriced: (camera, { posterCredits, posterPoints, publishingPoints }) =>

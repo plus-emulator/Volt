@@ -1,12 +1,12 @@
 import type { Doorway, FloorPlan, Room } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureArt } from '../furniture/furniture-art.ts';
+import { LEFT_WALL_ROTATION } from '../furniture/hang-furniture.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
 import type { RoomShell } from './room-shell.ts';
 import type { Surface, WindowViews } from './surface.ts';
 import { buildViews, findOpenings, findViewedWalls, type RoomWindow, type ViewedWall } from './window-views.ts';
 
-const LEFT_WALL_ROTATION = 2;
 const MILLISECONDS_BETWEEN_CLOUD_MOVES = 500;
 
 type LandscapeLoader = (id: string) => Promise<Landscape | undefined>;

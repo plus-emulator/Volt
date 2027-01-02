@@ -1,6 +1,5 @@
-import type { EarnedKind, Earning, EarningSource } from '@volt/world';
+import { DUCKETS, type EarnedKind, type Earning, type EarningSource } from '@volt/world';
 import { createMemo, createSignal, For, onSettled, Show } from 'solid-js';
-import { DUCKETS } from '../currency.ts';
 import { EarningRow } from '../earning-row/earning-row.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';

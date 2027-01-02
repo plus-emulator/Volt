@@ -2,8 +2,8 @@ import { type JsonObject, readNumber, readObject, readObjects, readText } from '
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 import { findTextureNames, readFirst } from './material-textures.ts';
 import type { WallSide } from './wall-runs.ts';
+import { WHITE } from '../sprite.ts';
 
-const WHITE = 0xffffff;
 const RANDOM_SEED = 131_071;
 const RANDOM_STEPS = 10_000;
 

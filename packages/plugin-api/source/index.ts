@@ -36,7 +36,7 @@ export { loadPanelArt } from '@volt/interface';
 export { followTimeLeft } from './follow-time-left.ts';
 export type * from './hotel-things.ts';
 export {
-  CREDITS_TYPE,
+  CREDITS as CREDITS_TYPE,
   type Guard,
   isDictionaryOf,
   isListOf,

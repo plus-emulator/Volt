@@ -1,8 +1,8 @@
 import { BARE_BODY } from '@volt/world';
 import { type JsonObject, readObject, readText } from '../json-object.ts';
+import { WHITE } from '../sprite.ts';
 
 const ID_RADIX = 36;
-const WHITE = 0xffffff;
 const SHARED_BUNDLE = /^hh_human_(?!body)/;
 const HELD_ITEM_BUNDLE = 'hh_human_item';
 const PLAIN_HELD_ITEM = '1';

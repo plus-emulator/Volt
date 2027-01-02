@@ -5,7 +5,7 @@ import type { Blend } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 
 export const LAYER_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
-const ROOM_SPRITE_SIZE = 64;
+export const ROOM_SPRITE_SIZE = 64;
 const ICON_SIZE = 1;
 const FULL_TURN = 360;
 const ROTATION_ANGLE = 45;

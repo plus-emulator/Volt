@@ -7,13 +7,18 @@ import {
   encodeRequestRentableSpace,
   encodeRequestRentOffer,
 } from '@volt/protocol/panel-packets.ts';
-import type { FurnitureContents, Price, RentQuestion, Rentals, SpaceRefusal } from '@volt/world';
+import {
+  CREDITS,
+  type FurnitureContents,
+  type Price,
+  type RentQuestion,
+  type Rentals,
+  type SpaceRefusal,
+} from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
-
-const CREDITS = -1;
 
 const REFUSALS_BY_NUMBER: Readonly<Record<number, SpaceRefusal>> = {
   100: 'alreadyRented',

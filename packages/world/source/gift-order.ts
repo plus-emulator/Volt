@@ -29,7 +29,7 @@ export interface WrappedGift extends GiftOrder {
 
 export const LONGEST_GIFT_MESSAGE = 140;
 
-const RIBBONS_PER_BOX = 1000;
+export const RIBBONS_PER_BOX = 1000;
 
 export const numberWrapping = ({ boxNumber, ribbonNumber }: Wrapping): number =>
   boxNumber * RIBBONS_PER_BOX + ribbonNumber;

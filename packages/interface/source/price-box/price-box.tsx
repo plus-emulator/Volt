@@ -1,5 +1,4 @@
-import type { Price } from '@volt/world';
-import { DUCKETS } from '../currency.ts';
+import { DUCKETS, type Price } from '@volt/world';
 import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import styles from './price-box.module.css';

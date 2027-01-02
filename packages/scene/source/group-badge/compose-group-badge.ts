@@ -1,14 +1,12 @@
-import type { BadgeKit } from '@volt/world';
+import { type BadgeKit, SECOND_SYMBOL_SERIES } from '@volt/world';
 import { mergeImages } from '../avatar/merge-images.ts';
-import type { SpriteImage } from '../sprite.ts';
+import { type SpriteImage, WHITE } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 
 const BADGE_SIZE = 39;
 const CELL_SIZE = 13;
 const CELLS_PER_ROW = 3;
-const SECOND_SYMBOL_SERIES = 100;
 const PIECE_CODES = /([bst])(\d{2}(?:\d(?=\d{3}))?)(\d{2})(\d?)/g;
-const WHITE = 0xffffff;
 const PLAIN_IMAGE = { isFlipped: false, tint: WHITE, alpha: 1, blend: 'normal' } as const;
 
 const EMPTY_BADGE: SpriteImage = {

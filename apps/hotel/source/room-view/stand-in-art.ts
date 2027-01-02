@@ -7,6 +7,7 @@ import {
   readFurnitureArt,
   readPetArt,
   readSpriteAssets,
+  ROOM_SPRITE_SIZE,
 } from '@volt/scene';
 
 interface Shape {
@@ -23,7 +24,6 @@ const MIDDLE = 3;
 const DARK = 4;
 const PALETTE = Uint32Array.of(0, 0xff_5c_52_4a, 0xff_d8_d2_cc, 0xff_bc_b4_ac, 0xff_a0_97_8e);
 const NAME = 'stand_in';
-const ROOM_SPRITE_SIZE = 64;
 const POSTURE_CODES = ['std', 'lay'];
 const FIGURE_WIDTH = 27;
 const FIGURE_LEFT = -20;

@@ -1,3 +1,4 @@
+import { CREDITS, DIAMONDS } from '@volt/world';
 import { createSignal } from 'solid-js';
 import { CREDITS_IMAGE, findPointsName, locatePointsImage } from '../currency.ts';
 import { followSource } from '../follow-source.ts';
@@ -9,8 +10,6 @@ import { PurchaseWindow } from './purchase-window.tsx';
 import { UpgradeAmount } from './upgrade-amount.tsx';
 
 const PRICE_PER_UPGRADE = 10;
-const CREDITS = -1;
-const DIAMONDS = 5;
 
 export const CapacityWindow = (props: ChestWindowProps) => {
   const readText = useWindowTexts();

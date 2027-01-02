@@ -1,14 +1,6 @@
-import type { Purse } from '@volt/world';
+import { CREDITS, DIAMONDS, type Purse } from '@volt/world';
 import { For } from 'solid-js';
-import {
-  CREDITS,
-  DIAMONDS,
-  findCurrency,
-  findPointsName,
-  isSeasonalType,
-  locatePointsImage,
-  readPointsTitle,
-} from '../currency.ts';
+import { findCurrency, findPointsName, isSeasonalType, locatePointsImage, readPointsTitle } from '../currency.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import styles from './purse-balances.module.css';

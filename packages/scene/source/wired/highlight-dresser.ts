@@ -3,7 +3,7 @@ import { mergeImages } from '../avatar/merge-images.ts';
 import { ChangedFrames } from '../changed-frames.ts';
 import type { Dresser } from '../dressers.ts';
 import type { Highlights } from '../highlights.ts';
-import type { HighlightLook, Sprite, SpriteImage } from '../sprite.ts';
+import { type HighlightLook, type Sprite, type SpriteImage, WHITE } from '../sprite.ts';
 import { chooseLooks } from './choose-looks.ts';
 import { filterFrame } from './filter-frame.ts';
 import { listFilters, nameLooks } from './highlight-filters.ts';
@@ -12,8 +12,6 @@ interface HighlightedSprite {
   readonly name: string;
   readonly sprite: Sprite;
 }
-
-const WHITE = 0xffffff;
 
 const isPlain = ({ blend }: SpriteImage): boolean => blend === 'normal';
 

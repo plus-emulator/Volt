@@ -24,7 +24,7 @@ export interface BadgeKit {
 }
 
 export const MOST_BADGE_PIECES = 5;
-const SECOND_SYMBOL_SERIES = 100;
+export const SECOND_SYMBOL_SERIES = 100;
 
 const writeTwoDigits = (value: number): string => String(value).padStart(2, '0');
 

@@ -1,9 +1,8 @@
-import type { SpriteImage } from '../sprite.ts';
+import { type SpriteImage, WHITE } from '../sprite.ts';
 import { type FurnitureArt, LAYER_LETTERS } from './furniture-art.ts';
 import { findOwnTint, type OwnColors } from './own-tint.ts';
 
 const OPAQUE = 255;
-const WHITE = 0xffffff;
 
 export const drawTintedIcon = (
   { assets, iconLayers, name }: FurnitureArt,

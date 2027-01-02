@@ -1,7 +1,7 @@
 import type { PetNames } from '@volt/interface';
+import { HORSE_TYPE } from '@volt/world';
 
 const SECTION_SEPARATOR = '\f';
-const HORSE_TYPE = 15;
 
 export const readPetNames = (text: string): PetNames => {
   const [petSection = '', trickSection = ''] = text.split(SECTION_SEPARATOR);

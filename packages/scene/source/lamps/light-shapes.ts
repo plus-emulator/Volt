@@ -1,12 +1,12 @@
 import type { Position } from '@volt/world';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureSize } from '../furniture/furniture-art.ts';
+import { LEFT_WALL_ROTATION } from '../furniture/hang-furniture.ts';
 import { HEIGHT_UNIT, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
 import { outline } from '../outline.ts';
 import type { Sprite } from '../sprite.ts';
 import type { LightShape } from './lamp-light.ts';
 
-const LEFT_WALL_ROTATION = 2;
 const HALF_TURN = 4;
 const QUARTER_TURN = 2;
 const FLAT_HEIGHT = 0.2;

@@ -1,4 +1,3 @@
-import type { Price } from '@volt/world';
-import { DUCKETS } from './currency.ts';
+import { DUCKETS, type Price } from '@volt/world';
 
 export const priceInCredits = (credits: number): Price => ({ credits, points: 0, pointsType: DUCKETS });

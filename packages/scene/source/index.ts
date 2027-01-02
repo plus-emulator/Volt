@@ -14,6 +14,7 @@ export {
   type FurnitureArt,
   isBillboard,
   readFurnitureArt,
+  ROOM_SPRITE_SIZE,
 } from './furniture/furniture-art.ts';
 export { enlargeSmallArt } from './furniture/enlarge-art.ts';
 export { drawTintedIcon } from './furniture/draw-icon.ts';
@@ -36,7 +37,7 @@ export {
   MOST_LAMPS,
 } from './lamps/lamp-light.ts';
 export { type Bounds, joinBounds, measureBounds } from './measure-bounds.ts';
-export { type Point, projectPosition, unprojectPoint } from './projection.ts';
+export { type Point, projectPosition, TILE_HALF_HEIGHT, TILE_HALF_WIDTH, unprojectPoint } from './projection.ts';
 export { indexPixels } from './index-pixels.ts';
 export { RoomScene } from './room-scene.ts';
 export type {

@@ -1,5 +1,5 @@
 import type { Posture } from '@volt/world';
-import type { SpriteImage } from '../sprite.ts';
+import { type SpriteImage, WHITE } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
 import { type AvatarCanvas, cutToCanvas, FALLEN_CANVAS, LYING_CANVAS, UPRIGHT_CANVAS } from './avatar-canvas.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
@@ -14,7 +14,6 @@ import { RecentPoses } from './recent-poses.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
-const WHITE = 0xffffff;
 const HALF_CANVAS = 32;
 const MIRROR_LINE = 35;
 const LAYING_OFFSET = 2;

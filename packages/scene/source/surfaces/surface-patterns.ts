@@ -1,11 +1,10 @@
 import { readNumber, readObject, readObjects, readText } from '../json-object.ts';
-import type { Frame } from '../sprite.ts';
+import { type Frame, WHITE } from '../sprite.ts';
 import { type ArtBundle, readSpriteAssets, type SpriteAsset } from '../sprite-asset.ts';
 import type { SidedAsset } from './landscape.ts';
 import { findTextureNames, nameSides, readFirst } from './material-textures.ts';
 
 const PATTERN_SIZE = 64;
-const WHITE = 0xffffff;
 
 export interface Pattern {
   readonly frame: Frame | undefined;

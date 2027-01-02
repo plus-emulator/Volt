@@ -2,7 +2,7 @@ import type { Avatar } from './avatar.ts';
 
 export type PetSpecies = 'horse' | 'plant' | 'other';
 
-const HORSE_TYPE = 15;
+export const HORSE_TYPE = 15;
 const PLANT_TYPE = 16;
 const GROOMED_HAIR = '2 -1 1 3 -1 1';
 

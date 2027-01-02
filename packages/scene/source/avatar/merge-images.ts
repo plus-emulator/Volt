@@ -1,9 +1,8 @@
 import { indexPixels } from '../index-pixels.ts';
-import type { SpriteImage } from '../sprite.ts';
+import { type SpriteImage, WHITE } from '../sprite.ts';
 import { tintPalette } from '../tint-palette.ts';
 
 const ALPHA_MASK = 0xff000000;
-const WHITE = 0xffffff;
 
 interface Canvas {
   readonly pixels: Uint32Array;

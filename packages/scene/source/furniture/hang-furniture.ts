@@ -1,7 +1,7 @@
 import { PLAIN_FURNITURE, type Room, type WallFurniture } from '@volt/world';
 import type { PositionedFurniture } from './compose-furniture.ts';
 
-const LEFT_WALL_ROTATION = 2;
+export const LEFT_WALL_ROTATION = 2;
 const RIGHT_WALL_ROTATION = 4;
 
 export const hangFurniture = (

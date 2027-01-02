@@ -1,6 +1,6 @@
-import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard } from '@volt/world';
+import { type FloorFurniture, type FurnitureReference, hasNoWired, readBillboard, RIBBONS_PER_BOX } from '@volt/world';
 import { DEPTH_PER_TILE, measureDepth, projectPosition } from '../projection.ts';
-import type { Sprite, SpriteImage } from '../sprite.ts';
+import { type Sprite, type SpriteImage, WHITE } from '../sprite.ts';
 import { composeChestContents } from './chest-contents.ts';
 import { findDigit, isDigit } from './digits.ts';
 import { type Animation, type AnimationFrame, findAnimationFrame } from './furniture-animation.ts';
@@ -26,9 +26,7 @@ import { swingBeam } from './party-beam.ts';
 const DEPTH_UNITS_PER_TILE = 1000;
 const OPAQUE = 255;
 const SHADOW_ALPHA = 48 / OPAQUE;
-const WHITE = 0xffffff;
 const RIBBON_LAYER = 2;
-const RIBBONS_PER_BOX = 1000;
 const WRAPPING_VISUALIZATION = 'furniture_gift_wrapped';
 const WIRED_EMBLEM_LAYER = 'wired_emblem';
 

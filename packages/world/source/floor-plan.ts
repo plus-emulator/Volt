@@ -2,7 +2,7 @@ const VOID_TILE = 'x';
 export const VOID_HEIGHT = -1;
 const HIGHEST_WALL_BASE = 20;
 const WALL_HEIGHT = 3.6;
-const NO_FIXED_WALL_HEIGHT = -1;
+export const NO_FIXED_WALL_HEIGHT = -1;
 const HEIGHT_RADIX = 36;
 const LONGEST_SIDE = 256;
 

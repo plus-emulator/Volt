@@ -1,4 +1,4 @@
-import type { FloorPlan } from '@volt/world';
+import { type FloorPlan, NO_FIXED_WALL_HEIGHT } from '@volt/world';
 import { createMemo } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -10,7 +10,6 @@ interface WallHeightFieldProps {
 }
 
 const HIGHEST_WALL = 15;
-const NO_FIXED_WALL_HEIGHT = -1;
 
 export const WallHeightField = (props: WallHeightFieldProps) => {
   const text = useWindowTexts();

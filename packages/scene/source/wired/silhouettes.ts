@@ -1,4 +1,4 @@
-import type { Frame, Sprite, SpriteImage } from '../sprite.ts';
+import { type Frame, type Sprite, type SpriteImage, WHITE } from '../sprite.ts';
 import { isOpaque } from '../find-sprite-owner.ts';
 import { type Mask, measureDistances } from './measure-distances.ts';
 
@@ -17,7 +17,6 @@ type Silhouette = Pick<SpriteImage, 'frame' | 'offsetX' | 'offsetY' | 'isFlipped
 
 const LEVELS = 32;
 const OPAQUE = 0xff;
-const WHITE = 0xffffff;
 const ALPHA_SHIFT = 24;
 const MOST_REMEMBERED = 400;
 const PALETTE = Uint32Array.from(

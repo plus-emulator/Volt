@@ -44,7 +44,7 @@ export type { EffectControls } from './effect-controls.ts';
 export type { FigureControls, FigurePreview } from './figure-controls.ts';
 export { ChatField, type SuggestionList } from './chat-field.ts';
 export { CLUB_PAGE_LINK } from './club-controls.ts';
-export { DUCKETS, findPointsName, locatePointsImage } from './currency.ts';
+export { findPointsName, locatePointsImage } from './currency.ts';
 export { type Contribution, ContributionList } from './contribution-list.ts';
 export {
   type AvatarPart,

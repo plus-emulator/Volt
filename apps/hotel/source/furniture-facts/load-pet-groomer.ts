@@ -1,5 +1,6 @@
 import type { PetGroomer } from '@volt/interface';
 import { readPetFigure } from '@volt/scene';
+import { HORSE_TYPE } from '@volt/world';
 import { loadFurnitureCells } from './load-furniture-cells.ts';
 import type { ArtSources, RoomArt } from '../room-view/room-art.ts';
 
@@ -9,7 +10,6 @@ type Breeds = NonNullable<Awaited<ReturnType<RoomArt['loadPetArt']>>>['breedColo
 
 const BODY_LENGTH = 3;
 const PART_LENGTH = 3;
-const HORSE_TYPE = 15;
 
 const readParts = (numbers: readonly number[]): readonly CustomPart[] =>
   Array.from({ length: Math.floor(numbers.length / PART_LENGTH) }, (_part, order): CustomPart => {

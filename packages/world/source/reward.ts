@@ -1,4 +1,6 @@
-export const CREDITS_TYPE = -1;
+export const CREDITS = -1;
+export const DUCKETS = 0;
+export const DIAMONDS = 5;
 
 export type Reward =
   | { readonly kind: 'currency'; readonly pointsType: number; readonly amount: number }

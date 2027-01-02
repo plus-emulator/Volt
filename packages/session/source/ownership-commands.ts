@@ -22,6 +22,7 @@ import {
 import {
   type FloorPlanDraft,
   type Navigator,
+  NO_FIXED_WALL_HEIGHT,
   type Ownership,
   type RaidProtection,
   type RaidSettings,
@@ -49,7 +50,6 @@ interface OwnershipSurroundings {
 }
 
 const LINE_BREAKS = /[\r\n]+/;
-const NO_FIXED_WALL_HEIGHT = -1;
 
 const writeFloorLook = ({ entryTile, floorThickness, wallThickness }: FloorPlanDraft) => ({
   doorX: entryTile.x,

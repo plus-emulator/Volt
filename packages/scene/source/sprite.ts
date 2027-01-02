@@ -1,5 +1,7 @@
 import type { FurnitureReference } from '@volt/world';
 
+export const WHITE = 0xffffff;
+
 export interface PixelSheet {
   readonly width: number;
   readonly colorIndexes: ArrayLike<number>;

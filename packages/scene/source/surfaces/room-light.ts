@@ -1,6 +1,7 @@
 import { type Backdrop, mixTone, type MoodLightPreset, readMoodLight, type Room, type RoomChange } from '@volt/world';
 import type { RoomSurfaces } from './build-surfaces.ts';
 import { shade, type Surface } from './surface.ts';
+import { WHITE } from '../sprite.ts';
 
 interface LightColors {
   readonly surfaces: number;
@@ -16,7 +17,6 @@ interface LitSurfaces {
 
 const FADE_MILLISECONDS = 1500;
 const FULL_CHANNEL = 0xff;
-const WHITE = 0xffffff;
 const BLACK = 0x000000;
 const DAYLIGHT: LightColors = { surfaces: WHITE, everything: WHITE, backdrop: BLACK };
 const CHANNEL_SHIFTS = [16, 8, 0];

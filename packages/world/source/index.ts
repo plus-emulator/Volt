@@ -58,7 +58,7 @@ export { type Easing, isFading, readFade } from './fade.ts';
 export * from './first-visit.ts';
 export * from './floor-plan-draft.ts';
 export type { Doorway } from './find-doorway.ts';
-export { FloorPlan, type Tile } from './floor-plan.ts';
+export { FloorPlan, NO_FIXED_WALL_HEIGHT, type Tile } from './floor-plan.ts';
 export {
   type FoundPlayer,
   type Friend,

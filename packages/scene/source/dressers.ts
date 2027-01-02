@@ -3,6 +3,8 @@ import type { CastMember } from './avatar/avatar-cast.ts';
 import type { DarkArea } from './dark-area.ts';
 import type { Sprite } from './sprite.ts';
 
+export const DEPTH_STEP = 0.0005;
+
 export interface Dresser {
   readonly canDressFurniture: boolean;
   readonly canDressAvatars: boolean;

@@ -3,9 +3,9 @@ import type { AvatarEffect } from './avatar-effect.ts';
 import type { RegionPose } from './body-pose.ts';
 import { type BodyRegion, stackPartTypes } from './figure-stacking.ts';
 import type { FigurePart } from './wardrobe.ts';
+import { WHITE } from '../sprite.ts';
 
 export const EFFECT_BUNDLE = 'effect';
-const WHITE = 0xffffff;
 
 interface DressedPose {
   readonly region: BodyRegion;
