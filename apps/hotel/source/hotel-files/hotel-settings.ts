@@ -1,6 +1,7 @@
 import type { NewsColors, RecyclerSettings } from '@volt/interface';
 import { type HotelParts, readHotelParts } from './hotel-parts.ts';
 import { type Check, isCount, isOptional } from './setting-checks.ts';
+import { isSocketAddress, isWebAddress } from './web-address.ts';
 
 export interface HotelSettings {
   readonly socketUrl: string;
@@ -32,20 +33,8 @@ export interface LoadedSettings {
 
 const LONGEST_WAIT_MILLISECONDS = 30_000;
 const MOST_RECYCLER_SLOTS = 8;
-const WEB_PROTOCOLS = ['http:', 'https:'];
-const SOCKET_PROTOCOLS = [...WEB_PROTOCOLS, 'ws:', 'wss:'];
 const COLOR_PATTERN = /^#[\da-f]{6}$/i;
 const ETCHING_SIDES = new Set<unknown>(['top', 'bottom']);
-
-const isAddressWith =
-  (protocols: readonly string[]): Check =>
-  (value) => {
-    if (typeof value !== 'string' || !URL.canParse(value, location.href)) return false;
-    const { password, protocol, username } = new URL(value, location.href);
-    return protocols.includes(protocol) && username === '' && password === '';
-  };
-
-const isWebAddress = isAddressWith(WEB_PROTOCOLS);
 
 const isSwitch: Check = (value) => typeof value === 'boolean';
 
@@ -72,7 +61,7 @@ const isNewsColors: Check = (value) =>
   ETCHING_SIDES.has(value.etchingSide);
 
 const SETTING_CHECKS: Readonly<Record<keyof HotelSettings, Check>> = {
-  socketUrl: isAddressWith(SOCKET_PROTOCOLS),
+  socketUrl: isSocketAddress,
   assetUrl: isWebAddress,
   furnitureIconUrl: isWebAddress,
   imageUrl: isWebAddress,

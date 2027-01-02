@@ -1,4 +1,5 @@
 import { loadText } from '@volt/hotel/load-text.ts';
+import { isWebAddress } from '@volt/hotel/web-address.ts';
 import { Groups } from '@volt/world';
 import { readCameraJob, readFields, readPreparation } from './camera-job.ts';
 import { ASSET_URL, createPhotoArt } from './photo-art.ts';
@@ -7,7 +8,7 @@ import { PhotoStage } from './photo-stage.ts';
 
 const readBadgeAddress = (): string => {
   const address = readFields(Reflect.get(window, 'cameraConfiguration')).get('badge.asset.url');
-  return typeof address === 'string' ? address : '';
+  return isWebAddress(address) ? address : '';
 };
 
 const openCamera = async (): Promise<void> => {

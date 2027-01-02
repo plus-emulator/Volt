@@ -1,6 +1,7 @@
 import type { LiveTopic } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
 import { readBillboard, readEngraving, readResolution } from '@volt/world';
+import { isFullWebAddress } from '../hotel-files/web-address.ts';
 import type { FurnitureUser, UserOptions } from './furniture-user.ts';
 import { SCORE_STEPS } from './score-steps.ts';
 
@@ -87,7 +88,7 @@ export class FurnitureUses {
   #openWebsite(id: number): void {
     const billboard = this.#options.room.floorFurniture.get(id);
     const url = billboard ? readBillboard(billboard).linkUrl : '';
-    if (!/^https?:/.test(url) || !URL.canParse(url)) return;
+    if (!url.startsWith('http') || !isFullWebAddress(url)) return;
     const close = this.#options.contributions.questions.add({
       id: `billboard-${id}`,
       title: 'Open a website?',

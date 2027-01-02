@@ -15,6 +15,7 @@
     "./room-art.ts": "./source/room-view/room-art.ts",
     "./room-canvas.css": "./source/room-view/room-canvas.css",
     "./room-canvas.ts": "./source/room-view/room-canvas.ts",
+    "./web-address.ts": "./source/hotel-files/web-address.ts",
     "./wired-view.ts": "./source/room-view/wired-view.ts"
   },
   "scripts": {

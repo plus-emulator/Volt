@@ -1,7 +1,7 @@
 import type { LayerPicture } from '@volt/scene';
 import { type Billboard, type FloorFurniture, readBillboard } from '@volt/world';
 import { cutPicture } from './cut-picture.ts';
-import { WEB_ADDRESS } from '../hotel-files/web-address.ts';
+import { isFullWebAddress } from '../hotel-files/web-address.ts';
 
 const MOST_PIXELS_OF_IMAGE = 2 ** 24;
 const MOST_PIXELS_IN_ROOM = 2 ** 23;
@@ -27,7 +27,7 @@ export class BillboardPictures {
 
   find(furniture: FloorFurniture): LoadingPicture | undefined {
     const billboard = readBillboard(furniture);
-    if (!WEB_ADDRESS.test(billboard.imageUrl)) {
+    if (!isFullWebAddress(billboard.imageUrl)) {
       this.forget(furniture.id);
       return undefined;
     }
