@@ -10,7 +10,9 @@ export type Alert = Extract<
       | 'forumClosed'
       | 'friendListFull'
       | 'friendMeeting'
+      | 'limitedEditionSoldOut'
       | 'message'
+      | 'purchaseForbidden'
       | 'questExpired'
       | 'refused'
       | 'renamed'
@@ -37,6 +39,8 @@ const ALERT_KINDS: ReadonlySet<Announcement['kind']> = new Set([
   'forumClosed',
   'friendListFull',
   'friendMeeting',
+  'limitedEditionSoldOut',
+  'purchaseForbidden',
   'questExpired',
   'refused',
   'renamed',

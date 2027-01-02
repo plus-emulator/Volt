@@ -19,7 +19,7 @@ interface PetPurchaseBarProps {
   readonly typeName: string;
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: Pick<HotelControls, 'catalogue' | 'links' | 'locateImage' | 'purse'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'catalogue' | 'links' | 'locateImage' | 'purse'>;
   readonly appearance: string;
   readonly paint: OfferPainting;
 }

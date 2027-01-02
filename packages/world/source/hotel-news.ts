@@ -15,10 +15,17 @@ export interface BonusRare {
   readonly creditsLeft: number;
 }
 
+export interface LimitedRelease {
+  readonly endsAt: number | undefined;
+  readonly page: { readonly pageId: number; readonly offerId: number } | undefined;
+  readonly productCode: string;
+}
+
 export class HotelNews extends Subscribable {
   #promotions: readonly HotelPromotion[] = [];
   #bonusRare: BonusRare | undefined;
   #answersByRequestCode: ReadonlyMap<string, boolean> = new Map();
+  #limitedRelease: LimitedRelease | undefined;
 
   get promotions(): readonly HotelPromotion[] {
     return this.#promotions;
@@ -32,6 +39,10 @@ export class HotelNews extends Subscribable {
     return this.#answersByRequestCode.get(requestCode);
   }
 
+  get limitedRelease(): LimitedRelease | undefined {
+    return this.#limitedRelease;
+  }
+
   listPromotions(promotions: readonly HotelPromotion[]): void {
     this.#promotions = promotions;
     this.announce();
@@ -39,6 +50,11 @@ export class HotelNews extends Subscribable {
 
   answerBadgeRequest(requestCode: string, isFulfilled: boolean): void {
     this.#answersByRequestCode = new Map(this.#answersByRequestCode).set(requestCode, isFulfilled);
+    this.announce();
+  }
+
+  announceRelease(limitedRelease: LimitedRelease | undefined): void {
+    this.#limitedRelease = limitedRelease;
     this.announce();
   }
 

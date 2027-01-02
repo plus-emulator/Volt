@@ -68,6 +68,8 @@ export type Announcement =
   | { readonly kind: 'clubGiftsReady'; readonly giftCount: number }
   | { readonly kind: 'friendInSameRoom' }
   | { readonly kind: 'contractRefused' }
+  | { readonly kind: 'limitedEditionSoldOut' }
+  | { readonly kind: 'purchaseForbidden'; readonly isClubNeeded: boolean }
   | { readonly kind: 'friendMeeting'; readonly isFound: boolean }
   | ({ readonly kind: 'friendListFull' } & FriendLimits)
   | {

@@ -6,6 +6,7 @@ import type {
   GroupLook,
   Inventory,
   OwnedFurniture,
+  Rental,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import type { FurniturePainterLoader } from './furniture-painter.ts';
@@ -38,6 +39,8 @@ export type FurnitureTrait =
   | 'painting'
   | 'cannotTrade'
   | 'cannotRecycle'
+  | 'canExtendRent'
+  | 'canBuyOut'
   | 'collectible';
 
 export type FurnitureClass = 'furnitureType' | 'clothingType' | 'design' | 'environment';
@@ -70,6 +73,7 @@ export interface SelectedFurniture
   readonly ownerName: string;
   readonly billboard: Billboard;
   readonly seedRarity: number | undefined;
+  readonly rental: Rental | undefined;
   readonly menu: FurnitureMenuName | undefined;
   readonly chest: Pick<ChestSettings, 'amount' | 'isLocked' | 'isWired' | 'name'> | undefined;
 }
@@ -126,6 +130,7 @@ export interface BuildingControls {
   readonly isBillboard: (furniture: FurnitureReference) => boolean;
   readonly saveBillboard: (furnitureId: number, billboard: Billboard) => void;
   readonly loadShopOffer: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => Promise<number | undefined>;
+  readonly loadRentOffer: (furniture: Pick<OwnedFurniture, 'kind' | 'typeId'>) => Promise<number | undefined>;
 }
 
 export const createFurnitureTaking = (): Pick<BuildingControls, 'furnitureTaker' | 'giveFurnitureTo'> => {

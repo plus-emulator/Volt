@@ -6,5 +6,8 @@ const packOfferIds = (furnitureCatalogue: JsonObject, field: string): string =>
 
 export const packShopOfferIds = (furnitureCatalogue: JsonObject): string => packOfferIds(furnitureCatalogue, 'offerid');
 
+export const packRentOfferIds = (furnitureCatalogue: JsonObject): string =>
+  packOfferIds(furnitureCatalogue, 'rentofferid');
+
 export const packWarehouseOfferIds = (furnitureCatalogue: JsonObject): string =>
   packOfferIds(furnitureCatalogue, 'bcofferid');

@@ -40,6 +40,7 @@ import type { PollControls } from './poll-controls.ts';
 import type { PreferenceControls } from './preference-controls.ts';
 import type { ProfileControls } from './profile-controls.ts';
 import type { ProgressControls } from './progress-controls.ts';
+import type { RentalControls } from './rental-controls.ts';
 import type { RoomPicking } from './room-picking.ts';
 import type { RoomReputationControls } from './room-reputation-controls.ts';
 import type { RoomSelection } from './room-selection.ts';
@@ -108,6 +109,7 @@ export interface HotelControls {
   readonly purse: Purse;
   readonly readChatCommand: (line: string) => Promise<string>;
   readonly recycler: RecyclerControls;
+  readonly rentals: RentalControls;
   readonly reputation: RoomReputationControls;
   readonly room: Room;
   readonly roomEvents: RoomEventControls;

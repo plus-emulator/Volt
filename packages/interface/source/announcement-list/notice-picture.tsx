@@ -13,6 +13,7 @@ export type NoticeArt =
   | 'notice-earnings'
   | 'notice-diamonds'
   | 'notice-daily-tasks'
+  | 'notice-limited'
   | 'notice-stamp'
   | 'notice-chest-succeeded'
   | 'notice-chest-rejected'

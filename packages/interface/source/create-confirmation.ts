@@ -9,6 +9,7 @@ export interface Confirmation {
   readonly cancel: () => void;
   readonly send: (sendCommand: () => void) => void;
   readonly settle: (notice: string) => void;
+  readonly keepWaiting: () => void;
 }
 
 const ANSWER_TIMEOUT_MILLISECONDS = 10_000;
@@ -42,6 +43,8 @@ export const createConfirmation = (silenceNotice: string | (() => string)): Conf
     if (answerTimer === undefined) setStage('choosing');
   };
 
+  const keepWaiting = (): void => clearTimeout(answerTimer);
+
   onCleanup(() => clearTimeout(answerTimer));
-  return { stage, notice, ask, cancel, send, settle };
+  return { stage, notice, ask, cancel, send, settle, keepWaiting };
 };

@@ -18,26 +18,26 @@ import {
 } from './room-change.ts';
 import { RoomAvatars } from './room-avatars.ts';
 import { RoomFloor } from './room-floor.ts';
+import { OwnSpace } from './own-space.ts';
 import { NO_VISIT, placeInQueue, startVisit } from './room-visit.ts';
-import { StackingMap } from './stacking-map.ts';
+import type { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 import { VisitorsAtDoor } from './visitors-at-door.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
   #visit = NO_VISIT;
   readonly #floor = new RoomFloor();
-  #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
   #rightsLevel = 0;
   #isPlayTest = false;
   #policies = STRICT_POLICIES;
-  #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly blockList = new BlockList();
   readonly visitorsAtDoor = new VisitorsAtDoor();
   readonly #avatars = new RoomAvatars(this.blockList, (roomIndex) => this.announce({ kind: 'avatar', roomIndex }));
   readonly furnitureOwners = new FurnitureOwners();
+  readonly ownSpace = new OwnSpace(this);
 
   get visit(): RoomVisit {
     return this.#visit;
@@ -52,7 +52,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get stackingMap(): StackingMap {
-    return this.#stackingMap;
+    return this.#floor.stackingMap;
   }
 
   get entryTile(): EntryTile | undefined {
@@ -80,7 +80,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get wallStepsPerTile(): number {
-    return this.#wallStepsPerTile;
+    return this.#floor.wallStepsPerTile;
   }
 
   get appearance(): RoomAppearance {
@@ -105,7 +105,6 @@ export class Room extends Subscribable<[RoomChange]> {
 
   clear(): void {
     this.#floor.clear();
-    this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
     this.#rightsLevel = 0;
     this.#policies = STRICT_POLICIES;
@@ -157,8 +156,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
-    this.#wallStepsPerTile = wallStepsPerTile;
-    this.#floor.build(floorPlan);
+    this.#floor.build(floorPlan, wallStepsPerTile);
     this.announce({ kind: 'floorPlan' });
   }
 
@@ -188,7 +186,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   receiveStackingMap(stackingMap: StackingMap): void {
-    this.#stackingMap = stackingMap;
+    this.#floor.stackingMap = stackingMap;
   }
 
   decorate(appearance: Partial<RoomAppearance>): void {
@@ -220,6 +218,7 @@ export class Room extends Subscribable<[RoomChange]> {
 
   recognizePlayer(accountId: number): void {
     this.#avatars.recognize(accountId);
+    this.ownSpace.recognize(accountId);
   }
 
   addAvatar(avatar: Avatar): void {

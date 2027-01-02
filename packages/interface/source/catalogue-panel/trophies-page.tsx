@@ -19,13 +19,13 @@ interface TrophiesPageProps {
   readonly page: CataloguePage;
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+    'announcements' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
   >;
 }
 
 interface TrophyStageProps {
   readonly offer: CatalogueOffer;
-  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'building' | 'catalogue' | 'locateImage'>;
   readonly canTurn: boolean;
   readonly onTurn: (step: number) => void;
 }

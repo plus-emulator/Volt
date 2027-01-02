@@ -96,6 +96,10 @@ Use these words in names. Do not use the words in the last column for the same t
 | offer           | One thing a player can buy, with its price         | deal, item         |
 | product         | What an offer delivers                             | article            |
 | room bundle     | An offer of the furniture for a whole room         | set, pack          |
+| rental          | Furniture that is paid for a time, and its end     | lease, hire        |
+| buyout          | Paying to keep a rental for good                   | purchase           |
+| rentable space  | Floor furniture whose area a player can rent       | plot, booth        |
+| tenant          | Who rents a space: nobody, the player or another   | lodger             |
 | shape           | Furniture sold in several colours, one Shop cell   | family, group      |
 | promotion       | News with a picture that can open a page           | advert, article    |
 | dragon adoption | The one free cursed dragon a player may take       | claim              |
@@ -439,6 +443,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | ranking         | A board that sorts players by a variable           | leaderboard        |
 | damage          | How often a crackable was hit, and the hits needed | cracks, progress   |
 | limited edition | Furniture with a number in a series of a set size  | LTD, unique        |
+| limited release | The next limited edition and when it is sold       | drop, launch       |
+| raffle          | A draw that decides who buys a limited edition     | lottery, giveaway  |
+| raffle entry    | The part of one player in a raffle                 | ticket, bid        |
 | ranking draft   | A ranking shown in the room while its box is open  | dummy, preview     |
 | ranking part    | Up to 50 rows of a ranking, sent together          | chunk              |
 | benchmark       | The page that measures how fast rooms are drawn    | speed test         |

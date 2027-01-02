@@ -1372,6 +1372,10 @@ export const encodeRecycle = (packet: { readonly furnitureIds: readonly number[]
 
 export const encodeRequestWrappings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3711).finish();
 
+export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
+
+export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
+
 export const encodeRequestPromotableRooms = (): Uint8Array<ArrayBuffer> => new PacketWriter(210).finish();
 
 export const encodeRequestEventCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(2280).finish();
@@ -2082,6 +2086,12 @@ export const encodeRequestPopularFigures = (packet: { readonly count: number }):
 export const encodeRequestBadgeDescription = (packet: { readonly code: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1043).writeString(packet.code).finish();
 
+export const encodeRequestBadge = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(105).writeString(packet.requestCode).finish();
+
+export const encodeCheckBadgeRequest = (packet: { readonly requestCode: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1784).writeString(packet.requestCode).finish();
+
 export const encodeHangPoleNote = (packet: {
   readonly furnitureId: number;
   readonly location: string;
@@ -2307,3 +2317,42 @@ export const encodeFindTreasure = (packet: {
   readonly huntName: string;
   readonly code: string;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(2886).writeString(packet.huntName).writeString(packet.code).finish();
+
+export const encodeRequestRentableSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1194).writeInteger(packet.furnitureId).finish();
+
+export const encodeRentSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1701).writeInteger(packet.furnitureId).finish();
+
+export const encodeEndSpaceRent = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(783).writeInteger(packet.furnitureId).finish();
+
+export const encodeRequestRentOffer = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly className: string;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1807)
+    .writeBoolean(packet.isWallFurniture)
+    .writeString(packet.className)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendPlacedRent = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1636)
+    .writeBoolean(packet.isWallFurniture)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendOwnedRent = (packet: {
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2444).writeInteger(packet.furnitureId).writeBoolean(packet.isBuyout).finish();
+
+export const encodeRequestLimitedRelease = (): Uint8Array<ArrayBuffer> => new PacketWriter(1274).finish();

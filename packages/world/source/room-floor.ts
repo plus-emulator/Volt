@@ -1,11 +1,14 @@
 import { type Doorway, findDoorway } from './find-doorway.ts';
 import { type EntryTile, FloorPlan } from './floor-plan.ts';
 import { concealAreas, type HiddenArea } from './hidden-area.ts';
+import { StackingMap } from './stacking-map.ts';
 
 export class RoomFloor {
   #plan = new FloorPlan('');
   #entryTile: EntryTile | undefined;
   #doorway: Doorway | undefined;
+  #wallStepsPerTile = 0;
+  stackingMap = new StackingMap(0, []);
   readonly #hiddenAreas = new Map<number, HiddenArea>();
 
   get plan(): FloorPlan {
@@ -24,8 +27,13 @@ export class RoomFloor {
     return this.#doorway;
   }
 
-  build(plan: FloorPlan): void {
+  get wallStepsPerTile(): number {
+    return this.#wallStepsPerTile;
+  }
+
+  build(plan: FloorPlan, wallStepsPerTile: number): void {
     this.#plan = plan;
+    this.#wallStepsPerTile = wallStepsPerTile;
     this.#locateDoorway();
   }
 
@@ -42,7 +50,8 @@ export class RoomFloor {
   clear(): void {
     this.#hiddenAreas.clear();
     this.markEntryTile(undefined);
-    this.build(new FloorPlan(''));
+    this.build(new FloorPlan(''), 0);
+    this.stackingMap = new StackingMap(0, []);
   }
 
   #locateDoorway(): void {

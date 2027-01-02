@@ -1,0 +1,28 @@
+@layer components {
+  .progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 3.0625rem;
+    margin-block-start: 0.25rem;
+    padding: 0.3125rem 0.625rem;
+    border-radius: var(--radius-field);
+    background: #ebf9fc;
+    color: var(--color-text-on-bright);
+  }
+
+  .text {
+    inline-size: 14.5625rem;
+    min-block-size: 1.875rem;
+    margin: 0;
+    line-height: 0.9375rem;
+  }
+
+  .plate {
+    flex: none;
+    display: grid;
+    inline-size: 2.125rem;
+    block-size: 2.3125rem;
+  }
+}

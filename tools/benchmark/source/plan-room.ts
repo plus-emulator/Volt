@@ -78,7 +78,7 @@ const hangFurniture = (size: number, random: Random): readonly WallFurniture[] =
     .flat()
     .map((spot, position) => {
       const { state, typeId } = choose(random, WALL_FURNITURE);
-      return { id: position + 1, typeId, ownerId: 0, spot, state, usableBy: 'nobody' };
+      return { id: position + 1, typeId, ownerId: 0, spot, state, rental: undefined, usableBy: 'nobody' };
     });
 
 const inviteAvatars = (

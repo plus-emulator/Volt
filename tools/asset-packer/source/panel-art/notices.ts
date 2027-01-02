@@ -10,6 +10,7 @@ export const NOTICES_ART: PanelArt = {
     { name: 'notice-recycled', sheet: 'if_icon_recycler_png' },
     { name: 'notice-earnings', sheet: 'if_icon_earning_png' },
     { name: 'notice-diamonds', sheet: 'if_icon_diamond_png' },
+    { name: 'notice-limited', sheet: 'if_icon_ltd_png' },
     { name: 'notice-daily-tasks', sheet: 'icon_daily_tasks_png' },
     { name: 'notice-stamp', sheet: 'icon_curator_stamp_large_png' },
     { name: 'notice-chest-succeeded', sheet: 'chests_icon_successful' },

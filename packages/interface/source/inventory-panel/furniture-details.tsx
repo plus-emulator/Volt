@@ -7,6 +7,7 @@ import { LimitedPlaque } from '../limited-plaque/limited-plaque.tsx';
 import type { ProductPreviewOpener } from '../product-preview.ts';
 import { RarityPlate } from '../rarity-plate/rarity-plate.tsx';
 import { ProductStage } from '../product-stage/product-stage.tsx';
+import { RentalTime } from '../rental/rental-time.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { DECORATION_TEXTS } from './decoration-texts.ts';
@@ -38,6 +39,14 @@ const DescriptionText = (props: Pick<FurnitureDetailsProps, 'loadDescriptions' |
       <Show when={props.stack.top.seedRarity !== undefined}>
         <br />
         {readText('inventory.rarity', { rarity: props.stack.top.seedRarity ?? 0 })}
+      </Show>
+      <Show when={props.stack.top.rental}>
+        {(rental) => (
+          <>
+            <br />
+            <RentalTime rental={rental()} place="inventory" />
+          </>
+        )}
       </Show>
     </>
   );

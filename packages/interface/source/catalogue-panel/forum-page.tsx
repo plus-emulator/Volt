@@ -16,7 +16,7 @@ interface ForumPageProps {
   readonly page: CataloguePage;
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
+    'announcements' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse'
   >;
   readonly groupChoice: GroupChoice;
 }

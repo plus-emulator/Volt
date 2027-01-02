@@ -4550,6 +4550,65 @@ export interface TreasureHuntWonPacket {
   readonly gender: string;
 }
 
+export interface RentableSpaceDescribedPacket {
+  readonly kind: 'rentableSpaceDescribed';
+  readonly isRented: boolean;
+  readonly refusal: number;
+  readonly renterId: number;
+  readonly renterName: string;
+  readonly secondsLeft: number;
+  readonly price: number;
+  readonly pointsType: number;
+}
+
+export interface RentableSpaceRentedPacket {
+  readonly kind: 'rentableSpaceRented';
+  readonly expiresAt: number;
+}
+
+export interface RentableSpaceRefusedPacket {
+  readonly kind: 'rentableSpaceRefused';
+  readonly refusal: number;
+}
+
+export interface RentOfferDescribedPacket {
+  readonly kind: 'rentOfferDescribed';
+  readonly isWallFurniture: boolean;
+  readonly className: string;
+  readonly isBuyout: boolean;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+}
+
+export interface LimitedReleaseAnnouncedPacket {
+  readonly kind: 'limitedReleaseAnnounced';
+  readonly seconds: number;
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly productCode: string;
+}
+
+export interface RaffleEnteredPacket {
+  readonly kind: 'raffleEntered';
+  readonly className: string;
+}
+
+export interface RaffleDrawnPacket {
+  readonly kind: 'raffleDrawn';
+  readonly className: string;
+  readonly outcome: number;
+}
+
+export interface LimitedEditionSoldOutPacket {
+  readonly kind: 'limitedEditionSoldOut';
+}
+
+export interface PurchaseForbiddenPacket {
+  readonly kind: 'purchaseForbidden';
+  readonly reason: number;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -5041,7 +5100,16 @@ export type IncomingPacket =
   | ResolutionCompletedPacket
   | TreasureHuntAdvancedPacket
   | TreasureHuntRefusedPacket
-  | TreasureHuntWonPacket;
+  | TreasureHuntWonPacket
+  | RentableSpaceDescribedPacket
+  | RentableSpaceRentedPacket
+  | RentableSpaceRefusedPacket
+  | RentOfferDescribedPacket
+  | LimitedReleaseAnnouncedPacket
+  | RaffleEnteredPacket
+  | RaffleDrawnPacket
+  | LimitedEditionSoldOutPacket
+  | PurchaseForbiddenPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -5323,4 +5391,16 @@ export type PanelPacket =
   | ResolutionCompletedPacket
   | TreasureHuntAdvancedPacket
   | TreasureHuntRefusedPacket
-  | TreasureHuntWonPacket;
+  | TreasureHuntWonPacket
+  | RentableSpaceDescribedPacket
+  | RentableSpaceRentedPacket
+  | RentableSpaceRefusedPacket
+  | RentOfferDescribedPacket
+  | LimitedReleaseAnnouncedPacket
+  | HotelPromotionsListedPacket
+  | BonusRareShownPacket
+  | BadgeRequestAnsweredPacket
+  | RaffleEnteredPacket
+  | RaffleDrawnPacket
+  | LimitedEditionSoldOutPacket
+  | PurchaseForbiddenPacket;

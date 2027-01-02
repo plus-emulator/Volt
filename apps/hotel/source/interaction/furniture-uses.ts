@@ -21,7 +21,7 @@ export class FurnitureUses {
   constructor(options: UserOptions, switchFurniture: FurnitureUser['switch']) {
     this.#options = options;
     const { furniture, panelCommands } = options.session;
-    const { contents, workbench } = panelCommands;
+    const { contents, rentals, workbench } = panelCommands;
     this.#uses = {
       areaHider: this.#show('areaHider'),
       backdrop: this.#show('backdrop'),
@@ -49,6 +49,7 @@ export class FurnitureUses {
       randomTeleport: (teleport) => switchFurniture(teleport),
       recolorable: this.#show('recolorable'),
       recyclerBox: this.#show('recyclerBox'),
+      rentableSpace: ({ id }) => rentals.openSpace(id),
       resolution: (statue) => this.#useResolution(statue),
       scoreboard: (scoreboard) => {
         if (!(scoreboard.layerTag in SCORE_STEPS)) switchFurniture(scoreboard, RESET_SCORE);

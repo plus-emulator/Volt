@@ -6,6 +6,7 @@ import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import { BonusRareCard } from './bonus-rare-card.tsx';
 import styles from './hotel-view.module.css';
 import { hasFreshPromotions, notePromotionRequest } from './promotion-age.ts';
+import { OpenLimitedRelease } from './open-limited-release.tsx';
 import { PromotionBrowser } from './promotion-browser.tsx';
 import { Reception } from './reception.tsx';
 
@@ -28,6 +29,7 @@ export const HotelView = (props: HotelViewProps) => {
   const colors = news.colors ?? OFFICIAL_COLORS;
   onSettled(() => {
     news.commands.requestBonusRare();
+    news.commands.requestLimitedRelease();
     if (hasFreshPromotions()) return;
     notePromotionRequest();
     news.commands.requestHotelPromotions();
@@ -51,6 +53,7 @@ export const HotelView = (props: HotelViewProps) => {
         <Loading>
           <Show when={bonusRare()}>{(shown) => <BonusRareCard bonusRare={shown()} controls={props.controls} />}</Show>
         </Loading>
+        <OpenLimitedRelease controls={props.controls} />
         <Show when={props.controls.campaigns.hasWidgets} fallback={showPromotions()}>
           <Errored
             fallback={(error) => {

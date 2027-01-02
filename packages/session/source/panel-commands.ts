@@ -18,6 +18,7 @@ import { GroupCommands } from './group-commands.ts';
 import { HabbiconCommands } from './habbicon-commands.ts';
 import { ChatReviewCommands } from './chat-review-commands.ts';
 import { HelpCommands } from './help-commands.ts';
+import { HotelNewsCommands } from './hotel-news-commands.ts';
 import type { HotelWorld } from './hotel-world.ts';
 import { InventoryCommands } from './inventory-commands.ts';
 import { LabelCommands } from './label-commands.ts';
@@ -35,6 +36,7 @@ import { PreferenceCommands } from './preference-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
 import { RespectCommands } from './respect-commands.ts';
+import { RentalCommands } from './rental-commands.ts';
 import { ResolutionCommands } from './resolution-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
@@ -79,6 +81,7 @@ const createRoomCommands = ({ send, world }: CommandSources) => ({
   moderation: new ModerationCommands(world.room, send),
   ownership: new OwnershipCommands(world, send),
   polls: new PollCommands(send),
+  rentals: new RentalCommands(world, send),
   resolutions: new ResolutionCommands(world.resolutions, send),
   workbench: new WorkbenchCommands(world.contents, send),
 });
@@ -93,6 +96,7 @@ const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
   forums: new ForumCommands(world, send),
   groups: new GroupCommands(world, send),
   help: new HelpCommands(world.helpDesk, doors, send),
+  hotelNews: new HotelNewsCommands(send),
   market: new MarketplaceCommands(world.marketplace, send),
   members: new MemberCommands(world, send),
   recycler: new RecyclerCommands(send),
@@ -130,6 +134,7 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   InventoryCommands.follow(commands.inventory, packet.kind, packet);
   CompanionCommands.follow(commands.companions, packet.kind, packet);
   ContentsCommands.follow(commands.contents, packet.kind, packet);
+  RentalCommands.follow(commands.rentals, packet.kind, packet);
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);

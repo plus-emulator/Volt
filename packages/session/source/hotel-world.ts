@@ -33,6 +33,7 @@ import type {
   Purse,
   RaidProtection,
   Recycler,
+  Rentals,
   Resolutions,
   Room,
   RoomCompetition,
@@ -98,6 +99,7 @@ export interface HotelWorld
   readonly purse: Purse;
   readonly raidProtection: RaidProtection;
   readonly recycler: Recycler;
+  readonly rentals: Rentals;
   readonly resolutions: Resolutions;
   readonly room: Room;
   readonly roomCompetition: RoomCompetition;

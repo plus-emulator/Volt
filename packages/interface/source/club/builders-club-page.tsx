@@ -10,7 +10,7 @@ import { ClubOfferCard } from './club-offers.tsx';
 
 interface BuildersClubPageProps {
   readonly page: CataloguePage;
-  readonly controls: Pick<HotelControls, 'catalogue' | 'club' | 'links' | 'locateImage' | 'purse'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'catalogue' | 'club' | 'links' | 'locateImage' | 'purse'>;
 }
 
 const BUILDERS_ICON = 'catalogue/icon_193.png';
