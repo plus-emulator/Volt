@@ -1,7 +1,7 @@
 import type { ForumThread } from '@volt/world';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 import { canRead, describeModeration } from './describe-moderation.ts';
 import type { OpenForumProps } from './forums-panel-props.ts';
 import { MessageCounts } from './message-counts.tsx';
@@ -36,9 +36,9 @@ export const ThreadRow = (props: ThreadRowProps) => {
             name="groupforum.view.thread_details"
             values={{
               thread_author_name: props.thread.authorName,
-              creation_time: describeAge(readText, props.thread.startedAt),
+              creation_time: describeMessageAge(readText, props.thread.startedAt),
               last_author_name: props.thread.lastAuthorName,
-              update_time: describeAge(readText, props.thread.lastMessageAt),
+              update_time: describeMessageAge(readText, props.thread.lastMessageAt),
             }}
             onFollow={(link) =>
               props.controls.profile.commands.open(

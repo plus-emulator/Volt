@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 import { createClock } from '../create-clock.ts';
 import { followSource } from '../follow-source.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import { measureAge } from '../measure-age.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -18,7 +18,6 @@ import { UnclaimedTasks } from './unclaimed-tasks.tsx';
 const NARROW_RULES: WindowRules = { size: [428, 'auto'], place: [43, 37], margins: [38, 13, 5] };
 const WIDE_RULES: WindowRules = { ...NARROW_RULES, size: [452, 'auto'] };
 const MOST_VISIBLE_TASKS = 4;
-const FEWEST_UNITS = 3;
 
 const putBonusLast = (tasks: readonly DailyTask[]): readonly DailyTask[] =>
   tasks.toSorted((left, right) => Number(left.isBonus) - Number(right.isBonus));
@@ -37,8 +36,7 @@ export const DailyTaskPanel = (props: ProgressPanelProps) => {
   const describeTitle = (): string => {
     const secondsLeft = (refreshesAt() - now()) / MILLISECONDS_PER_SECOND;
     if (secondsLeft <= 0) return text('dailytasks.title');
-    const { amount, unit } = measureAge(secondsLeft, FEWEST_UNITS);
-    const time = text(`friendlytime.${unit}`, { amount });
+    const time = describeTimeSpan(text, secondsLeft, '');
     return `${text('dailytasks.title')} - ${text('dailytasks.refreshes', { time })}`;
   };
   createEffect(isOutdated, (mustRefresh) => {

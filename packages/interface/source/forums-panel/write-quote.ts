@@ -1,6 +1,6 @@
 import type { ForumMessage } from '@volt/world';
 import type { TextReader } from '../window-texts.tsx';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 
 const QUOTE_SIGN = /^> ?/;
 
@@ -18,7 +18,7 @@ export const writeQuote = (readText: TextReader, { authorName, sentAt, text }: F
   });
   const heading = readText('groupforum.compose.reply_template', {
     author_name: authorName,
-    creation_time: describeAge(readText, sentAt),
+    creation_time: describeMessageAge(readText, sentAt),
   });
   return [heading, ...quoted.map((line) => `> ${line}`)].join('\n');
 };

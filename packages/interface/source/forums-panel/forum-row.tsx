@@ -2,7 +2,7 @@ import type { ListedForum } from '@volt/world';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 import { MessageCounts } from './message-counts.tsx';
 import styles from './row-list.module.css';
 
@@ -29,7 +29,7 @@ export const ForumRow = (props: ForumRowProps) => {
             values={{
               rating: props.forum.score,
               last_author_name: props.forum.lastAuthorName,
-              update_time: describeAge(readText, props.forum.lastMessageAt),
+              update_time: describeMessageAge(readText, props.forum.lastMessageAt),
             }}
             onFollow={() => props.onOpenProfile(props.forum.lastAuthorId)}
           />

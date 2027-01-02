@@ -2,7 +2,7 @@ import type { ChatVote } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { createClock } from '../create-clock.ts';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import type { GuideControls } from '../guide-controls.ts';
 import { Countdown } from '../guide-windows/countdown.tsx';
@@ -72,7 +72,7 @@ export const CaseWindow = (props: CaseWindowProps) => {
       <p class={styles['incident']}>
         <b>{readText('guide.bully.request.guide.vote.subtitle')}</b>
         <Show when={props.voting}>
-          {(voting) => <small>({describeAge(readText, voting().chat.happenedAt)})</small>}
+          {(voting) => <small>({describeMessageAge(readText, voting().chat.happenedAt)})</small>}
         </Show>
       </p>
       <div class={styles['record']}>

@@ -3,7 +3,7 @@ import { Loading, Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
 import { describeDay } from '../describe-time.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
-import { measureAge } from '../measure-age.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import cornerStyles from '../pixel-corners/pixel-corners.module.css';
 import { StyledText } from '../styled-text/styled-text.tsx';
@@ -18,15 +18,9 @@ interface ProfileIdentityProps {
   readonly controls: Pick<HotelControls, 'badges' | 'friends' | 'links' | 'locateImage' | 'openPanel' | 'player'>;
 }
 
-const FEWEST_UNITS = 3;
-
 export const ProfileIdentity = (props: ProfileIdentityProps) => {
   const { badges, locateImage } = props.controls;
   const readText = useWindowTexts();
-  const describeLastVisit = (): string => {
-    const { amount, unit } = measureAge(props.shown.secondsSinceVisit, FEWEST_UNITS);
-    return readText(`friendlytime.${unit}.ago`, { amount });
-  };
   return (
     <section class={styles['identity']}>
       <div class={styles['looks']}>
@@ -47,7 +41,10 @@ export const ProfileIdentity = (props: ProfileIdentityProps) => {
           )}
         </Show>
         <span>
-          <StyledText name="extendedprofile.last.login" values={{ lastlogin: describeLastVisit() }} />
+          <StyledText
+            name="extendedprofile.last.login"
+            values={{ lastlogin: describeTimeSpan(readText, props.shown.secondsSinceVisit, '.ago') }}
+          />
         </span>
         <div class={styles['state']}>
           <span class={styles['presence']} data-online={props.shown.isOnline ? '' : undefined}>

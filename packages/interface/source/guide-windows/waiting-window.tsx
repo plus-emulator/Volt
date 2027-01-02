@@ -13,7 +13,7 @@ interface WaitingWindowProps {
 export const WaitingWindow = (props: WaitingWindowProps) => {
   const readText = useWindowTexts();
   const waitingTime = () => {
-    const { amount, unit } = measureAge(props.stage.waitSeconds);
+    const { amount, unit } = measureAge(props.stage.waitSeconds, 1);
     return readText(`friendlytime.${unit}`, { amount });
   };
   const isQuestion = () => props.stage.request.kind === 'question';

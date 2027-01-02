@@ -4,9 +4,9 @@ import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { StyledText } from '../styled-text/styled-text.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { MINUTES_PER_DAY } from '../write-duration.ts';
+import { MINUTES_PER_DAY, SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './club-center.module.css';
-import { describeClubTime } from './describe-club-time.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 
 interface ClubStatusProps {
   readonly membership: Membership | undefined;
@@ -24,6 +24,8 @@ const findStatus = (membership: Membership | undefined): 'active' | 'expired' | 
 export const ClubStatus = (props: ClubStatusProps) => {
   const readText = useWindowTexts();
   const status = () => findStatus(props.membership);
+  const describeMinutes = (minutes: number): string =>
+    describeTimeSpan(readText, minutes * SECONDS_PER_MINUTE, '.short');
   return (
     <section class={styles['status']}>
       <span class={styles['badge']}>
@@ -40,9 +42,9 @@ export const ClubStatus = (props: ClubStatusProps) => {
                   <StyledText
                     name={`hccenter.status.${status()}.info`}
                     values={{
-                      timeleft: describeClubTime(readText, props.membership?.minutesLeft ?? 0),
+                      timeleft: describeMinutes(props.membership?.minutesLeft ?? 0),
                       joindate: payday().joinedOn,
-                      streakduration: describeClubTime(readText, payday().streakDays * MINUTES_PER_DAY),
+                      streakduration: describeMinutes(payday().streakDays * MINUTES_PER_DAY),
                     }}
                   />
                 }

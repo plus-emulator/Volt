@@ -1,7 +1,7 @@
 import type { ForumMessage } from '@volt/world';
 import { Show } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 import { canRead, describeModeration } from './describe-moderation.ts';
 import viewStyles from './forum-view.module.css';
 import type { OpenThreadProps } from './forums-panel-props.ts';
@@ -21,7 +21,7 @@ export const MessageRow = (props: MessageRowProps) => {
   return (
     <li class={styles['message']} data-visibility={isNew() ? 'new' : props.message.visibility}>
       <header class={[viewStyles['messageBar'], styles['bar']]}>
-        <span class={styles['time']}>{describeAge(readText, props.message.sentAt)}</span>
+        <span class={styles['time']}>{describeMessageAge(readText, props.message.sentAt)}</span>
         <MessageCommands {...props} />
       </header>
       <div class={styles['body']}>

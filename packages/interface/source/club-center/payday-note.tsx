@@ -4,8 +4,9 @@ import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
+import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './club-center.module.css';
-import { describeClubTime } from './describe-club-time.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 
 const MINUTES_PER_HOUR = 60;
 
@@ -69,7 +70,7 @@ const PaydayBreakdown = (props: PaydayBreakdownProps) => {
 const describeTimeLeft = (readText: TextReader, { minutesUntilPayday }: Payday): string =>
   minutesUntilPayday < MINUTES_PER_HOUR
     ? readText('hccenter.special.time.soon')
-    : describeClubTime(readText, minutesUntilPayday);
+    : describeTimeSpan(readText, minutesUntilPayday * SECONDS_PER_MINUTE, '.short');
 
 export const PaydayNote = (props: PaydayNoteProps) => {
   const readText = useWindowTexts();

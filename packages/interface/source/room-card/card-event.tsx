@@ -1,18 +1,12 @@
 import type { RoomListing } from '@volt/world';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { measureAge } from '../measure-age.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './room-card.module.css';
 
-const FEWEST_UNITS = 3;
-
 export const CardEvent = (props: { readonly event: NonNullable<RoomListing['event']> }) => {
   const readText = useWindowTexts();
-  const timeLeft = (): string => {
-    const { amount, unit } = measureAge(props.event.minutesLeft * SECONDS_PER_MINUTE, FEWEST_UNITS);
-    return readText(`friendlytime.${unit}`, { amount });
-  };
   return (
     <div class={styles['event']}>
       <ArtIcon name="room-event" title="" />
@@ -22,7 +16,8 @@ export const CardEvent = (props: { readonly event: NonNullable<RoomListing['even
         </strong>
         {readText('navigator.eventsettings.desc')}: {props.event.text}
         <br />
-        {readText('roomad.event.expiration_time')} {timeLeft()}
+        {readText('roomad.event.expiration_time')}{' '}
+        {describeTimeSpan(readText, props.event.minutesLeft * SECONDS_PER_MINUTE, '')}
       </p>
     </div>
   );

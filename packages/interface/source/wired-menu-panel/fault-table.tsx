@@ -1,7 +1,7 @@
 import type { WiredFault } from '@volt/world';
-import { measureAge } from '../measure-age.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
-import { useWiredTexts, type WiredTextReader } from '../wired-texts.tsx';
+import { useWiredTexts } from '../wired-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
 
@@ -15,13 +15,7 @@ interface FaultRow {
   readonly fault: WiredFault;
 }
 
-const FEWEST_UNITS = 3;
 const DATE_TIME = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'medium' });
-
-const describeAge = (text: WiredTextReader, happenedAt: number): string => {
-  const { amount, unit } = measureAge((Date.now() - happenedAt) / MILLISECONDS_PER_SECOND, FEWEST_UNITS);
-  return text(`friendlytime.${unit}.ago`, { amount });
-};
 
 export const FaultTable = (props: FaultTableProps) => {
   const text = useWiredTexts();
@@ -50,7 +44,10 @@ export const FaultTable = (props: FaultTableProps) => {
       read: ({ fault: { happenedAt } }) =>
         happenedAt === undefined
           ? { text: '/' }
-          : { text: describeAge(text, happenedAt), hint: DATE_TIME.format(happenedAt) },
+          : {
+              text: describeTimeSpan(text, (Date.now() - happenedAt) / MILLISECONDS_PER_SECOND, '.ago'),
+              hint: DATE_TIME.format(happenedAt),
+            },
     },
   ];
   return (

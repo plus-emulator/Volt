@@ -1,7 +1,7 @@
 import type { PendingCase } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
-import { describeAge } from '../describe-age.ts';
+import { describeMessageAge } from '../describe-message-age.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PlayerFace } from '../player-face/player-face.tsx';
@@ -68,7 +68,7 @@ const CaseDetails = (props: { readonly pendingCase: PendingCase }) => {
           <div class={styles['details']}>
             <b class={styles['label']}>{readText('guide.pending.instructions.report')}</b>
             <p>{asked().text}</p>
-            <small>{describeAge(readText, asked().askedAt)}</small>
+            <small>{describeMessageAge(readText, asked().askedAt)}</small>
           </div>
         )}
       </Show>
@@ -84,7 +84,7 @@ const CaseDetails = (props: { readonly pendingCase: PendingCase }) => {
                 {sent().roomName && readText('guide.pending.bully.room', { room: sent().roomName })}
               </p>
             </div>
-            <small>{describeAge(readText, sent().askedAt)}</small>
+            <small>{describeMessageAge(readText, sent().askedAt)}</small>
           </div>
         )}
       </Show>

@@ -5,11 +5,10 @@ import { bounce } from '../bounce.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import type { Landmark } from '../landmarks.ts';
-import { measureAge } from '../measure-age.ts';
+import { describeTimeSpan } from '../measure-age.ts';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './purse-card.module.css';
 
-const FEWEST_UNITS = 3;
 const NEWS_JUMP = 16;
 const NEWS_BOUNCE_MILLISECONDS = 900;
 
@@ -23,10 +22,12 @@ export const ClubButton = (props: ClubButtonProps) => {
   const { club, commands } = props.controls;
   const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
   const minutesLeft = followSource(club, ({ membership }) => membership?.minutesLeft ?? 0);
-  const describeTimeLeft = (): string => {
-    const { amount, unit } = measureAge(minutesLeft() * SECONDS_PER_MINUTE, FEWEST_UNITS);
-    return readText(`friendlytime.${unit}.short`).replace('%amount%', String(amount));
-  };
+  const describeTimeLeft = (): string =>
+    describeTimeSpan(
+      (key, { amount }) => readText(key).replace('%amount%', String(amount)),
+      minutesLeft() * SECONDS_PER_MINUTE,
+      '.short',
+    );
   const [button, setButton] = createSignal<HTMLButtonElement>();
   createEffect(
     followSource(club, ({ membership }) => membership),
