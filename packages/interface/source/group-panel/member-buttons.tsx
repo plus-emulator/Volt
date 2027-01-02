@@ -4,8 +4,8 @@ import type { GroupControls } from '../group-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { canBlockMember, canDismissMember, findMemberTask, type MemberTask } from './find-member-task.ts';
-import type { OpenGroupProps } from './group-panel-props.ts';
-import { GuildPicture } from './guild-picture.tsx';
+import type { OpenGroupProps } from './open-group-props.ts';
+import { MemberIcon } from './member-icon.tsx';
 import { MemberStanding } from './member-standing.tsx';
 
 interface MemberActionsProps extends OpenGroupProps {
@@ -46,7 +46,7 @@ export const MemberActions = (props: MemberActionsProps) => {
     <>
       <MemberStanding member={props.member} task={task()} locate={props.controls.locateImage} onAct={act} />
       <Show when={hasBlocking && canBlockMember(props.details.role, props.member.role)}>
-        <GuildPicture
+        <MemberIcon
           paths={CLOSE_PICTURES}
           label={readText('group.members.block')}
           locate={props.controls.locateImage}
@@ -54,7 +54,7 @@ export const MemberActions = (props: MemberActionsProps) => {
         />
       </Show>
       <Show when={canDismissMember(props.details.role, props.member.role)}>
-        <GuildPicture
+        <MemberIcon
           paths={CLOSE_PICTURES}
           label={readText(dismissKey())}
           locate={props.controls.locateImage}

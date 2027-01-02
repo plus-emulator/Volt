@@ -7,7 +7,7 @@ import { NO_EFFECT } from '../follow-worn-effect.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import { ClosetBrowser } from './closet-browser.tsx';
-import { ClubPartsDialog } from './club-parts-dialog.tsx';
+import { ClubPartsQuestion } from './club-parts-question.tsx';
 import { createEffectChoice, type EffectChoice, type FigureHotel } from './create-effect-choice.ts';
 import { createFitting } from './create-fitting.ts';
 import { createTailor } from './create-tailor.ts';
@@ -87,7 +87,7 @@ const FigureModel = (props: FigureModelProps) => {
         onClubParts={() => setIsClubAsked(true)}
       />
       <Show when={isClubAsked()}>
-        <ClubPartsDialog
+        <ClubPartsQuestion
           onStrip={() => props.onChoose(props.tailor.stripClubParts(props.chosen))}
           onOpenClubPage={openClubPage}
           onClose={() => setIsClubAsked(false)}

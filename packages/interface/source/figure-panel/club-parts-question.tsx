@@ -4,13 +4,13 @@ import { ModalCard } from '../modal-card/modal-card.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 
-interface ClubPartsDialogProps {
+interface ClubPartsQuestionProps {
   readonly onStrip: () => void;
   readonly onOpenClubPage: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
-export const ClubPartsDialog = (props: ClubPartsDialogProps) => {
+export const ClubPartsQuestion = (props: ClubPartsQuestionProps) => {
   const readText = useWindowTexts();
   return (
     <Portal>

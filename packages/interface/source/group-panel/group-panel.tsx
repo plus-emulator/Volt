@@ -6,7 +6,7 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { createOpenParts } from './create-open-parts.ts';
 import { FoundedWindow } from './founded-window.tsx';
 import { FriendInviter } from './friend-inviter.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import styles from './group-panel.module.css';
 import { GroupOverview } from './group-overview.tsx';
 import { GroupSummary } from './group-summary.tsx';

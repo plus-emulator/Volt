@@ -1,6 +1,6 @@
 import type { SentReport } from '@volt/world';
 import { Show } from 'solid-js';
-import { describeDay } from '../describe-time.ts';
+import { describeDay } from '../describe-date.ts';
 import type { LinkControls } from '../link-controls.ts';
 import { LinkedText } from '../linked-text/linked-text.tsx';
 import { PushButton } from '../push-button/push-button.tsx';

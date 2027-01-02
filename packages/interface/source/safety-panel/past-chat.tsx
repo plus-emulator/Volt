@@ -1,6 +1,6 @@
 import type { PastSpeech } from '@volt/world';
 import { createMemo, createSignal, Show } from 'solid-js';
-import { describeMoment } from '../describe-moment.ts';
+import { describeTime } from '../describe-date.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { asSpeech, findMoment, listPastLines, type PastLine } from '../past-lines/past-lines.ts';
@@ -19,7 +19,7 @@ const ROW_HEIGHT = 48;
 
 const PastRoom = (props: { readonly entry: PastLine }) => (
   <div class={[styles['row'], styles['entered']]}>
-    <time>{describeMoment(findMoment(props.entry))}</time>
+    <time>{describeTime(findMoment(props.entry))}</time>
     <span class={styles['words']}>{'name' in props.entry ? props.entry.name : ''}</span>
   </div>
 );
@@ -52,7 +52,7 @@ export const PastChat = (props: PastChatProps) => {
               <Show when={asSpeech(line())} fallback={<PastRoom entry={line()} />}>
                 {(speech) => (
                   <div class={styles['row']}>
-                    <time>{describeMoment(speech().spokenAt)}</time>
+                    <time>{describeTime(speech().spokenAt)}</time>
                     <span class={[styles['words'], styles[speech().volume]]}>
                       <b>{speech().speaker.name}:</b> {speech().text}
                     </span>

@@ -2,7 +2,7 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import { ArtButton } from '../art-button/art-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { GroupHeader } from './group-header.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import styles from './group-summary.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { JoinButton } from './join-button.tsx';

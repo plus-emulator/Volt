@@ -1,6 +1,6 @@
 import type { GroupAccess, GroupDetails } from '@volt/world';
 import { type Element as SolidElement, Show } from 'solid-js';
-import { describeDate } from '../describe-time.ts';
+import { describeDate } from '../describe-date.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import styles from './group-header.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';

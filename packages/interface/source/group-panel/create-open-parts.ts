@@ -1,7 +1,7 @@
 import type { MemberFilter } from '@volt/world';
 import { createMemo, createSignal } from 'solid-js';
 import type { WantedGroupPart } from '../group-controls.ts';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 
 type GroupPart = WantedGroupPart['part'];
 

@@ -1,6 +1,6 @@
 import type { SentReport } from '@volt/world';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
-import { describeDay } from '../describe-time.ts';
+import { describeDay } from '../describe-date.ts';
 import { IS_PHONE } from '../is-phone.ts';
 import type { TextReader } from '../window-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';

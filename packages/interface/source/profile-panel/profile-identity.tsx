@@ -1,7 +1,7 @@
 import type { PlayerProfile } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import { BadgeRow } from '../badge-row/badge-row.tsx';
-import { describeDay } from '../describe-time.ts';
+import { describeDay } from '../describe-date.ts';
 import { FigureImage } from '../figure-image/figure-image.tsx';
 import { describeTimeSpan } from '../measure-age.ts';
 import type { HotelControls } from '../hotel-controls.ts';

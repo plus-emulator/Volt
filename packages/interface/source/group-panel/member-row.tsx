@@ -4,7 +4,7 @@ import faceStyles from '../player-face/cropped-face.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
 import { createRemoval } from './create-removal.ts';
 import { RemovalQuestion } from './removal-question.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import styles from './member-browser.module.css';
 import { MemberActions } from './member-buttons.tsx';
 import { useWindowTexts } from '../window-texts.tsx';

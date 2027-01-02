@@ -6,7 +6,7 @@ import styles from './member-browser.module.css';
 import { MemberFinder } from './member-finder.tsx';
 import { MemberPager } from './member-pager.tsx';
 import { MemberRow } from './member-row.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 
 interface MemberBrowserProps extends OpenGroupProps {

@@ -3,7 +3,7 @@ import { createEffect, createMemo, createSignal, untrack } from 'solid-js';
 import { followSearch } from '../follow-search.ts';
 import { followSource } from '../follow-source.ts';
 import { createSearching } from '../searching-icon/create-searching.ts';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import { listMemberFilters } from './member-filters.ts';
 import type { TextReader } from '../window-texts.tsx';
 

@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { MemberTask } from './find-member-task.ts';
-import { GuildPicture } from './guild-picture.tsx';
+import { MemberIcon } from './member-icon.tsx';
 import styles from './member-browser.module.css';
 
 interface MemberStandingProps {
@@ -39,7 +39,7 @@ export const MemberStanding = (props: MemberStandingProps) => {
   return (
     <span class={styles['standing']} data-role={props.member.role}>
       <Show when={pictures().length > 0}>
-        <GuildPicture
+        <MemberIcon
           paths={pictures()}
           label={props.member.role === 'owner' ? readText('group.members.owner') : ''}
           locate={props.locate}

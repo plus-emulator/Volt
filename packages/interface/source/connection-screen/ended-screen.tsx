@@ -1,6 +1,6 @@
 import type { HotelBan } from '@volt/world';
 import { createSignal, Show } from 'solid-js';
-import { describeDate } from '../describe-time.ts';
+import { describeDate } from '../describe-date.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { LoadingScreen } from '../loading-screen/loading-screen.tsx';
 import { ModalCard } from '../modal-card/modal-card.tsx';

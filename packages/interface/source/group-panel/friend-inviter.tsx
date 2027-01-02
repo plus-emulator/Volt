@@ -9,7 +9,7 @@ import { SearchBox } from '../search-box/search-box.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import styles from './friend-inviter.module.css';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import { InvitedFriendRow } from './invited-friend-row.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 

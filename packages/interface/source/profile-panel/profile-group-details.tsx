@@ -1,6 +1,6 @@
 import type { GroupDetails } from '@volt/world';
 import { Show } from 'solid-js';
-import { describeDay } from '../describe-time.ts';
+import { describeDay } from '../describe-date.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { ACCESS_PICTURES } from '../group-panel/join-button.tsx';

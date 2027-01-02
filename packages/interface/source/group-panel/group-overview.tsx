@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
 import { GroupDeparture } from './group-departure.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 import { MembershipLine } from './membership-line.tsx';
 import styles from './group-summary.module.css';
 import { useWindowTexts } from '../window-texts.tsx';

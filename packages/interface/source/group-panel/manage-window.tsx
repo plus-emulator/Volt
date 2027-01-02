@@ -7,7 +7,7 @@ import styles from '../group-form/group-window.module.css';
 import { useWindowTexts } from '../window-texts.tsx';
 import { Panel } from '../panel/panel.tsx';
 import { ManagedGroupForm } from './managed-group-form.tsx';
-import type { OpenGroupProps } from './group-panel-props.ts';
+import type { OpenGroupProps } from './open-group-props.ts';
 
 interface ManageWindowProps extends OpenGroupProps {
   readonly onOpenMembers: () => void;
