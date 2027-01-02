@@ -4,7 +4,7 @@ Accepted on 2 January 2027.
 
 The plugin `hotelscene` shows a picture of the whole hotel behind the hotel view, as its version for Volt does. Three additions to the plugin API make it possible. None of them changes what a plugin could do before, so the API version stays.
 
-- `addPart('reception', …)` takes the place of the reception. When the plugin removes the part or stops, the reception is back.
+- `addPart('reception', …)` takes the place of the reception. When the plugin removes the part or stops, the reception is back. A part that fails to render stops its plugin at once, because the hotel view would stay empty.
 - `hideNews('promotions')` and `hideNews('bonusRare')` take one kind of news off the hotel view.
 - `locateImage` finds a picture in the hotel's image folder.
 

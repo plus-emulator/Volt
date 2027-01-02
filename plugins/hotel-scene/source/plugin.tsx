@@ -6,12 +6,18 @@ import './scene-colors.css';
 import { NEWS_KINDS } from './scene-choices.ts';
 import { SceneSettings } from './scene-settings/scene-settings.tsx';
 
+const CLOCK_MILLISECONDS = 60_000;
+
 export const plugin: Plugin = {
   activate: (hotel) => {
     const scene = createScene(hotel);
     hotel.addPart('settings', { id: 'scene', component: () => <SceneSettings hotel={hotel} scene={scene} /> });
+    const isInteractive = createMemo(scene.isInteractive);
     const isShown = createMemo(() => scene.shownMoments() !== undefined);
     const hiddenNews = createMemo(() => (isShown() ? NEWS_KINDS : scene.choices.hiddenNews()));
+    createEffect(isInteractive, (isFollowingClock) =>
+      isFollowingClock ? hotel.repeat(CLOCK_MILLISECONDS, scene.readClock) : undefined,
+    );
     createEffect(isShown, (hasScene) =>
       hasScene
         ? hotel.addPart('reception', {

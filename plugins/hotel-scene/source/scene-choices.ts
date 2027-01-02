@@ -35,7 +35,7 @@ export const createSceneChoices = (storage: PluginStorage) => {
   });
   const [hiddenNews, hideNews] = keepChoice<readonly NewsKind[]>(storage, {
     key: 'hiddenNews',
-    isValue: isListOf(isOneOf(...NEWS_KINDS)),
+    isValue: isListOf(isOneOf(...NEWS_KINDS), NEWS_KINDS.length),
     initial: [],
   });
   const showNews = (kind: NewsKind, isShown: boolean): void => {

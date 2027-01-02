@@ -147,7 +147,13 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
     },
     addPanel: (panel) => createPluginPanel(run, contributions.panels, panel),
     addPart: (place, { component, id, ...part }) =>
-      run.keep(contributions.parts[place].add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
+      run.keep(
+        contributions.parts[place].add({
+          ...part,
+          id: nameEntry(id),
+          component: protectPart(run, component, place === 'reception' ? 'crash' : 'fail'),
+        }),
+      ),
     hideNews: (kind) => run.keep(contributions.hiddenNews.add({ id: nameEntry(kind), kind })),
     addSetting: (setting) => createPluginSetting(run, contributions.settings, setting),
     addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, place = 'toolbar', ...button }) =>
