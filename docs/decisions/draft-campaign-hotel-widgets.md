@@ -15,3 +15,5 @@ The check of the setting is in its own lazy file, because it is larger than that
 ## Texts
 
 The texts of campaigns are in the packed file `campaign-texts.txt`, not in the window texts. A hotel chooses the code of a goal, so the keys are not known when Volt is built. A text in the setting may be such a key or the words themselves.
+
+This takes the place of the last part of decision 0024, which left these widgets out because the hotel had nothing to show in them.

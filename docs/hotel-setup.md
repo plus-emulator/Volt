@@ -231,7 +231,7 @@ The client takes the ticket out of the address as soon as it has read it. The fi
 
 ## 9. Run a campaign
 
-The emulator holds the goals, competitions, quests and treasure hunts. Each belongs to a row of the table `campaigns`, and nobody sees it before that campaign runs. The switched off campaigns `example_goal`, `example_vote`, `example_competition` and `example_hunt` show how to fill the tables.
+The emulator holds the goals, competitions, quests and treasure hunts. Each belongs to a row of the table `campaigns`, and nobody sees it before that campaign runs. The quests of the day have no campaign: they are off until the row `quests.daily_choices` in `server_settings` is more than 0. It is the number of easy and of hard quests for each day, for example 3. The switched off campaigns `example_goal`, `example_vote`, `example_competition` and `example_hunt` show how to fill the tables.
 
 The setting `campaigns` in `hotel-settings.json` says where the client shows them:
 
