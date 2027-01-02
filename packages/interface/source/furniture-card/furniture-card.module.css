@@ -118,6 +118,12 @@
     }
   }
 
+  .rentals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
   .owner {
     display: flex;
     align-items: center;

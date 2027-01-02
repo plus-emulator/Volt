@@ -15,7 +15,7 @@ interface OfferFooterProps {
   readonly offer: CatalogueOffer | undefined;
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
+    'announcements' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
   >;
   readonly groupChoice: GroupChoice | undefined;
   readonly badgeCode?: string | undefined;

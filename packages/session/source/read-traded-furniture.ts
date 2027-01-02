@@ -22,6 +22,7 @@ export const readTradedFurniture = ({
   wrapping: 0,
   groupLook: readGroupLook(state),
   seedRarity: readSeedRarity(state),
+  rental: undefined,
   canStack,
   canTrade: true,
   canSell: false,

@@ -38,6 +38,8 @@ const TRAITS: Readonly<Record<string, (type: JsonObject) => boolean>> = {
   note: ({ specialtype }) => specialtype === NOTE_TYPE,
   cannotTrade: ({ tradeable }) => tradeable === false,
   cannotRecycle: ({ recyclable }) => recyclable === false,
+  canExtendRent: ({ rentbuyout }) => rentbuyout === true,
+  canBuyOut: ({ buyout }) => buyout === true,
   painting: ({ classname }) => hasPrefix(classname, 'diamond_painting'),
 };
 

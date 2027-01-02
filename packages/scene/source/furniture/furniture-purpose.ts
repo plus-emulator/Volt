@@ -24,6 +24,7 @@ export type FurniturePurpose =
   | 'randomTeleport'
   | 'recolorable'
   | 'recyclerBox'
+  | 'rentableSpace'
   | 'resolution'
   | 'scoreboard'
   | 'seed'
@@ -70,6 +71,7 @@ export const PURPOSES_BY_LOGIC: Readonly<Record<string, FurniturePurpose>> = {
   furniture_purchasable_clothing: 'oneTimeUse',
   furniture_random_teleport: 'randomTeleport',
   furniture_recolorable: 'recolorable',
+  furniture_rentable_space: 'rentableSpace',
   furniture_roomdimmer: 'moodLight',
   furniture_sound_machine: 'musicPlayer',
   furniture_stickie: 'note',

@@ -1,0 +1,51 @@
+@layer components {
+  .space {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    min-block-size: 100%;
+    padding: 0.25rem 0.375rem 0.375rem;
+  }
+
+  .instructions {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-large);
+    font-weight: bold;
+  }
+
+  .refusal {
+    color: #f00;
+  }
+
+  .club {
+    justify-self: end;
+    display: grid;
+  }
+
+  .terms {
+    margin: 0;
+    padding-inline-start: 0.625rem;
+
+    & > dt {
+      padding-block: 0.375rem 0.125rem;
+      font-size: var(--font-size-large);
+      font-weight: bold;
+    }
+
+    & > dd {
+      margin: 0;
+      font-style: italic;
+      overflow-wrap: anywhere;
+    }
+  }
+}

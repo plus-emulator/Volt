@@ -26,6 +26,7 @@ export interface CatalogueOffer extends Price {
   readonly productCode: string;
   readonly products: readonly CatalogueProduct[];
   readonly clubLevel: number;
+  readonly isRental: boolean;
   readonly canGift: boolean;
   readonly canChooseQuantity: boolean;
   readonly imagePath: string;
@@ -49,7 +50,16 @@ export interface CataloguePage {
 }
 
 export type PurchaseRefusal =
-  'unavailable' | 'rejected' | 'credits' | 'points' | 'owned' | 'undelivered' | 'recipient' | 'blocked';
+  | 'unavailable'
+  | 'rejected'
+  | 'credits'
+  | 'points'
+  | 'owned'
+  | 'undelivered'
+  | 'recipient'
+  | 'blocked'
+  | 'alreadyEntered'
+  | 'drawing';
 
 export interface Breed {
   readonly typeId: number;
@@ -62,6 +72,11 @@ export interface PetNameRefusal {
   readonly detail: string;
 }
 
+type LimitedPurchaseChange =
+  | { readonly kind: 'purchaseWithdrawn' }
+  | { readonly kind: 'raffleEntered' }
+  | { readonly kind: 'raffleDrawn'; readonly isWon: boolean };
+
 export type CatalogueChange =
   | { readonly kind: 'listed' }
   | { readonly kind: 'pageOpened' }
@@ -70,6 +85,7 @@ export type CatalogueChange =
   | { readonly kind: 'breedsListed' }
   | { readonly kind: 'petNameChecked'; readonly refusal: PetNameRefusal | undefined }
   | { readonly kind: 'purchaseCompleted' }
+  | LimitedPurchaseChange
   | { readonly kind: 'purchaseRefused'; readonly reason: PurchaseRefusal }
   | { readonly kind: 'voucherAnswered'; readonly isAccepted: boolean };
 
@@ -148,6 +164,10 @@ export class Catalogue extends Subscribable<[CatalogueChange]> {
 
   refusePurchase(reason: PurchaseRefusal): void {
     this.announce({ kind: 'purchaseRefused', reason });
+  }
+
+  settlePurchase(change: LimitedPurchaseChange): void {
+    this.announce(change);
   }
 
   answerVoucher(isAccepted: boolean): void {

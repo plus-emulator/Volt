@@ -332,10 +332,6 @@ export const encodeTakeClubGift = (packet: { readonly productCode: string }): Ui
 
 export const encodeRequestPayday = (): Uint8Array<ArrayBuffer> => new PacketWriter(642).finish();
 
-export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
-
-export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
-
 export const encodeRequestTargetedOffer = (): Uint8Array<ArrayBuffer> => new PacketWriter(1032).finish();
 
 export const encodeBuyTargetedOffer = (packet: {
@@ -412,6 +408,12 @@ export const encodeCheckName = (packet: { readonly name: string }): Uint8Array<A
 export const encodeChangeName = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(998).writeString(packet.name).finish();
 
+export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2789).writeInteger(packet.target).finish();
+
+export const encodeEnterSuggestedRoom = (packet: { readonly suggestion: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3579).writeString(packet.suggestion).finish();
+
 export const encodeRequestCompetition = (): Uint8Array<ArrayBuffer> => new PacketWriter(3202).finish();
 
 export const encodeSearchCompetitionRooms = (packet: {
@@ -419,9 +421,3 @@ export const encodeSearchCompetitionRooms = (packet: {
   readonly page: number;
 }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3731).writeInteger(packet.competitionId).writeInteger(packet.page).finish();
-
-export const encodeChangeQueue = (packet: { readonly target: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(2789).writeInteger(packet.target).finish();
-
-export const encodeEnterSuggestedRoom = (packet: { readonly suggestion: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3579).writeString(packet.suggestion).finish();

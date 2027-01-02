@@ -27,6 +27,7 @@ export const readCatalogueOffer = (entry: OfferEntry): CatalogueOffer => ({
   pointsType: entry.pointsType,
   products: readProducts(entry.products),
   clubLevel: entry.clubLevel,
+  isRental: entry.isRental,
   canGift: entry.canGift,
   canChooseQuantity: entry.canChooseQuantity,
   imagePath: keepImagePath(entry.imagePath),

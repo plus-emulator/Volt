@@ -6,14 +6,20 @@ import { loadText } from '../hotel-files/load-text.ts';
 import { readMessageTexts } from '../hotel-files/message-texts.ts';
 import type { ArtSources } from '../room-view/room-art.ts';
 
-type ColumnLoaders = Pick<BuildingControls, 'loadClassifier' | 'loadDescriptions' | 'loadShopOffer' | 'loadTraits'>;
+type ColumnLoaders = Pick<
+  BuildingControls,
+  'loadClassifier' | 'loadDescriptions' | 'loadRentOffer' | 'loadShopOffer' | 'loadTraits'
+>;
 
 export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'names'>): ColumnLoaders => {
   const loadColumn = async (fileName: string): Promise<FurnitureTexts> => {
     const { loadFurnitureTexts } = await import('./furniture-facts.ts');
     return loadFurnitureTexts(`${artSources.assetUrl}/packed/${fileName}`, await artSources.names);
   };
-  const loadShopOffers = keepLoaded(() => loadColumn('shop-offer-ids.txt'));
+  const createOfferLoader = (fileName: string): BuildingControls['loadShopOffer'] => {
+    const loadOffers = keepLoaded(() => loadColumn(fileName));
+    return async ({ kind, typeId }) => Number((await loadOffers())[kind].get(typeId)) || undefined;
+  };
   return {
     loadClassifier: keepLoaded(async () => {
       const { loadFurnitureClassifier } = await import('./furniture-facts.ts');
@@ -34,9 +40,7 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
         (names[kind].get(typeId)?.className === POSTER_CLASS && posterDescriptions.get(state)) ||
         (descriptions[kind].get(typeId) ?? '');
     }),
-    loadShopOffer: async ({ kind, typeId }) => {
-      const offers = await loadShopOffers();
-      return Number(offers[kind].get(typeId)) || undefined;
-    },
+    loadShopOffer: createOfferLoader('shop-offer-ids.txt'),
+    loadRentOffer: createOfferLoader('rent-offer-ids.txt'),
   };
 };

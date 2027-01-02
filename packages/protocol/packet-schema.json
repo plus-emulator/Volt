@@ -4240,6 +4240,190 @@
         "offers": "MatchOffer[]"
       }
     },
+    "rentableSpaceDescribed": {
+      "header": 3963,
+      "fields": {
+        "isRented": "boolean",
+        "refusal": "integer",
+        "renterId": "integer",
+        "renterName": "string",
+        "secondsLeft": "integer",
+        "price": "integer",
+        "pointsType": "integer"
+      }
+    },
+    "rentableSpaceRented": {
+      "header": 3937,
+      "fields": {
+        "expiresAt": "integer"
+      }
+    },
+    "rentableSpaceRefused": {
+      "header": 359,
+      "fields": {
+        "refusal": "integer"
+      }
+    },
+    "rentOfferDescribed": {
+      "header": 3528,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "className": "string",
+        "isBuyout": "boolean",
+        "credits": "integer",
+        "points": "integer",
+        "pointsType": "integer"
+      }
+    },
+    "limitedReleaseAnnounced": {
+      "header": 3685,
+      "fields": {
+        "seconds": "integer",
+        "pageId": "integer",
+        "offerId": "integer",
+        "productCode": "string"
+      }
+    },
+    "raffleEntered": {
+      "header": 2610,
+      "fields": {
+        "className": "string"
+      }
+    },
+    "raffleDrawn": {
+      "header": 1207,
+      "fields": {
+        "className": "string",
+        "outcome": "byte"
+      }
+    },
+    "limitedEditionSoldOut": {
+      "header": 3600,
+      "fields": {}
+    },
+    "purchaseForbidden": {
+      "header": 1284,
+      "fields": {
+        "reason": "integer"
+      }
+    },
+    "experienceGiven": {
+      "header": 2039,
+      "fields": {
+        "level": "integer"
+      }
+    },
+    "firstRoomChosen": {
+      "header": 240,
+      "fields": {
+        "outcome": "short",
+        "roomId": "integer"
+      }
+    },
+    "roomConnected": {
+      "header": 1675,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomQueueShown": {
+      "header": 1828,
+      "fields": {
+        "roomId": "integer",
+        "lines": "RoomQueueLine[]"
+      }
+    },
+    "watchingStarted": {
+      "header": 2987,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "watchingEnded": {
+      "header": 3438,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "raidProtectionOffered": {
+      "header": 1961,
+      "fields": {
+        "roomId": "integer",
+        "canManage": "boolean"
+      }
+    },
+    "raidProtectionDescribed": {
+      "header": 2828,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
+      }
+    },
+    "raidProtectionAnswered": {
+      "header": 1665,
+      "fields": {
+        "roomId": "integer",
+        "result": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
+      }
+    },
+    "newcomerGiftsOffered": {
+      "header": 632,
+      "fields": {
+        "steps": "NewcomerGiftStep[]"
+      }
+    },
+    "missedGiftsOffered": {
+      "header": 1254,
+      "fields": {}
+    },
+    "botMenuChanged": {
+      "header": 2700,
+      "fields": {
+        "botId": "integer",
+        "choices": "BotMenuChoice[]"
+      }
+    },
+    "botMenuOpened": {
+      "header": 1536,
+      "fields": {
+        "botId": "integer"
+      }
+    },
+    "landmarkPointed": {
+      "header": 99,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "requirementMissed": {
+      "header": 1744,
+      "fields": {
+        "requirement": "integer"
+      }
+    },
+    "linkFollowed": {
+      "header": 2414,
+      "fields": {
+        "link": "string"
+      }
+    },
     "communityGoalShown": {
       "header": 2079,
       "fields": {
@@ -4395,123 +4579,6 @@
         "name": "string",
         "figure": "string",
         "gender": "string"
-      }
-    },
-    "experienceGiven": {
-      "header": 2039,
-      "fields": {
-        "level": "integer"
-      }
-    },
-    "firstRoomChosen": {
-      "header": 240,
-      "fields": {
-        "outcome": "short",
-        "roomId": "integer"
-      }
-    },
-    "roomConnected": {
-      "header": 1675,
-      "fields": {
-        "roomId": "integer"
-      }
-    },
-    "roomQueueShown": {
-      "header": 1828,
-      "fields": {
-        "roomId": "integer",
-        "lines": "RoomQueueLine[]"
-      }
-    },
-    "watchingStarted": {
-      "header": 2987,
-      "fields": {
-        "roomId": "integer"
-      }
-    },
-    "watchingEnded": {
-      "header": 3438,
-      "fields": {
-        "roomId": "integer"
-      }
-    },
-    "raidProtectionOffered": {
-      "header": 1961,
-      "fields": {
-        "roomId": "integer",
-        "canManage": "boolean"
-      }
-    },
-    "raidProtectionDescribed": {
-      "header": 2828,
-      "fields": {
-        "roomId": "integer",
-        "isEnabled": "boolean",
-        "sensitivity": "integer",
-        "action": "integer",
-        "banSeconds": "integer",
-        "isGuardEnabled": "boolean",
-        "guardSeconds": "integer",
-        "guardSensitivity": "integer",
-        "isRaidActive": "boolean",
-        "lastRaidTime": "integer"
-      }
-    },
-    "raidProtectionAnswered": {
-      "header": 1665,
-      "fields": {
-        "roomId": "integer",
-        "result": "integer",
-        "isEnabled": "boolean",
-        "sensitivity": "integer",
-        "action": "integer",
-        "banSeconds": "integer",
-        "isGuardEnabled": "boolean",
-        "guardSeconds": "integer",
-        "guardSensitivity": "integer",
-        "isRaidActive": "boolean",
-        "lastRaidTime": "integer"
-      }
-    },
-    "newcomerGiftsOffered": {
-      "header": 632,
-      "fields": {
-        "steps": "NewcomerGiftStep[]"
-      }
-    },
-    "missedGiftsOffered": {
-      "header": 1254,
-      "fields": {}
-    },
-    "botMenuChanged": {
-      "header": 2700,
-      "fields": {
-        "botId": "integer",
-        "choices": "BotMenuChoice[]"
-      }
-    },
-    "botMenuOpened": {
-      "header": 1536,
-      "fields": {
-        "botId": "integer"
-      }
-    },
-    "landmarkPointed": {
-      "header": 99,
-      "fields": {
-        "name": "string"
-      }
-    },
-    "requirementMissed": {
-      "header": 1744,
-      "fields": {
-        "requirement": "integer"
-      }
-    },
-    "linkFollowed": {
-      "header": 2414,
-      "fields": {
-        "link": "string"
       }
     },
     "talentTrackLevelChecked": {
@@ -5150,6 +5217,41 @@
     "linkAnswered",
     "linkConnectionsListed",
     "linkNetworkRemoved",
+    "rentableSpaceDescribed",
+    "rentableSpaceRented",
+    "rentableSpaceRefused",
+    "rentOfferDescribed",
+    "limitedReleaseAnnounced",
+    "hotelPromotionsListed",
+    "bonusRareShown",
+    "requestHotelPromotions",
+    "requestLimitedRelease",
+    "requestBonusRare",
+    "raffleEntered",
+    "raffleDrawn",
+    "limitedEditionSoldOut",
+    "purchaseForbidden",
+    "requestRentableSpace",
+    "rentSpace",
+    "endSpaceRent",
+    "requestRentOffer",
+    "extendPlacedRent",
+    "extendOwnedRent",
+    "raidProtectionDescribed",
+    "raidProtectionAnswered",
+    "requestRaidProtection",
+    "saveRaidProtection",
+    "chooseFirstRoom",
+    "newcomerGiftsOffered",
+    "missedGiftsOffered",
+    "botMenuChanged",
+    "botMenuOpened",
+    "landmarkPointed",
+    "requirementMissed",
+    "linkFollowed",
+    "takeNewcomerGifts",
+    "finishTips",
+    "answerMissedGifts",
     "communityGoalShown",
     "hallOfFameShown",
     "communityVoteAnswered",
@@ -5188,21 +5290,6 @@
     "openResolution",
     "resetResolution",
     "findTreasure",
-    "raidProtectionDescribed",
-    "raidProtectionAnswered",
-    "requestRaidProtection",
-    "saveRaidProtection",
-    "chooseFirstRoom",
-    "newcomerGiftsOffered",
-    "missedGiftsOffered",
-    "botMenuChanged",
-    "botMenuOpened",
-    "landmarkPointed",
-    "requirementMissed",
-    "linkFollowed",
-    "takeNewcomerGifts",
-    "finishTips",
-    "answerMissedGifts",
     "talentTrackLevelChecked",
     "checkTalentTrackLevel",
     "dutyChanged",
@@ -7919,6 +8006,105 @@
         "offerId": "integer"
       }
     },
+    "requestRentableSpace": {
+      "header": 1194,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "rentSpace": {
+      "header": 1701,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "endSpaceRent": {
+      "header": 783,
+      "fields": {
+        "furnitureId": "integer"
+      }
+    },
+    "requestRentOffer": {
+      "header": 1807,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "className": "string",
+        "isBuyout": "boolean"
+      }
+    },
+    "extendPlacedRent": {
+      "header": 1636,
+      "fields": {
+        "isWallFurniture": "boolean",
+        "furnitureId": "integer",
+        "isBuyout": "boolean"
+      }
+    },
+    "extendOwnedRent": {
+      "header": 2444,
+      "fields": {
+        "furnitureId": "integer",
+        "isBuyout": "boolean"
+      }
+    },
+    "requestLimitedRelease": {
+      "header": 1274,
+      "fields": {}
+    },
+    "changeQueue": {
+      "header": 2789,
+      "fields": {
+        "target": "integer"
+      }
+    },
+    "requestRaidProtection": {
+      "header": 2491,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "saveRaidProtection": {
+      "header": 1629,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isConfirmed": "boolean"
+      }
+    },
+    "enterSuggestedRoom": {
+      "header": 3579,
+      "fields": {
+        "suggestion": "string"
+      }
+    },
+    "chooseFirstRoom": {
+      "header": 3800,
+      "fields": {
+        "roomType": "string"
+      }
+    },
+    "takeNewcomerGifts": {
+      "header": 943,
+      "fields": {
+        "choices": "integer[]"
+      }
+    },
+    "finishTips": {
+      "header": 412,
+      "fields": {}
+    },
+    "answerMissedGifts": {
+      "header": 2208,
+      "fields": {
+        "answer": "integer"
+      }
+    },
     "requestCommunityGoal": {
       "header": 3355,
       "fields": {}
@@ -8039,60 +8225,6 @@
       "fields": {
         "huntName": "string",
         "code": "string"
-      }
-    },
-    "changeQueue": {
-      "header": 2789,
-      "fields": {
-        "target": "integer"
-      }
-    },
-    "requestRaidProtection": {
-      "header": 2491,
-      "fields": {
-        "roomId": "integer"
-      }
-    },
-    "saveRaidProtection": {
-      "header": 1629,
-      "fields": {
-        "roomId": "integer",
-        "isEnabled": "boolean",
-        "sensitivity": "integer",
-        "action": "integer",
-        "banSeconds": "integer",
-        "isGuardEnabled": "boolean",
-        "guardSeconds": "integer",
-        "guardSensitivity": "integer",
-        "isConfirmed": "boolean"
-      }
-    },
-    "enterSuggestedRoom": {
-      "header": 3579,
-      "fields": {
-        "suggestion": "string"
-      }
-    },
-    "chooseFirstRoom": {
-      "header": 3800,
-      "fields": {
-        "roomType": "string"
-      }
-    },
-    "takeNewcomerGifts": {
-      "header": 943,
-      "fields": {
-        "choices": "integer[]"
-      }
-    },
-    "finishTips": {
-      "header": 412,
-      "fields": {}
-    },
-    "answerMissedGifts": {
-      "header": 2208,
-      "fields": {
-        "answer": "integer"
       }
     },
     "checkTalentTrackLevel": {

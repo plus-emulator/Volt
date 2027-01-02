@@ -45,6 +45,7 @@ export const hangOnWall = (typeId: number, state: string): WallFurniture => ({
   id: SHOWN_ID,
   typeId,
   ownerId: PLAIN_FURNITURE.ownerId,
+  rental: PLAIN_FURNITURE.rental,
   usableBy: PLAIN_FURNITURE.usableBy,
   state,
   spot: LEFT_SPOT,

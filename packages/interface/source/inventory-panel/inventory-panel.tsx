@@ -18,7 +18,7 @@ const NameWarning = lazy(() => import('../trade-panel/name-warning.tsx'), { expo
 
 interface InventoryPanelProps {
   readonly controls: HotelControls;
-  readonly canBuild: boolean;
+  readonly canPlace: boolean;
   readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
   readonly section: string | undefined;
@@ -28,6 +28,7 @@ interface InventoryPanelProps {
 
 const SECTIONS = [
   { value: 'furniture', title: 'inventory.furni' },
+  { value: 'rental', title: 'inventory.rentables' },
   { value: 'pet', title: 'inventory.furni.tab.pets' },
   { value: 'badge', title: 'inventory.badges' },
   { value: 'bot', title: 'inventory.bots' },
@@ -66,7 +67,7 @@ export const InventoryPanel = (props: InventoryPanelProps) => {
             <Show when={!isTradeShown()}>
               <InventorySection
                 controls={props.controls}
-                canBuild={props.canBuild}
+                canPlace={props.canPlace}
                 section={section()}
                 onOpenShop={props.onOpenShop}
                 onSell={props.onSell}

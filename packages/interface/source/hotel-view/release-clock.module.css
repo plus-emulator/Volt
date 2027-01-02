@@ -1,0 +1,44 @@
+@layer components {
+  .clock {
+    display: flex;
+    color: var(--news-text);
+    text-shadow: 0 var(--news-etching-y) var(--news-etching);
+    font-size: var(--font-size-tools);
+  }
+
+  .unit {
+    display: grid;
+    justify-items: center;
+    inline-size: 1.6875rem;
+    line-height: 0.875rem;
+
+    &:not(:first-child) {
+      position: relative;
+      margin-inline-start: 0.5625rem;
+
+      &::before {
+        content: ":";
+        position: absolute;
+        inset: 0.125rem auto auto -0.5625rem;
+        inline-size: 0.5625rem;
+        text-align: center;
+        font-size: var(--font-size-large);
+        font-weight: bold;
+      }
+    }
+  }
+
+  .amount {
+    display: grid;
+    place-items: center;
+    inline-size: 1.6875rem;
+    block-size: 1.4375rem;
+    border-radius: var(--radius-field);
+    background:
+      var(--icon-clock-digits) center no-repeat,
+      var(--color-well);
+    color: var(--color-text-on-dark);
+    text-shadow: none;
+    font-size: var(--font-size-large);
+  }
+}

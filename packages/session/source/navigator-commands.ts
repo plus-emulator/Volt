@@ -9,8 +9,6 @@ import {
   encodeForgetSearch,
   encodeRememberNavigatorWindow,
   encodeRemoveFavourite,
-  encodeRequestBonusRare,
-  encodeRequestHotelPromotions,
   encodeRequestNavigatorChoices,
   encodeRequestOwnRoomLimit,
   encodeRequestRoomCategories,
@@ -111,14 +109,6 @@ export class NavigatorCommands {
   readonly showPictures = (code: string, hasPictures: boolean): void => {
     this.#navigator.showPictures(code, hasPictures);
     this.#send(encodeChangeSectionView({ code, viewMode: hasPictures ? PICTURE_VIEW : LIST_VIEW }));
-  };
-
-  readonly requestHotelPromotions = (): void => {
-    this.#send(encodeRequestHotelPromotions());
-  };
-
-  readonly requestBonusRare = (): void => {
-    this.#send(encodeRequestBonusRare());
   };
 
   readonly forgetRefusal = (): void => this.#room.forgetRefusal();

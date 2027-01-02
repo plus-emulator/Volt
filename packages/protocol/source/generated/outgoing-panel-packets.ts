@@ -1269,6 +1269,10 @@ export const encodeRecycle = (packet: { readonly furnitureIds: readonly number[]
 
 export const encodeRequestWrappings = (): Uint8Array<ArrayBuffer> => new PacketWriter(3711).finish();
 
+export const encodeRequestHotelPromotions = (): Uint8Array<ArrayBuffer> => new PacketWriter(2099).finish();
+
+export const encodeRequestBonusRare = (): Uint8Array<ArrayBuffer> => new PacketWriter(478).finish();
+
 export const encodeRequestPromotableRooms = (): Uint8Array<ArrayBuffer> => new PacketWriter(210).finish();
 
 export const encodeRequestEventCategories = (): Uint8Array<ArrayBuffer> => new PacketWriter(2280).finish();
@@ -1963,6 +1967,82 @@ export const encodeRequestMatchOffers = (): Uint8Array<ArrayBuffer> => new Packe
 export const encodeBuyMatches = (packet: { readonly offerId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1020).writeInteger(packet.offerId).finish();
 
+export const encodeRequestRentableSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1194).writeInteger(packet.furnitureId).finish();
+
+export const encodeRentSpace = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1701).writeInteger(packet.furnitureId).finish();
+
+export const encodeEndSpaceRent = (packet: { readonly furnitureId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(783).writeInteger(packet.furnitureId).finish();
+
+export const encodeRequestRentOffer = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly className: string;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1807)
+    .writeBoolean(packet.isWallFurniture)
+    .writeString(packet.className)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendPlacedRent = (packet: {
+  readonly isWallFurniture: boolean;
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1636)
+    .writeBoolean(packet.isWallFurniture)
+    .writeInteger(packet.furnitureId)
+    .writeBoolean(packet.isBuyout)
+    .finish();
+
+export const encodeExtendOwnedRent = (packet: {
+  readonly furnitureId: number;
+  readonly isBuyout: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2444).writeInteger(packet.furnitureId).writeBoolean(packet.isBuyout).finish();
+
+export const encodeRequestLimitedRelease = (): Uint8Array<ArrayBuffer> => new PacketWriter(1274).finish();
+
+export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2491).writeInteger(packet.roomId).finish();
+
+export const encodeSaveRaidProtection = (packet: {
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isConfirmed: boolean;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(1629)
+    .writeInteger(packet.roomId)
+    .writeBoolean(packet.isEnabled)
+    .writeInteger(packet.sensitivity)
+    .writeInteger(packet.action)
+    .writeInteger(packet.banSeconds)
+    .writeBoolean(packet.isGuardEnabled)
+    .writeInteger(packet.guardSeconds)
+    .writeInteger(packet.guardSensitivity)
+    .writeBoolean(packet.isConfirmed)
+    .finish();
+
+export const encodeChooseFirstRoom = (packet: { readonly roomType: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3800).writeString(packet.roomType).finish();
+
+export const encodeTakeNewcomerGifts = (packet: { readonly choices: readonly number[] }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(943).writeIntegerList(packet.choices).finish();
+
+export const encodeFinishTips = (): Uint8Array<ArrayBuffer> => new PacketWriter(412).finish();
+
+export const encodeAnswerMissedGifts = (packet: { readonly answer: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(2208).writeInteger(packet.answer).finish();
+
 export const encodeRequestCommunityGoal = (): Uint8Array<ArrayBuffer> => new PacketWriter(3355).finish();
 
 export const encodeRequestHallOfFame = (packet: { readonly goalCode: string }): Uint8Array<ArrayBuffer> =>
@@ -2029,43 +2109,6 @@ export const encodeFindTreasure = (packet: {
   readonly huntName: string;
   readonly code: string;
 }): Uint8Array<ArrayBuffer> => new PacketWriter(2886).writeString(packet.huntName).writeString(packet.code).finish();
-
-export const encodeRequestRaidProtection = (packet: { readonly roomId: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(2491).writeInteger(packet.roomId).finish();
-
-export const encodeSaveRaidProtection = (packet: {
-  readonly roomId: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isConfirmed: boolean;
-}): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(1629)
-    .writeInteger(packet.roomId)
-    .writeBoolean(packet.isEnabled)
-    .writeInteger(packet.sensitivity)
-    .writeInteger(packet.action)
-    .writeInteger(packet.banSeconds)
-    .writeBoolean(packet.isGuardEnabled)
-    .writeInteger(packet.guardSeconds)
-    .writeInteger(packet.guardSensitivity)
-    .writeBoolean(packet.isConfirmed)
-    .finish();
-
-export const encodeChooseFirstRoom = (packet: { readonly roomType: string }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3800).writeString(packet.roomType).finish();
-
-export const encodeTakeNewcomerGifts = (packet: { readonly choices: readonly number[] }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(943).writeIntegerList(packet.choices).finish();
-
-export const encodeFinishTips = (): Uint8Array<ArrayBuffer> => new PacketWriter(412).finish();
-
-export const encodeAnswerMissedGifts = (packet: { readonly answer: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(2208).writeInteger(packet.answer).finish();
 
 export const encodeCheckTalentTrackLevel = (packet: { readonly name: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(2238).writeString(packet.name).finish();

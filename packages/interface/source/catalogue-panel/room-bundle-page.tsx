@@ -15,7 +15,7 @@ interface RoomBundlePageProps {
   readonly offer: CatalogueOffer;
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
+    'announcements' | 'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'purse' | 'room'
   >;
 }
 

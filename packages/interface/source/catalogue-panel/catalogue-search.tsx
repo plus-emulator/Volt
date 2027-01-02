@@ -51,7 +51,16 @@ interface SearchResultsProps {
   readonly offers: readonly SearchedOffer[];
   readonly controls: Pick<
     HotelControls,
-    'building' | 'catalogue' | 'club' | 'contents' | 'links' | 'locateImage' | 'music' | 'purse' | 'room'
+    | 'announcements'
+    | 'building'
+    | 'catalogue'
+    | 'club'
+    | 'contents'
+    | 'links'
+    | 'locateImage'
+    | 'music'
+    | 'purse'
+    | 'room'
   >;
 }
 
@@ -67,7 +76,7 @@ const placeOnPage = (pageId: number): CataloguePage => ({
 
 const SearchedPreview = (props: {
   readonly offer: CatalogueOffer | undefined;
-  readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage' | 'music'>;
+  readonly controls: Pick<HotelControls, 'announcements' | 'building' | 'catalogue' | 'locateImage' | 'music'>;
 }) => {
   const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   return (

@@ -10,6 +10,7 @@ import { applyWiredChestsPacket } from './apply-wired-chests-packet.ts';
 import { applyWiredMenuPacket } from './apply-wired-menu-packet.ts';
 import { applyWiredPacket } from './apply-wired-packet.ts';
 import { ContentsCommands } from './contents-commands.ts';
+import { RentalCommands } from './rental-commands.ts';
 import { WiredChestCommands } from './wired-chest-commands.ts';
 import { WiredCommands } from './wired-commands.ts';
 import { WiredTradeCommands } from './wired-trade-commands.ts';
@@ -28,6 +29,7 @@ const ROOM_APPLIERS = [
   applyWiredChestsPacket,
   applyWiredMenuPacket,
   ContentsCommands.follow,
+  RentalCommands.follow,
   WiredChestCommands.follow,
   WiredCommands.follow,
   WiredTradeCommands.follow,

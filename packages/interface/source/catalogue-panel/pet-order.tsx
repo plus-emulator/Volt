@@ -16,7 +16,10 @@ import { PetPurchaseBar } from './pet-purchase-bar.tsx';
 interface PetOrderProps {
   readonly page: CataloguePage;
   readonly offer: CatalogueOffer;
-  readonly controls: Pick<HotelControls, 'catalogue' | 'companions' | 'links' | 'locateImage' | 'purse'>;
+  readonly controls: Pick<
+    HotelControls,
+    'announcements' | 'catalogue' | 'companions' | 'links' | 'locateImage' | 'purse'
+  >;
 }
 
 interface BreedOrderProps extends PetOrderProps {

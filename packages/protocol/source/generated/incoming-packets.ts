@@ -4007,6 +4007,167 @@ export interface MatchOffersListedPacket {
   readonly offers: readonly MatchOffer[];
 }
 
+export interface RentableSpaceDescribedPacket {
+  readonly kind: 'rentableSpaceDescribed';
+  readonly isRented: boolean;
+  readonly refusal: number;
+  readonly renterId: number;
+  readonly renterName: string;
+  readonly secondsLeft: number;
+  readonly price: number;
+  readonly pointsType: number;
+}
+
+export interface RentableSpaceRentedPacket {
+  readonly kind: 'rentableSpaceRented';
+  readonly expiresAt: number;
+}
+
+export interface RentableSpaceRefusedPacket {
+  readonly kind: 'rentableSpaceRefused';
+  readonly refusal: number;
+}
+
+export interface RentOfferDescribedPacket {
+  readonly kind: 'rentOfferDescribed';
+  readonly isWallFurniture: boolean;
+  readonly className: string;
+  readonly isBuyout: boolean;
+  readonly credits: number;
+  readonly points: number;
+  readonly pointsType: number;
+}
+
+export interface LimitedReleaseAnnouncedPacket {
+  readonly kind: 'limitedReleaseAnnounced';
+  readonly seconds: number;
+  readonly pageId: number;
+  readonly offerId: number;
+  readonly productCode: string;
+}
+
+export interface RaffleEnteredPacket {
+  readonly kind: 'raffleEntered';
+  readonly className: string;
+}
+
+export interface RaffleDrawnPacket {
+  readonly kind: 'raffleDrawn';
+  readonly className: string;
+  readonly outcome: number;
+}
+
+export interface LimitedEditionSoldOutPacket {
+  readonly kind: 'limitedEditionSoldOut';
+}
+
+export interface PurchaseForbiddenPacket {
+  readonly kind: 'purchaseForbidden';
+  readonly reason: number;
+}
+
+export interface ExperienceGivenPacket {
+  readonly kind: 'experienceGiven';
+  readonly level: number;
+}
+
+export interface FirstRoomChosenPacket {
+  readonly kind: 'firstRoomChosen';
+  readonly outcome: number;
+  readonly roomId: number;
+}
+
+export interface RoomConnectedPacket {
+  readonly kind: 'roomConnected';
+  readonly roomId: number;
+}
+
+export interface RoomQueueShownPacket {
+  readonly kind: 'roomQueueShown';
+  readonly roomId: number;
+  readonly lines: readonly RoomQueueLine[];
+}
+
+export interface WatchingStartedPacket {
+  readonly kind: 'watchingStarted';
+  readonly roomId: number;
+}
+
+export interface WatchingEndedPacket {
+  readonly kind: 'watchingEnded';
+  readonly roomId: number;
+}
+
+export interface RaidProtectionOfferedPacket {
+  readonly kind: 'raidProtectionOffered';
+  readonly roomId: number;
+  readonly canManage: boolean;
+}
+
+export interface RaidProtectionDescribedPacket {
+  readonly kind: 'raidProtectionDescribed';
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface RaidProtectionAnsweredPacket {
+  readonly kind: 'raidProtectionAnswered';
+  readonly roomId: number;
+  readonly result: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface NewcomerGiftsOfferedPacket {
+  readonly kind: 'newcomerGiftsOffered';
+  readonly steps: readonly NewcomerGiftStep[];
+}
+
+export interface MissedGiftsOfferedPacket {
+  readonly kind: 'missedGiftsOffered';
+}
+
+export interface BotMenuChangedPacket {
+  readonly kind: 'botMenuChanged';
+  readonly botId: number;
+  readonly choices: readonly BotMenuChoice[];
+}
+
+export interface BotMenuOpenedPacket {
+  readonly kind: 'botMenuOpened';
+  readonly botId: number;
+}
+
+export interface LandmarkPointedPacket {
+  readonly kind: 'landmarkPointed';
+  readonly name: string;
+}
+
+export interface RequirementMissedPacket {
+  readonly kind: 'requirementMissed';
+  readonly requirement: number;
+}
+
+export interface LinkFollowedPacket {
+  readonly kind: 'linkFollowed';
+  readonly link: string;
+}
+
 export interface CommunityGoalShownPacket {
   readonly kind: 'communityGoalShown';
   readonly isExpired: boolean;
@@ -4143,108 +4304,6 @@ export interface TreasureHuntWonPacket {
   readonly name: string;
   readonly figure: string;
   readonly gender: string;
-}
-
-export interface ExperienceGivenPacket {
-  readonly kind: 'experienceGiven';
-  readonly level: number;
-}
-
-export interface FirstRoomChosenPacket {
-  readonly kind: 'firstRoomChosen';
-  readonly outcome: number;
-  readonly roomId: number;
-}
-
-export interface RoomConnectedPacket {
-  readonly kind: 'roomConnected';
-  readonly roomId: number;
-}
-
-export interface RoomQueueShownPacket {
-  readonly kind: 'roomQueueShown';
-  readonly roomId: number;
-  readonly lines: readonly RoomQueueLine[];
-}
-
-export interface WatchingStartedPacket {
-  readonly kind: 'watchingStarted';
-  readonly roomId: number;
-}
-
-export interface WatchingEndedPacket {
-  readonly kind: 'watchingEnded';
-  readonly roomId: number;
-}
-
-export interface RaidProtectionOfferedPacket {
-  readonly kind: 'raidProtectionOffered';
-  readonly roomId: number;
-  readonly canManage: boolean;
-}
-
-export interface RaidProtectionDescribedPacket {
-  readonly kind: 'raidProtectionDescribed';
-  readonly roomId: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isRaidActive: boolean;
-  readonly lastRaidTime: number;
-}
-
-export interface RaidProtectionAnsweredPacket {
-  readonly kind: 'raidProtectionAnswered';
-  readonly roomId: number;
-  readonly result: number;
-  readonly isEnabled: boolean;
-  readonly sensitivity: number;
-  readonly action: number;
-  readonly banSeconds: number;
-  readonly isGuardEnabled: boolean;
-  readonly guardSeconds: number;
-  readonly guardSensitivity: number;
-  readonly isRaidActive: boolean;
-  readonly lastRaidTime: number;
-}
-
-export interface NewcomerGiftsOfferedPacket {
-  readonly kind: 'newcomerGiftsOffered';
-  readonly steps: readonly NewcomerGiftStep[];
-}
-
-export interface MissedGiftsOfferedPacket {
-  readonly kind: 'missedGiftsOffered';
-}
-
-export interface BotMenuChangedPacket {
-  readonly kind: 'botMenuChanged';
-  readonly botId: number;
-  readonly choices: readonly BotMenuChoice[];
-}
-
-export interface BotMenuOpenedPacket {
-  readonly kind: 'botMenuOpened';
-  readonly botId: number;
-}
-
-export interface LandmarkPointedPacket {
-  readonly kind: 'landmarkPointed';
-  readonly name: string;
-}
-
-export interface RequirementMissedPacket {
-  readonly kind: 'requirementMissed';
-  readonly requirement: number;
-}
-
-export interface LinkFollowedPacket {
-  readonly kind: 'linkFollowed';
-  readonly link: string;
 }
 
 export interface TalentTrackLevelCheckedPacket {
@@ -4764,6 +4823,31 @@ export type IncomingPacket =
   | GroupScoresListedPacket
   | WeeklyGroupScoresListedPacket
   | MatchOffersListedPacket
+  | RentableSpaceDescribedPacket
+  | RentableSpaceRentedPacket
+  | RentableSpaceRefusedPacket
+  | RentOfferDescribedPacket
+  | LimitedReleaseAnnouncedPacket
+  | RaffleEnteredPacket
+  | RaffleDrawnPacket
+  | LimitedEditionSoldOutPacket
+  | PurchaseForbiddenPacket
+  | ExperienceGivenPacket
+  | FirstRoomChosenPacket
+  | RoomConnectedPacket
+  | RoomQueueShownPacket
+  | WatchingStartedPacket
+  | WatchingEndedPacket
+  | RaidProtectionOfferedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket
   | CommunityGoalShownPacket
   | HallOfFameShownPacket
   | CommunityVoteAnsweredPacket
@@ -4783,22 +4867,6 @@ export type IncomingPacket =
   | TreasureHuntAdvancedPacket
   | TreasureHuntRefusedPacket
   | TreasureHuntWonPacket
-  | ExperienceGivenPacket
-  | FirstRoomChosenPacket
-  | RoomConnectedPacket
-  | RoomQueueShownPacket
-  | WatchingStartedPacket
-  | WatchingEndedPacket
-  | RaidProtectionOfferedPacket
-  | RaidProtectionDescribedPacket
-  | RaidProtectionAnsweredPacket
-  | NewcomerGiftsOfferedPacket
-  | MissedGiftsOfferedPacket
-  | BotMenuChangedPacket
-  | BotMenuOpenedPacket
-  | LandmarkPointedPacket
-  | RequirementMissedPacket
-  | LinkFollowedPacket
   | TalentTrackLevelCheckedPacket
   | DutyChangedPacket
   | HelpAttachedPacket
@@ -5038,6 +5106,26 @@ export type PanelPacket =
   | LinkAnsweredPacket
   | LinkConnectionsListedPacket
   | LinkNetworkRemovedPacket
+  | RentableSpaceDescribedPacket
+  | RentableSpaceRentedPacket
+  | RentableSpaceRefusedPacket
+  | RentOfferDescribedPacket
+  | LimitedReleaseAnnouncedPacket
+  | HotelPromotionsListedPacket
+  | BonusRareShownPacket
+  | RaffleEnteredPacket
+  | RaffleDrawnPacket
+  | LimitedEditionSoldOutPacket
+  | PurchaseForbiddenPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket
   | CommunityGoalShownPacket
   | HallOfFameShownPacket
   | CommunityVoteAnsweredPacket
@@ -5056,15 +5144,6 @@ export type PanelPacket =
   | TreasureHuntAdvancedPacket
   | TreasureHuntRefusedPacket
   | TreasureHuntWonPacket
-  | RaidProtectionDescribedPacket
-  | RaidProtectionAnsweredPacket
-  | NewcomerGiftsOfferedPacket
-  | MissedGiftsOfferedPacket
-  | BotMenuChangedPacket
-  | BotMenuOpenedPacket
-  | LandmarkPointedPacket
-  | RequirementMissedPacket
-  | LinkFollowedPacket
   | TalentTrackLevelCheckedPacket
   | DutyChangedPacket
   | HelpAttachedPacket

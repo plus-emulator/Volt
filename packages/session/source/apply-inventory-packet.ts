@@ -2,6 +2,7 @@ import type { OwnedFurniture as OwnedEntry } from '@volt/protocol';
 import { findColorVariant, type Inventory, type OwnedFurniture } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
+import { readRental } from './read-rental.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
 
 const readOwnedFurniture = ({
@@ -11,8 +12,10 @@ const readOwnedFurniture = ({
   canTrade,
   category,
   extra,
+  hasRentStarted,
   id,
   kind,
+  secondsToExpiration,
   state,
   typeId,
 }: OwnedEntry): OwnedFurniture => ({
@@ -25,6 +28,7 @@ const readOwnedFurniture = ({
   wrapping: extra,
   groupLook: readGroupLook(state),
   seedRarity: readSeedRarity(state),
+  rental: readRental(secondsToExpiration, hasRentStarted),
   canStack,
   canTrade,
   canSell,

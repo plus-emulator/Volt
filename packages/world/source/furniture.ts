@@ -2,6 +2,7 @@ import type { GroupLook } from './group.ts';
 import type { HighScores } from './high-scores.ts';
 import type { HolderReference } from './holder.ts';
 import type { Movement } from './movement.ts';
+import type { Rental } from './rental.ts';
 
 export interface FurnitureReference {
   readonly kind: 'floor' | 'wall';
@@ -43,6 +44,7 @@ export interface FloorFurniture extends Movement {
   readonly limitedEdition: LimitedEdition | undefined;
   readonly damage: Damage | undefined;
   readonly seedRarity: number | undefined;
+  readonly rental: Rental | undefined;
   readonly usableBy: FurnitureUsers;
 }
 
@@ -59,6 +61,7 @@ export const PLAIN_FURNITURE: Omit<FloorFurniture, 'id' | 'typeId' | 'position' 
   limitedEdition: undefined,
   damage: undefined,
   seedRarity: undefined,
+  rental: undefined,
   usableBy: 'nobody',
 };
 
@@ -76,5 +79,6 @@ export interface WallFurniture {
   readonly ownerId: number;
   readonly spot: WallSpot;
   readonly state: string;
+  readonly rental: Rental | undefined;
   readonly usableBy: FurnitureUsers;
 }

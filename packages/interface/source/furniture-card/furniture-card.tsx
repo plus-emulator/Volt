@@ -35,6 +35,9 @@ const followPermissions = (props: FurnitureCardProps) => {
   });
 };
 
+const findOwnRental = ({ controls, furniture }: FurnitureCardProps): SelectedFurniture['rental'] =>
+  furniture.ownerId === controls.player.details?.id ? furniture.rental : undefined;
+
 const createBillboardDraft = (props: FurnitureCardProps, isAllowed: () => boolean) => {
   const { building } = props.controls;
   const canChange = () => isAllowed() && building.isBillboard(props.furniture);
@@ -76,7 +79,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
         locateImage={locateImage}
         onOpenProfile={profile.commands.open}
       />
-      <FurnitureFacts furniture={props.furniture} />
+      <FurnitureFacts furniture={props.furniture} rental={findOwnRental(props)} />
       <Show when={building.isMusicPlayer(props.furniture)}>
         <PlayingSong music={music.music} />
       </Show>
@@ -86,7 +89,7 @@ export const FurnitureCard = (props: FurnitureCardProps) => {
       <Show when={props.furniture.groupLook?.id}>
         {(groupId) => <FurnitureGroup groupId={groupId()} controls={groups} />}
       </Show>
-      <FurniturePurchase furniture={props.furniture} building={building} links={props.controls.links} />
+      <FurniturePurchase furniture={{ ...props.furniture, rental: findOwnRental(props) }} controls={props.controls} />
       <Show when={props.furniture.chest}>
         {(chest) => <ChestContents amount={chest().amount} furniture={props.furniture} building={building} />}
       </Show>

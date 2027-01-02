@@ -24,10 +24,14 @@ const isSameHolder = (first: HolderReference | undefined, second: HolderReferenc
 
 const describeExtras = (
   furniture: FloorFurniture | WallFurniture,
-): Pick<SelectedFurniture, 'billboard' | 'chest' | 'damage' | 'groupLook' | 'limitedEdition' | 'seedRarity'> => {
+): Pick<
+  SelectedFurniture,
+  'billboard' | 'chest' | 'damage' | 'groupLook' | 'limitedEdition' | 'rental' | 'seedRarity'
+> => {
   const floorFurniture = 'damage' in furniture ? furniture : PLAIN_FURNITURE;
   const { damage, groupLook, limitedEdition, properties, seedRarity } = floorFurniture;
   return {
+    rental: furniture.rental,
     billboard: readBillboard(floorFurniture),
     chest: properties.has('contents_count') ? readChestSettings(properties) : undefined,
     damage,

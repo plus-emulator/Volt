@@ -1,12 +1,8 @@
-import { Loading, Show } from 'solid-js';
-import type { BuildingControls } from '../building-controls.ts';
-import type { ContributionList } from '../contribution-list.ts';
-import type { TargetButton } from '../contributions.ts';
+import { Loading, Show, untrack } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { IS_TOUCH } from '../is-phone.ts';
-import type { MusicControls } from '../music-controls.ts';
-import type { NewThingsControls } from '../new-things-controls.ts';
-import type { ProductPreviewOpener } from '../product-preview.ts';
 import { PushButton } from '../push-button/push-button.tsx';
+import { RentButtons } from '../rental/rent-buttons.tsx';
 import { followDiscSongs } from '../song-preview/follow-disc-songs.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
@@ -17,59 +13,75 @@ import type { FurnitureStack } from '../stack-furniture.ts';
 import { UseOnPet } from './use-on-pet.tsx';
 
 interface FurnitureSectionProps {
-  readonly building: BuildingControls;
-  readonly canBuild: boolean;
-  readonly music: MusicControls;
-  readonly newThings: NewThingsControls;
-  readonly openPreview: ProductPreviewOpener;
+  readonly controls: Pick<
+    HotelControls,
+    'building' | 'catalogue' | 'contributions' | 'music' | 'newThings' | 'rentals'
+  >;
+  readonly kind: 'furniture' | 'rental';
+  readonly canPlace: boolean;
   readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
-  readonly buttons: ContributionList<TargetButton<FurnitureStack>>;
 }
 
-export const FurnitureSection = (props: FurnitureSectionProps) => {
+interface StackButtonsProps extends FurnitureSectionProps {
+  readonly stack: FurnitureStack;
+  readonly onPlace: (stack: FurnitureStack) => void;
+}
+
+const StackButtons = (props: StackButtonsProps) => {
   const readText = useWindowTexts();
+  const { building, contributions, rentals } = props.controls;
+  return (
+    <>
+      <PushButton isMainAction={IS_TOUCH} isDisabled={!props.canPlace} onPress={() => props.onPlace(props.stack)}>
+        {readText('inventory.furni.placetoroom')}
+      </PushButton>
+      <UseOnPet furniture={props.stack.top} building={building} />
+      <Show when={props.stack.top.canSell}>
+        <PushButton onPress={() => props.onSell(props.stack)}>{readText('inventory.marketplace.sell')}</PushButton>
+      </Show>
+      <RentButtons furniture={props.stack.top} place="inventory" building={building} rentals={rentals} />
+      <TargetButtons buttons={contributions.buttons.ownedFurniture} target={props.stack} />
+    </>
+  );
+};
+
+export const FurnitureSection = (props: FurnitureSectionProps) => {
+  const { building, catalogue, music } = props.controls;
   const place = ({ furniture, top }: FurnitureStack): void => {
-    if (props.canBuild && furniture.length > 0) props.building.carryFromInventory(top);
+    if (props.canPlace && furniture.length > 0) building.carryFromInventory(top);
   };
   const choose = (stack: FurnitureStack): void => {
-    const taker = props.building.furnitureTaker();
+    const taker = building.furnitureTaker();
     if (taker) taker.take(stack.furniture);
     else place(stack);
   };
   const pull = (stack: FurnitureStack): void => {
     if (!isDecoration(stack.top)) place(stack);
   };
-  const findSong = followDiscSongs(props.building.inventory, props.music);
-  const newThings = viewNewThings(props.newThings, 'furniture');
+  const findSong = followDiscSongs(building.inventory, music);
+  const newThings = viewNewThings(
+    props.controls.newThings,
+    untrack(() => props.kind),
+  );
   return (
     <Loading>
       <FurnitureBrowser
-        building={props.building}
-        loadTraits={props.building.loadTraits}
-        loadClassifier={props.building.loadClassifier}
+        building={building}
+        loadTraits={building.loadTraits}
+        loadClassifier={building.loadClassifier}
         newThings={newThings}
-        openPreview={props.openPreview}
+        canShow={({ rental }) => (rental !== undefined) === (props.kind === 'rental')}
+        openPreview={catalogue.openPreview}
         findSong={findSong}
         onOpenShop={props.onOpenShop}
-        takenIds={props.building.furnitureTaker()?.takenIds()}
-        canRecycle={props.building.furnitureTaker() !== undefined}
+        takenIds={building.furnitureTaker()?.takenIds()}
+        canRecycle={building.furnitureTaker() !== undefined}
         onChoose={choose}
         onPlace={place}
         onPull={pull}
       >
-        {(stack) => (
-          <>
-            <PushButton isMainAction={IS_TOUCH} isDisabled={!props.canBuild} onPress={() => place(stack())}>
-              {readText('inventory.furni.placetoroom')}
-            </PushButton>
-            <UseOnPet furniture={stack().top} building={props.building} />
-            <Show when={stack().top.canSell}>
-              <PushButton onPress={() => props.onSell(stack())}>{readText('inventory.marketplace.sell')}</PushButton>
-            </Show>
-            <TargetButtons buttons={props.buttons} target={stack()} />
-          </>
-        )}
+        {(stack) => <StackButtons {...props} stack={stack()} onPlace={place} />}
       </FurnitureBrowser>
     </Loading>
   );

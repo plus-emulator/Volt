@@ -4,6 +4,8 @@ import type { FurnitureOption } from './name-furniture-options.ts';
 
 export type StackOrder = 'default' | 'newest' | 'oldest' | 'mostOwned' | 'leastOwned' | 'nameUp' | 'nameDown';
 
+const LONGEST_RENT = 2 ** 31;
+
 export const ORDER_OPTIONS: readonly FurnitureOption<StackOrder>[] = [
   { value: 'default', key: 'inventory.sort.classic' },
   { value: 'newest', title: 'Newest' },
@@ -14,12 +16,16 @@ export const ORDER_OPTIONS: readonly FurnitureOption<StackOrder>[] = [
   { value: 'nameDown', title: 'Name Z–A' },
 ];
 
+const measureRent = ({ top: { rental } }: FurnitureStack): number =>
+  rental ? (rental.endsAt ?? Number.MAX_SAFE_INTEGER - LONGEST_RENT + rental.seconds) : 0;
+
 export const sortStacks = (
   stacks: readonly FurnitureStack[],
   order: StackOrder,
   describe: FurnitureDescriber,
 ): readonly FurnitureStack[] => {
-  if (order === 'default' || order === 'oldest') return stacks;
+  if (order === 'default') return stacks.toSorted((one, other) => measureRent(one) - measureRent(other));
+  if (order === 'oldest') return stacks;
   if (order === 'newest') return stacks.toReversed();
   const named = stacks
     .map((stack) => ({ stack, title: describe(stack.top).title }))

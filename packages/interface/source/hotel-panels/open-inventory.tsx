@@ -1,3 +1,4 @@
+import { canPlaceFurniture } from '@volt/world';
 import { createEffect, createMemo, createSignal, lazy } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -11,7 +12,6 @@ const SellPanel = lazy(() => import('../sell-panel/sell-panel.tsx'), { export: '
 
 interface OpenInventoryProps {
   readonly controls: HotelControls;
-  readonly canBuild: boolean;
   readonly opening: PanelOpening | undefined;
   readonly onOpenShop: () => void;
   readonly onStartTrade: () => void;
@@ -28,13 +28,14 @@ export const OpenInventory = (props: OpenInventoryProps) => {
     if (props.controls.building.isCarrying()) props.controls.building.stopCarrying();
     props.onStartTrade();
   });
+  const canPlace = followSource(props.controls.room, canPlaceFurniture);
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
       <OpenPanel opening={props.controls.building.isCarrying() && !isTrading() ? undefined : props.opening}>
         <InventoryPanel
           controls={props.controls}
-          canBuild={props.canBuild}
+          canPlace={canPlace()}
           section={section()}
           onChooseSection={setSection}
           onOpenShop={props.onOpenShop}

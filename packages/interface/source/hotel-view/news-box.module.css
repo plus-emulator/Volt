@@ -1,0 +1,22 @@
+@layer components {
+  .place {
+    --news-box-edge: rgb(130 130 130 / 20%);
+    --news-box-shine: rgb(240 240 240 / 20%);
+    --news-box-fill: rgb(255 255 255 / 20%);
+
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding: 0.3125rem 0 0.4375rem 0.0625rem;
+  }
+
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    box-sizing: border-box;
+    min-block-size: 3.9375rem;
+    border: 0.0625rem solid var(--news-box-edge);
+    border-radius: var(--radius-inner);
+    background: linear-gradient(var(--news-box-shine) 0.0625rem, var(--news-box-fill) 0.0625rem) padding-box;
+  }
+}

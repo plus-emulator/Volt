@@ -16,6 +16,8 @@ export interface FurniturePermissions {
   readonly canChangeBillboard: boolean;
 }
 
+export const canPlaceFurniture = (room: Room): boolean => room.canBuild || (room.ownSpace.isRented && !room.isPlayTest);
+
 const canUse = (room: Room, { damage, usableBy }: Pick<FloorFurniture, 'damage' | 'usableBy'>): boolean =>
   damage !== undefined || usableBy === 'everyone' || (usableBy === 'rightsHolders' && room.canBuild);
 
@@ -25,9 +27,10 @@ export const findFurniturePermissions = (
   furniture: Pick<FloorFurniture, 'damage' | 'ownerId' | 'usableBy'>,
 ): FurniturePermissions => {
   const isStaff = player.permissions.has(ACT_AS_ANY_OWNER);
-  const canCollect = isStaff || furniture.ownerId === player.details?.id;
+  const isOwn = furniture.ownerId === player.details?.id;
+  const canCollect = isStaff || isOwn;
   return {
-    canMove: room.canBuild,
+    canMove: room.canBuild || (isOwn && canPlaceFurniture(room)),
     canUse: canUse(room, furniture),
     canCollect,
     canSendBack: !canCollect && canManageRoom(room),

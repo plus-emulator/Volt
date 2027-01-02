@@ -2,6 +2,7 @@ import { hasLostFurniture } from './furniture-loss.ts';
 import type { PetNameRefusal } from './catalogue.ts';
 import type { FurnitureReference } from './furniture.ts';
 import type { MoodLightPreset } from './mood-light.ts';
+import type { Price } from './purse.ts';
 import type { Room } from './room.ts';
 import type { WorkbenchContent } from './workbench.ts';
 import { Subscribable } from './subscribable.ts';
@@ -53,6 +54,28 @@ export interface PetPackageContent {
   readonly refusal: PetNameRefusal | undefined;
 }
 
+export type SpaceRefusal =
+  | 'alreadyRented'
+  | 'notRented'
+  | 'notRentedByPlayer'
+  | 'onlyOneSpace'
+  | 'credits'
+  | 'points'
+  | 'notAllowed'
+  | 'club'
+  | 'disabled'
+  | 'rejected';
+
+export interface RentableSpaceContent {
+  readonly kind: 'rentableSpace';
+  readonly furnitureId: number;
+  readonly renterName: string | undefined;
+  readonly endsAt: number;
+  readonly price: Price;
+  readonly refusal: SpaceRefusal | undefined;
+  readonly failure: SpaceRefusal | undefined;
+}
+
 export interface GroupFurniture {
   readonly furnitureId: number;
   readonly groupId: number;
@@ -70,6 +93,7 @@ export type FurnitureContent =
   | MysteryBoxContent
   | MysteryPrizeContent
   | PetPackageContent
+  | RentableSpaceContent
   | WorkbenchContent;
 
 export class FurnitureContents extends Subscribable {

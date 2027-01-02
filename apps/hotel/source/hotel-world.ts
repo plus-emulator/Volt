@@ -48,6 +48,7 @@ import {
   SoundCues,
   StaffDesk,
   Recycler,
+  Rentals,
   RoomCompetition,
   RoomEvents,
   RoomPolls,
@@ -63,12 +64,13 @@ import {
 
 const createShopWorld = (): Pick<
   HotelWorld,
-  'catalogue' | 'dragonAdoption' | 'marketplace' | 'recycler' | 'targetedOffers' | 'warehouse'
+  'catalogue' | 'dragonAdoption' | 'marketplace' | 'recycler' | 'rentals' | 'targetedOffers' | 'warehouse'
 > => ({
   catalogue: new Catalogue(),
   dragonAdoption: new DragonAdoption(),
   marketplace: new Marketplace(),
   recycler: new Recycler(),
+  rentals: new Rentals(),
   targetedOffers: new TargetedOffers(),
   warehouse: new Warehouse(),
 });

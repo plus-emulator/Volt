@@ -14,6 +14,7 @@ export interface NewsColors {
 interface HotelNewsCommands {
   readonly requestHotelPromotions: () => void;
   readonly requestBonusRare: () => void;
+  readonly requestLimitedRelease: () => void;
 }
 
 export interface HotelNewsControls {

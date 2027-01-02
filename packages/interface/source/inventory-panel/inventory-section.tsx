@@ -8,27 +8,30 @@ import { FurnitureSection } from './furniture-section.tsx';
 interface InventorySectionProps {
   readonly controls: Pick<
     HotelControls,
-    'badges' | 'building' | 'catalogue' | 'companions' | 'contributions' | 'music' | 'newThings' | 'player' | 'room'
+    | 'badges'
+    | 'building'
+    | 'catalogue'
+    | 'companions'
+    | 'contributions'
+    | 'music'
+    | 'newThings'
+    | 'player'
+    | 'rentals'
+    | 'room'
   >;
-  readonly canBuild: boolean;
+  readonly canPlace: boolean;
   readonly onOpenShop: () => void;
   readonly onSell: (stack: FurnitureStack) => void;
-  readonly section: 'furniture' | 'pet' | 'badge' | 'bot';
+  readonly section: 'furniture' | 'rental' | 'pet' | 'badge' | 'bot';
 }
 
 export const InventorySection = (props: InventorySectionProps) => (
   <Switch>
     <Match when={props.section === 'furniture'}>
-      <FurnitureSection
-        building={props.controls.building}
-        canBuild={props.canBuild}
-        music={props.controls.music}
-        newThings={props.controls.newThings}
-        openPreview={props.controls.catalogue.openPreview}
-        onOpenShop={props.onOpenShop}
-        onSell={props.onSell}
-        buttons={props.controls.contributions.buttons.ownedFurniture}
-      />
+      <FurnitureSection {...props} kind="furniture" />
+    </Match>
+    <Match when={props.section === 'rental'}>
+      <FurnitureSection {...props} kind="rental" />
     </Match>
     <Match when={props.section === 'pet'}>
       <CompanionBrowser kind="pet" controls={props.controls} onOpenShop={props.onOpenShop} />

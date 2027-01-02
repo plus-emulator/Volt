@@ -7,6 +7,7 @@ import { hasOwnColors, TintedIcon } from '../tinted-icon/tinted-icon.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { RarityMark } from '../rarity-mark/rarity-mark.tsx';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { RentMark } from '../rental/rent-mark.tsx';
 import { type FurnitureStack } from '../stack-furniture.ts';
 import { GridPages } from './grid-pages.tsx';
 import styles from './stack-grid.module.css';
@@ -53,6 +54,7 @@ export const StackCell = (props: StackCellProps) => {
       <Show when={props.stack.top.seedRarity !== undefined}>
         <RarityMark level={props.stack.top.seedRarity ?? 0} />
       </Show>
+      <Show when={props.stack.top.rental}>{(rental) => <RentMark rental={rental()} />}</Show>
       <Show when={props.canRecycle && props.stack.furniture.some(({ canRecycle }) => canRecycle)}>
         <span class={styles['recyclable']}>
           <ArtIcon name="recycle-mark" title="" />

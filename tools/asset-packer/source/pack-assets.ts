@@ -26,7 +26,7 @@ import { packFurnitureDescriptions, packFurnitureTitles } from './pack-furniture
 import { packFurnitureClasses } from './pack-furniture-classes.ts';
 import { packFurnitureGarments } from './pack-furniture-garments.ts';
 import { packFurnitureTraits } from './pack-furniture-traits.ts';
-import { packShopOfferIds, packWarehouseOfferIds } from './pack-offer-ids.ts';
+import { packRentOfferIds, packShopOfferIds, packWarehouseOfferIds } from './pack-offer-ids.ts';
 import { packPetTitles } from './pack-pet-titles.ts';
 import { packProductTitles } from './pack-product-titles.ts';
 import { packEffectNames, packPetNames } from './pack-art-names.ts';
@@ -84,6 +84,7 @@ await Promise.all([
   writeFile(join(outputFolder, 'furniture-class-titles.txt'), packFurnitureClassTitles(hotelTexts)),
   writeFile(join(outputFolder, 'furniture-colors.txt'), packFurnitureColors(furnitureCatalogue)),
   writeFile(join(outputFolder, 'shop-offer-ids.txt'), packShopOfferIds(furnitureCatalogue)),
+  writeFile(join(outputFolder, 'rent-offer-ids.txt'), packRentOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'warehouse-offer-ids.txt'), packWarehouseOfferIds(furnitureCatalogue)),
   writeFile(join(outputFolder, 'product-titles.txt'), packProductTitles(productCatalogue, furnitureCatalogue)),
   writeFile(join(outputFolder, 'badge-texts.txt'), badgeTexts),
