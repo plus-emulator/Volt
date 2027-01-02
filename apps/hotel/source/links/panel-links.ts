@@ -1,5 +1,6 @@
 import { CLUB_PAGE_LINK, type PanelName } from '@volt/interface';
 import { DONATE_TO_SELF, canUseChooser, chooseVisitedRoom, isRoomOwner } from '@volt/world';
+import { createTourTarget } from './guide-links.ts';
 import type { LinkReader, LinkReaders, LinkSources } from './link-target.ts';
 
 const INVENTORY_SECTIONS: ReadonlyMap<string, string> = new Map([
@@ -145,10 +146,12 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
     dailytasks: settings.hasDailyTasks === false ? () => ignoreLink : openProgress('daily-tasks'),
     friends: openFriends,
     'friends-messenger': openFriends,
-    help: ([action = '']) =>
-      action === 'report' && room.visit.phase === 'inside'
+    help: ([action = '']) => {
+      if (action === 'tour') return createTourTarget(sources);
+      return action === 'report' && room.visit.phase === 'inside'
         ? () => reportWindow.open(chooseVisitedRoom(room.visit))
-        : () => openPanel(HELP_PANELS.get(action) ?? 'safety'),
+        : () => openPanel(HELP_PANELS.get(action) ?? 'safety');
+    },
     inventory:
       ([, tab = '']) =>
       () =>

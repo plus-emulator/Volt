@@ -13,7 +13,10 @@ const packTexts = (texts: JsonObject, keyPattern: RegExp): string =>
     .join('\n');
 
 export const packMessageTexts = (texts: JsonObject): string =>
-  packTexts(texts, /^(?:notification|room\.error|mysterybox\.error)\./);
+  packTexts(texts, /^(?:notification|room\.error|mysterybox\.error|raid\.protection\.shadow_alert)\./);
+
+export const packNewcomerTexts = (texts: JsonObject): string =>
+  packTexts(texts, /^(?:nux|avatar\.widget\.nux)\.|^(?:generic\.proceed|tooltip\.habboclub)$/);
 
 const readListedText = (texts: JsonObject, key: string): unknown => {
   const text = texts[key];

@@ -9,7 +9,9 @@ import {
   createReportWindow,
   createRewardWindows,
   createRoomBrowsing,
+  createSignpost,
   createStaffWindows,
+  createTips,
   type ForumWindow,
   type GiftControls,
   type GroupControls,
@@ -18,7 +20,9 @@ import {
   type ReportWindow,
   type RewardWindows,
   type RoomBrowsing,
+  type Signpost,
   type StaffControls,
+  type Tips,
 } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { type Accessor, createSignal } from 'solid-js';
@@ -42,7 +46,9 @@ export interface InterfaceRequests extends PanelRequests {
   readonly hideBubbles: (isHidden: boolean) => void;
   readonly reportWindow: ReportWindow;
   readonly rewardWindows: RewardWindows;
+  readonly signpost: Signpost;
   readonly staff: Pick<StaffControls, 'commands' | 'loadCommands' | 'windows'>;
+  readonly tips: Tips;
 }
 
 export const createInterfaceRequests = (sources: RequestSources): InterfaceRequests => {
@@ -68,6 +74,8 @@ export const createInterfaceRequests = (sources: RequestSources): InterfaceReque
     ...panels,
     reportWindow: createReportWindow(reports),
     rewardWindows: createRewardWindows(room, wiredChests),
+    signpost: createSignpost(),
     staff: { commands: session.panelCommands.staff, loadCommands: session.loadPanelCommands, windows },
+    tips: createTips(session.panelCommands.newcomer.finishTips),
   };
 };

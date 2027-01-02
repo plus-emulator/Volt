@@ -859,6 +859,32 @@
       "accountId": "integer",
       "name": "string",
       "figure": "string"
+    },
+    "RoomQueuePlace": {
+      "name": "string",
+      "placesBefore": "integer"
+    },
+    "RoomQueueLine": {
+      "name": "string",
+      "target": "integer",
+      "places": "RoomQueuePlace[]"
+    },
+    "NewcomerGiftProduct": {
+      "code": "string",
+      "textKey": "string"
+    },
+    "NewcomerGift": {
+      "picture": "string",
+      "products": "NewcomerGiftProduct[]"
+    },
+    "NewcomerGiftStep": {
+      "day": "integer",
+      "step": "integer",
+      "gifts": "NewcomerGift[]"
+    },
+    "BotMenuChoice": {
+      "skill": "integer",
+      "value": "string"
     }
   },
   "incoming": {
@@ -883,7 +909,8 @@
     "roomRefused": {
       "header": 3697,
       "fields": {
-        "reason": "integer"
+        "reason": "integer",
+        "detail": "TrailingText"
       }
     },
     "hotelError": {
@@ -4316,6 +4343,123 @@
     "chatReviewDetached": {
       "header": 1776,
       "fields": {}
+    },
+    "experienceGiven": {
+      "header": 2039,
+      "fields": {
+        "level": "integer"
+      }
+    },
+    "firstRoomChosen": {
+      "header": 240,
+      "fields": {
+        "outcome": "short",
+        "roomId": "integer"
+      }
+    },
+    "roomConnected": {
+      "header": 1675,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "roomQueueShown": {
+      "header": 1828,
+      "fields": {
+        "roomId": "integer",
+        "lines": "RoomQueueLine[]"
+      }
+    },
+    "watchingStarted": {
+      "header": 2987,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "watchingEnded": {
+      "header": 3438,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "raidProtectionOffered": {
+      "header": 1961,
+      "fields": {
+        "roomId": "integer",
+        "canManage": "boolean"
+      }
+    },
+    "raidProtectionDescribed": {
+      "header": 2828,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
+      }
+    },
+    "raidProtectionAnswered": {
+      "header": 1665,
+      "fields": {
+        "roomId": "integer",
+        "result": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isRaidActive": "boolean",
+        "lastRaidTime": "integer"
+      }
+    },
+    "newcomerGiftsOffered": {
+      "header": 632,
+      "fields": {
+        "steps": "NewcomerGiftStep[]"
+      }
+    },
+    "missedGiftsOffered": {
+      "header": 1254,
+      "fields": {}
+    },
+    "botMenuChanged": {
+      "header": 2700,
+      "fields": {
+        "botId": "integer",
+        "choices": "BotMenuChoice[]"
+      }
+    },
+    "botMenuOpened": {
+      "header": 1536,
+      "fields": {
+        "botId": "integer"
+      }
+    },
+    "landmarkPointed": {
+      "header": 99,
+      "fields": {
+        "name": "string"
+      }
+    },
+    "requirementMissed": {
+      "header": 1744,
+      "fields": {
+        "requirement": "integer"
+      }
+    },
+    "linkFollowed": {
+      "header": 2414,
+      "fields": {
+        "link": "string"
+      }
     }
   },
   "panelPackets": [
@@ -4868,7 +5012,22 @@
     "checkPendingCase",
     "answerChatReviewOffer",
     "voteOnChat",
-    "leaveChatReview"
+    "leaveChatReview",
+    "raidProtectionDescribed",
+    "raidProtectionAnswered",
+    "requestRaidProtection",
+    "saveRaidProtection",
+    "chooseFirstRoom",
+    "newcomerGiftsOffered",
+    "missedGiftsOffered",
+    "botMenuChanged",
+    "botMenuOpened",
+    "landmarkPointed",
+    "requirementMissed",
+    "linkFollowed",
+    "takeNewcomerGifts",
+    "finishTips",
+    "answerMissedGifts"
   ],
   "outgoing": {
     "clientHello": {
@@ -7068,10 +7227,6 @@
         "answers": "string[]"
       }
     },
-    "enterRandomRoom": {
-      "header": 3579,
-      "fields": {}
-    },
     "requestNavigatorChoices": {
       "header": 103,
       "fields": {}
@@ -7642,6 +7797,60 @@
     "leaveChatReview": {
       "header": 2687,
       "fields": {}
+    },
+    "changeQueue": {
+      "header": 2789,
+      "fields": {
+        "target": "integer"
+      }
+    },
+    "requestRaidProtection": {
+      "header": 2491,
+      "fields": {
+        "roomId": "integer"
+      }
+    },
+    "saveRaidProtection": {
+      "header": 1629,
+      "fields": {
+        "roomId": "integer",
+        "isEnabled": "boolean",
+        "sensitivity": "integer",
+        "action": "integer",
+        "banSeconds": "integer",
+        "isGuardEnabled": "boolean",
+        "guardSeconds": "integer",
+        "guardSensitivity": "integer",
+        "isConfirmed": "boolean"
+      }
+    },
+    "enterSuggestedRoom": {
+      "header": 3579,
+      "fields": {
+        "suggestion": "string"
+      }
+    },
+    "chooseFirstRoom": {
+      "header": 3800,
+      "fields": {
+        "roomType": "string"
+      }
+    },
+    "takeNewcomerGifts": {
+      "header": 943,
+      "fields": {
+        "choices": "integer[]"
+      }
+    },
+    "finishTips": {
+      "header": 412,
+      "fields": {}
+    },
+    "answerMissedGifts": {
+      "header": 2208,
+      "fields": {
+        "answer": "integer"
+      }
     }
   }
 }

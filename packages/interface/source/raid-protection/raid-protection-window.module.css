@@ -1,0 +1,88 @@
+@layer components {
+  .settings {
+    --color-advice: #efb8c1;
+    --color-raid-card: #cecec7;
+    --color-raid: #c00;
+
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    box-sizing: border-box;
+    inline-size: 26.875rem;
+    max-inline-size: 100%;
+    padding: 0.625rem;
+  }
+
+  .card {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.6875rem 0.75rem 0.625rem;
+    border-radius: var(--radius-field);
+    background: var(--color-raid-card);
+
+    & > label {
+      gap: 0.625rem;
+      font-weight: bold;
+    }
+
+    &.advice {
+      min-block-size: 3.0625rem;
+      padding: 0.75rem 0.875rem;
+      background: var(--color-advice);
+    }
+  }
+
+  .explanation {
+    box-sizing: border-box;
+    min-block-size: 2rem;
+    margin: 0.4375rem 0 0.5625rem;
+    padding: 0.125rem 0.75rem 0.125rem 0.125rem;
+  }
+
+  .fields {
+    display: grid;
+    gap: 0.5rem;
+
+    & > label {
+      grid-template-columns: 1fr minmax(0, 11.875rem);
+      align-items: center;
+      padding-inline-start: 0.125rem;
+    }
+
+    & > label:has(:disabled) > :first-child {
+      opacity: 0.5;
+    }
+  }
+
+  .line {
+    margin: 0.5625rem 0.3125rem 0.6875rem;
+    border: 0;
+    border-block-start: 0.0625rem solid var(--color-field-border);
+
+    & + .fields {
+      margin-block-end: 0.0625rem;
+    }
+  }
+
+  .status {
+    box-sizing: border-box;
+    min-block-size: 1.125rem;
+    padding: 0.125rem;
+
+    &.alarm {
+      color: var(--color-raid);
+      font-weight: bold;
+    }
+  }
+
+  .commands {
+    display: flex;
+    justify-content: space-between;
+
+    & > button {
+      min-inline-size: 3.0625rem;
+      min-block-size: max(1.875rem, var(--size-control));
+      padding-inline: 0.5625rem;
+    }
+  }
+}

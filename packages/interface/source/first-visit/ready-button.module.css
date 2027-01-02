@@ -1,0 +1,34 @@
+@layer components {
+  .ready {
+    isolation: isolate;
+    position: relative;
+    min-inline-size: 7.1875rem;
+    block-size: max(2.5rem, var(--size-control));
+    padding: 0 2rem 0.125rem;
+    color: var(--color-text-on-dark);
+    font-size: var(--font-size-heading);
+    font-weight: bold;
+    white-space: nowrap;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 0 solid;
+      border-image: var(--art-ready-button);
+      content: "";
+    }
+
+    &:hover::before {
+      border-image: var(--art-ready-button-hovered);
+    }
+
+    &:active::before {
+      border-image: var(--art-ready-button-pressed);
+    }
+
+    &:disabled::before {
+      border-image: var(--art-ready-button-disabled);
+    }
+  }
+}

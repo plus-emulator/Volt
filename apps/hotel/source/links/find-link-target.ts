@@ -1,4 +1,5 @@
 import { isId } from './is-id.ts';
+import { createGuideLinks } from './guide-links.ts';
 import { createGroupLinks } from './group-links.ts';
 import type { LinkSources, LinkTarget } from './link-target.ts';
 import { createNavigatorLinks } from './navigator-links.ts';
@@ -13,6 +14,7 @@ export const findLinkTarget = (link: string, sources: LinkSources): LinkTarget |
   if (isId(section)) return () => sources.session.enterRoom(Number(section));
   const readers = {
     ...createGroupLinks(sources),
+    ...createGuideLinks(sources),
     ...createNavigatorLinks(sources),
     ...createPanelLinks(sources),
     ...createShopLinks(sources),

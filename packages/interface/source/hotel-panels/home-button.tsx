@@ -26,6 +26,7 @@ export const HomeButton = (props: HomeButtonProps) => {
       when={props.visit.phase !== 'outside'}
       fallback={
         <props.button
+          landmark="home-room"
           icon={<ArtIcon name="home-room" title="Home" />}
           iconAt={[6, 5]}
           title={readText(`toolbar.icon.${props.caption}.exitroom.home`)}
@@ -34,6 +35,7 @@ export const HomeButton = (props: HomeButtonProps) => {
       }
     >
       <props.button
+        landmark="hotel-view"
         icon={<ArtIcon name="hotel-view" title="Leave" />}
         iconAt={[8, 5]}
         title={readText(`toolbar.icon.${props.caption}.exitroom.hotelview`)}

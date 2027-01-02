@@ -93,6 +93,10 @@ import type {
   RankedContestant,
   MatchOffer,
   HelpPartner,
+  NewcomerGiftProduct,
+  NewcomerGift,
+  NewcomerGiftStep,
+  BotMenuChoice,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -635,6 +639,27 @@ const readHelpPartner = (reader: PacketReader): HelpPartner => ({
   accountId: reader.readInteger(),
   name: reader.readString(),
   figure: reader.readString(),
+});
+
+const readNewcomerGiftProduct = (reader: PacketReader): NewcomerGiftProduct => ({
+  code: reader.readString(),
+  textKey: reader.readString(),
+});
+
+const readNewcomerGift = (reader: PacketReader): NewcomerGift => ({
+  picture: reader.readString(),
+  products: reader.readList(readNewcomerGiftProduct),
+});
+
+const readNewcomerGiftStep = (reader: PacketReader): NewcomerGiftStep => ({
+  day: reader.readInteger(),
+  step: reader.readInteger(),
+  gifts: reader.readList(readNewcomerGift),
+});
+
+const readBotMenuChoice = (reader: PacketReader): BotMenuChoice => ({
+  skill: reader.readInteger(),
+  value: reader.readString(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2309,4 +2334,56 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [1776, () => ({ kind: 'chatReviewDetached' })],
+
+  [
+    2828,
+    (reader) => ({
+      kind: 'raidProtectionDescribed',
+      roomId: reader.readInteger(),
+      isEnabled: reader.readBoolean(),
+      sensitivity: reader.readInteger(),
+      action: reader.readInteger(),
+      banSeconds: reader.readInteger(),
+      isGuardEnabled: reader.readBoolean(),
+      guardSeconds: reader.readInteger(),
+      guardSensitivity: reader.readInteger(),
+      isRaidActive: reader.readBoolean(),
+      lastRaidTime: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1665,
+    (reader) => ({
+      kind: 'raidProtectionAnswered',
+      roomId: reader.readInteger(),
+      result: reader.readInteger(),
+      isEnabled: reader.readBoolean(),
+      sensitivity: reader.readInteger(),
+      action: reader.readInteger(),
+      banSeconds: reader.readInteger(),
+      isGuardEnabled: reader.readBoolean(),
+      guardSeconds: reader.readInteger(),
+      guardSensitivity: reader.readInteger(),
+      isRaidActive: reader.readBoolean(),
+      lastRaidTime: reader.readInteger(),
+    }),
+  ],
+
+  [632, (reader) => ({ kind: 'newcomerGiftsOffered', steps: reader.readList(readNewcomerGiftStep) })],
+
+  [1254, () => ({ kind: 'missedGiftsOffered' })],
+
+  [
+    2700,
+    (reader) => ({ kind: 'botMenuChanged', botId: reader.readInteger(), choices: reader.readList(readBotMenuChoice) }),
+  ],
+
+  [1536, (reader) => ({ kind: 'botMenuOpened', botId: reader.readInteger() })],
+
+  [99, (reader) => ({ kind: 'landmarkPointed', name: reader.readString() })],
+
+  [1744, (reader) => ({ kind: 'requirementMissed', requirement: reader.readInteger() })],
+
+  [2414, (reader) => ({ kind: 'linkFollowed', link: reader.readString() })],
 ]);

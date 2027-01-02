@@ -5,16 +5,20 @@ import {
   type NewRoom,
   type Room,
   type RoomListing,
+  type RoomQueue,
   type RoomSearch,
   type RoomTrail,
 } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 
+type RoomSuggestion = 'random_friending_room' | 'predefined_noob_lobby';
+
 interface NavigatorCommands {
   readonly describeRoom: (roomId: number) => void;
   readonly searchRooms: (search: RoomSearch) => void;
-  readonly enterRandomRoom: () => void;
+  readonly enterSuggestedRoom: (suggestion: RoomSuggestion) => void;
   readonly forgetRefusal: () => void;
+  readonly changeQueue: (line: RoomQueue['line']) => void;
   readonly startCreating: () => void;
   readonly createRoom: (room: NewRoom) => void;
   readonly chooseHomeRoom: (roomId: number) => void;
@@ -57,7 +61,7 @@ export const createRoomBrowsing = (room: Room, openNavigator: () => void): RoomB
   let widerSearch = EVERY_ROOM;
   room.subscribe(() => {
     const { phase, roomId } = room.visit;
-    const isOnTheWay = phase === 'entering' || phase === 'waitingAtDoor';
+    const isOnTheWay = phase !== 'outside' && phase !== 'inside';
     if (isOnTheWay && (roomId !== enteredId || roomId === lockedRoom()?.id)) stopAtDoor(undefined);
     enteredId = isOnTheWay ? roomId : 0;
   });

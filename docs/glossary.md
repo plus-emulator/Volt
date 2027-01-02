@@ -22,6 +22,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | extent          | How much of a section the hotel lists              | action             |
 | saved search    | A room search a player keeps                       | quick link         |
 | pane            | The side of the navigator with the saved searches  | sidebar, left pane |
+| first visit     | What a new player chooses before seeing the hotel  | onboarding         |
+| style           | The figure and name a new player starts with       | looks              |
+| first room      | The furnished room a new player starts with        | starter room       |
+| beginner        | A player whom the hotel calls very new             | noob, newbie       |
+| lobby offer     | The window that invites a beginner to a busy room  | popup              |
 | hotel view      | What a player sees outside every room              | lobby, desktop     |
 | reception       | The picture behind the hotel view                  | landing, backdrop  |
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
@@ -34,9 +39,13 @@ Use these words in names. Do not use the words in the last column for the same t
 | favourite       | A room, group or habbicon a player keeps at hand   | bookmark, star     |
 | home room       | The one room a player returns to with one press    | start room         |
 | ownership       | What a room's owner sees and changes about it      | administration     |
+| raid            | Many strangers who enter a room at the same time   | attack, flood      |
+| raid guard      | The part that stops visitors after a raid          | shield, block      |
 | filtered word   | A word the chat of a room replaces                 | banned word        |
 | club            | The paid membership with extra choices             | HC, VIP            |
 | visit           | How far the player is into entering a room         | session            |
+| room queue      | The line of players who wait for a full room       | waiting line       |
+| spectator       | A player who sees a room without an avatar in it   | viewer, watcher    |
 | room trail      | The rooms visited one after another since login    | history            |
 | zoom level      | How large a room is drawn, 0 to 5, usually 1       | scale              |
 | room shift      | The distance from the canvas corner to the room    | camera, offset     |
@@ -409,3 +418,13 @@ Use these words in names. Do not use the words in the last column for the same t
 | ranking part    | Up to 50 rows of a ranking, sent together          | chunk              |
 | benchmark       | The page that measures how fast rooms are drawn    | speed test         |
 | trial           | One room and activity that the benchmark measures  | scenario, scene    |
+| newcomer        | A player in the first days at the hotel            | new user, rookie   |
+| newcomer gift   | A present a newcomer picks on one of these days    | starter gift       |
+| missed gifts    | Newcomer gifts that a player never collected       | old gifts          |
+| bot guide       | The bot that shows a newcomer the hotel            | tutor, mentor      |
+| tour            | A walk through the hotel with a guide              | guide session      |
+| landmark        | A named control that the hotel can point at        | anchor, target     |
+| signpost        | The arrow next to a landmark                       | pointer, marker    |
+| tip             | A text bubble at a landmark, one at a time         | help bubble, hint  |
+| requirement     | What a player must do before a door lets them in   | condition          |
+| bot menu        | The choices a bot offers, such as its next line    | bot skills         |

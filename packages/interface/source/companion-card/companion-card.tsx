@@ -1,9 +1,10 @@
-import { type Avatar, type CompanionPermissions, findCompanionPermissions } from '@volt/world';
-import { createMemo, createSignal, Show } from 'solid-js';
+import { type Avatar, type CompanionPermissions, findCompanionPermissions, hasGuideChoices } from '@volt/world';
+import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
+import type { WindowTexts } from '../window-text-provider.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';
 import { BotFacts } from './bot-facts.tsx';
 import { CompanionButtons } from './companion-buttons.tsx';
@@ -13,15 +14,19 @@ import type { CompanionTask } from './companion-task.ts';
 import { CompanionTasks } from './companion-tasks.tsx';
 import { PetFacts } from './pet-facts.tsx';
 
-interface CompanionCardProps {
+interface CompanionFactsProps {
   readonly target: Avatar;
   readonly controls: HotelControls;
+}
+
+interface CompanionCardProps extends CompanionFactsProps {
+  readonly guideTexts: () => WindowTexts;
 }
 
 const hasSamePermissions = (first: CompanionPermissions, second: CompanionPermissions): boolean =>
   first.canChange === second.canChange && first.canPickUp === second.canPickUp && first.canMove === second.canMove;
 
-const CompanionFacts = (props: CompanionCardProps) => {
+const CompanionFacts = (props: CompanionFactsProps) => {
   const { announcements, badges, companions } = props.controls;
   const petNames = createMemo(() => companions.loadPetNames());
   return (
@@ -46,7 +51,8 @@ export const CompanionCard = (props: CompanionCardProps) => {
     followSource(room, () => findCompanionPermissions(room, player, props.target)),
     { equals: hasSamePermissions },
   );
-  const hasCommands = () => isPet() || permissions().canChange || permissions().canPickUp;
+  const hasCommands = () =>
+    isPet() || permissions().canChange || permissions().canPickUp || hasGuideChoices(props.target.botMenu);
   const hasMoreButtons = followSource(contributions.buttons.companion, ({ entries }) => entries.length > 0);
   loadPanelArt('companions');
   return (
@@ -70,7 +76,15 @@ export const CompanionCard = (props: CompanionCardProps) => {
       </SelectionCard>
       <CompanionTasks target={props.target} task={task()} controls={props.controls} onClose={closeTask} />
       <Show when={selection.isMenuOpen() && (hasCommands() || hasMoreButtons())}>
-        <CompanionMenu target={props.target} permissions={permissions()} controls={props.controls} onStart={setTask} />
+        <Loading>
+          <CompanionMenu
+            target={props.target}
+            permissions={permissions()}
+            controls={props.controls}
+            texts={props.guideTexts}
+            onStart={setTask}
+          />
+        </Loading>
       </Show>
     </>
   );

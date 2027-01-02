@@ -1,6 +1,7 @@
 import { createUniqueId, For } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import type { Landmark } from '../landmarks.ts';
 import type { SettingsSection } from '../settings-panel/settings-frame.tsx';
 import styles from './settings-menu.module.css';
 
@@ -21,7 +22,13 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
   const title = () => readText('widget.memenu.settings');
   return (
     <>
-      <button class={props.openerClass} type="button" title={title()} popovertarget={menuId}>
+      <button
+        class={props.openerClass}
+        type="button"
+        data-landmark={'settings' satisfies Landmark}
+        title={title()}
+        popovertarget={menuId}
+      >
         <ArtIcon name="settings" title={title()} />
       </button>
       <div id={menuId} class={styles['menu']} popover="auto">

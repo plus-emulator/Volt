@@ -1,0 +1,41 @@
+@layer components {
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .picture {
+    display: block;
+    inline-size: 100%;
+    block-size: 5.9375rem;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .summary {
+    margin: 0.8125rem 1.125rem;
+    color: #000;
+    font-family: volter, var(--font-interface);
+    font-size: var(--font-size-label);
+    line-height: 0.8125rem;
+  }
+
+  .accept {
+    --art-button: var(--art-lobby-offer-button);
+    --art-button-hovered: var(--art-lobby-offer-button-hovered);
+    --art-button-pressed: var(--art-lobby-offer-button-pressed);
+
+    display: grid;
+    align-self: end;
+    inline-size: 11.25rem;
+    margin: auto 0.375rem 0.3125rem;
+
+    & > button {
+      min-block-size: max(1.875rem, var(--size-control));
+      color: var(--color-text-on-dark);
+      font-weight: bold;
+    }
+  }
+}

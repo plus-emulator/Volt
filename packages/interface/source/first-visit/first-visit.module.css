@@ -1,0 +1,45 @@
+@layer components {
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:
+      var(--icon-first-visit-weave),
+      linear-gradient(#0c5a7f 1.5625rem, #0c3a65 3.125rem) #0c3a65;
+    color: var(--color-text-on-dark);
+    image-rendering: pixelated;
+    overflow: hidden auto;
+  }
+
+  .header {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: 1.9375rem;
+    box-sizing: border-box;
+    block-size: 6rem;
+    padding: 2.5rem 0 0 2.5rem;
+
+    @media (width < 64rem) {
+      align-items: center;
+      gap: 0.75rem;
+      block-size: auto;
+      padding: 0.75rem;
+    }
+  }
+
+  .title {
+    margin: 0.4375rem 0 0;
+    font-size: 2.5rem;
+    font-weight: normal;
+    line-height: 2.875rem;
+
+    @media (width < 64rem) {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.75rem;
+    }
+  }
+}

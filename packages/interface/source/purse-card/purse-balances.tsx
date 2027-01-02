@@ -41,6 +41,7 @@ export const PurseBalances = (props: PurseBalancesProps) => {
               class={styles['balance']}
               type="button"
               data-currency={findPointsName(balance().pointsType)}
+              data-landmark={findPointsName(balance().pointsType)}
               title={readPointsTitle(readText, balance().pointsType)}
               onClick={() => props.controls.links.follow(findCurrency(balance().pointsType)?.pageLink ?? SHOP_LINK)}
             >

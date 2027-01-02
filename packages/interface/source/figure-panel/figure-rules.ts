@@ -1,5 +1,6 @@
 const CLUB_MARK = 'c';
 const SOLD_MARK = 's';
+const STARTER_PLACE = /f(\d+)/;
 
 export interface Garment {
   readonly id: number;
@@ -7,6 +8,7 @@ export interface Garment {
   readonly colorCount: number;
   readonly isClubOnly: boolean;
   readonly isSold: boolean;
+  readonly starterPlace: number | undefined;
 }
 
 export interface FigureColor {
@@ -25,12 +27,14 @@ export type FigureRules = ReadonlyMap<string, GarmentType>;
 
 const readGarment = (entry: string): Garment => {
   const [id, gender = '', details = ''] = entry.split('.');
+  const starterPlace = STARTER_PLACE.exec(details)?.[1];
   return {
     id: Number(id),
     gender,
     colorCount: Number.parseInt(details, 10),
     isClubOnly: details.includes(CLUB_MARK),
     isSold: details.includes(SOLD_MARK),
+    starterPlace: starterPlace === undefined ? undefined : Number(starterPlace),
   };
 };
 

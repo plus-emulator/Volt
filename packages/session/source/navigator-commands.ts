@@ -1,9 +1,10 @@
 import {
   encodeAddFavourite,
+  encodeChangeQueue,
   encodeChangeSectionView,
   encodeChooseHomeRoom,
   encodeCreateRoom,
-  encodeEnterRandomRoom,
+  encodeEnterSuggestedRoom,
   encodeFoldSection,
   encodeForgetSearch,
   encodeRememberNavigatorWindow,
@@ -24,6 +25,7 @@ import {
   type NavigatorWindow,
   type NewRoom,
   type Room,
+  type RoomQueue,
   type RoomSearch,
   splitRoomQuery,
 } from '@volt/world';
@@ -35,6 +37,8 @@ import { LIST_VIEW, PICTURE_VIEW } from './section-views.ts';
 
 const CLOSED_PANE_WIDTH = 425;
 const OPEN_PANE_WIDTH = 578;
+
+const QUEUE_TARGETS: Readonly<Record<RoomQueue['line'], number>> = { spectators: 1, visitors: 2 };
 
 interface NavigatorWorld {
   readonly navigator: Navigator;
@@ -74,7 +78,7 @@ export class NavigatorCommands {
     this.#send(encodeSearchRooms({ category, query: sentText.trim() && joinRoomQuery({ filter, text: sentText }) }));
   };
 
-  readonly enterRandomRoom = (): void => this.#send(encodeEnterRandomRoom());
+  readonly enterSuggestedRoom = (suggestion: string): void => this.#send(encodeEnterSuggestedRoom({ suggestion }));
 
   readonly requestChoices = (): void => this.#send(encodeRequestNavigatorChoices());
 
@@ -111,6 +115,10 @@ export class NavigatorCommands {
   };
 
   readonly forgetRefusal = (): void => this.#room.forgetRefusal();
+
+  readonly changeQueue = (line: RoomQueue['line']): void => {
+    this.#send(encodeChangeQueue({ target: QUEUE_TARGETS[line] }));
+  };
 
   readonly startCreating = (): void => {
     this.#navigator.limitOwnRooms(undefined);
