@@ -2,6 +2,6 @@
   "id": "cyberpunk",
   "name": "Cyberpunk",
   "version": "1.0.0",
-  "contract": "2.0",
-  "styles": ["cyberpunk.css"]
+  "contract": "2.1",
+  "styles": ["shapes.css", "cyberpunk.css"]
 }

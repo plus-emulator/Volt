@@ -29,7 +29,7 @@ export interface ThemeManifest {
   readonly entry: string | undefined;
 }
 
-export const THEME_CONTRACT = '2.0';
+export const THEME_CONTRACT = '2.1';
 export const STANDARD_THEME_ID = 'standard';
 
 const VALUE_NAME = /^--[a-z][a-z\d-]*$/;

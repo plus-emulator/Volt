@@ -43,7 +43,7 @@ export class Wardrobe {
     try {
       const { wearTheme } = await loadThemeFiles();
       const worn = await wearTheme(themeId, leaving.signal);
-      if (!worn) return;
+      if (!worn || leaving.signal.aborted) return;
       this.#setSettings(worn.settings);
       this.#runCode(worn, leaving.signal, fail);
     } catch (error) {

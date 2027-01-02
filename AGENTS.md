@@ -40,7 +40,7 @@ Volt 2 is a browser client for PlusEMU hotels: a Solid interface over our own We
 - A lazy panel loads through `LoadedPanel`, with its condition in `when`, so one panel's loading never holds another part of the interface.
 - A window's components share its folder and may share its CSS Module. A part that two windows use gets its own folder.
 - A text size or radius that equals a token is written as that token, and `pnpm check` refuses the number. A colour that means the same in several windows is a token too. A colour of one window, and a size that equals no token, stay in the stylesheet of their window.
-- A window's colour that must change with a theme, such as text or the sheet behind it, is written as `var(--themed-<role>, <official colour>)`. Use a role that `themes/shared/shapes.css` or both official themes set. No file of the client sets a role. A shared part that a theme must reshape gets a `data-part` name, and a theme never selects a class.
+- A window's colour that must change with a theme, such as text or the sheet behind it, is written as `var(--themed-<role>, <official colour>)`. Use a role that `themes/shared/public/shapes.css` or both official themes set. No file of the client sets a role. A shared part that a theme must reshape gets a `data-part` name, and a theme never selects a class.
 - Tokens that the first room shows are in `design-tokens.css`, all others in `window-foundation.css`. A lazy part that reads the second file, or scrolls, imports it.
 - A component works with a mouse at 1280×720 and with touch at 390×844, where a control is at least 44 px.
 

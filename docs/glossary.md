@@ -326,7 +326,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | bubble          | The shape around one line of chat                  | balloon            |
 | dark mode       | The dark colours of a theme, switched by a player  | night mode         |
 | glass clarity   | How far windows let the room show through          | opacity, blur      |
-| glass frost     | How opaque glass is, from 0 (clear) to 1           | blur               |
+| glass frost     | How opaque glass is: 0 to 100, in CSS 0 to 1       | blur               |
 | themed role     | `--themed-<role>`: a value that only themes set    | theme token        |
 | named part      | `data-part`: what a theme may select on a page     | hook, theme class  |
 | theme values    | The values that make one theme differ from another | palette, colours   |

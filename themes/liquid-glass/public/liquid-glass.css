@@ -1,5 +1,3 @@
-@import url("shapes.css");
-
 @layer theme {
   :root {
     --themed-round: 1;

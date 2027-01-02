@@ -28,12 +28,20 @@ const setRootValue = (name: string, value: string, leaveSignal: AbortSignal): vo
   leaveSignal.addEventListener('abort', () => style.removeProperty(name), { once: true });
 };
 
-const addThemeStyles = (url: string, leaveSignal: AbortSignal): void => {
+const addThemeStyles = async (url: string, leaveSignal: AbortSignal): Promise<void> => {
   const sheet = document.createElement('link');
+  const { promise, reject, resolve } = Promise.withResolvers<void>();
+  sheet.addEventListener('load', () => resolve());
+  sheet.addEventListener('error', () => reject(new Error(`${url} did not load`)));
   sheet.rel = 'stylesheet';
   sheet.href = url;
   document.body.append(sheet);
-  leaveSignal.addEventListener('abort', () => sheet.remove(), { once: true });
+  const leave = (): void => {
+    sheet.remove();
+    resolve();
+  };
+  leaveSignal.addEventListener('abort', leave, { once: true });
+  await promise;
 };
 
 const writePicture = (filesUrl: string, picture: string | StretchedPicture): string => {
@@ -52,6 +60,6 @@ export const wearTheme = async (themeId: string, leaveSignal: AbortSignal): Prom
     setRootValue(`--${name}`, writePicture(filesUrl, picture), leaveSignal);
   }
   const settings = startThemeSettings(manifest, leaveSignal);
-  for (const path of manifest.styles ?? []) addThemeStyles(`${filesUrl}/${path}`, leaveSignal);
+  await Promise.all((manifest.styles ?? []).map((path) => addThemeStyles(`${filesUrl}/${path}`, leaveSignal)));
   return { manifest, filesUrl, settings };
 };

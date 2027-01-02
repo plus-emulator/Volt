@@ -11,7 +11,7 @@ Clone the client at the version your hotel runs and run `pnpm install`. Make the
   "id": "evening",
   "name": "Evening",
   "version": "1.0.0",
-  "contract": "2.0",
+  "contract": "2.1",
   "values": {
     "--color-heading": "#7a3b69",
     "--color-focus": "#ffb870"
@@ -36,7 +36,7 @@ Most themes need nothing more.
 - `--themed-<role>`, which replaces a colour that one window writes itself, such as `--themed-text` and `--themed-sheet`. Liquid glass sets all of them. A role that you leave out keeps the official colour.
 - The parts that the components name with `data-part`, such as `panel`, `tab` and `button`. [Decision 214](decisions/0214-named-parts-for-themes.md) lists them.
 
-The build copies `themes/shared` into every theme. Start a stylesheet with `@import url("shapes.css");` to get the shapes of Liquid glass and Cyberpunk. They take the official art away, so such a theme must set every role. `--themed-round` is 1 for round corners and 0 for square ones. `themes/cyberpunk` is the shorter example.
+The build copies `shapes.css` from `themes/shared/public` into every theme, so no file of your own may have that name. Write `"styles": ["shapes.css", "evening.css"]` to get the shapes of Liquid glass and Cyberpunk. They take the official art away, so such a theme must set every role. `--themed-round` is 1 for round corners and 0 for square ones. `themes/cyberpunk` is the shorter example.
 
 With `"hasDarkMode": true` in `theme.json` the settings get a Dark mode switch. While it is on, the page has the attribute `data-dark`, so write the dark colours under `:root[data-dark]`. With `"hasGlassClarity": true` they get a Glass clarity slider, and `--glass-frost` holds its place from 0 (clear) to 1 (frosted).
 
