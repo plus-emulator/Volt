@@ -4,6 +4,7 @@ import { LinkButton } from '../link-button/link-button.tsx';
 import { HolderChoice } from '../wired-fields/holder-choice.tsx';
 import { type FieldOption, RadioRows } from '../wired-fields/option-rows.tsx';
 import { titled } from '../wired-fields/plain-fields.tsx';
+import sectionStyles from '../wired-fields/section.module.css';
 import { Section } from '../wired-fields/section.tsx';
 import { SourceStepper } from '../wired-fields/source-stepper.tsx';
 import { PICK_LISTS, SECOND_PICKS } from './pick-section.tsx';
@@ -107,7 +108,7 @@ export const SourceSection = (props: SourceSectionProps) => {
           <Show when={quantified}>{(choice) => <Quantifier form={props.form} quantified={choice()} />}</Show>
           <For each={rows}>
             {(row) => (
-              <fieldset class={styles['plain']} disabled={!props.form.isRowUsed(row)}>
+              <fieldset class={sectionStyles['group']} disabled={!props.form.isRowUsed(row)}>
                 <Section
                   title={props.form.text(row.title)}
                   aside={
