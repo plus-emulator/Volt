@@ -2,9 +2,10 @@ import { type Backdrop, type FurnitureReference, readBackdrop, type Room, type R
 import type { DrawUrgency, FrameBudget } from '../frame-budget.ts';
 import type { Point } from '../projection.ts';
 import type { Sprite, SpriteOwner } from '../sprite.ts';
+import type { PositionedFurniture } from './compose-furniture.ts';
 import { FirstBuild } from './first-build.ts';
 import type { FurnitureArt } from './furniture-art.ts';
-import { type FurnitureChange, FurnitureDisplay } from './furniture-display.ts';
+import { type FurnitureChange, FurnitureDisplay, type RedrawnFurniture } from './furniture-display.ts';
 import { FurnitureSounds } from './furniture-sounds.ts';
 import { hangFurniture } from './hang-furniture.ts';
 import type { FurnitureLookLoader, PictureLoader } from './look-loader.ts';
@@ -18,7 +19,7 @@ interface FurnishingOptions {
   readonly room: Room;
   readonly artSource: FurnitureArtSource;
   readonly onChange: () => void;
-  readonly onFloorChange: () => void;
+  readonly onBackdropChange: () => void;
   readonly onWallChange: () => void;
 }
 
@@ -31,6 +32,7 @@ export class Furnishings {
   readonly sounds = new FurnitureSounds();
   readonly #options: FurnishingOptions;
   readonly #firstBuild = new FirstBuild();
+  #backdropFurniture: PositionedFurniture | undefined;
 
   constructor(furnishingOptions: FurnishingOptions) {
     this.#options = furnishingOptions;
@@ -57,10 +59,7 @@ export class Furnishings {
   }
 
   get backdrop(): Backdrop | undefined {
-    for (const { furniture, look } of this.floor.placedFurniture) {
-      if (look.art.purpose === 'backdrop') return readBackdrop(furniture);
-    }
-    return undefined;
+    return this.#backdropFurniture && readBackdrop(this.#backdropFurniture);
   }
 
   findArt({ id, kind }: FurnitureReference): FurnitureArt | undefined {
@@ -108,13 +107,30 @@ export class Furnishings {
   update(now: number): FurnitureChange {
     const floor = this.floor.update(now);
     const wall = this.wall.update(now);
-    if (hasOtherFurniture(floor)) this.#options.onFloorChange();
+    if (this.#canChangeBackdrop(floor)) {
+      this.#backdropFurniture = this.#findBackdropFurniture();
+      this.#options.onBackdropChange();
+    }
     if (hasOtherFurniture(wall)) this.#options.onWallChange();
     return {
       hasNewFurniture: floor.hasNewFurniture || wall.hasNewFurniture,
       hasLostFurniture: floor.hasLostFurniture || wall.hasLostFurniture,
       redrawnFurniture: [...floor.redrawnFurniture, ...wall.redrawnFurniture],
     };
+  }
+
+  #canChangeBackdrop({ hasLostFurniture, hasNewFurniture, redrawnFurniture }: FurnitureChange): boolean {
+    if (hasLostFurniture) return true;
+    const canChange = ({ placed: { furniture, look } }: RedrawnFurniture): boolean =>
+      look.art.purpose === 'backdrop' || furniture.id === this.#backdropFurniture?.id;
+    return hasNewFurniture && redrawnFurniture.some(canChange);
+  }
+
+  #findBackdropFurniture(): PositionedFurniture | undefined {
+    for (const { furniture, look } of this.floor.placedFurniture) {
+      if (look.art.purpose === 'backdrop') return furniture;
+    }
+    return undefined;
   }
 
   #rehang(): void {

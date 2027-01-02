@@ -68,7 +68,7 @@ export class RoomScene {
       room,
       artSource,
       onChange: () => this.#refresh(),
-      onFloorChange: () => this.#light.lookAgain(),
+      onBackdropChange: () => this.#light.lookAgain(),
       onWallChange: () => this.#scenery.lookAgain(),
     });
     this.dressedFurniture = new DressedFurniture({

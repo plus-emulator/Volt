@@ -1,4 +1,13 @@
-import { type Backdrop, mixTone, type MoodLightPreset, readMoodLight, type Room, type RoomChange } from '@volt/world';
+import {
+  type Backdrop,
+  type FurnitureReference,
+  mixTone,
+  type MoodLightPreset,
+  readMoodLight,
+  type Room,
+  type RoomChange,
+  type WallFurniture,
+} from '@volt/world';
 import type { RoomSurfaces } from './build-surfaces.ts';
 import { shade, type Surface } from './surface.ts';
 import { WHITE } from '../sprite.ts';
@@ -41,12 +50,9 @@ const castLight = ({ color, intensity, isForSurfacesOnly }: MoodLightPreset): Om
   return isForSurfacesOnly ? { surfaces: light, everything: WHITE } : { surfaces: WHITE, everything: light };
 };
 
-const findMoodLight = (room: Room): MoodLightPreset | undefined => {
-  for (const { state } of room.wallFurniture.values()) {
-    const moodLight = readMoodLight(state);
-    if (moodLight?.isOn) return moodLight.preset;
-  }
-  return undefined;
+const readBurningLight = (furniture: WallFurniture | undefined): MoodLightPreset | undefined => {
+  const moodLight = furniture && readMoodLight(furniture.state);
+  return moodLight?.isOn ? moodLight.preset : undefined;
 };
 
 const isSameLight = (first: LightColors, second: LightColors): boolean =>
@@ -56,6 +62,7 @@ export class RoomLight {
   readonly #room: Room;
   readonly #findBackdrop: () => Backdrop | undefined;
   #preview: MoodLightPreset | undefined;
+  #moodLight: WallFurniture | undefined;
   #isOutdated = false;
   #start = DAYLIGHT;
   #target = DAYLIGHT;
@@ -90,8 +97,12 @@ export class RoomLight {
   }
 
   follow(change: RoomChange): void {
-    if (change.kind === 'furniture') this.lookAgain();
+    if (change.kind === 'furniture' && this.#canChangeMoodLight(change.furniture)) {
+      this.#moodLight = this.#room.wallFurniture.values().find(readBurningLight);
+      this.lookAgain();
+    }
     if (change.kind !== 'cleared') return;
+    this.#moodLight = undefined;
     this.#preview = undefined;
     this.#target = DAYLIGHT;
     this.#colors = DAYLIGHT;
@@ -99,7 +110,7 @@ export class RoomLight {
 
   update(now: number): boolean {
     if (this.nextChangeAt > now) return false;
-    if (this.#isOutdated) this.#aim(this.#preview ?? findMoodLight(this.#room), now);
+    if (this.#isOutdated) this.#aim(this.#preview ?? readBurningLight(this.#moodLight), now);
     const share = (now - this.#changedAt) / FADE_MILLISECONDS;
     this.#colors =
       share >= 1
@@ -120,6 +131,11 @@ export class RoomLight {
       this.#litSurfaces = { bare, light, lit: { doorway: lightAll(bare.doorway), interior: lightAll(bare.interior) } };
     }
     return this.#litSurfaces.lit;
+  }
+
+  #canChangeMoodLight({ id, kind }: FurnitureReference): boolean {
+    if (kind === 'floor') return false;
+    return id === this.#moodLight?.id || readBurningLight(this.#room.wallFurniture.get(id)) !== undefined;
   }
 
   #aim(preset: MoodLightPreset | undefined, now: number): void {
