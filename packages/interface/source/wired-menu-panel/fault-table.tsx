@@ -1,5 +1,6 @@
 import type { WiredFault } from '@volt/world';
 import { measureAge } from '../measure-age.ts';
+import { MILLISECONDS_PER_SECOND } from '../milliseconds-per-second.ts';
 import { useWiredTexts, type WiredTextReader } from '../wired-texts.tsx';
 import type { WiredColumn } from '../wired-table/wired-table-row.tsx';
 import { WiredTable } from '../wired-table/wired-table.tsx';
@@ -15,7 +16,6 @@ interface FaultRow {
 }
 
 const FEWEST_UNITS = 3;
-const MILLISECONDS_PER_SECOND = 1000;
 const DATE_TIME = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'medium' });
 
 const describeAge = (text: WiredTextReader, happenedAt: number): string => {
