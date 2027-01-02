@@ -21,6 +21,7 @@ interface ClubButtonProps {
 export const ClubButton = (props: ClubButtonProps) => {
   const readText = useFirstRoomTexts();
   const { club, commands } = props.controls;
+  const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
   const minutesLeft = followSource(club, ({ membership }) => membership?.minutesLeft ?? 0);
   const describeTimeLeft = (): string => {
     const { amount, unit } = measureAge(minutesLeft() * SECONDS_PER_MINUTE, FEWEST_UNITS);
@@ -29,10 +30,9 @@ export const ClubButton = (props: ClubButtonProps) => {
   const [button, setButton] = createSignal<HTMLButtonElement>();
   createEffect(
     followSource(club, ({ membership }) => membership),
-    (membership, known) => {
+    (_membership, known) => {
       const opener = untrack(button);
-      const isMember = (membership?.minutesLeft ?? 0) > 0;
-      if (known && isMember && opener) bounce(opener, NEWS_JUMP, NEWS_BOUNCE_MILLISECONDS);
+      if (known && club.hasTimeLeft && opener) bounce(opener, NEWS_JUMP, NEWS_BOUNCE_MILLISECONDS);
     },
   );
   onSettled(commands.requestMembership);
@@ -47,10 +47,7 @@ export const ClubButton = (props: ClubButtonProps) => {
       onClick={() => props.onPress()}
     >
       <ArtIcon name="club" title="" />
-      <Show
-        when={minutesLeft() > 0}
-        fallback={<b class={styles['join']}>{readText('purse.clubdays.zero.amount.text')}</b>}
-      >
+      <Show when={isMember()} fallback={<b class={styles['join']}>{readText('purse.clubdays.zero.amount.text')}</b>}>
         {describeTimeLeft()}
       </Show>
     </button>

@@ -65,7 +65,7 @@ export const ClubGiftsPage = (props: ClubGiftsPageProps) => {
   const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   const listed = followSource(club, ({ gifts }) => gifts);
   const elapsedDays = followSource(club, ({ membership }) => membership?.elapsedDays ?? 0);
-  const isMember = followSource(club, ({ membership }) => (membership?.minutesLeft ?? 0) > 0);
+  const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
   const { ask, chosen, confirmation, take } = createGiftChoice(props.controls);
   const canTake = (gift: ClubGift) => (listed()?.availableCount ?? 0) > 0 && gift.isUnlocked;
   onSettled(commands.requestGifts);

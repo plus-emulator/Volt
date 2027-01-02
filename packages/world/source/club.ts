@@ -48,6 +48,10 @@ export class Club extends Subscribable<[ClubChange]> {
     return this.#membership;
   }
 
+  get hasTimeLeft(): boolean {
+    return (this.#membership?.minutesLeft ?? 0) > 0;
+  }
+
   get offers(): readonly ClubOffer[] | undefined {
     return this.#offers;
   }

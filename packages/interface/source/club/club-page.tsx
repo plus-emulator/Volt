@@ -1,5 +1,5 @@
 import { createHelpOpener } from '../help-page-opener.ts';
-import type { CataloguePage, ClubOffer, Membership } from '@volt/world';
+import type { CataloguePage, ClubOffer } from '@volt/world';
 import { For, onCleanup, onSettled, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
@@ -21,13 +21,12 @@ interface ClubPageProps {
   >;
 }
 
-const ClubInvitation = (props: { readonly membership: Membership | undefined }) => {
+const ClubInvitation = (props: { readonly isMember: boolean; readonly minutesLeft: number }) => {
   const readText = useWindowTexts();
-  const minutesLeft = () => props.membership?.minutesLeft ?? 0;
   return (
     <div class={styles['copy']}>
       <Show
-        when={minutesLeft() > 0}
+        when={props.isMember}
         fallback={
           <>
             <strong>{readText('catalog.vip.buy.title')}</strong>
@@ -37,7 +36,10 @@ const ClubInvitation = (props: { readonly membership: Membership | undefined }) 
       >
         <strong>{readText('catalog.vip.extend.title')}</strong>
         <span>
-          <StyledText name="catalog.vip.extend.info" values={{ days: Math.ceil(minutesLeft() / MINUTES_PER_DAY) }} />
+          <StyledText
+            name="catalog.vip.extend.info"
+            values={{ days: Math.ceil(props.minutesLeft / MINUTES_PER_DAY) }}
+          />
         </span>
       </Show>
     </div>
@@ -83,7 +85,8 @@ export const ClubPage = (props: ClubPageProps) => {
   const readText = useWindowTexts();
   const { catalogue } = props.controls.catalogue;
   const { club, commands } = props.controls.club;
-  const membership = followSource(club, (source) => source.membership);
+  const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
+  const minutesLeft = followSource(club, ({ membership }) => membership?.minutesLeft ?? 0);
   const offers = followSource(club, (source) => source.offers ?? []);
   loadPanelArt('club-page');
   onSettled(commands.requestOffers);
@@ -99,17 +102,12 @@ export const ClubPage = (props: ClubPageProps) => {
           <img class={styles['teaser']} src={props.controls.locateImage(`catalogue/${image()}.gif`)} alt="" />
         )}
       </Show>
-      <ClubInvitation membership={membership()} />
+      <ClubInvitation isMember={isMember()} minutesLeft={minutesLeft()} />
       <ul class={styles['cards']}>
         <For each={offers()} keyed={({ id }) => id}>
           {(offer) => (
             <li>
-              <MembershipCard
-                page={props.page}
-                offer={offer()}
-                isMember={(membership()?.minutesLeft ?? 0) > 0}
-                controls={props.controls}
-              />
+              <MembershipCard page={props.page} offer={offer()} isMember={isMember()} controls={props.controls} />
             </li>
           )}
         </For>

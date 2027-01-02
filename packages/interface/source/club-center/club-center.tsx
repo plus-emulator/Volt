@@ -105,6 +105,7 @@ export const ClubCenter = (props: ClubCenterProps) => {
   const readText = useWindowTexts();
   const { club, commands } = props.controls.club;
   const membership = followSource(club, (source) => source.membership);
+  const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
   const payday = followSource(club, (source) => source.payday);
   const giftCount = followSource(club, (source) => source.gifts?.availableCount ?? 0);
   const figure = followSource(props.controls.player, ({ details }) => details?.figure ?? '');
@@ -113,7 +114,6 @@ export const ClubCenter = (props: ClubCenterProps) => {
     const code = badge();
     return code && props.controls.badges.locateBadge(code);
   };
-  const isMember = () => (membership()?.minutesLeft ?? 0) > 0;
   const follow = (link: string): void => props.controls.links.follow(link);
   onSettled(() => commands.requestOffers());
   onSettled(() => commands.requestGifts());
