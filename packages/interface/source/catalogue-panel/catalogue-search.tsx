@@ -99,10 +99,12 @@ const followChoice = (props: SearchResultsProps) => {
     props.offers.find(({ offerId }) => offerId === previous?.offerId),
   );
   const foundOffer = followSource(props.controls.catalogue.catalogue, (catalogue) => catalogue.foundOffer);
-  const shownOffer = () => {
+  const shownOffer = createMemo<CatalogueOffer | undefined>((shown) => {
+    const chosenId = chosen()?.offerId;
+    if (shown?.id === chosenId) return shown;
     const offer = foundOffer();
-    return offer && offer.id === chosen()?.offerId ? offer : undefined;
-  };
+    return offer?.id === chosenId ? offer : undefined;
+  });
   const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
   const carry = createOfferPuller(
     {
