@@ -2143,5 +2143,8 @@ export const encodeChooseRoomCategory = (packet: {
 export const encodeClassifyRoomPlayers = (packet: { readonly className: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(611).writeString(packet.className).finish();
 
-export const encodeClassifyFriends = (packet: { readonly className: string }): Uint8Array<ArrayBuffer> =>
+export const encodeVisitPlayer = (packet: { readonly playerName: string }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3641).writeString(packet.playerName).finish();
+
+export const encodeClassifyHotelPlayers = (packet: { readonly className: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1114).writeString(packet.className).finish();

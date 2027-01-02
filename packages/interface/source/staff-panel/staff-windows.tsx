@@ -3,6 +3,7 @@ import { PanelCall } from '../panel/panel-call.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import type { StaffWindow } from '../staff-controls.ts';
 import { followStaffAnswer } from './follow-staff-answer.ts';
+import { ClassesWindow } from './classes-window.tsx';
 import { ChatLogWindow } from './chat-log-window.tsx';
 import { ReportBrowser } from './report-browser.tsx';
 import { ReportHandler } from './report-handler.tsx';
@@ -32,6 +33,9 @@ const StaffWindowView = (props: StaffWindowProps & { readonly window: StaffWindo
       </Match>
       <Match when={props.window.kind === 'reports'}>
         <ReportBrowser {...props} />
+      </Match>
+      <Match when={props.window.kind === 'classes'}>
+        <ClassesWindow players={answer.classifiedPlayers()} {...props} />
       </Match>
       <Match when={props.window.kind === 'report'}>
         <ReportHandler id={id()} {...props} />

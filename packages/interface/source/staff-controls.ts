@@ -10,6 +10,8 @@ import { type Accessor, createSignal } from 'solid-js';
 
 interface StaffCommands {
   readonly inspectPlayer: (accountId: number) => void;
+  readonly classifyPlayers: (place: 'hotel' | 'room', className: string) => void;
+  readonly visitPlayer: (playerName: string) => void;
   readonly inspectRoom: (roomId: number) => void;
   readonly openPastVisits: (accountId: number) => void;
   readonly openPlayerChat: (accountId: number) => void;
@@ -29,7 +31,8 @@ interface StaffCommands {
 type NumberedKind =
   'message' | 'sanction' | 'report' | 'player' | 'visits' | 'room' | 'playerChat' | 'reportChat' | 'roomChat';
 
-export type StaffWindow = { readonly kind: 'start' | 'reports' } | { readonly kind: NumberedKind; readonly id: number };
+export type StaffWindow =
+  { readonly kind: 'start' | 'reports' | 'classes' } | { readonly kind: NumberedKind; readonly id: number };
 
 type OpenStaffWindow = StaffWindow & { readonly callCount: number };
 

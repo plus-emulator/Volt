@@ -2,12 +2,13 @@ import { canUseChooser, DONATE_TO_SELF, type Expression, isRoomOwner } from '@vo
 import { askToCollect } from './ask-to-collect.ts';
 import { askToReload } from './ask-to-reload.ts';
 import type { ControlSources } from '../controls/hotel-controls.ts';
+import { classifyPlayers } from './classify-players.ts';
 import { shakeRoom, swingRoom } from './play-room-prank.ts';
 import { saveScreenshot } from './save-screenshot.ts';
 import { showClientCard, showPluginCard } from './show-client-card.ts';
 
 interface ChatCommand {
-  readonly run: (sources: ControlSources, word: string) => void;
+  readonly run: (sources: ControlSources, word: string, nextWord: string) => void;
   readonly canRun?: (sources: ControlSources) => boolean;
   readonly isAlsoSaid?: boolean;
 }
@@ -22,6 +23,8 @@ const express =
 const isClubMember = ({ world }: ControlSources): boolean => world.player.isClubMember;
 
 const readNumber = (word: string): number | undefined => (/^\d+$/.test(word) ? Number(word) : undefined);
+
+const isStaff = ({ world }: ControlSources): boolean => world.player.permissions.has('moderation.tool');
 
 const LAUGH: ChatCommand = { run: express('laugh'), canRun: isClubMember, isAlsoSaid: true };
 const WAVE: ChatCommand = { run: express('wave') };
@@ -60,7 +63,7 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
     {
       run: (sources, word) => {
         const signNumber = readNumber(word);
-        if (signNumber !== undefined && signNumber <= HIGHEST_SIGN) express('sign', signNumber)(sources, word);
+        if (signNumber !== undefined && signNumber <= HIGHEST_SIGN) express('sign', signNumber)(sources, word, '');
       },
     },
   ],
@@ -136,7 +139,16 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':volt', CLIENT_CARD],
   [':nitro', CLIENT_CARD],
   [':billsonnn', CLIENT_CARD],
-  [':clientplugins', { run: showPluginCard, canRun: ({ world }) => world.player.permissions.has('moderation.tool') }],
+  [':clientplugins', { run: showPluginCard, canRun: isStaff }],
+  [':uc', { run: classifyPlayers, canRun: isStaff }],
+  [
+    ':visit',
+    {
+      run: ({ session }, word) => {
+        if (word) session.panelCommands.staff.visitPlayer(word);
+      },
+    },
+  ],
   [':fps', FRAME_RATE],
   [':togglefps', FRAME_RATE],
 ]);
@@ -148,9 +160,9 @@ const nameSelectedAvatar = (line: string, { stage }: ControlSources): string => 
 
 export const runChatCommand = (typedLine: string, sources: ControlSources): string => {
   const line = nameSelectedAvatar(typedLine, sources);
-  const [name = '', word = ''] = line.split(/\s+/);
+  const [name = '', word = '', nextWord = ''] = line.split(/\s+/);
   const command = COMMANDS.get(name.toLowerCase());
   if (!command || command.canRun?.(sources) === false) return line;
-  command.run(sources, word);
+  command.run(sources, word, nextWord);
   return command.isAlsoSaid ? line : '';
 };

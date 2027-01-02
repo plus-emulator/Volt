@@ -104,7 +104,12 @@ export interface NextSanction {
   readonly hours: number;
 }
 
+export interface ClassifiedPlayer extends NamedPlayer {
+  readonly className: string;
+}
+
 export type StaffAnswer =
+  | { readonly kind: 'classes'; readonly id: number; readonly players: readonly ClassifiedPlayer[] }
   | { readonly kind: 'playerSanction' | 'reportSanction'; readonly id: number; readonly sanction: NextSanction }
   | { readonly kind: 'player'; readonly id: number; readonly record: PlayerRecord }
   | { readonly kind: 'visits'; readonly id: number; readonly playerName: string; readonly visits: readonly PastVisit[] }

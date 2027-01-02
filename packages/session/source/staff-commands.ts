@@ -1,5 +1,7 @@
 import {
   encodeAddressRoom,
+  encodeClassifyHotelPlayers,
+  encodeClassifyRoomPlayers,
   encodeCloseReports,
   encodeCloseReportWithSanction,
   encodeCloseRoom,
@@ -13,6 +15,7 @@ import {
   encodeRequestReportChat,
   encodeRequestRoomChat,
   encodeTakeReports,
+  encodeVisitPlayer,
 } from '@volt/protocol/panel-packets.ts';
 import type { NextSanctionOrder, ReportVerdict, RoomClosing, SanctionOrder, SanctionSubject } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
@@ -33,6 +36,16 @@ export class StaffCommands {
 
   readonly inspectPlayer = (accountId: number): void => {
     this.#send(encodeInspectPlayer({ accountId }));
+  };
+
+  readonly classifyPlayers = (place: 'hotel' | 'room', className: string): void => {
+    this.#send(
+      place === 'hotel' ? encodeClassifyHotelPlayers({ className }) : encodeClassifyRoomPlayers({ className }),
+    );
+  };
+
+  readonly visitPlayer = (playerName: string): void => {
+    this.#send(encodeVisitPlayer({ playerName }));
   };
 
   readonly inspectRoom = (roomId: number): void => {

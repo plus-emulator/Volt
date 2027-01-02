@@ -2,6 +2,7 @@ import type { ChatRecord, StaffDesk } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 
 const NO_TRADE_LOCK = '0';
+const ONLY_LIST = 0;
 
 const readReportChat = (chat: ChatRecord, reportedId: number): ChatRecord => ({
   ...chat,
@@ -25,6 +26,12 @@ export const applyStaffPacket = createPanelApplier<StaffDesk>({
     }),
   pastVisitsListed: (desk, { accountId, playerName, visits }) =>
     desk.answer({ kind: 'visits', id: accountId, playerName, visits }),
+  playersClassified: (desk, { players }) =>
+    desk.answer({
+      kind: 'classes',
+      id: ONLY_LIST,
+      players: players.map(({ accountId, ...player }) => ({ id: accountId, ...player })),
+    }),
   playerChatListed: (desk, { accountId, chats, playerName }) =>
     desk.answer({
       kind: 'playerChat',

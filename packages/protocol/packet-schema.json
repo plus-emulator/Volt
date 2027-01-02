@@ -4971,7 +4971,8 @@
     "unblockGroupMember",
     "chooseRoomCategory",
     "classifyRoomPlayers",
-    "classifyFriends"
+    "visitPlayer",
+    "classifyHotelPlayers"
   ],
   "outgoing": {
     "clientHello": {
@@ -7847,7 +7848,13 @@
         "className": "string"
       }
     },
-    "classifyFriends": {
+    "visitPlayer": {
+      "header": 3641,
+      "fields": {
+        "playerName": "string"
+      }
+    },
+    "classifyHotelPlayers": {
       "header": 1114,
       "fields": {
         "className": "string"
