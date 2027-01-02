@@ -6,6 +6,7 @@ import { DrawSchedule } from './draw-schedule.ts';
 import type { Director, Framing } from './framing.ts';
 import { locateViewpoint } from './locate-viewpoint.ts';
 import type { RoomArt } from './room-art.ts';
+import { RoomCopier } from './room-copier.ts';
 import { ScreenFollowers } from './screen-followers.ts';
 
 const EDGE_SHARE = 0.25;
@@ -26,6 +27,7 @@ export class RoomCanvas {
   readonly element = document.createElement('canvas');
   readonly scene: RoomScene;
   readonly followers: ScreenFollowers;
+  readonly copier: RoomCopier;
   readonly place = new CanvasPlace(this.element, () => this.#keepCorner());
   readonly #room: Room;
   readonly #renderer: RoomRenderer;
@@ -48,6 +50,8 @@ export class RoomCanvas {
     this.scene = new RoomScene(room, art, this.#schedule.request);
     this.followers = new ScreenFollowers(room, this.scene);
     this.#renderer = new RoomRenderer(this.element, isSeeThrough);
+    const { element: source, place } = this;
+    this.copier = new RoomCopier({ source, place, renderer: this.#renderer, request: this.#schedule.request });
     room.subscribe((change) => {
       if (change.kind === 'cleared') this.#leaveRoom(art);
       if (change.kind === 'furniture' && !room.findFurniture(change.furniture)) art.forgetPicture(change.furniture.id);
@@ -66,16 +70,12 @@ export class RoomCanvas {
   readonly pixelSize = (): number => this.#cssPixelsPerPixel * this.#framing.zoom;
 
   readonly locateViewpoint = (frame: Element): Viewpoint => {
-    const { left, top } = this.element.getBoundingClientRect();
-    const corner = frame.getBoundingClientRect();
+    const { left: x, top: y } = frame.getBoundingClientRect();
     const { zoom } = this.#framing;
     return locateViewpoint({
       canvas: { width: Math.floor(this.element.width / zoom), height: Math.floor(this.element.height / zoom) },
       roomShift: this.#findShift(),
-      frame: {
-        x: Math.round((corner.left - left) / this.pixelSize()),
-        y: Math.round((corner.top - top) / this.pixelSize()),
-      },
+      frame: this.place.findPixel({ x, y }, this.pixelSize()),
     });
   };
 
@@ -208,10 +208,12 @@ export class RoomCanvas {
     this.#followKeptPlayer();
     if (this.#director) this.#letDirect(this.#director, now);
     const shift = this.#findShift();
+    this.copier.prepare();
     const isDrawn = this.#renderer.draw(this.scene, shift, { deadline, urgency });
     this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
     this.followers.update(shift, this.pixelSize());
     if (!isDrawn) return now;
+    this.copier.finish({ pixelSize: this.pixelSize(), zoom: shift.zoom });
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }
 

@@ -10,14 +10,6 @@
     padding: 0.9375rem 0 0.5rem;
   }
 
-  :where(section):has(> .thumbnail) {
-    mask:
-      linear-gradient(#000 0 0) 1.125rem 3.0625rem / 6.875rem 6.875rem no-repeat,
-      linear-gradient(#000 0 0);
-    mask-clip: no-clip;
-    mask-composite: exclude;
-  }
-
   .window {
     display: grid;
     place-items: center;
@@ -26,7 +18,9 @@
     margin-inline-start: 0.875rem;
   }
 
-  .opening {
+  .picture {
+    inline-size: calc(110px * var(--pixel-size));
+    block-size: calc(110px * var(--pixel-size));
     box-shadow: 0 0 0 0.0625rem var(--color-thumbnail-window);
   }
 

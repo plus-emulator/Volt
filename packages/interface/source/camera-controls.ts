@@ -1,4 +1,5 @@
 import type { Camera, PrintOrder } from '@volt/world';
+import type { Point } from './panel/point.ts';
 
 interface EffectDescription {
   readonly name: string;
@@ -19,9 +20,15 @@ export interface OverlayEffect extends EffectDescription {
 
 export type PhotoEffect = ColorEffect | OverlayEffect;
 
+export interface RoomCopy {
+  readonly drawAgain: () => void;
+  readonly measureAgain: () => void;
+  readonly stop: () => void;
+}
+
 export interface Viewfinder {
   readonly pixelSize: () => number;
-  readonly open: (frame: Element) => void;
+  readonly open: (picture: HTMLCanvasElement, findOffset: () => Point) => RoomCopy;
   readonly takeShot: (frame: Element, position: number) => void;
   readonly saveRoomPicture: (frame: Element) => void;
 }

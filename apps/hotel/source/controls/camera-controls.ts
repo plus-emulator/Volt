@@ -9,9 +9,10 @@ export const createCameraControls = ({ session, settings, stage, world }: Contro
     camera: world.camera,
     viewfinder: {
       pixelSize: stage.pixelSize,
-      open: (frame) => {
+      open: (picture, findOffset) => {
         stage.zoom.show(PLAIN_ZOOM_LEVEL);
-        commands.open(stage.canvas.locateViewpoint(frame));
+        commands.open(stage.canvas.locateViewpoint(picture));
+        return stage.canvas.copier.start(picture, findOffset);
       },
       takeShot: (frame, position) => commands.takeShot(stage.canvas.locateViewpoint(frame), position),
       saveRoomPicture: (frame) => commands.saveRoomPicture(stage.canvas.locateViewpoint(frame)),

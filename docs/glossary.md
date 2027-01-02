@@ -350,7 +350,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | shot roll       | The five places under the camera that hold shots   | film, slots        |
 | poster          | A print a player bought to hang on a wall          | picture            |
 | viewpoint       | The part of a room that a photo shows              | viewport, crop     |
-| viewfinder      | The hole in the camera through which to aim        | preview            |
+| viewfinder      | The picture of the room in the camera, to aim with | preview, hole      |
 | shutter         | The button that takes the photo                    | trigger            |
 | photo effect    | A colour change, texture or frame for a photo      | filter             |
 | photo layer     | A photo effect with its strength on one photo      | selection          |

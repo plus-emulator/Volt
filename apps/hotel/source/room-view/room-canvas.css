@@ -12,15 +12,15 @@
 
 canvas {
   image-rendering: pixelated;
+
+  &[data-zoom="out"] {
+    image-rendering: auto;
+  }
 }
 
 .roomCanvas {
   position: absolute;
   touch-action: none;
-
-  &[data-zoom="out"] {
-    image-rendering: auto;
-  }
 }
 
 .hotel > .roomCanvas {

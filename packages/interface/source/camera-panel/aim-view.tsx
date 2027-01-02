@@ -1,9 +1,10 @@
-import type { CameraPhoto } from '@volt/world';
-import { onSettled, Show } from 'solid-js';
+import { type CameraPhoto, PHOTO_SIZE } from '@volt/world';
+import { Show } from 'solid-js';
 import type { CameraControls } from '../camera-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './aim-window.module.css';
 import { PhotoAction } from './photo-action.tsx';
+import { ViewfinderPicture } from './viewfinder-picture.tsx';
 
 interface ViewedShotProps {
   readonly shot: CameraPhoto;
@@ -30,25 +31,17 @@ const ViewedShot = (props: ViewedShotProps) => {
   );
 };
 
-export const AimView = (props: AimViewProps) => {
-  const { viewfinder } = props.controls;
-  let frame: HTMLElement | undefined;
-  onSettled(() => {
-    if (!frame) return;
-    props.onFrame(frame);
-    viewfinder.open(frame);
-  });
-  return (
-    <div
-      ref={(element) => {
-        frame = element;
-      }}
-      class={styles['view']}
-    >
-      <Show when={props.flashCount} keyed>
-        {(_flash) => <span class={styles['flash']} />}
-      </Show>
-      <Show when={props.shot}>{(shot) => <ViewedShot shot={shot()} onEdit={props.onEdit} />}</Show>
-    </div>
-  );
-};
+export const AimView = (props: AimViewProps) => (
+  <div class={styles['view']}>
+    <ViewfinderPicture
+      class={styles['picture']}
+      size={PHOTO_SIZE}
+      viewfinder={props.controls.viewfinder}
+      onFrame={props.onFrame}
+    />
+    <Show when={props.flashCount} keyed>
+      {(_flash) => <span class={styles['flash']} />}
+    </Show>
+    <Show when={props.shot}>{(shot) => <ViewedShot shot={shot()} onEdit={props.onEdit} />}</Show>
+  </div>
+);

@@ -49,6 +49,11 @@
     }
   }
 
+  .picture {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
   .flash {
     background: #fff;
     animation: fade-flash 350ms linear forwards;
