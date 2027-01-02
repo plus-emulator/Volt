@@ -2,7 +2,7 @@
 
 Accepted on 31 December 2026.
 
-- **Pointer.** Every bubble with a name has a pointer, and it follows the speaker who walks away. The follower runs in a drawn frame only, and writes a style only when the speaker moved.
+- **Pointer.** Every bubble with a name has a pointer, and it follows the speaker who walks away. The follower runs in a drawn frame only. A style keeps its pointer inside the bubble, so the bubble limits the place of the speaker to its own width and writes a style only when that value changes. A speaker who walks beside the bubble writes nothing.
 - **Place of a new bubble.** It starts above the speaker and moves towards the bubbles near it, so that neighbours stand in one column. The speaker stays within its width. Outside a phone it may leave the edge of the screen. On a phone it stays inside, because a phone has no room beside it.
 - **Two bubbles that touch.** They step aside when they overlap by 30 px or less. Otherwise the older one rises.
 - **Line by line.** A bubble keeps 85 px on its left and 190 px on its right. Each rise leaves an empty line, so a silence stays visible between two lines.

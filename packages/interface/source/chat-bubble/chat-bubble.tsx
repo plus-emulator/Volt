@@ -1,5 +1,5 @@
 import type { Speech } from '@volt/world';
-import { createSignal, onSettled, Show } from 'solid-js';
+import { createMemo, createSignal, onSettled, Show } from 'solid-js';
 import type { BubbleSize } from '../chat-log/bubble-flow.ts';
 import { WIDEST_BUBBLES } from '../chat-log/describe-chat-display.ts';
 import type { BubbleBox } from '../chat-log/stack-bubbles.ts';
@@ -22,19 +22,23 @@ interface ChatBubbleProps {
 const hasHiddenName = (bubble: HTMLElement): boolean =>
   bubble.querySelector('[data-name]')?.checkVisibility() === false;
 
-const describePlace = ({ box, speech }: ChatBubbleProps, [left, top]: Stacking, pointedCenter: number) => {
-  const start = Math.trunc((box?.start ?? 0) - left);
-  return {
-    '--place': `${start}px ${Math.trunc(-top - (box?.rise ?? 0))}px`,
-    '--pointer': `${Math.trunc(pointedCenter - start)}px`,
-    ...(speech.bubbleWidth && { '--widest-bubble': WIDEST_BUBBLES[speech.bubbleWidth] }),
-  };
-};
+const findStart = ({ box }: ChatBubbleProps, [left]: Stacking): number => Math.trunc((box?.start ?? 0) - left);
+
+const limitPointer = (pointer: number, width: number): number => Math.max(0, Math.min(Math.trunc(pointer), width));
+
+const describePlace = (props: ChatBubbleProps, stacking: Stacking, pointer: number) => ({
+  '--place': `${findStart(props, stacking)}px ${Math.trunc(-stacking[1] - (props.box?.rise ?? 0))}px`,
+  '--pointer': `${pointer}px`,
+  ...(props.speech.bubbleWidth && { '--widest-bubble': WIDEST_BUBBLES[props.speech.bubbleWidth] }),
+});
 
 export const ChatBubble = (props: ChatBubbleProps) => {
   const [bubble, setBubble] = createSignal<HTMLElement>();
   const [stacking, setStacking] = createSignal(PLAIN_STACKING);
   const [pointedCenter, setPointedCenter] = createSignal<number>();
+  const [width, setWidth] = createSignal(Number.POSITIVE_INFINITY);
+  const center = () => pointedCenter() ?? props.speakerCenter;
+  const pointer = createMemo(() => limitPointer(center() - findStart(props, stacking()), width()));
 
   onSettled(() => {
     const element = bubble();
@@ -43,6 +47,7 @@ export const ChatBubble = (props: ChatBubbleProps) => {
       const [size] = entry?.borderBoxSize ?? [];
       if (!size) return;
       const [, , across, down] = setStacking(readStacking(element));
+      setWidth(Math.ceil(size.inlineSize));
       props.onMeasure({ width: size.inlineSize - across, height: size.blockSize - down });
     });
     observer.observe(element);
@@ -61,7 +66,7 @@ export const ChatBubble = (props: ChatBubbleProps) => {
       ref={setBubble}
       speech={props.speech}
       class={[styles['floating'], props.box && styles['placed']]}
-      style={describePlace(props, stacking(), pointedCenter() ?? props.speakerCenter)}
+      style={describePlace(props, stacking(), pointer())}
     >
       <Show when={AUDIENCE_COLORS[props.speech.audienceNumber]}>
         {(color) => (
