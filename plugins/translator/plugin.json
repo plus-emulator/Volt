@@ -5,7 +5,7 @@
   "api": "2.0",
   "texts": {
     "title": "Translation",
-    "settings": "Settings",
+    "settings": "Other settings",
     "language": "Your language",
     "language.chat": "Chat is translated into this language.",
     "language.ui": "The hotel is shown in this language.",
