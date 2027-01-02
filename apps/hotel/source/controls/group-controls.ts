@@ -13,6 +13,7 @@ interface GroupSources {
   readonly session: HotelSession;
   readonly badgeComposer: GroupBadgeComposer;
   readonly stage: Pick<RoomStage, 'forumWindow' | 'groupWindows'>;
+  readonly hasGroupBlocking?: boolean;
 }
 
 export const createGroupControls = ({
@@ -21,6 +22,7 @@ export const createGroupControls = ({
   groupInvitations,
   groupMembers,
   groups,
+  hasGroupBlocking = false,
   openForum,
   session,
   stage,
@@ -31,6 +33,7 @@ export const createGroupControls = ({
   invitations: groupInvitations,
   commands: session.panelCommands.groups,
   members: session.panelCommands.members,
+  hasBlocking: hasGroupBlocking,
   forums: {
     forums,
     openForum,

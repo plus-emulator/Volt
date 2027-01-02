@@ -26,7 +26,7 @@ const TASK_COMMANDS: Readonly<Record<MemberTask, (members: GroupControls['member
 
 export const MemberActions = (props: MemberActionsProps) => {
   const readText = useWindowTexts();
-  const { members } = props.controls.groups;
+  const { hasBlocking, members } = props.controls.groups;
   const task = () => findMemberTask(props.details.role, props.member.role);
   const act = (): void => {
     const wanted = task();
@@ -45,7 +45,7 @@ export const MemberActions = (props: MemberActionsProps) => {
   return (
     <>
       <MemberStanding member={props.member} task={task()} locate={props.controls.locateImage} onAct={act} />
-      <Show when={canBlockMember(props.details.role, props.member.role)}>
+      <Show when={hasBlocking && canBlockMember(props.details.role, props.member.role)}>
         <GuildPicture
           paths={CLOSE_PICTURES}
           label={readText('group.members.block')}

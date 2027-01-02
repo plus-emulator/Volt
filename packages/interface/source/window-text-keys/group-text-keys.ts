@@ -40,7 +40,6 @@ export const GROUP_TEXT_KEYS = [
   'group.manage',
   'group.membercount',
   'group.members.accept',
-  'group.members.acceptall',
   'group.members.block',
   'group.members.giverights',
   'group.members.kick',

@@ -36,7 +36,6 @@ interface MemberCommands {
   readonly search: (search: MemberSearch) => void;
   readonly stopFollowing: () => void;
   readonly accept: (groupId: number, accountId: number) => void;
-  readonly acceptAll: (groupId: number) => void;
   readonly decline: (groupId: number, accountId: number) => void;
   readonly promote: (groupId: number, accountId: number) => void;
   readonly demote: (groupId: number, accountId: number) => void;
@@ -81,6 +80,7 @@ export interface GroupControls {
   readonly invitations: GroupInvitations;
   readonly commands: GroupCommands;
   readonly members: MemberCommands;
+  readonly hasBlocking: boolean;
   readonly forums: ForumControls;
   readonly loadBadgeKit: () => Promise<BadgeKit>;
 }

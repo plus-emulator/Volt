@@ -5111,7 +5111,6 @@
     "compostPlant",
     "confirmNest",
     "cancelNest",
-    "acceptGroupRequests",
     "unblockGroupMember",
     "chooseRoomCategory",
     "classifyRoomPlayers",
@@ -7975,12 +7974,6 @@
       "header": 609,
       "fields": {
         "nestId": "integer"
-      }
-    },
-    "acceptGroupRequests": {
-      "header": 3768,
-      "fields": {
-        "groupId": "integer"
       }
     },
     "unblockGroupMember": {

@@ -2120,9 +2120,6 @@ export const encodeConfirmNest = (packet: {
 export const encodeCancelNest = (packet: { readonly nestId: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(609).writeInteger(packet.nestId).finish();
 
-export const encodeAcceptGroupRequests = (packet: { readonly groupId: number }): Uint8Array<ArrayBuffer> =>
-  new PacketWriter(3768).writeInteger(packet.groupId).finish();
-
 export const encodeUnblockGroupMember = (packet: {
   readonly groupId: number;
   readonly accountId: number;

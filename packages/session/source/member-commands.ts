@@ -1,6 +1,5 @@
 import {
   encodeAcceptGroupMember,
-  encodeAcceptGroupRequests,
   encodeAnswerGroupInvitation,
   encodeCancelGroupInvitation,
   encodeChangeGroupInvitationPolicy,
@@ -72,10 +71,6 @@ export class MemberCommands {
 
   readonly accept = (groupId: number, accountId: number): void => {
     this.#send(encodeAcceptGroupMember({ groupId, accountId }));
-  };
-
-  readonly acceptAll = (groupId: number): void => {
-    this.#send(encodeAcceptGroupRequests({ groupId }));
   };
 
   readonly decline = (groupId: number, accountId: number): void => {

@@ -8,8 +8,9 @@ import { listMemberFilters } from './member-filters.ts';
 import type { TextReader } from '../window-texts.tsx';
 
 export const createMemberSearch = (props: OpenGroupProps, readText: TextReader) => {
+  const { hasBlocking } = props.controls.groups;
   const groupId = createMemo(() => props.details.id);
-  const filters = createMemo(() => listMemberFilters(props.details.role, readText));
+  const filters = createMemo(() => listMemberFilters({ role: props.details.role, hasBlocking }, readText));
   const [filter, setFilter] = createSignal<MemberFilter>((previous) => {
     const wanted = props.controls.groups.windows.wanted();
     if (wanted?.part !== 'members' || wanted.groupId !== groupId()) return previous ?? 'everyone';

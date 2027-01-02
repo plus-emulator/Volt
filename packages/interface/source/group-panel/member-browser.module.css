@@ -210,12 +210,6 @@
     }
   }
 
-  .everyRequest {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-  }
-
   .player {
     position: absolute;
     inset-block-start: -0.0625rem;
