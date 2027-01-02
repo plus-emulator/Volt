@@ -1,5 +1,5 @@
 import type { OwnedFurniture as OwnedEntry } from '@volt/protocol';
-import { findColorVariant, type Inventory, type OwnedFurniture } from '@volt/world';
+import { findVariant, type Inventory, type OwnedFurniture } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readGroupLook } from './read-group-look.ts';
 import { readSeedRarity } from './read-seed-rarity.ts';
@@ -20,7 +20,7 @@ const readOwnedFurniture = ({
   kind,
   typeId,
   category,
-  state: findColorVariant(state.properties) ?? state.value,
+  state: findVariant({ ...state, state: state.value }),
   limitedEdition: state.limitedEdition,
   wrapping: extra,
   groupLook: readGroupLook(state),

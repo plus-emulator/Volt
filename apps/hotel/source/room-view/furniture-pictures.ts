@@ -35,7 +35,7 @@ interface PictureRequest {
 
 type PictureFinder = (furniture: FloorFurniture, art: FurnitureArt) => PictureRequest | undefined;
 
-const LEFT_WALL_DIRECTION = 2;
+const LEFT_DIRECTION = 2;
 const BILLBOARDS: ReadonlySet<string> = new Set(['furniture_bb', 'furniture_bg']);
 
 const loadPlainPicture = async (url: string): Promise<LayerPicture | undefined> => {
@@ -62,11 +62,35 @@ const findPhoto: PictureFinder = ({ rotation, state }, art) => {
   return {
     name: [path, art.name, rotation].join(),
     load: async () => {
-      const isOnLeftWall = chooseDirection(art, rotation) === LEFT_WALL_DIRECTION;
+      const isOnLeftWall = chooseDirection(art, rotation) === LEFT_DIRECTION;
       return (await import('./draw-photo.ts')).drawPhoto(path, { area, isOnLeftWall });
     },
   };
 };
+
+const createGroupFinders = (
+  composeGroupBadge: PictureSources['composeGroupBadge'],
+): Readonly<Record<string, PictureFinder>> => ({
+  furniture_guild_customized: ({ groupLook }, art) => {
+    if (!art.hasGroupBadge || !groupLook) return undefined;
+    return { name: groupLook.badge, load: async () => readTile(await composeGroupBadge(groupLook.badge)) };
+  },
+  furniture_guild_isometric_badge: ({ groupLook, rotation }, art) => {
+    const area = findPictureArea(art, rotation);
+    if (!groupLook || !area) return undefined;
+    const isFacingLeft = chooseDirection(art, rotation) === LEFT_DIRECTION;
+    return {
+      name: [groupLook.badge, art.name, isFacingLeft].join(),
+      load: async () => {
+        const [{ drawForumBadge }, badge] = await Promise.all([
+          import('./draw-forum-badge.ts'),
+          composeGroupBadge(groupLook.badge),
+        ]);
+        return drawForumBadge(badge, { area, isFacingLeft });
+      },
+    };
+  },
+});
 
 export class FurniturePictures {
   readonly #pictures = new RecentArt<Promise<LayerPicture | undefined>>();
@@ -75,10 +99,7 @@ export class FurniturePictures {
 
   constructor({ composeGroupBadge, loadFigure, locateBadge, locateIcon }: PictureSources) {
     this.#finders = {
-      furniture_guild_customized: ({ groupLook }, art) => {
-        if (!art.hasGroupBadge || !groupLook) return undefined;
-        return { name: groupLook.badge, load: async () => readTile(await composeGroupBadge(groupLook.badge)) };
-      },
+      ...createGroupFinders(composeGroupBadge),
       furniture_badge_display: (furniture) => {
         const { badgeCode } = readBadgeDisplay(furniture);
         if (badgeCode === '') return undefined;
