@@ -6,7 +6,7 @@
     flex: 0 1 var(--rows-height);
     block-size: min(var(--rows-height), 100%);
     min-block-size: 3.25rem;
-    background: #42403b;
+    background: var(--themed-command, #42403b);
     color: var(--color-text-on-field);
     image-rendering: pixelated;
   }

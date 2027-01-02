@@ -1,7 +1,7 @@
 @layer components {
   .form {
-    --ruler: #b5b5b5;
-    --ruler-light: #b5b5b5;
+    --ruler: var(--themed-edge, #b5b5b5);
+    --ruler-light: var(--themed-edge, #b5b5b5);
     --ruler-size: 0.0625rem;
     --section-gap: 0.4375rem;
     --section-inset: 0.4375rem;

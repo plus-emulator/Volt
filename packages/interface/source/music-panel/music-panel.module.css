@@ -22,7 +22,7 @@
     padding: 0.1875rem 0.0625rem 0;
     border: 0.0625rem solid var(--color-disc-edge);
     border-radius: var(--radius-field);
-    background: #fff padding-box;
+    background: var(--themed-sheet, #fff) padding-box;
     overflow: hidden;
 
     @media (width < 40rem) {
@@ -124,7 +124,7 @@
       z-index: -1;
       inset: 0.125rem;
       border-radius: var(--radius-field);
-      background: #f1f1f1;
+      background: var(--themed-sheet, #f1f1f1);
       content: "";
     }
 
@@ -171,6 +171,7 @@
     overflow: hidden;
     padding: 0.875rem 0 0 0.9375rem;
     background: var(--shop-picture) no-repeat #fff;
+    color: var(--color-text-on-bright);
     image-rendering: pixelated;
     line-height: 0.9375rem;
 

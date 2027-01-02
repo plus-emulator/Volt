@@ -35,7 +35,7 @@
     border: 0.0625rem solid var(--color-field-border);
     border-image: var(--art-field);
     border-radius: var(--radius-field);
-    background: #fff;
+    background: var(--themed-sheet, #fff);
     list-style: none;
     overflow-y: auto;
 

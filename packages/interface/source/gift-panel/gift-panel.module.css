@@ -28,7 +28,7 @@
     border: 0.1875rem solid var(--color-field-hovered);
     border-radius: var(--radius-inner);
     background: var(--advice);
-    color: var(--color-window-title);
+    color: var(--color-text-on-dark);
     font-size: var(--font-size-news);
     font-weight: bold;
 

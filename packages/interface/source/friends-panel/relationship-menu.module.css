@@ -59,7 +59,7 @@
       }
 
       &:nth-child(odd) {
-        background: #ececec;
+        background: var(--themed-sheet, #ececec);
       }
 
       &:is(:hover, :active) > span {

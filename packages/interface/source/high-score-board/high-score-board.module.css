@@ -9,9 +9,9 @@
   }
 
   .board {
-    --board-faint-text: #6f6f6f;
-    --board-edge: #424240;
-    --board-etch: #e6e5e4;
+    --board-faint-text: var(--themed-text-quiet, #6f6f6f);
+    --board-edge: var(--themed-edge, #424240);
+    --board-etch: var(--themed-shine, #e6e5e4);
     --board-margin: 0.375rem;
 
     position: relative;
@@ -32,8 +32,10 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      border: 0.0625rem solid;
+      border: 0.0625rem solid var(--board-edge);
       border-image: var(--art-high-score-bubble);
+      border-radius: var(--radius-field);
+      background: var(--themed-panel, none);
       image-rendering: pixelated;
       content: "";
     }

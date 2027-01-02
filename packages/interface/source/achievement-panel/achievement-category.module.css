@@ -20,8 +20,8 @@
       border-radius: var(--radius-small);
       background: linear-gradient(
         var(--color-field-hovered) calc(3rem - var(--edge)),
-        #f3f3f3 calc(3rem - var(--edge)) calc(100% - 0.0625rem),
-        #c2c2c2 calc(100% - 0.0625rem)
+        var(--themed-sheet-low, #f3f3f3) calc(3rem - var(--edge)) calc(100% - 0.0625rem),
+        var(--themed-edge, #c2c2c2) calc(100% - 0.0625rem)
       );
       content: "";
     }
@@ -84,11 +84,11 @@
     &::before {
       position: absolute;
       inset: 0.0625rem 0.125rem 0.0625rem 0;
-      border: 0.0625rem solid #909090;
+      border: 0.0625rem solid var(--themed-edge, #909090);
       border-radius: var(--radius-small);
       background:
         var(--picture) no-repeat -0.0625rem -0.0625rem,
-        linear-gradient(#f4f4f4 41%, #eee 41%);
+        linear-gradient(var(--themed-sheet, #f4f4f4) 41%, var(--themed-sheet-low, #eee) 41%);
       content: "";
     }
   }

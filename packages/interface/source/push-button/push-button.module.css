@@ -25,7 +25,7 @@
     &:active,
     &[aria-pressed="true"] {
       border-image: var(--art-button-pressed);
-      background: var(--color-emphasis);
+      background: var(--themed-pressed, var(--color-emphasis));
     }
 
     &:disabled {

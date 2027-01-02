@@ -1,6 +1,6 @@
 @layer components {
   .info {
-    --player-record-shade: #a2d6ea;
+    --player-record-shade: var(--themed-sheet-low, #a2d6ea);
     --player-record-row: 0.8125rem;
 
     position: relative;

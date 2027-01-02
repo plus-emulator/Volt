@@ -97,7 +97,7 @@
     padding: 0.5625rem;
     border: 0.0625rem solid var(--color-well-edge);
     border-radius: var(--radius-inner);
-    background: #fff;
+    background: var(--themed-sheet, #fff);
   }
 
   .chart {

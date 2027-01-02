@@ -4,7 +4,7 @@
     --habbicon-cell-hovered: #2a2a2a;
     --habbicon-cell-empty: #343434;
     --habbicon-title: #fff;
-    --habbicon-hint: #777;
+    --habbicon-hint: var(--themed-text-quiet, #777);
     --habbicon-search: #333;
 
     display: grid;

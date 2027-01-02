@@ -6,8 +6,8 @@
   }
 
   .size {
-    --color-count: #fff;
-    --color-count-text: #2f6982;
+    --color-count: var(--themed-sheet, #fff);
+    --color-count-text: var(--themed-link, #2f6982);
 
     position: absolute;
     inset-block-start: 0.125rem;

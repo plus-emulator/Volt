@@ -24,7 +24,7 @@
   .score {
     flex: none;
     margin-block: -0.0625rem 0.3125rem;
-    color: #444;
+    color: var(--themed-text, #444);
     font-size: var(--font-size-medium);
     font-weight: bold;
     line-height: 1.125rem;

@@ -161,7 +161,7 @@
     place-items: center;
     block-size: 3.25rem;
     margin: 0;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
   }
 
   .nodes {

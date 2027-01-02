@@ -1,9 +1,9 @@
 @layer components {
   .log {
-    --chat-log-inspected: #f0d6a3;
-    --chat-log-reported: #a3bdf0;
-    --chat-log-stripe: #c3ecfa;
-    --chat-log-row: #fff;
+    --chat-log-inspected: var(--themed-pressed, #f0d6a3);
+    --chat-log-reported: var(--themed-pressed, #a3bdf0);
+    --chat-log-stripe: var(--themed-sheet-low, #c3ecfa);
+    --chat-log-row: var(--themed-sheet, #fff);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -28,7 +28,7 @@
     padding-inline-start: 0.125rem;
 
     & > strong {
-      color: var(--color-text-on-dark);
+      color: var(--themed-text, var(--color-text-on-dark));
       font-family: var(--font-interface);
       font-size: var(--font-size-large);
       line-height: 1.1875rem;

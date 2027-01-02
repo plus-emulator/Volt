@@ -1,6 +1,6 @@
 @layer components {
   .tool {
-    --color-room-description: #808080;
+    --color-room-description: var(--themed-text-quiet, #808080);
 
     display: grid;
     grid-template-columns: 14.375rem;

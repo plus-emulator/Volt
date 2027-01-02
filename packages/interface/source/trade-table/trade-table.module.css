@@ -16,7 +16,7 @@
     }
 
     @media (width >= 48rem) {
-      --trade-page: #e9e9e1;
+      --trade-page: var(--themed-sheet-low, #e9e9e1);
 
       background: linear-gradient(var(--trade-page) 0 0) 0 14.0625rem no-repeat;
     }
@@ -84,7 +84,7 @@
     padding-block: 0.5625rem 0.4375rem;
     line-height: 0.8125rem;
     text-align: center;
-    opacity: 0.6;
+    opacity: var(--themed-fade, 0.6);
   }
 
   .answers {

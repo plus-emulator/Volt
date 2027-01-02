@@ -3,7 +3,7 @@
     position: relative;
     flex: none;
     background: var(--color-shop-header);
-    color: var(--color-window-title);
+    color: var(--color-text-on-dark);
   }
 
   .group {

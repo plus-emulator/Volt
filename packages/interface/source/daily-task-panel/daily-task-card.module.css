@@ -1,8 +1,8 @@
 @layer components {
   .card {
-    --task-card: #f2ddb7;
-    --task-bar: #ecb139;
-    --task-reward: #efc88d;
+    --task-card: var(--themed-sheet, #f2ddb7);
+    --task-bar: var(--themed-band, #ecb139);
+    --task-reward: var(--themed-sheet-low, #efc88d);
 
     position: relative;
     box-sizing: border-box;
@@ -15,15 +15,15 @@
     font-size: var(--font-size-dense);
 
     &[data-look="done"] {
-      --task-card: #c6e0b4;
-      --task-bar: #4bb245;
-      --task-reward: #a6ce92;
+      --task-card: var(--themed-sheet, #c6e0b4);
+      --task-bar: var(--themed-band, #4bb245);
+      --task-reward: var(--themed-sheet-low, #a6ce92);
     }
 
     &[data-look="bonus"] {
-      --task-card: #eff3b5;
-      --task-bar: #d8ce63;
-      --task-reward: #e1e592;
+      --task-card: var(--themed-sheet, #eff3b5);
+      --task-bar: var(--themed-band, #d8ce63);
+      --task-reward: var(--themed-sheet-low, #e1e592);
     }
   }
 
@@ -82,7 +82,7 @@
     block-size: 1.375rem;
     padding: 0.1875rem 1.375rem 0 0;
     background: var(--icon-task-completed) 100% 0 no-repeat;
-    color: #24850b;
+    color: var(--themed-good, #24850b);
     line-height: 1.0625rem;
   }
 
@@ -114,7 +114,7 @@
     padding-block-start: 0.375rem;
     border-radius: var(--radius-bubble);
     background: var(--task-reward);
-    color: color-mix(in srgb, var(--task-reward) 34.5%, var(--color-field-border));
+    color: var(--themed-text-quiet, color-mix(in srgb, var(--task-reward) 34.5%, var(--color-field-border)));
     font-size: var(--font-size-dense);
     line-height: 1.125rem;
     text-align: center;
@@ -150,7 +150,7 @@
     padding-inline: 0.1875rem;
     box-sizing: border-box;
     border-radius: var(--radius-small);
-    background: color-mix(in srgb, #7c7c7c 90.6%, var(--task-card));
+    background: var(--themed-band, color-mix(in srgb, #7c7c7c 90.6%, var(--task-card)));
     color: var(--color-text-on-dark);
     font-size: var(--font-size-tools);
     line-height: 0.9375rem;

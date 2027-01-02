@@ -35,7 +35,7 @@
   }
 
   .count {
-    --count: #2f6982;
+    --count: var(--themed-link, #2f6982);
 
     position: absolute;
     inset-block-start: 0.125rem;

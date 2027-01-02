@@ -1,11 +1,11 @@
 @layer components {
   .message {
-    --message-fill: #fff;
+    --message-fill: var(--themed-sheet, #fff);
     --message-author: #c6eff9;
     --message-quote: #ccc;
 
     &[data-visibility="hidden"] {
-      --message-fill: #e9e9e0;
+      --message-fill: var(--themed-sheet-low, #e9e9e0);
       --message-author: #d7d7cf;
     }
 
@@ -15,7 +15,7 @@
     }
 
     &[data-visibility="new"] {
-      --message-fill: #fff4d9;
+      --message-fill: var(--themed-sheet, #fff4d9);
     }
   }
 

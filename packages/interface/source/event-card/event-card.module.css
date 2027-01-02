@@ -1,11 +1,11 @@
 @layer components {
   .card {
-    --card-edge: rgb(116 116 116 / 90%);
-    --card-heading: rgb(110 110 110 / 90%);
-    --card-body: rgb(39 39 39 / 80%);
-    --card-stripe: rgb(70 65 63 / 90%);
-    --card-stripe-light: rgb(79 74 72 / 90%);
-    --card-folded: rgb(129 129 129 / 90%);
+    --card-edge: var(--themed-bar-edge, rgb(116 116 116 / 90%));
+    --card-heading: var(--themed-band, rgb(110 110 110 / 90%));
+    --card-body: var(--themed-bar, rgb(39 39 39 / 80%));
+    --card-stripe: var(--themed-command, rgb(70 65 63 / 90%));
+    --card-stripe-light: var(--themed-command, rgb(79 74 72 / 90%));
+    --card-folded: var(--themed-band, rgb(129 129 129 / 90%));
     --card-button-edge: #9b978c;
     --card-button: #6e6e6e;
 

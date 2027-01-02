@@ -1,8 +1,8 @@
 @layer components {
   .header {
-    --header-shade: #59bfff;
-    --header-shine: #8adaff;
-    --header-edge: #295f82;
+    --header-shade: var(--themed-band, #59bfff);
+    --header-shine: var(--themed-band, #8adaff);
+    --header-edge: var(--themed-edge, #295f82);
     --arrow: var(--icon-friend-arrow-right-black);
 
     flex: none;
@@ -19,7 +19,7 @@
       var(--header-shade) 0.5625rem 1.0625rem,
       var(--header-edge) 1.0625rem
     );
-    color: var(--color-text-on-bubble);
+    color: var(--themed-band-text, var(--color-text-on-bubble));
     text-align: start;
 
     @media (pointer: coarse) {
@@ -61,9 +61,9 @@
 
   .requests,
   .arrived {
-    --header-shade: #ea8000;
-    --header-shine: #ff9302;
-    --header-edge: #914c00;
+    --header-shade: var(--themed-gold, #ea8000);
+    --header-shine: var(--themed-gold, #ff9302);
+    --header-edge: var(--themed-edge, #914c00);
   }
 
   .requests {
@@ -102,10 +102,10 @@
   }
 
   .search + .body {
-    --color-row: #b6b6b6;
-    --color-row-striped: #9f9f9f;
+    --color-row: var(--themed-sheet, #b6b6b6);
+    --color-row-striped: var(--themed-sheet-low, #9f9f9f);
     --tray: var(--icon-friend-search-tray);
-    --color-row-tools: #808080;
+    --color-row-tools: var(--themed-sheet-low, #808080);
   }
 
   [data-phone] .body {

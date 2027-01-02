@@ -39,7 +39,7 @@
   .note {
     margin: 0;
     padding-inline: 0.125rem;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
     line-height: 0.875rem;
   }
 
@@ -68,7 +68,7 @@
   }
 
   .warning {
-    color: #c42f3d;
+    color: var(--themed-alarm, #c42f3d);
     white-space: pre-line;
 
     @media not (pointer: coarse) {

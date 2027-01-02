@@ -1,10 +1,10 @@
 @layer components {
   .ranking {
-    --color-rank: #6382aa;
-    --color-rank-gold: #d4af37;
-    --color-rank-silver: #c0c0c0;
-    --color-rank-bronze: #cd7f32;
-    --color-ranking-info: #222;
+    --color-rank: var(--themed-band, #6382aa);
+    --color-rank-gold: var(--themed-gold, #d4af37);
+    --color-rank-silver: var(--themed-silver, #c0c0c0);
+    --color-rank-bronze: var(--themed-bronze, #cd7f32);
+    --color-ranking-info: var(--themed-text, #222);
 
     display: flex;
     flex: 1;
@@ -16,9 +16,26 @@
     position: relative;
   }
 
+  .pages {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    inline-size: 17.4375rem;
+    margin: auto auto 0.1875rem;
+
+    & > * {
+      inline-size: 6.25rem;
+      min-block-size: max(1.625rem, var(--size-control));
+    }
+
+    & > button:disabled {
+      background: var(--themed-sheet-low, none);
+    }
+  }
+
   [data-frame="ranking"]:has(.ranking) {
     &::before {
-      background: none;
+      background: var(--themed-bar, none);
     }
 
     & > header {
@@ -226,19 +243,6 @@
 
   .score {
     padding-inline-end: 0.5625rem;
-  }
-
-  .pages {
-    display: flex;
-    flex: none;
-    justify-content: space-between;
-    inline-size: 17.4375rem;
-    margin: auto auto 0.1875rem;
-
-    & > * {
-      inline-size: 6.25rem;
-      min-block-size: max(1.625rem, var(--size-control));
-    }
   }
 
   @media (pointer: coarse) {

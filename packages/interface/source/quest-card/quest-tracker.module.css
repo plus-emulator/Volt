@@ -61,7 +61,7 @@
 
 @layer components {
   .tracker {
-    --tracker-edge: rgb(116 116 116 / 90%);
+    --tracker-edge: var(--themed-bar-edge, rgb(116 116 116 / 90%));
 
     position: relative;
     box-sizing: border-box;
@@ -71,8 +71,13 @@
     border-block-start: 0;
     border-radius: var(--radius-inner);
     background:
-      linear-gradient(rgb(70 65 63 / 90%), rgb(70 65 63 / 90%)) 0.6875rem 5.625rem / 10.3125rem 1.0625rem no-repeat,
-      linear-gradient(rgb(110 110 110 / 90%) 1.375rem, rgb(39 39 39 / 80%) 1.375rem) padding-box;
+      linear-gradient(var(--themed-command, rgb(70 65 63 / 90%)) 0 0) 0.6875rem 5.625rem / 10.3125rem 1.0625rem
+      no-repeat,
+      linear-gradient(
+        var(--themed-band, rgb(110 110 110 / 90%)) 1.375rem,
+        var(--themed-bar, rgb(39 39 39 / 80%)) 1.375rem
+      )
+      padding-box;
     box-shadow: 0.125rem 0.125rem rgb(0 0 0 / 31%);
     color: var(--color-text-on-dark);
     font-size: var(--font-size-dense);

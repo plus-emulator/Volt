@@ -17,7 +17,7 @@
 
     & legend {
       margin-block-end: 1rem;
-      color: #555;
+      color: var(--themed-text-quiet, #555);
     }
 
     & label {

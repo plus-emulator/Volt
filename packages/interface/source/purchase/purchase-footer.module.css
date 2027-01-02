@@ -23,7 +23,7 @@
   .choice {
     display: grid;
     min-block-size: 1.875rem;
-    opacity: 0.5;
+    opacity: var(--themed-fade, 0.5);
   }
 
   .hint {

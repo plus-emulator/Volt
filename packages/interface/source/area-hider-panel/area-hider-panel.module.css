@@ -16,7 +16,7 @@
     min-block-size: 15.5625rem;
     margin: 0 0.0625rem 0.0625rem 0;
     padding: 0.5rem 0.25rem 0.1875rem 0.4375rem;
-    border: 0.0625rem solid #999;
+    border: 0.0625rem solid var(--themed-edge, #999);
     border-radius: var(--radius-row);
     background: var(--color-field-hovered);
     box-shadow: 0.0625rem 0.0625rem var(--color-field-hovered);
@@ -55,7 +55,7 @@
 
     & > p {
       margin: 0.0625rem 0 0.25rem 1.25rem;
-      color: #999;
+      color: var(--themed-text-quiet, #999);
     }
   }
 

@@ -33,7 +33,7 @@
 
   .info {
     inset-block-start: 5rem;
-    color: var(--color-text-on-dark);
+    color: var(--themed-text, var(--color-text-on-dark));
     font: var(--font-size-body) / 1.0625rem var(--font-interface);
   }
 
@@ -54,7 +54,7 @@
     grid-template-columns: 6.25rem auto;
     gap: 0.3125rem;
     align-items: center;
-    color: var(--color-text-on-dark);
+    color: var(--themed-text, var(--color-text-on-dark));
     font: var(--font-size-body) var(--font-interface);
   }
 

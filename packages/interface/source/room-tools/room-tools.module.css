@@ -10,7 +10,7 @@
     display: flex;
     border-start-end-radius: var(--radius-field);
     border-end-end-radius: var(--radius-field);
-    background: rgb(36 35 30 / 80%);
+    background: var(--themed-bar, rgb(36 35 30 / 80%));
     color: #ccc;
     font-size: var(--font-size-tools);
     line-height: 0.875rem;

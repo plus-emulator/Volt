@@ -29,8 +29,20 @@
       content: "";
     }
 
+    &:not([data-frame|="wired"])::before {
+      border-color: var(--themed-frame-edge, var(--color-field-border));
+      border-image: var(--themed-frame, var(--frame));
+      box-shadow: var(--themed-frame-light, none);
+      filter: var(--themed-frame-filter, drop-shadow(var(--frame-shadow)));
+    }
+
     &[data-frame|="dialog"]::before {
-      background: linear-gradient(#0000 1.25rem, var(--color-title-bar) 0 2.9375rem, var(--color-panel) 0) padding-box;
+      background: linear-gradient(
+          var(--themed-panel, #0000) 1.25rem,
+          var(--themed-panel, var(--color-title-bar)) 0 2.9375rem,
+          var(--color-panel) 0
+        )
+        padding-box;
     }
   }
 }

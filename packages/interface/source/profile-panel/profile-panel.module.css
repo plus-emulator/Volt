@@ -1,8 +1,8 @@
 @layer components {
   .profile {
-    --color-profile-line: #afafaf;
-    --color-text-on-field: #000;
-    --corner-fill: var(--color-profile-line);
+    --color-profile-line: var(--themed-edge, #afafaf);
+    --color-text-on-field: var(--themed-text, #000);
+    --corner-fill: var(--themed-sheet, var(--color-profile-line));
 
     position: relative;
     display: grid;
@@ -11,7 +11,7 @@
     box-sizing: border-box;
     max-inline-size: 100%;
     padding: 0.625rem;
-    color: var(--color-text-on-bubble);
+    color: var(--color-text-on-field);
     font-size: var(--font-size-news);
 
     @media (width < 34rem) {

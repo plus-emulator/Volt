@@ -63,11 +63,11 @@
     max-inline-size: 100%;
 
     &[data-status="sold"] {
-      --color-offer-row: #e2f5d8;
+      --color-offer-row: var(--themed-sheet, #e2f5d8);
     }
 
     &[data-status="expired"] {
-      --color-offer-row: #f5d5d3;
+      --color-offer-row: var(--themed-sheet-low, #f5d5d3);
     }
 
     & > .line {

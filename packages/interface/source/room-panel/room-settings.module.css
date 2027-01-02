@@ -1,7 +1,7 @@
 @layer components {
   .settings {
-    --color-room-field: #fbfbf9;
-    --color-settings-field-edge: #959595;
+    --color-room-field: var(--themed-sheet, #fbfbf9);
+    --color-settings-field-edge: var(--themed-edge, #959595);
 
     display: flex;
     flex-direction: column;

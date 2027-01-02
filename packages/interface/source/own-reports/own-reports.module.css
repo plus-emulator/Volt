@@ -1,7 +1,7 @@
 @layer components {
   .reports {
     --bubble-gap: 0.0625rem;
-    --color-nameless: #d20000;
+    --color-nameless: var(--themed-alarm, #d20000);
 
     box-sizing: border-box;
     inline-size: 33.625rem;

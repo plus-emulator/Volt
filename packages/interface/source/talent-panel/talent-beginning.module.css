@@ -32,7 +32,7 @@
 
     &[data-is-citizen] {
       inset: 10.5rem 3.1875rem auto auto;
-      color: #333;
+      color: var(--themed-text, #333);
     }
   }
 

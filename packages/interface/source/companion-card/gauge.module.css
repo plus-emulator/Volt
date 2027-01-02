@@ -1,13 +1,13 @@
 @layer components {
   .gauge {
-    --gauge-color: #5e9d00;
+    --gauge-color: var(--themed-green, #5e9d00);
     --gauge-shine: #8ac51e;
 
     position: relative;
     block-size: 2.125rem;
 
     &[data-look="happiness"] {
-      --gauge-color: #009ac0;
+      --gauge-color: var(--themed-band, #009ac0);
       --gauge-shine: #1fd1f2;
     }
 

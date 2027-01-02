@@ -9,7 +9,7 @@
     inline-size: 31.625rem;
     max-inline-size: 100%;
     padding: 0 0.625rem 0.25rem;
-    background: #efe1c4;
+    background: var(--themed-sheet-low, #efe1c4);
 
     & > b {
       display: block;

@@ -1,9 +1,9 @@
 @layer components {
   .track {
     --track-dark: #3576b9;
-    --track-medium: #cfe2f9;
-    --track-light: #ddebf9;
-    --track-chosen: #bdd6ef;
+    --track-medium: var(--themed-sheet, #cfe2f9);
+    --track-light: var(--themed-sheet-low, #ddebf9);
+    --track-chosen: var(--themed-pressed, #bdd6ef);
     --track-rule: hwb(from var(--track-light) h calc((95 - b) * (w / (100 - b) - 0.1)) calc(b + 5));
     --track-mark: hwb(from var(--track-medium) h calc((82 - b) * (w / (100 - b) - 0.36)) calc(b + 18));
     --track-connector: hwb(from var(--track-medium) h calc((90 - b) * (w / (100 - b) - 0.2)) calc(b + 10) / 50%);
@@ -15,30 +15,30 @@
 
     &[data-theme="orange"] {
       --track-dark: #c97918;
-      --track-medium: #ffdfb2;
-      --track-light: #ffefd6;
-      --track-chosen: #ffcf91;
+      --track-medium: var(--themed-sheet, #ffdfb2);
+      --track-light: var(--themed-sheet-low, #ffefd6);
+      --track-chosen: var(--themed-pressed, #ffcf91);
     }
 
     &[data-theme="forest_green"] {
       --track-dark: #3f8a45;
-      --track-medium: #cdeacb;
-      --track-light: #e1f3df;
-      --track-chosen: #b8dfb6;
+      --track-medium: var(--themed-sheet, #cdeacb);
+      --track-light: var(--themed-sheet-low, #e1f3df);
+      --track-chosen: var(--themed-pressed, #b8dfb6);
     }
 
     &[data-theme="red"] {
       --track-dark: #b84b4b;
-      --track-medium: #f1cccc;
-      --track-light: #f8dddd;
-      --track-chosen: #e7b8b8;
+      --track-medium: var(--themed-sheet, #f1cccc);
+      --track-light: var(--themed-sheet-low, #f8dddd);
+      --track-chosen: var(--themed-pressed, #e7b8b8);
     }
 
     &[data-theme="cyan"] {
       --track-dark: #1f9eb3;
-      --track-medium: #c7eff5;
-      --track-light: #dcf7fb;
-      --track-chosen: #b5e9f1;
+      --track-medium: var(--themed-sheet, #c7eff5);
+      --track-light: var(--themed-sheet-low, #dcf7fb);
+      --track-chosen: var(--themed-pressed, #b5e9f1);
     }
   }
 

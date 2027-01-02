@@ -84,9 +84,9 @@
   }
 
   .video {
-    --edge: #ccc;
-    --fill: #fff;
-    --rim: #f2f2f2;
+    --edge: var(--themed-edge, #ccc);
+    --fill: var(--themed-sheet, #fff);
+    --rim: var(--themed-sheet-low, #f2f2f2);
 
     display: block;
     box-sizing: border-box;
@@ -104,9 +104,9 @@
     text-align: start;
 
     &[aria-pressed="true"] {
-      --edge: #a3a3cc;
-      --fill: #ccf;
-      --rim: #c2c2f2;
+      --edge: var(--themed-edge, #a3a3cc);
+      --fill: var(--themed-pressed, #ccf);
+      --rim: var(--themed-pressed, #c2c2f2);
     }
 
     &:hover {

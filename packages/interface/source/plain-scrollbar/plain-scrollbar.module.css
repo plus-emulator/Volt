@@ -1,16 +1,19 @@
 @layer components {
   :where(.plain, .plain > :first-child) {
     &::-webkit-scrollbar-track {
-      background: linear-gradient(90deg, #535353 0.0625rem, #c0c0c0 0 0.125rem, #d9d9d9 0 1rem, #535353 0);
+      background: var(
+        --themed-sheet-low,
+        linear-gradient(90deg, #535353 0.0625rem, #c0c0c0 0 0.125rem, #d9d9d9 0 1rem, #535353 0)
+      );
     }
 
     &::-webkit-scrollbar-thumb {
       border-inline: 0.0625rem solid #535353;
       border-block-end: 0.0625rem solid #000;
       background:
-        repeating-linear-gradient(transparent 0 0.0625rem, #b8b7b7 0 0.125rem) center / 0.4375rem calc(100% - 0.9375rem)
-        no-repeat,
-        linear-gradient(#fff 0 0) padding-box;
+        repeating-linear-gradient(transparent 0 0.0625rem, var(--themed-edge, #b8b7b7) 0 0.125rem) center / 0.4375rem
+        calc(100% - 0.9375rem) no-repeat,
+        linear-gradient(var(--themed-silver, #fff) 0 0) padding-box;
       box-shadow: inset 0 -0.0625rem #ccc;
     }
 
@@ -18,7 +21,7 @@
       background:
         repeating-linear-gradient(transparent 0 0.0625rem, #eee 0 0.125rem) center / 0.4375rem calc(100% - 0.9375rem)
         no-repeat,
-        linear-gradient(#ccc 0 0) padding-box;
+        linear-gradient(var(--themed-silver, #ccc) 0 0) padding-box;
       box-shadow: inset 0 -0.0625rem #eee;
     }
 

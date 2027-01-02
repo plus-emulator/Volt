@@ -14,7 +14,7 @@
     min-inline-size: 1.125rem;
     block-size: 0.875rem;
     padding-inline: 0.125rem;
-    border: 0.0625rem solid #ddd;
+    border: 0.0625rem solid var(--themed-edge, #ddd);
     background: #666;
     color: #eee;
     font: var(--font-card-on-dark);
@@ -29,7 +29,7 @@
     inset-inline: 0.25rem;
     box-sizing: border-box;
     block-size: 0.3125rem;
-    border: 0.0625rem solid #ddd;
+    border: 0.0625rem solid var(--themed-edge, #ddd);
     background: linear-gradient(#20bf20 0 0) 0 0 / round(down, 100% * var(--share), 1px) 100% no-repeat #000;
   }
 }

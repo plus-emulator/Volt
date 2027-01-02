@@ -1,6 +1,6 @@
 @layer components {
   .visits {
-    --visit-stripe: #a2d6ea;
+    --visit-stripe: var(--themed-sheet-low, #a2d6ea);
 
     display: grid;
     box-sizing: border-box;

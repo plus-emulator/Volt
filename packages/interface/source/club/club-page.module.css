@@ -43,8 +43,8 @@
   }
 
   .card {
-    --color-offer-card: #dfdfdf;
-    --color-offer-card-edge: #969696;
+    --color-offer-card: var(--themed-sheet-low, #dfdfdf);
+    --color-offer-card-edge: var(--themed-edge, #969696);
 
     display: grid;
     grid-template-columns: 1fr auto;
@@ -115,8 +115,8 @@
     }
 
     & .card {
-      --color-offer-card: #d7d7cf;
-      --color-offer-card-edge: #afafa9;
+      --color-offer-card: var(--themed-sheet-low, #d7d7cf);
+      --color-offer-card-edge: var(--themed-edge, #afafa9);
 
       min-block-size: 4.8125rem;
       padding-inline-end: 0.1875rem;
@@ -171,7 +171,7 @@
   .locked {
     z-index: 1;
     margin: 0 0 0.8125rem 0.0625rem;
-    color: #c00;
+    color: var(--themed-alarm, #c00);
   }
 
   .crane,

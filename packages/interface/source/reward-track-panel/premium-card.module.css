@@ -9,7 +9,7 @@
   }
 
   .track {
-    --fill: #f5def8;
+    --fill: var(--themed-sheet-low, #f5def8);
 
     display: grid;
     grid-template-rows: auto 1fr;
@@ -18,7 +18,7 @@
   }
 
   .icon {
-    --fill: #fff4ff;
+    --fill: var(--themed-sheet, #fff4ff);
 
     block-size: 5.75rem;
 
@@ -35,12 +35,12 @@
     align-content: center;
     min-block-size: 2.75rem;
     margin-inline: -0.25rem;
-    color: #4d3559;
+    color: var(--themed-text-quiet, #4d3559);
     font-size: var(--font-size-tools);
     line-height: 1rem;
 
     & > strong {
-      color: #5d2c82;
+      color: var(--themed-text, #5d2c82);
       font-size: var(--font-size-large);
       line-height: 1.1875rem;
     }
@@ -60,7 +60,7 @@
       min-block-size: 1.875rem;
       margin-block-end: 0.8125rem;
       padding-inline: 0.25rem;
-      color: #2d1f35;
+      color: var(--themed-text, #2d1f35);
       font-weight: bold;
       line-height: 0.875rem;
       text-align: center;
@@ -68,7 +68,7 @@
   }
 
   .benefit {
-    --fill: #f3dcf7;
+    --fill: var(--themed-sheet-low, #f3dcf7);
 
     display: grid;
     align-items: center;
@@ -83,7 +83,7 @@
   }
 
   .cost {
-    --fill: #f7e7ff;
+    --fill: var(--themed-sheet-low, #f7e7ff);
 
     grid-column: 1 / -1;
     display: flex;
@@ -91,7 +91,7 @@
     justify-content: space-between;
     block-size: 2.375rem;
     padding-inline: 0.6875rem 1.0625rem;
-    color: #57356b;
+    color: var(--themed-text, #57356b);
     font-weight: bold;
   }
 
@@ -121,7 +121,7 @@
   }
 
   .buy {
-    --fill: #b265ce;
+    --fill: var(--themed-purple, #b265ce);
 
     &:disabled {
       opacity: 0.5;

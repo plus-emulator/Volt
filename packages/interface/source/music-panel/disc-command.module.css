@@ -8,16 +8,16 @@
     border: 0.0625rem solid #000;
     border-image-source: none;
     border-radius: var(--radius-small);
-    background: #fff;
+    background: var(--themed-sheet, #fff);
 
     &:hover {
       border-image-source: none;
-      background: #e9e9e9;
+      background: var(--themed-sheet-low, #e9e9e9);
     }
 
     &:active {
       border-image-source: none;
-      background: #d0d0d0;
+      background: var(--themed-sheet-low, #d0d0d0);
     }
 
     &::after {

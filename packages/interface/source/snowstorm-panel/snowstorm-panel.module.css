@@ -1,6 +1,6 @@
 @layer components {
   .snowstorm {
-    --snowstorm-games-left: #b9e2ec;
+    --snowstorm-games-left: var(--themed-sheet-low, #b9e2ec);
 
     display: flex;
     flex-direction: column;
@@ -13,7 +13,7 @@
     padding: 6.5rem 0.75rem 0.5rem;
     background: var(--icon-snowstorm-sky) 0 0 no-repeat;
     image-rendering: pixelated;
-    color: var(--color-text-on-bright);
+    color: var(--themed-text, var(--color-text-on-bright));
     overflow: auto;
 
     & p,

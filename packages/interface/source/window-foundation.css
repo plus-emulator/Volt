@@ -83,18 +83,22 @@
 
     ::-webkit-scrollbar-thumb:vertical {
       min-block-size: 0.625rem;
-      background:
+      background: var(
+        --themed-thumb,
         var(--icon-thumb-top) 0 0 no-repeat,
         var(--icon-thumb-bottom) 0 100% no-repeat,
-        var(--icon-thumb-grip) 0 0.3125rem repeat-y;
+        var(--icon-thumb-grip) 0 0.3125rem repeat-y
+      );
     }
 
     ::-webkit-scrollbar-thumb:horizontal {
       min-inline-size: 0.625rem;
-      background:
+      background: var(
+        --themed-thumb-horizontal,
         var(--icon-thumb-left) 0 0 no-repeat,
         var(--icon-thumb-right) 100% 0 no-repeat,
-        var(--icon-thumb-grip-horizontal) 0.3125rem 0 repeat-x;
+        var(--icon-thumb-grip-horizontal) 0.3125rem 0 repeat-x
+      );
     }
 
     ::-webkit-scrollbar-button:single-button:vertical {

@@ -1,8 +1,8 @@
 @layer components {
   .center {
-    --club-blue: #53a3cb;
-    --club-green: #54c32e;
-    --club-link: #4a8eb1;
+    --club-blue: var(--themed-band, #53a3cb);
+    --club-green: var(--themed-green, #54c32e);
+    --club-link: var(--themed-link, #4a8eb1);
     --club-note-text: #683203;
 
     display: flex;
@@ -203,7 +203,7 @@
     padding: 1.0625rem 1.5rem 0.75rem 1.0625rem;
     border: 0;
     background: none;
-    color: #000;
+    color: var(--themed-text, #000);
     line-height: 1.25rem;
     overflow: visible;
 
@@ -236,7 +236,7 @@
 
     & > button {
       justify-self: end;
-      color: #666;
+      color: var(--themed-text-quiet, #666);
       line-height: 1.0625rem;
 
       @media (pointer: fine) {
@@ -255,7 +255,7 @@
   }
 
   .total {
-    border-block-start: 0.0625rem solid #666;
+    border-block-start: 0.0625rem solid var(--themed-edge, #666);
     line-height: 1.1875rem;
   }
 

@@ -2,7 +2,7 @@
   .summary {
     --color-tag: #cee9fa;
     --color-tag-hovered: #449fcf;
-    --color-fact-caption: #777;
+    --color-fact-caption: var(--themed-text-quiet, #777);
     --fact-line: 0.8125rem;
 
     position: relative;
@@ -193,10 +193,10 @@
   }
 
   .report {
-    --color-report: #e2e2e2;
-    --color-report-low: #d9d9d9;
-    --color-report-edge: #919191;
-    --color-report-pressed: #c4c4c4;
+    --color-report: var(--themed-sheet-low, #e2e2e2);
+    --color-report-low: var(--themed-sheet-low, #d9d9d9);
+    --color-report-edge: var(--themed-edge, #919191);
+    --color-report-pressed: var(--themed-sheet-low, #c4c4c4);
 
     display: flex;
     align-items: center;

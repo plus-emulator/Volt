@@ -1,7 +1,7 @@
 @layer components {
   .frame {
-    --settings-fill: #58544e;
-    --settings-edge: #79756e;
+    --settings-fill: var(--themed-bar, #58544e);
+    --settings-edge: var(--themed-bar-edge, #79756e);
     --settings-line: #2f2f2f;
     --settings-text: #fff;
 
@@ -11,7 +11,7 @@
     box-sizing: border-box;
     inline-size: 15.125rem;
     padding: 0.25rem 0.5625rem 0.625rem;
-    border: solid #000;
+    border: solid var(--themed-bar-edge, #000);
     border-width: 0.0625rem 0.0625rem 0.125rem;
     border-radius: var(--radius-inner);
     background: var(--settings-fill);

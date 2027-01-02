@@ -112,7 +112,7 @@
   }
 
   .waiting {
-    color: #8a8a8a;
+    color: var(--themed-text-quiet, #8a8a8a);
 
     & > figure {
       opacity: 0.45;

@@ -19,8 +19,8 @@
     margin-block-start: 0.125rem;
     padding-inline-start: 0.25rem;
     border-radius: var(--radius-field);
-    background: #f2d193;
-    color: #de0e0a;
+    background: var(--themed-sheet-low, #f2d193);
+    color: var(--themed-alarm, #de0e0a);
     font-size: var(--font-size-small);
     font-weight: bold;
   }
@@ -33,6 +33,7 @@
     & > [data-look] > button {
       inline-size: 8.125rem;
       min-block-size: max(1.875rem, var(--size-control));
+      background-image: linear-gradient(var(--themed-green, #0000) 0 0);
       color: var(--color-text-on-backdrop);
     }
 

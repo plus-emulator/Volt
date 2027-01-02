@@ -1,6 +1,6 @@
 @layer components {
   .workbench {
-    --sign-text: #cec7b6;
+    --sign-text: var(--themed-band-text, #cec7b6);
     --title-text: #9ca1a2;
     --advice-text: #93999a;
     --product-text: #697577;

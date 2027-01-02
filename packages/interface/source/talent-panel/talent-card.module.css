@@ -1,11 +1,11 @@
 @layer components {
   .card {
     box-sizing: border-box;
-    border: 0.0625rem solid #777;
+    border: 0.0625rem solid var(--themed-edge, #777);
     border-radius: var(--radius-inner);
     box-shadow:
       inset 0 0 0.3125rem rgb(0 0 0 / 36%),
-      0 0.0625rem #fff;
+      0 0.0625rem var(--themed-shine, #fff);
   }
 
   .picture {

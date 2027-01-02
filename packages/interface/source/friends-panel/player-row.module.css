@@ -115,7 +115,7 @@
   }
 
   .chosen {
-    --color-row-chosen: #b8e2fc;
+    --color-row-chosen: var(--themed-pressed, #b8e2fc);
 
     background: var(--color-row-chosen);
 

@@ -36,7 +36,7 @@
     padding: 1.0625rem 1.1875rem 1.25rem 1.3125rem;
     border: 0;
     background: none;
-    color: #000;
+    color: var(--themed-text, #000);
     image-rendering: pixelated;
     overflow: visible;
 

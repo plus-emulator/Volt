@@ -1,12 +1,12 @@
 @layer components {
   .window {
-    --color-link-summary: #dce8ec;
-    --color-link-selected: #285568;
-    --color-link-clear: #365f70;
-    --color-link-delete: #934343;
-    --color-link-problem: #ad3434;
-    --color-link-waiting: #555;
-    --color-link-footer: #deded7;
+    --color-link-summary: var(--themed-sheet-low, #dce8ec);
+    --color-link-selected: var(--themed-link, #285568);
+    --color-link-clear: var(--themed-link, #365f70);
+    --color-link-delete: var(--themed-alarm, #934343);
+    --color-link-problem: var(--themed-alarm, #ad3434);
+    --color-link-waiting: var(--themed-text-quiet, #555);
+    --color-link-footer: var(--themed-sheet-low, #deded7);
 
     display: flex;
     flex-direction: column;

@@ -2,13 +2,13 @@
   .table {
     --grid-gutter: auto;
     --grid-align: start;
-    --color-wired-row: #eaeaea;
-    --color-wired-row-striped: #f9f9f9;
-    --color-wired-row-left: #d1d1d1;
+    --color-wired-row: var(--themed-sheet-low, #eaeaea);
+    --color-wired-row-striped: var(--themed-sheet, #f9f9f9);
+    --color-wired-row-left: var(--themed-sheet-low, #d1d1d1);
     --color-wired-row-chosen: #b8e2fc;
-    --color-wired-link: #00e;
+    --color-wired-link: var(--themed-link, #00e);
     --color-wired-splitter: rgb(0 0 0 / 31%);
-    --color-wired-emptiness: #333;
+    --color-wired-emptiness: var(--themed-text, #333);
 
     display: flex;
     flex-direction: column;

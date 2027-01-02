@@ -37,8 +37,9 @@
     border: 0.0625rem solid #000000a3;
     border-block-end-width: 0.125rem;
     border-radius: var(--radius-small);
-    background: linear-gradient(#2d2d2aa3 0 0) 50% / calc(100% - 0.25rem) calc(100% - 0.25rem) no-repeat;
-    box-shadow: inset 0 0 0 0.125rem #676661a3;
+    background:
+      linear-gradient(var(--themed-bar, #2d2d2aa3) 0 0) 50% / calc(100% - 0.25rem) calc(100% - 0.25rem) no-repeat;
+    box-shadow: inset 0 0 0 0.125rem var(--themed-bar-edge, #676661a3);
     font-weight: bold;
 
     @media (width < 60rem) or (height < 30rem) {
@@ -84,7 +85,7 @@
     min-block-size: max(1.75rem, var(--size-command));
     padding: 0 0.4375rem;
     border-radius: var(--radius-field);
-    background: rgb(59 57 51 / 80%);
+    background: var(--themed-bar, rgb(59 57 51 / 80%));
     color: #13b7b7;
     line-height: 0.9375rem;
     white-space: nowrap;

@@ -10,7 +10,7 @@
     padding-inline-start: 1.25rem;
     border: 0.75rem solid transparent;
     border-image: var(--art-help-sunk);
-    color: #222;
+    color: var(--themed-text, #222);
 
     @media (width < 32rem) {
       block-size: auto;

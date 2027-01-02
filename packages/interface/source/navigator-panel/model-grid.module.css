@@ -26,8 +26,8 @@
   }
 
   .model {
-    --color-model: #ccc;
-    --color-model-size: #cbcbcb;
+    --color-model: var(--themed-sheet-low, #ccc);
+    --color-model-size: var(--themed-sheet-low, #cbcbcb);
     --icon-size: var(--icon-model-size);
 
     position: relative;
@@ -35,7 +35,7 @@
     place-items: center;
     box-sizing: border-box;
     block-size: 6rem;
-    border: 0.0625rem solid #666;
+    border: 0.0625rem solid var(--themed-edge, #666);
     border-image: var(--art-model);
     border-radius: var(--radius-button);
     background: var(--color-model) padding-box;
@@ -50,8 +50,8 @@
     }
 
     &[aria-pressed="true"] {
-      --color-model: #6f8285;
-      --color-model-size: #6e8184;
+      --color-model: var(--themed-band, #6f8285);
+      --color-model-size: var(--themed-band, #6e8184);
       --icon-size: var(--icon-chosen-model-size);
 
       border-image: var(--art-chosen-model);

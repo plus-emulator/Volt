@@ -1,7 +1,7 @@
 @layer components {
   .recipient {
     --suggestion-chosen: #ccd1da;
-    --suggestion-edge: #999;
+    --suggestion-edge: var(--themed-edge, #999);
 
     position: relative;
   }

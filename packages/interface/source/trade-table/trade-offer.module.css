@@ -19,7 +19,7 @@
       inset-inline-start: 0;
       inline-size: 0.0625rem;
       background: #b4b4b4;
-      box-shadow: 0.0625rem 0 0 #f3f3f3;
+      box-shadow: 0.0625rem 0 0 var(--themed-shine, #f3f3f3);
       content: "";
 
       @media (width >= 48rem) {

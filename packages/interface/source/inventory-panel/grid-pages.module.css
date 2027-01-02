@@ -22,7 +22,7 @@
 
     &:hover,
     &[aria-pressed="true"] {
-      color: #f00;
+      color: var(--themed-alarm, #f00);
     }
 
     &[aria-pressed="true"] {

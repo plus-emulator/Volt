@@ -12,7 +12,7 @@
   }
 
   .row {
-    --row-fill: #eefeff;
+    --row-fill: var(--themed-sheet, #eefeff);
     --row-hidden: #aaa;
     --row-removed: #ffb0a5;
 

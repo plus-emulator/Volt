@@ -2,9 +2,9 @@
   .report,
   .answer {
     --bully-heading-size: var(--font-size-heading);
-    --bully-heading: #555;
-    --bully-text: #333;
-    --bully-room: #444;
+    --bully-heading: var(--themed-text-quiet, #555);
+    --bully-text: var(--themed-text, #333);
+    --bully-room: var(--themed-text, #444);
 
     box-sizing: border-box;
     block-size: 100%;

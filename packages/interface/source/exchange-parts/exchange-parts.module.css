@@ -6,7 +6,7 @@
     padding: 0.125rem 0.3125rem 0.25rem;
     border: 0.0625rem solid #000;
     border-radius: var(--radius-bubble);
-    background: #dadada;
+    background: var(--themed-sheet-low, #dadada);
     text-align: start;
   }
 
@@ -39,11 +39,11 @@
     block-size: max(2.625rem, var(--size-touch, 0rem));
     border: 0.0625rem solid #000;
     border-radius: var(--radius-field);
-    background: #eee;
+    background: var(--themed-sheet, #eee);
     overflow: hidden;
 
     &:is(button):hover {
-      background: #fff;
+      background: var(--themed-sheet, #fff);
     }
 
     & img {
@@ -62,7 +62,7 @@
     border: 0.0625rem solid #333;
     border-radius: 0.4375rem;
     background: rgb(204 204 204 / 80%);
-    color: #222;
+    color: var(--themed-text, #222);
     font-size: var(--font-size-fine);
     font-weight: bold;
     line-height: 0.6875rem;
@@ -81,7 +81,7 @@
     block-size: 0.9375rem;
     border: 0.0625rem solid #000;
     border-radius: var(--radius-small);
-    background: #ddd;
+    background: var(--themed-sheet-low, #ddd);
     opacity: 0;
 
     .slot > & {
@@ -94,7 +94,7 @@
     }
 
     &:hover {
-      background: #f2f2f2;
+      background: var(--themed-sheet, #f2f2f2);
     }
 
     &:disabled {

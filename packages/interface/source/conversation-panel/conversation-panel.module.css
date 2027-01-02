@@ -1,9 +1,9 @@
 @layer components {
   .conversation {
     --text-etching: 0 0.0625rem 0 rgb(255 255 255 / 70%);
-    --color-conversation: #e1e1e1;
-    --color-conversation-name: #555;
-    --color-text-on-bubble: #010101;
+    --color-conversation: var(--themed-sheet-low, #e1e1e1);
+    --color-conversation-name: var(--themed-text-quiet, #555);
+    --color-text-on-bubble: var(--themed-text, #010101);
 
     display: flex;
     flex-direction: column;
@@ -28,7 +28,7 @@
     gap: 0.3125rem;
     margin: 0.25rem -0.4375rem 0;
     padding-inline-start: 0.5rem;
-    color: #444;
+    color: var(--themed-text, #444);
     font-size: var(--font-size-small);
     line-height: 0.9375rem;
     text-shadow: var(--text-etching);
@@ -39,7 +39,7 @@
       block-size: 0.0625rem;
       margin-block-start: -0.1875rem;
       background: #b4b4b4;
-      box-shadow: 0 0.0625rem 0 #f3f3f3;
+      box-shadow: 0 0.0625rem 0 var(--themed-shine, #f3f3f3);
       content: "";
     }
   }

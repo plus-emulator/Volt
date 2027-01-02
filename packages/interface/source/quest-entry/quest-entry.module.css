@@ -1,12 +1,12 @@
 @layer components {
   .entry {
-    --campaign-edge: #646464;
-    --campaign-top: #bbbbba;
-    --campaign-bottom: #ababab;
-    --quest-edge: rgb(0 0 0 / 60%);
-    --quest-fill: #c8c8c8;
-    --quest-header: #8d8d8d;
-    --quest-title: #373737;
+    --campaign-edge: var(--themed-edge, #646464);
+    --campaign-top: var(--themed-sheet-low, #bbbbba);
+    --campaign-bottom: var(--themed-sheet-low, #ababab);
+    --quest-edge: var(--themed-edge, rgb(0 0 0 / 60%));
+    --quest-fill: var(--themed-sheet, #c8c8c8);
+    --quest-header: var(--themed-band, #8d8d8d);
+    --quest-title: var(--themed-band-text, #373737);
 
     display: grid;
     grid-template-columns: 6.4375rem minmax(0, 22.625rem);
@@ -18,10 +18,10 @@
 
     &[data-active] {
       --campaign-edge: #c29d3b;
-      --campaign-top: #ffd788;
-      --campaign-bottom: #ffc758;
-      --quest-fill: #f3deb8;
-      --quest-header: #edb23a;
+      --campaign-top: var(--themed-pressed, #ffd788);
+      --campaign-bottom: var(--themed-pressed, #ffc758);
+      --quest-fill: var(--themed-sheet, #f3deb8);
+      --quest-header: var(--themed-band, #edb23a);
       --quest-title: var(--color-text-on-dark);
     }
   }

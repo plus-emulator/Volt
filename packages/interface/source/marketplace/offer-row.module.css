@@ -1,6 +1,6 @@
 @layer components {
   .row {
-    --color-offer-row: #f6f6f3;
+    --color-offer-row: var(--themed-sheet, #f6f6f3);
     --color-edge-light: color-mix(in srgb, var(--color-offer-row) 62%, #fff);
 
     position: relative;

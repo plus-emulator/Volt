@@ -1,7 +1,7 @@
 @layer components {
   .etched {
     --art-field: var(--art-etched-field);
-    --color-placeholder: #b2b2b2;
+    --color-placeholder: var(--themed-text-quiet, #b2b2b2);
 
     & :is(input, textarea) {
       padding-block: 0.125rem 0.25rem;

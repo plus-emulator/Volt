@@ -1,22 +1,22 @@
 @layer components {
   .groups {
     --groups-heading-text: #eaf4f5;
-    --groups-list: #d6d7ce;
-    --groups-row: #fff;
-    --groups-name: #24251f;
-    --groups-note: #696a60;
-    --groups-role: #efefe8;
-    --groups-owner: #fff2cc;
-    --groups-administrator: #e2ecf8;
-    --groups-member: #e3eddb;
-    --groups-invited: #ffedd3;
-    --groups-role-text: #46565b;
-    --groups-description: #51524a;
-    --groups-line: #dedfd7;
-    --groups-metadata: #4d7545;
-    --groups-link: #267b91;
-    --groups-status: #64665a;
-    --groups-page: #626457;
+    --groups-list: var(--themed-sheet-low, #d6d7ce);
+    --groups-row: var(--themed-sheet, #fff);
+    --groups-name: var(--themed-text, #24251f);
+    --groups-note: var(--themed-text-quiet, #696a60);
+    --groups-role: var(--themed-sheet, #efefe8);
+    --groups-owner: var(--themed-sheet-low, #fff2cc);
+    --groups-administrator: var(--themed-sheet-low, #e2ecf8);
+    --groups-member: var(--themed-sheet-low, #e3eddb);
+    --groups-invited: var(--themed-sheet-low, #ffedd3);
+    --groups-role-text: var(--themed-text-quiet, #46565b);
+    --groups-description: var(--themed-text-quiet, #51524a);
+    --groups-line: var(--themed-edge, #dedfd7);
+    --groups-metadata: var(--themed-good, #4d7545);
+    --groups-link: var(--themed-link, #267b91);
+    --groups-status: var(--themed-text-quiet, #64665a);
+    --groups-page: var(--themed-text-quiet, #626457);
     --groups-accept: #478c27;
     --groups-reject: #d94036;
 

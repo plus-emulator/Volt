@@ -81,7 +81,7 @@
     padding: 0 0.4375rem 0 0.25rem;
 
     &[data-striped] {
-      --color-row: #d6eeff;
+      --color-row: var(--themed-sheet-low, #d6eeff);
     }
 
     &[data-tiles] {

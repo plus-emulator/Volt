@@ -52,7 +52,7 @@
     block-size: 2rem;
     box-sizing: border-box;
     padding: 0.125rem;
-    color: #6f0000;
+    color: var(--themed-alarm, #6f0000);
   }
 
   @media (width < 40rem) {

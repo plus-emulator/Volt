@@ -41,7 +41,7 @@
   .hint {
     align-self: end;
     margin: 0 1.25rem 0.8125rem 0;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
     text-align: center;
   }
 
@@ -67,7 +67,7 @@
     place-self: start end;
     inline-size: 7.5rem;
     margin: 18.1875rem 0.8125rem 0 0;
-    color: #666;
+    color: var(--themed-text-quiet, #666);
     text-align: center;
   }
 

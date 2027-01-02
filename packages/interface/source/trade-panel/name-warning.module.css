@@ -35,7 +35,7 @@
     padding-inline-end: 1rem;
     border: 0.0625rem solid var(--color-field-border);
     border-radius: 0.4375rem;
-    background: #f1f1f1;
+    background: var(--themed-sheet, #f1f1f1);
     overflow: clip;
   }
 
@@ -47,7 +47,7 @@
 
   .label {
     display: block;
-    color: #555;
+    color: var(--themed-text-quiet, #555);
   }
 
   .name {

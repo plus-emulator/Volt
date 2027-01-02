@@ -7,8 +7,8 @@
     min-block-size: 3.1875rem;
     margin-inline: 0.0625rem;
     padding: 0.4375rem 0.5625rem;
-    border-block-end: 0.0625rem solid #c0c0c0;
-    background: #dadada;
+    border-block-end: 0.0625rem solid var(--themed-edge, #c0c0c0);
+    background: var(--themed-sheet-low, #dadada);
   }
 
   .description {
@@ -20,7 +20,7 @@
     line-height: 0.8125rem;
     overflow-wrap: anywhere;
     overflow-y: auto;
-    opacity: 0.6;
+    opacity: var(--themed-fade, 0.6);
   }
 
   .buttons {

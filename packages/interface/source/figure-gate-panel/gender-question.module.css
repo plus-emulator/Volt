@@ -10,7 +10,7 @@
     padding: 0.9375rem 1.3125rem 0.875rem 1.125rem;
     border: 0.0625rem solid #181818;
     border-radius: var(--radius-inner);
-    background: #f0f0f0;
+    background: var(--themed-sheet, #f0f0f0);
     font: var(--font-card);
 
     & > span[data-look] > button {

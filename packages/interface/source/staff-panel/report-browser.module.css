@@ -1,6 +1,6 @@
 @layer components {
   .browser {
-    --report-stripe: #b2e6fa;
+    --report-stripe: var(--themed-sheet-low, #b2e6fa);
 
     position: relative;
     box-sizing: border-box;

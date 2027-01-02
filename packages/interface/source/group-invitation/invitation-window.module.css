@@ -2,11 +2,11 @@
   .invitation {
     --invitation-group: #d5e3e8;
     --invitation-badge: #f7f9fa;
-    --invitation-text: #335969;
-    --invitation-name: #173f50;
+    --invitation-text: var(--themed-link, #335969);
+    --invitation-name: var(--themed-link, #173f50);
     --invitation-refusal: #c42f3d;
-    --invitation-line: #c6c6be;
-    --invitation-note: #64645d;
+    --invitation-line: var(--themed-edge, #c6c6be);
+    --invitation-note: var(--themed-text-quiet, #64645d);
 
     display: grid;
     gap: 0.625rem;
