@@ -68,13 +68,13 @@ export interface GiftControls {
 
 type FurnitureReceiver = (furniture: WarehouseFurniture) => void;
 
-interface FurnitureChoice {
+interface WarehouseChoice {
   readonly isChoosing: Accessor<boolean>;
   readonly choose: (onChoose: FurnitureReceiver) => () => void;
   readonly stopChoosing: () => void;
 }
 
-export interface WarehouseControls extends FurnitureChoice {
+export interface WarehouseControls extends WarehouseChoice {
   readonly warehouse: Warehouse;
   readonly heldFurniture: Accessor<WarehouseFurniture | undefined>;
   readonly hold: (furniture: WarehouseFurniture) => () => void;
@@ -111,7 +111,7 @@ export const createGiftOrder = (): GiftControls => {
   return { order, setOrder, recipientName, setRecipientName };
 };
 
-export const createFurnitureChoice = (): FurnitureChoice & {
+export const createWarehouseChoice = (): WarehouseChoice & {
   readonly answer: (furniture: WarehouseFurniture) => boolean;
 } => {
   const [choice, setChoice] = createSignal<{ readonly onChoose: FurnitureReceiver }>();

@@ -6,8 +6,8 @@ export type { CampaignControls, CampaignSettings, SeasonalCalendar } from './cam
 export type { HotelWidget, WidgetElement } from './hotel-widget.ts';
 export {
   type CatalogueControls,
-  createFurnitureChoice,
   createGiftOrder,
+  createWarehouseChoice,
   type GiftControls,
   type OfferDescriber,
   type OfferDescription,

@@ -1,4 +1,4 @@
-import { type CatalogueControls, createFurnitureChoice, type WarehouseCatalogueControls } from '@volt/interface';
+import { type CatalogueControls, createWarehouseChoice, type WarehouseCatalogueControls } from '@volt/interface';
 import type { HotelSession } from '@volt/session';
 import type { Warehouse } from '@volt/world';
 import { type NewFurniturePlacer, readFurniture } from '../interaction/new-furniture.ts';
@@ -15,7 +15,7 @@ interface WarehouseSources {
 export const createWarehouseControls = (sources: WarehouseSources): WarehouseCatalogueControls => {
   const { session, shop, warehouse } = sources;
   const { builder } = sources.stage;
-  const { answer, ...choice } = createFurnitureChoice();
+  const { answer, ...choice } = createWarehouseChoice();
   const placer: NewFurniturePlacer = {
     placeOnFloor: (chosen, placed) => session.panelCommands.warehouse.placeOnFloor(chosen, placed),
     hang: (chosen, placed) => session.panelCommands.warehouse.hang(chosen, placed),
