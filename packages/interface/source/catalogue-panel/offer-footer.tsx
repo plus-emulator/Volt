@@ -1,4 +1,4 @@
-import type { CatalogueOffer, CataloguePage } from '@volt/world';
+import type { CatalogueOffer } from '@volt/world';
 import { Match, Switch } from 'solid-js';
 import type { GroupChoice } from './choose-group.ts';
 import { isSoldOut } from './limited-supply.tsx';
@@ -8,10 +8,10 @@ import styles from '../purchase/purchase-footer.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import { PurchaseBar } from './purchase-bar.tsx';
+import { PurchaseBar, type PurchasePage } from './purchase-bar.tsx';
 
 interface OfferFooterProps {
-  readonly page: CataloguePage;
+  readonly page: PurchasePage;
   readonly offer: CatalogueOffer | undefined;
   readonly controls: Pick<
     HotelControls,

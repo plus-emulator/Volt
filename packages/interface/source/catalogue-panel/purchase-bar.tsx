@@ -14,8 +14,10 @@ import { QuantityRow } from './quantity-row.tsx';
 import { hasRequestField, RequestField } from './request-field.tsx';
 import { ShortageCard } from '../purchase/shortage-card.tsx';
 
+export type PurchasePage = Pick<CataloguePage, 'id' | 'layout' | 'texts'>;
+
 interface PurchaseBarProps {
-  readonly page: CataloguePage;
+  readonly page: PurchasePage;
   readonly offer: CatalogueOffer;
   readonly controls: Pick<
     HotelControls,

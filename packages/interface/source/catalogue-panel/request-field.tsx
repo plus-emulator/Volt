@@ -6,7 +6,7 @@ import { TrophyInscription } from './trophy-inscription.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface RequestFieldProps {
-  readonly page: CataloguePage;
+  readonly page: Pick<CataloguePage, 'layout' | 'texts'>;
   readonly offer: CatalogueOffer;
   readonly controls: Pick<HotelControls, 'contents' | 'links'>;
   readonly onChange: (request: string) => void;

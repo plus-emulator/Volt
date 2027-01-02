@@ -9,7 +9,7 @@ import { hasRequestField } from './request-field.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 
 interface PullSources {
-  readonly page: CataloguePage;
+  readonly page: Pick<CataloguePage, 'layout'>;
   readonly controls: Pick<HotelControls, 'catalogue' | 'club' | 'room'>;
   readonly groupChoice?: GroupChoice;
 }

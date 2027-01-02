@@ -6,11 +6,11 @@ import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './catalogue-panel.module.css';
 import { type CataloguePath, findPath } from './catalogue-path.ts';
-import { ShownContent, ShownHeader } from './catalogue-search.tsx';
 import { createCatalogueSearch } from './create-catalogue-search.ts';
 import { DepartmentTabs } from './department-tabs.tsx';
 import { followCatalogue, type OpenedCatalogue } from './follow-catalogue.ts';
 import { PageBrowser } from './page-browser.tsx';
+import { SearchOrPageContent, SearchOrPageHeader } from './search-or-page.tsx';
 
 interface CataloguePanelProps extends OpenedCatalogue {
   readonly onClose: () => void;
@@ -74,7 +74,7 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
       <Show when={page()} fallback={<ShopNotice />}>
         {(shownPage) => (
           <>
-            <ShownHeader search={search} page={shownPage()} node={shownNode()} controls={props.controls} />
+            <SearchOrPageHeader search={search} page={shownPage()} node={shownNode()} controls={props.controls} />
             <div class={styles['page']}>
               <PageBrowser
                 tabs={tabs()}
@@ -86,7 +86,7 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
                 onFold={fold}
               />
               <Loading fallback={<ShopNotice />}>
-                <ShownContent
+                <SearchOrPageContent
                   search={search}
                   page={shownPage()}
                   controls={props.controls}

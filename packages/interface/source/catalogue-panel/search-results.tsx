@@ -1,52 +1,19 @@
-import { ArtIcon } from '../art-icon/art-icon.tsx';
-import type { CatalogueNode, CatalogueOffer, CataloguePage } from '@volt/world';
-import { createEffect, createMemo, createSignal, Loading, Show } from 'solid-js';
+import type { CatalogueOffer } from '@volt/world';
+import { createEffect, createMemo, createSignal, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
 import { IS_TOUCH } from '../is-phone.ts';
-import { StyledText } from '../styled-text/styled-text.tsx';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import { Well } from '../well/well.tsx';
-import { useWindowTexts } from '../window-texts.tsx';
 import styles from './offer-browser.module.css';
-import type { CatalogueSearch } from './create-catalogue-search.ts';
 import { createOfferPuller } from './create-offer-puller.ts';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
-import { PageContent } from './page-content.tsx';
-import { PageHeader } from './page-header.tsx';
-import headerStyles from './page-header.module.css';
 import type { SearchedOffer } from './search-catalogue.ts';
 
 const CELL_SIZE = IS_TOUCH ? 44 : 39;
-const SEARCH_LAYOUT = 'default_3x3';
-
-interface SearchHeaderProps {
-  readonly needle: string;
-  readonly count: number;
-  readonly locateImage: (path: string) => string;
-}
-
-const SearchHeader = (props: SearchHeaderProps) => {
-  const readText = useWindowTexts();
-  return (
-    <header class={headerStyles['header']}>
-      <img
-        class={headerStyles['backdrop']}
-        src={props.locateImage('catalogue/catalog_header_roombuilder.gif')}
-        alt=""
-      />
-      <span class={headerStyles['icon']}>
-        <ArtIcon name="pen" title="" />
-      </span>
-      <h3 class={headerStyles['title']}>{readText('catalog.search.header')}</h3>
-      <p class={headerStyles['text']}>
-        <StyledText name="catalog.search.results" values={{ count: props.count, needle: props.needle }} />
-      </p>
-    </header>
-  );
-};
+const SEARCH_PAGE = { layout: 'default_3x3', texts: [] };
 
 interface SearchResultsProps {
   readonly offers: readonly SearchedOffer[];
@@ -64,16 +31,6 @@ interface SearchResultsProps {
     | 'room'
   >;
 }
-
-const placeOnPage = (pageId: number): CataloguePage => ({
-  id: pageId,
-  layout: SEARCH_LAYOUT,
-  images: [],
-  texts: [],
-  offers: [],
-  chosenOfferId: -1,
-  promotions: [],
-});
 
 const SearchedPreview = (props: {
   readonly offer: CatalogueOffer | undefined;
@@ -103,7 +60,7 @@ const SearchedPreview = (props: {
   );
 };
 
-const followChoice = (props: SearchResultsProps) => {
+const createOfferChoice = (props: SearchResultsProps) => {
   const [chosen, setChosen] = createSignal<SearchedOffer | undefined>((previous) =>
     props.offers.find(({ offerId }) => offerId === previous?.offerId),
   );
@@ -114,17 +71,8 @@ const followChoice = (props: SearchResultsProps) => {
     const offer = foundOffer();
     return offer?.id === chosenId ? offer : undefined;
   });
-  const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
-  const carry = createOfferPuller(
-    {
-      get page() {
-        return page();
-      },
-      controls: props.controls,
-    },
-    (offer) => offer,
-    shownOffer,
-  );
+  const page = createMemo(() => ({ ...SEARCH_PAGE, id: chosen()?.node.pageId ?? 0 }));
+  const carry = createOfferPuller({ page: SEARCH_PAGE, controls: props.controls }, (offer) => offer, shownOffer);
   let awaitedOfferId: number | undefined;
   const choose = (offer: SearchedOffer): void => {
     awaitedOfferId = undefined;
@@ -148,8 +96,8 @@ const followChoice = (props: SearchResultsProps) => {
   return { chosen, shownOffer, page, carry, choose, pull };
 };
 
-const SearchResults = (props: SearchResultsProps) => {
-  const { carry, choose, chosen, page, pull, shownOffer } = followChoice(props);
+export const SearchResults = (props: SearchResultsProps) => {
+  const { carry, choose, chosen, page, pull, shownOffer } = createOfferChoice(props);
   return (
     <div class={styles['browser']}>
       <SearchedPreview offer={shownOffer()} controls={props.controls} onPull={carry} />
@@ -173,45 +121,3 @@ const SearchResults = (props: SearchResultsProps) => {
     </div>
   );
 };
-
-interface SearchOrPageProps {
-  readonly search: CatalogueSearch;
-  readonly page: CataloguePage;
-  readonly controls: HotelControls;
-}
-
-export const ShownHeader = (props: SearchOrPageProps & { readonly node: CatalogueNode | undefined }) => (
-  <Show
-    when={props.search.isShown()}
-    fallback={
-      <PageHeader
-        page={props.page}
-        node={props.node}
-        links={props.controls.links}
-        warehouse={props.controls.catalogue.warehouse}
-        locateImage={props.controls.locateImage}
-      />
-    }
-  >
-    <Loading>
-      <SearchHeader
-        needle={props.search.needle()}
-        count={props.search.result().offers.length}
-        locateImage={props.controls.locateImage}
-      />
-    </Loading>
-  </Show>
-);
-
-export const ShownContent = (props: SearchOrPageProps & { readonly onOpenLink: (link: string) => void }) => (
-  <Show
-    when={props.search.isShown()}
-    fallback={
-      <Show when={props.page} keyed>
-        {(openedPage) => <PageContent page={openedPage} controls={props.controls} onOpenLink={props.onOpenLink} />}
-      </Show>
-    }
-  >
-    <SearchResults offers={props.search.result().offers} controls={props.controls} />
-  </Show>
-);
