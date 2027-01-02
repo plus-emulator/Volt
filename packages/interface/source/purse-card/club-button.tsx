@@ -4,6 +4,7 @@ import type { ClubControls } from '../club-controls.ts';
 import { bounce } from '../bounce.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
+import type { Landmark } from '../landmarks.ts';
 import { measureAge } from '../measure-age.ts';
 import { SECONDS_PER_MINUTE } from '../write-duration.ts';
 import styles from './purse-card.module.css';
@@ -40,6 +41,7 @@ export const ClubButton = (props: ClubButtonProps) => {
       ref={setButton}
       class={styles['offer']}
       type="button"
+      data-landmark={'club' satisfies Landmark}
       title={readText('catalog.club.hc')}
       onClick={() => props.onPress()}
     >

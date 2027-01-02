@@ -1,6 +1,5 @@
 import type { OwnedBot, OwnedPet } from '@volt/protocol';
-import type { Companions, OwnedCompanion } from '@volt/world';
-import { BOT_SETTINGS } from './bot-settings.ts';
+import { BOT_SKILLS, type Companions, type OwnedCompanion } from '@volt/world';
 import { readBotSpeech } from './bot-speech.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readPetCondition } from './read-pet-condition.ts';
@@ -33,6 +32,6 @@ export const applyCompanionsPacket = createPanelApplier<Companions>({
       learnedTricks: new Set(learnedTricks),
     }),
   botSettingDescribed: (companions, { botId, setting, value }) => {
-    if (setting === BOT_SETTINGS.speech) companions.describeSpeech(readBotSpeech(botId, value));
+    if (setting === BOT_SKILLS.speech) companions.describeSpeech(readBotSpeech(botId, value));
   },
 });

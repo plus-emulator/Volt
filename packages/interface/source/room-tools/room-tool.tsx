@@ -1,8 +1,10 @@
 import type { Element as SolidElement } from 'solid-js';
+import type { Landmark } from '../landmarks.ts';
 import styles from './room-tools.module.css';
 
 interface RoomToolProps {
   readonly icon: SolidElement;
+  readonly landmark?: Landmark | undefined;
   readonly title: string;
   readonly isPressed?: boolean;
   readonly isDisabled?: boolean;
@@ -14,6 +16,7 @@ export const RoomTool = (props: RoomToolProps) => (
   <button
     class={styles['tool']}
     type="button"
+    data-landmark={props.landmark}
     disabled={props.isDisabled}
     aria-pressed={props.isPressed ? 'true' : undefined}
     onClick={() => props.onPress()}

@@ -4,6 +4,7 @@ import { AvatarNames } from '../avatar-names/avatar-names.tsx';
 import { OpenAvatarParts } from '../avatar-parts/open-avatar-parts.tsx';
 import { OpenBubblePicker } from '../bubble-picker/open-bubble-picker.tsx';
 import { ChatBar } from '../chat-bar/chat-bar.tsx';
+import { ChatLinks } from '../chat-bubble/chat-links.ts';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
 import { followSource } from '../follow-source.ts';
@@ -47,13 +48,15 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
   return (
     <>
       <PlacedParts parts={props.controls.contributions.parts.room} place={NO_PLACE} />
-      <ChatLog
-        clickAvatar={props.controls.clickAvatar}
-        isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
-        room={props.controls.room}
-        preferences={props.controls.preferences.preferences}
-        view={props.controls.view}
-      />
+      <ChatLinks value={props.controls.links}>
+        <ChatLog
+          clickAvatar={props.controls.clickAvatar}
+          isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
+          room={props.controls.room}
+          preferences={props.controls.preferences.preferences}
+          view={props.controls.view}
+        />
+      </ChatLinks>
       <OpenWiredRoom controls={props.controls} />
       <AvatarNames controls={props.controls} />
       <OpenAvatarParts

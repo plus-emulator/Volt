@@ -1,6 +1,6 @@
 import type { Avatar, Speech } from '@volt/world';
 import type { JSX } from '@solidjs/web';
-import { type Element as SolidElement, Show } from 'solid-js';
+import { type Element as SolidElement, lazy, Loading, Show } from 'solid-js';
 import { SpeakerFace } from '../speaker-face/speaker-face.tsx';
 import { SpokenText } from './spoken-text.tsx';
 import styles from './chat-bubble.module.css';
@@ -17,6 +17,16 @@ interface BubbleWordsProps {
   readonly children?: SolidElement;
 }
 
+const SpokenLinks = lazy(() => import('./spoken-links.tsx'), { export: 'SpokenLinks' });
+
+const hasLinks = ({ speaker, text }: SpokenWords): boolean => speaker.kind === 'bot' && text.includes('<a ');
+
+const SpeakerName = (props: { readonly speech: SpokenWords }) => (
+  <Show when={!props.speech.isNameHidden}>
+    <b data-name>{props.speech.speaker.name}: </b>
+  </Show>
+);
+
 export const BubbleWords = (props: BubbleWordsProps) => (
   <p
     ref={props.ref}
@@ -29,11 +39,19 @@ export const BubbleWords = (props: BubbleWordsProps) => (
     </Show>
     {props.children}
     <span data-words>
-      <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text}>
-        <Show when={!props.speech.isNameHidden}>
-          <b data-name>{props.speech.speaker.name}: </b>
-        </Show>
-      </SpokenText>
+      <Show
+        when={hasLinks(props.speech)}
+        fallback={
+          <SpokenText bubbleStyle={props.speech.bubbleStyle} text={props.speech.text}>
+            <SpeakerName speech={props.speech} />
+          </SpokenText>
+        }
+      >
+        <SpeakerName speech={props.speech} />
+        <Loading>
+          <SpokenLinks markup={props.speech.text} />
+        </Loading>
+      </Show>
     </span>
   </p>
 );

@@ -20,6 +20,7 @@ export const FriendTools = (props: FriendToolsProps) => {
       <BarDivider />
       {props.children}
       <ToolbarButton
+        landmark="find-friends"
         icon={<ArtIcon name="find-friends" title="" />}
         iconAt={[0, 0]}
         title={readText('friend.bar.search.title')}

@@ -1,0 +1,35 @@
+@layer components {
+  .dots {
+    display: grid;
+    grid-template-columns: repeat(4, 2.75rem);
+    gap: 1.0625rem 0.5rem;
+    margin: 1rem 0 0 0.125rem;
+    padding: 0;
+    border: 0;
+
+    @media (width < 64rem) {
+      grid-template-columns: repeat(auto-fill, 2.75rem);
+      gap: 0.5rem;
+    }
+  }
+
+  .dot {
+    inline-size: 2.75rem;
+    block-size: 2.875rem;
+    background:
+      var(--icon-style-color) 0 0 no-repeat,
+      radial-gradient(circle 1.25rem at 1.375rem 1.375rem, var(--color) 97%, #0000);
+
+    &:hover {
+      background:
+        var(--icon-style-color-hovered) 0 0 no-repeat,
+        radial-gradient(circle 1.25rem at 1.375rem 1.375rem, var(--color) 97%, #0000);
+    }
+
+    &[aria-pressed="true"] {
+      background:
+        var(--icon-style-color-chosen) 0 0 no-repeat,
+        radial-gradient(circle 1.25rem at 1.375rem 1.375rem, var(--color) 97%, #0000);
+    }
+  }
+}

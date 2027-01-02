@@ -11,9 +11,11 @@ import {
   encodeRequestBannedPlayers,
   encodeRequestFilteredWords,
   encodeRequestOccupiedTiles,
+  encodeRequestRaidProtection,
   encodeRequestRightsHolders,
   encodeRequestRoomSettings,
   encodeSaveFloorPlan,
+  encodeSaveRaidProtection,
   encodeSaveRoomSettings,
   encodeSwitchRoomMute,
 } from '@volt/protocol/panel-packets.ts';
@@ -21,12 +23,15 @@ import {
   type FloorPlanDraft,
   type Navigator,
   type Ownership,
+  type RaidProtection,
+  type RaidSettings,
   type Room,
   type RoomSettingsDraft,
   type TradePolicy,
   writeHeightmap,
 } from '@volt/world';
 import type { PacketSender } from './packet-sender.ts';
+import { RAID_ACTIONS, RAID_SENSITIVITIES } from './raid-protection-numbers.ts';
 import {
   ACCESS_BY_NUMBER,
   FLOOD_FILTERS,
@@ -39,6 +44,7 @@ import { MOST_TAGS } from './room-tags.ts';
 interface OwnershipSurroundings {
   readonly navigator: Navigator;
   readonly ownership: Ownership;
+  readonly raidProtection: RaidProtection;
   readonly room: Room;
 }
 
@@ -56,12 +62,14 @@ const writeFloorLook = ({ entryTile, floorThickness, wallThickness }: FloorPlanD
 export class OwnershipCommands {
   readonly #ownership: Ownership;
   readonly #navigator: Navigator;
+  readonly #raidProtection: RaidProtection;
   readonly #room: Room;
   readonly #send: PacketSender;
 
-  constructor({ navigator, ownership, room }: OwnershipSurroundings, send: PacketSender) {
+  constructor({ navigator, ownership, raidProtection, room }: OwnershipSurroundings, send: PacketSender) {
     this.#ownership = ownership;
     this.#navigator = navigator;
+    this.#raidProtection = raidProtection;
     this.#room = room;
     this.#send = send;
   }
@@ -166,6 +174,24 @@ export class OwnershipCommands {
 
   readonly liftBan = (accountId: number): void => {
     this.#send(encodeLiftBan({ accountId, roomId: this.#room.visit.roomId }));
+  };
+
+  readonly requestRaidProtection = (roomId: number): void => {
+    this.#raidProtection.describe(undefined);
+    this.#send(encodeRequestRaidProtection({ roomId }));
+  };
+
+  readonly saveRaidProtection = (roomId: number, settings: RaidSettings, isConfirmed: boolean): void => {
+    this.#send(
+      encodeSaveRaidProtection({
+        ...settings,
+        roomId,
+        isConfirmed,
+        sensitivity: RAID_SENSITIVITIES.indexOf(settings.sensitivity),
+        action: RAID_ACTIONS.indexOf(settings.action),
+        guardSensitivity: RAID_SENSITIVITIES.indexOf(settings.guardSensitivity),
+      }),
+    );
   };
 
   readonly requestFilteredWords = (): void => {

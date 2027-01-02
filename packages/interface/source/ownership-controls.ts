@@ -1,4 +1,11 @@
-import type { FloorPlanDraft, Ownership, RoomSettingsDraft, TradePolicy } from '@volt/world';
+import type {
+  FloorPlanDraft,
+  Ownership,
+  RaidProtection,
+  RaidSettings,
+  RoomSettingsDraft,
+  TradePolicy,
+} from '@volt/world';
 
 interface OwnershipCommands {
   readonly openSettings: (roomId: number) => void;
@@ -19,12 +26,15 @@ interface OwnershipCommands {
   readonly removeAllRights: () => void;
   readonly requestBannedPlayers: () => void;
   readonly liftBan: (accountId: number) => void;
+  readonly requestRaidProtection: (roomId: number) => void;
+  readonly saveRaidProtection: (roomId: number, settings: RaidSettings, isConfirmed: boolean) => void;
   readonly requestFilteredWords: () => void;
   readonly changeFilteredWord: (word: string, isFiltered: boolean) => void;
 }
 
 export interface OwnershipControls {
   readonly ownership: Ownership;
+  readonly raidProtection: RaidProtection;
   readonly commands: OwnershipCommands;
   readonly floorTilesUrl: string;
 }

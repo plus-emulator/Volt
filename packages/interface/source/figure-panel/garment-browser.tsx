@@ -9,7 +9,14 @@ import { GarmentPalettes } from './garment-palettes.tsx';
 import type { Tailor } from './tailor.ts';
 
 const CELL_SIZE = 50;
-const NO_GARMENT: Garment = { id: 0, gender: 'U', colorCount: 0, isClubOnly: false, isSold: false };
+const NO_GARMENT: Garment = {
+  id: 0,
+  gender: 'U',
+  colorCount: 0,
+  isClubOnly: false,
+  isSold: false,
+  starterPlace: undefined,
+};
 
 interface GarmentBrowserProps {
   readonly type: string;

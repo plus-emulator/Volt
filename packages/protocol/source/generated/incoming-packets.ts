@@ -33,6 +33,7 @@ import type { RoomListing } from '../room-listing.ts';
 import type { StackingChanges } from '../stacking-changes.ts';
 import type { StoredFurniture } from '../stored-furniture.ts';
 import type { TradeSide } from '../trade-side.ts';
+import type { TrailingText } from '../trailing-text.ts';
 import type { WarehousePlacement } from '../warehouse-placement.ts';
 import type { WiredContext } from '../wired-context.ts';
 import type { WiredContract } from '../wired-contract.ts';
@@ -1061,6 +1062,38 @@ export interface ClassifiedPlayer {
   readonly className: string;
 }
 
+export interface RoomQueuePlace {
+  readonly name: string;
+  readonly placesBefore: number;
+}
+
+export interface RoomQueueLine {
+  readonly name: string;
+  readonly target: number;
+  readonly places: readonly RoomQueuePlace[];
+}
+
+export interface NewcomerGiftProduct {
+  readonly code: string;
+  readonly textKey: string;
+}
+
+export interface NewcomerGift {
+  readonly picture: string;
+  readonly products: readonly NewcomerGiftProduct[];
+}
+
+export interface NewcomerGiftStep {
+  readonly day: number;
+  readonly step: number;
+  readonly gifts: readonly NewcomerGift[];
+}
+
+export interface BotMenuChoice {
+  readonly skill: number;
+  readonly value: string;
+}
+
 export interface LoginAcceptedPacket {
   readonly kind: 'loginAccepted';
   readonly accountId: number;
@@ -1080,6 +1113,7 @@ export interface PingPacket {
 export interface RoomRefusedPacket {
   readonly kind: 'roomRefused';
   readonly reason: number;
+  readonly detail: TrailingText;
 }
 
 export interface HotelErrorPacket {
@@ -4150,6 +4184,108 @@ export interface PlayersClassifiedPacket {
   readonly players: readonly ClassifiedPlayer[];
 }
 
+export interface ExperienceGivenPacket {
+  readonly kind: 'experienceGiven';
+  readonly level: number;
+}
+
+export interface FirstRoomChosenPacket {
+  readonly kind: 'firstRoomChosen';
+  readonly outcome: number;
+  readonly roomId: number;
+}
+
+export interface RoomConnectedPacket {
+  readonly kind: 'roomConnected';
+  readonly roomId: number;
+}
+
+export interface RoomQueueShownPacket {
+  readonly kind: 'roomQueueShown';
+  readonly roomId: number;
+  readonly lines: readonly RoomQueueLine[];
+}
+
+export interface WatchingStartedPacket {
+  readonly kind: 'watchingStarted';
+  readonly roomId: number;
+}
+
+export interface WatchingEndedPacket {
+  readonly kind: 'watchingEnded';
+  readonly roomId: number;
+}
+
+export interface RaidProtectionOfferedPacket {
+  readonly kind: 'raidProtectionOffered';
+  readonly roomId: number;
+  readonly canManage: boolean;
+}
+
+export interface RaidProtectionDescribedPacket {
+  readonly kind: 'raidProtectionDescribed';
+  readonly roomId: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface RaidProtectionAnsweredPacket {
+  readonly kind: 'raidProtectionAnswered';
+  readonly roomId: number;
+  readonly result: number;
+  readonly isEnabled: boolean;
+  readonly sensitivity: number;
+  readonly action: number;
+  readonly banSeconds: number;
+  readonly isGuardEnabled: boolean;
+  readonly guardSeconds: number;
+  readonly guardSensitivity: number;
+  readonly isRaidActive: boolean;
+  readonly lastRaidTime: number;
+}
+
+export interface NewcomerGiftsOfferedPacket {
+  readonly kind: 'newcomerGiftsOffered';
+  readonly steps: readonly NewcomerGiftStep[];
+}
+
+export interface MissedGiftsOfferedPacket {
+  readonly kind: 'missedGiftsOffered';
+}
+
+export interface BotMenuChangedPacket {
+  readonly kind: 'botMenuChanged';
+  readonly botId: number;
+  readonly choices: readonly BotMenuChoice[];
+}
+
+export interface BotMenuOpenedPacket {
+  readonly kind: 'botMenuOpened';
+  readonly botId: number;
+}
+
+export interface LandmarkPointedPacket {
+  readonly kind: 'landmarkPointed';
+  readonly name: string;
+}
+
+export interface RequirementMissedPacket {
+  readonly kind: 'requirementMissed';
+  readonly requirement: number;
+}
+
+export interface LinkFollowedPacket {
+  readonly kind: 'linkFollowed';
+  readonly link: string;
+}
+
 export type IncomingPacket =
   | LoginAcceptedPacket
   | LoginRefusedPacket
@@ -4588,7 +4724,23 @@ export type IncomingPacket =
   | NestAnsweredPacket
   | BabyBornPacket
   | RoomCategoryWantedPacket
-  | PlayersClassifiedPacket;
+  | PlayersClassifiedPacket
+  | ExperienceGivenPacket
+  | FirstRoomChosenPacket
+  | RoomConnectedPacket
+  | RoomQueueShownPacket
+  | WatchingStartedPacket
+  | WatchingEndedPacket
+  | RaidProtectionOfferedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket;
 
 export type PanelPacket =
   | InventoryListedPacket
@@ -4825,4 +4977,13 @@ export type PanelPacket =
   | NestAnsweredPacket
   | BabyBornPacket
   | RoomCategoryWantedPacket
-  | PlayersClassifiedPacket;
+  | PlayersClassifiedPacket
+  | RaidProtectionDescribedPacket
+  | RaidProtectionAnsweredPacket
+  | NewcomerGiftsOfferedPacket
+  | MissedGiftsOfferedPacket
+  | BotMenuChangedPacket
+  | BotMenuOpenedPacket
+  | LandmarkPointedPacket
+  | RequirementMissedPacket
+  | LinkFollowedPacket;

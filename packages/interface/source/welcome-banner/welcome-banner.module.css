@@ -1,0 +1,24 @@
+@layer components {
+  .banner {
+    display: grid;
+    grid-template-columns: 3.9375rem minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 3.75rem;
+    border: 0.125rem solid #3d6373;
+    background: #0f4052;
+    color: #fff;
+    image-rendering: pixelated;
+
+    & > img {
+      justify-self: center;
+    }
+
+    & > h3 {
+      margin: 0 0.5rem 0 0.625rem;
+      font-weight: bold;
+      font-size: 1.375rem;
+      line-height: 1.625rem;
+    }
+  }
+}

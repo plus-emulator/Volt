@@ -23,6 +23,9 @@ const REFUSAL_TEXTS: Readonly<Record<RoomRefusal, RefusalTexts>> = {
   blocked: { title: 'navigator.blocked.title', text: 'navigator.blocked.text' },
   denied: { title: NO_ENTRY_TITLE, text: 'navigator.doorbell.no.answer' },
   kicked: { title: 'generic.alert.title', text: 'room.error.kicked' },
+  queueClosed: { title: 'room.queue.error.title', text: 'room.queue.error.na' },
+  queueFailed: { title: 'room.queue.error.title', text: 'room.queue.error.generic' },
+  queueFull: { title: 'room.queue.error.title', text: 'room.queue.error.queue_full' },
   wrongPassword: { title: NO_ENTRY_TITLE, text: 'navigator.password.retryinfo' },
 };
 

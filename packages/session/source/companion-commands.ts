@@ -13,8 +13,15 @@ import {
   encodeRequestPetTricks,
   encodeScratchPet,
 } from '@volt/protocol/panel-packets.ts';
-import type { Avatar, BotSpeech, CompanionReference, Companions, Player, Tile } from '@volt/world';
-import { BOT_SETTINGS } from './bot-settings.ts';
+import {
+  type Avatar,
+  BOT_SKILLS,
+  type BotSpeech,
+  type CompanionReference,
+  type Companions,
+  type Player,
+  type Tile,
+} from '@volt/world';
 import { writeBotSpeech } from './bot-speech.ts';
 import { createApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -74,7 +81,7 @@ export class CompanionCommands {
   };
 
   readonly requestSpeech = (botId: number): void => {
-    this.#send(encodeRequestBotSetting({ botId, setting: BOT_SETTINGS.speech }));
+    this.#send(encodeRequestBotSetting({ botId, setting: BOT_SKILLS.speech }));
   };
 
   readonly changeSpeech = (speech: BotSpeech): void => {
@@ -93,7 +100,7 @@ export class CompanionCommands {
     if (petId === this.#companions.watchedPetId) this.requestCondition(petId);
   }
 
-  #changeBot(botId: number, setting: keyof typeof BOT_SETTINGS, value = ''): void {
-    this.#send(encodeChangeBotSetting({ botId, setting: BOT_SETTINGS[setting], value }));
+  #changeBot(botId: number, setting: keyof typeof BOT_SKILLS, value = ''): void {
+    this.#send(encodeChangeBotSetting({ botId, setting: BOT_SKILLS[setting], value }));
   }
 }

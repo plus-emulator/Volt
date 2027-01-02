@@ -1,0 +1,8 @@
+@layer components {
+  .link > button {
+    display: inline;
+    min-block-size: 0;
+    font: inherit;
+    color: inherit;
+  }
+}

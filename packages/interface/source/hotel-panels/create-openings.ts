@@ -32,6 +32,7 @@ export const createOpenings = (props: { readonly visit: RoomVisit }): Openings =
     }
     if (phase() !== 'inside') {
       shown.delete('floor');
+      shown.delete('raid-protection');
       shown.delete('video-screen');
       shown.delete('wired');
     }

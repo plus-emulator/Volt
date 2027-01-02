@@ -13,7 +13,10 @@ import { OpenContributions } from './open-contributions.tsx';
 import { OpenEntryPanel } from './open-entry-panel.tsx';
 import { OpenForums } from './open-forums.tsx';
 import { OpenGroups } from './open-groups.tsx';
+import { OpenLobbyOffer } from './open-lobby-offer.tsx';
+import { OpenGuidance } from './open-guidance.tsx';
 import { OpenReport } from './open-report.tsx';
+import { OpenRoomQueue } from './open-room-queue.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
@@ -22,39 +25,51 @@ import { PainterProvider } from '../painters.ts';
 import { WindowTextProvider } from '../window-text-provider.tsx';
 
 const ArenaScreen = lazy(() => import('../arena-screen/arena-screen.tsx'), { export: 'ArenaScreen' });
+const FirstVisit = lazy(() => import('../first-visit/first-visit.tsx'), { export: 'FirstVisit' });
 const HotelView = lazy(() => import('../hotel-view/hotel-view.tsx'), { export: 'HotelView' });
+
+const HOTEL_VIEW_PHASES: ReadonlySet<RoomVisit['phase']> = new Set(['outside', 'queueing', 'waitingAtDoor']);
 
 interface HotelInterfaceProps {
   readonly controls: HotelControls;
 }
 
 const SignedInInterface = (props: HotelInterfaceProps) => {
-  const { contributions, room, snowstorm } = props.controls;
+  const { contributions, firstVisit, room, snowstorm } = props.controls;
   const canBuild = followSource(room, (source) => source.canBuild);
   const visit = followSource(room, (source): RoomVisit => source.visit);
   const isPlaying = followSource(snowstorm.snowstorm, (source) => source.isPlaying);
+  const isFirstVisit = followSource(firstVisit.firstVisit, (source) => source.step !== undefined);
   return (
     <>
-      <Show when={!isPlaying()}>
+      <Show when={!isPlaying() && !isFirstVisit()}>
         <Show when={visit().phase === 'inside'}>
           <RoomInterface controls={props.controls} canBuild={canBuild()} />
         </Show>
         <HotelPanels controls={props.controls} canBuild={canBuild()} visit={visit()} />
-        <LoadedPanel when={visit().phase === 'waitingAtDoor' || visit().phase === 'outside'}>
+        <LoadedPanel when={HOTEL_VIEW_PHASES.has(visit().phase)}>
           <HotelView controls={props.controls} />
         </LoadedPanel>
         <OpenEntryPanel controls={props.controls} visit={visit()} />
+        <OpenRoomQueue controls={props.controls} visit={visit()} />
         <OpenProfile controls={props.controls} />
         <OpenContributions contributions={contributions} />
         <OpenGroups controls={props.controls} />
         <OpenForums controls={props.controls} />
         <OpenReport controls={props.controls} />
         <OpenStaffDesk controls={props.controls} />
+        <OpenLobbyOffer controls={props.controls} />
+        <OpenGuidance controls={props.controls} />
       </Show>
+      <LoadedPanel when={isFirstVisit()}>
+        <FirstVisit controls={props.controls} />
+      </LoadedPanel>
       <LoadedPanel when={isPlaying()}>
         <ArenaScreen controls={props.controls} />
       </LoadedPanel>
-      <OpenAnnouncements controls={props.controls} />
+      <Show when={!isFirstVisit()}>
+        <OpenAnnouncements controls={props.controls} />
+      </Show>
     </>
   );
 };
