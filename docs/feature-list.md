@@ -79,7 +79,7 @@ What a player of Volt can do, and where Volt 2 stands. "Works" means that someon
 | Settings, rights, rules, words                                                    | works                | The owner can give rights to a friend who is not in the room                                            |
 | Floor editor with preview                                                         | works                | The hotel refuses to save while furniture hangs over the edge of the floor                              |
 | Warehouse                                                                         | works                | Asks first when a piece hides the room                                                                  |
-| Camera and picture of the room                                                    | works                | A photo was taken, edited and bought with the camera service; the room picture was not tried            |
+| Camera and picture of the room                                                    | works                | A photo was edited and bought and a room picture was saved, both with our own camera page               |
 
 ## Outside the room
 

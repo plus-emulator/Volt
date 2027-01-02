@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./source/index.ts",
+    "./develop-photo.ts": "./source/camera-panel/develop-photo.ts",
     "./parts": "./source/parts.ts",
     "./painted-image": "./source/painted-image/painted-image.tsx",
     "./push-button": "./source/push-button/push-button.tsx",

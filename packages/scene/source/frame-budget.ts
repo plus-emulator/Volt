@@ -7,4 +7,5 @@ export interface FrameBudget {
   readonly canWait: boolean;
   readonly hasTimeLeft: () => boolean;
   readonly mostNewPixels: number;
+  readonly mostFirstPoses: number;
 }

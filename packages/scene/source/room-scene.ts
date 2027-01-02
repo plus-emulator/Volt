@@ -174,16 +174,16 @@ export class RoomScene {
     const urgency = this.#furnishings.compose(now, budget);
     if (isHeldBack(urgency)) return urgency;
     const furnitureChange = this.#furnishings.update(now);
-    if (this.#hasChanged(furnitureChange, now)) this.#arrange(furnitureChange, now);
+    if (this.#hasChanged(furnitureChange, now, budget)) this.#arrange(furnitureChange, now);
     const isResting = urgency === 'soon' && furnitureChange.hasNewFurniture && !budget.hasTimeLeft();
     return isResting ? 'later' : urgency;
   }
 
-  #hasChanged({ redrawnFurniture }: FurnitureChange, now: number): boolean {
+  #hasChanged({ redrawnFurniture }: FurnitureChange, now: number, { mostFirstPoses }: FrameBudget): boolean {
     return [
       this.#isStale,
       redrawnFurniture.length > 0,
-      this.#avatars.update(now),
+      this.#avatars.update(now, mostFirstPoses),
       this.#light.update(now),
       this.#scenery.nextChangeAt <= now,
       this.#lamps !== undefined && this.#lamps.nextChangeAt <= now,

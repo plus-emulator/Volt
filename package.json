@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @volt/hotel dev",
-    "build": "pnpm --filter @volt/hotel build",
+    "build": "pnpm --filter @volt/hotel build && pnpm --filter @volt/camera build",
     "benchmark": "pnpm --filter @volt/benchmark build && pnpm --filter @volt/benchmark preview",
     "pack:hotel": "node tools/asset-packer/source/pack-hotel.ts",
     "pack:assets": "node tools/asset-packer/source/pack-assets.ts",

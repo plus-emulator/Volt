@@ -8,6 +8,7 @@ const SHORTEST_UPLOAD_MILLISECONDS = 1;
 const DRAWING_MILLISECONDS = 2;
 const EXTRA_BUILDING_MILLISECONDS = 4;
 const LATE_DRAWING_MILLISECONDS = 6;
+const FIRST_POSES_PER_FRAME = 3;
 
 export interface DrawTiming {
   readonly deadline: number;
@@ -26,6 +27,7 @@ export class FramePace {
       canWait: hasDeadline && !this.#hasPostponed,
       hasTimeLeft: () => performance.now() < composingDeadline,
       mostNewPixels: hasDeadline ? this.#pixelsPerFrame - waitingPixelCount : Number.POSITIVE_INFINITY,
+      mostFirstPoses: hasDeadline ? FIRST_POSES_PER_FRAME : Number.POSITIVE_INFINITY,
     };
   }
 

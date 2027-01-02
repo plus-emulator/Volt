@@ -5,7 +5,6 @@ import type { PetActor } from './pet-actor.ts';
 type Actor = AvatarActor | PetActor;
 
 const OWN_AVATAR_RANK = -1;
-const FIRST_POSES_PER_UPDATE = 3;
 
 export class FirstPoses {
   readonly #room: Room;
@@ -19,7 +18,7 @@ export class FirstPoses {
     return this.#chosen.includes(actor);
   }
 
-  choose(actors: Iterable<Actor>, now: number): void {
+  choose(actors: Iterable<Actor>, now: number, most: number): void {
     const chosen = this.#chosen;
     chosen.length = 0;
     for (const actor of actors) {
@@ -32,7 +31,7 @@ export class FirstPoses {
         before = chosen[place - 1];
       }
       chosen[place] = actor;
-      chosen.length = Math.min(chosen.length, FIRST_POSES_PER_UPDATE);
+      chosen.length = Math.min(chosen.length, most);
     }
   }
 

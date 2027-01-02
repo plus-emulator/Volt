@@ -121,8 +121,8 @@ export class AvatarCast {
     if (change.kind === 'speech') this.#speak(change.speech);
   }
 
-  update(now: number): boolean {
-    this.#firstPoses.choose(this.#actors.values(), now);
+  update(now: number, mostFirstPoses: number): boolean {
+    this.#firstPoses.choose(this.#actors.values(), now, mostFirstPoses);
     let hasChanged = false;
     for (const actor of this.#actors.values()) {
       if (actor.nextChangeAt > now || (actor.hasUnshownArt && !this.#firstPoses.has(actor))) continue;

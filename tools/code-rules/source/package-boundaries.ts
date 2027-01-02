@@ -30,6 +30,19 @@ const PACKAGE_BOUNDARIES: Readonly<Record<string, PackageBoundary>> = {
       ...INTERFACE_LIBRARIES,
     ],
   },
+  '@volt/camera': {
+    canUseBrowser: true,
+    allowedDependencies: [
+      '@volt/assets',
+      '@volt/hotel',
+      '@volt/interface',
+      '@volt/scene',
+      '@volt/session',
+      '@volt/webgl',
+      '@volt/world',
+      ...INTERFACE_LIBRARIES,
+    ],
+  },
   '@volt/code-rules': { canUseBrowser: false, allowedDependencies: ['@oxlint/plugins', '@types/node', 'oxc-parser'] },
   '@volt/hotel': {
     canUseBrowser: true,
