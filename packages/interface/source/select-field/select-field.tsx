@@ -12,6 +12,7 @@ export interface SelectOption<Value> {
 export interface SelectFieldProps<Value> {
   readonly title: string;
   readonly isTitleHidden?: boolean;
+  readonly placeholder?: string;
   readonly options: readonly SelectOption<Value>[];
   readonly value: Value;
   readonly isDisabled?: boolean;
@@ -39,7 +40,7 @@ export const SelectField = <Value extends string | number>(props: SelectFieldPro
       >
         <Show when={hasUnlistedValue()}>
           <option selected disabled>
-            {props.title}
+            {props.placeholder ?? props.title}
           </option>
         </Show>
         <For each={props.options} keyed={({ value }) => value}>

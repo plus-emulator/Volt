@@ -79,7 +79,6 @@ export const NOTICE_TEXT_KEYS = [
   'soundmachine.notification.playing',
   'teleport.relink.failure',
   'teleport.relink.success',
-  'teleport.relink.title',
   'tradingdialog.done_messsage',
   'widget.chatbubble.handitem',
   'widget.chatbubble.mutetime',

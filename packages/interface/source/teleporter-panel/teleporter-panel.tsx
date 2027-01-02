@@ -11,6 +11,8 @@ import styles from './teleporter-panel.module.css';
 
 const PAIR_RULES: WindowRules = { size: [320, 'auto'], place: 'center', isKeptInside: true };
 const NO_PARTNER = 0;
+const QUESTION = 'Choose another teleport in this room.';
+const NO_CHOICE = 'No other eligible teleports in this room.';
 
 const followPartners = (props: FurniturePanelProps<'building' | 'player' | 'room'>) => {
   const { building, player, room } = props.controls;
@@ -45,12 +47,13 @@ export const TeleporterPanel = (
     },
   );
   return (
-    <Panel title={readText('teleport.relink.title')} rules={PAIR_RULES} onClose={props.onClose}>
+    <Panel title={readText('teleport.relink')} rules={PAIR_RULES} onClose={props.onClose}>
       <Loading>
         <div class={styles['pair']}>
           <SelectField
             look="boxed"
-            title={readText('teleport.relink.help')}
+            title={partners().length === 0 ? NO_CHOICE : QUESTION}
+            placeholder="Select teleport"
             options={partners()}
             value={partnerId()}
             isDisabled={partners().length === 0}

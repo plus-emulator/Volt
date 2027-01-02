@@ -102,7 +102,7 @@ const ALERT_DESCRIBERS: AlertDescribers = {
           text: { key: 'connection.server.error.desc', values: { errorCode } },
         },
   teleportersPaired: ({ isPaired }) => ({
-    title: { key: 'teleport.relink.title' },
+    title: { key: 'teleport.relink' },
     text: { key: isPaired ? 'teleport.relink.success' : 'teleport.relink.failure' },
   }),
   tradeCancelled: () => ({
