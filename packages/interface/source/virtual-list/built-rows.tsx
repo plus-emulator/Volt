@@ -34,8 +34,8 @@ export const BuiltRows = (props: BuiltRowsProps) => {
   ));
   const [list, setList] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   createRenderEffect(
-    () => ({ list: list(), shownRows: rows.toArray() }),
-    ({ list: shownList, shownRows }) => shownList && placeRows(shownList, shownRows),
+    () => ({ element: list(), shownRows: rows.toArray() }),
+    ({ element, shownRows }) => element && placeRows(element, shownRows),
   );
   const keepFocused = ({ target }: FocusEvent): void => {
     const place = [...(list()?.children ?? [])].findIndex((row) => target instanceof Node && row.contains(target));

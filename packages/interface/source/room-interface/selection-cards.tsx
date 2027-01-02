@@ -2,8 +2,7 @@ import type { Avatar, FurnitureReference } from '@volt/world';
 import { createMemo, lazy, Show } from 'solid-js';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
-import { OpenBreeding } from './open-breeding.tsx';
-import { OpenRoomCategory } from './open-room-category.tsx';
+import { OpenRoomQuestions } from './open-room-questions.tsx';
 
 const FurnitureCard = lazy(() => import('../furniture-card/furniture-card.tsx'), { export: 'FurnitureCard' });
 const CompanionCard = lazy(() => import('../companion-card/companion-card.tsx'), { export: 'CompanionCard' });
@@ -47,8 +46,7 @@ export const SelectionCards = (props: { readonly controls: HotelControls }) => {
       <LoadedPanel when={props.controls.building.isRearranging() && !props.controls.selection.avatar()}>
         <RearrangingMenu controls={props.controls} />
       </LoadedPanel>
-      <OpenBreeding controls={props.controls} />
-      <OpenRoomCategory controls={props.controls} />
+      <OpenRoomQuestions controls={props.controls} />
     </>
   );
 };

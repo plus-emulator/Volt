@@ -23,7 +23,6 @@ export interface LampSettings {
   readonly reversedLampTypes: ReadonlySet<number>;
   readonly brightness: number;
   readonly reach: number;
-  readonly dimming: number;
 }
 
 export interface LampLight {

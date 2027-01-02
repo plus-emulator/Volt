@@ -30,10 +30,11 @@ pnpm pack:hotel \
   --configuration $H/client/configuration \
   --renderer ../volt-renderer \
   --habbicons $H/hotel-files/habbicons/habbo-225e1f8a \
-  --official <folder with the official bundles>
+  --official <folder with the official bundles> \
+  --images $H/hotel-files/c_images
 ```
 
-Leave out `--habbicons` or `--official` if you do not have them. An older official client lacks some pictures. The command then names the stylesheets it leaves out, and the client draws its plain look for them. When art in a bundle is damaged, the command names the bundle or the stylesheet and fails. Copy the bundles again. The first run takes a few minutes for 17,700 bundles. Later runs take seconds, because they skip bundles that did not change. When an update brings a new converter, the next run converts every bundle again. Run the command again after you add furniture or change the texts. Volt's own files stay as they are.
+Leave out `--habbicons` or `--official` if you do not have them. Use the newest official client, because an older one lacks some pictures. The command then names the stylesheets it leaves out, and the client draws its plain look for them. When art in a bundle is damaged, the command names the bundle or the stylesheet and fails. Copy the bundles again. The first run takes a few minutes for 17,700 bundles. Later runs take seconds, because they skip bundles that did not change. When an update brings a new converter, the next run converts every bundle again. Run the command again after you add furniture or change the texts. Volt's own files stay as they are.
 
 - `assets` holds the `.hab` or `.nitro` bundles in `figure`, `furniture`, `effect` and `pet`. Each gets a `.volt` file beside it, so a `.hab` and a `.nitro` file in one folder may not share a name. The client loads only those, so a server that does not run Volt does not need the sources. The bundles `hh_human_*` hold many garments each, so they become a folder with one file per garment; only `hh_human_body` stays whole.
 - `gamedata` holds `FurnitureData.json`, `FigureData.json`, `FigureMap.json`, `HabboAvatarActions.json`, `EffectMap.json`, `ProductData.json` and `ExternalTexts.json`.
@@ -42,14 +43,19 @@ Leave out `--habbicons` or `--official` if you do not have them. An older offici
 
 `package.json` lists the single steps as `convert:assets` and `pack:*`. Each prints what it needs when you run it without arguments.
 
-Two kinds of icons are outside the folder with the other hotel images, so copy them:
+`images` is the folder with the hotel images. The command adds the icons of currencies (`wallet`) and effects (`effects`) from the official client when they are missing, and leaves the ones you have. To use your own currency icons, copy them first:
 
 ```sh
 cp -r $H/hotel-files/images/wallet $H/hotel-files/c_images/
+```
+
+Each file is `<number>.png`. Add the missing ones if your hotel has more currencies. Without the official client, copy the effect icons from Volt:
+
+```sh
 cp -r ../volt-source/src/assets/images/avatareditor/effects $H/hotel-files/c_images/
 ```
 
-`wallet` holds one icon for each currency, `<number>.png`. Add the missing ones if your hotel has more currencies. Image editors often leave their notes in a file: an icon of 20 by 20 pixels can weigh 24 KB, of which 0.6 KB is the picture. `magick mogrify -strip <file>` removes the notes.
+Image editors often leave their notes in a file: an icon of 20 by 20 pixels can weigh 24 KB, of which 0.6 KB is the picture. `magick mogrify -strip <file>` removes the notes.
 
 ## 3. Build the client
 
@@ -80,29 +86,29 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 }
 ```
 
-| Setting                 | What it is                                                                                                                                                                                                                  |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `socketUrl`             | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                                  |
-| `assetUrl`              | The folder given as `--assets`                                                                                                                                                                                              |
-| `furnitureIconUrl`      | Furniture icons, `<class name>_icon.png`                                                                                                                                                                                    |
-| `imageUrl`              | Hotel images, with `album1584`, `catalogue`, `effects`, `Events`, `furniextras`, `Giftcards`, `guilds`, `newroom`, `playlist`, `Quests`, `reception` and `wallet`                                                           |
-| `soundUrl`              | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                         |
-| `sampleUrl`             | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                             |
-| `pluginUrls`            | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                               |
-| `themes`                | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                       |
-| `recycler`              | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                               |
-| `logoutUrl`             | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                     |
-| `faqUrl`                | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                        |
-| `botHelpUrl`            | Optional: the hotel's help on bots (`link.format.bots.help`). Without it a bot's speech window shows no such link                                                                                                           |
-| `habboPagesUrl`         | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` with its headings, bullets and links. Without it such links show a message |
-| `hasQuests`             | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                                      |
-| `hasDailyTasks`         | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                              |
-| `hasGroupBlocking`      | Optional: `true` lets the managers of a group block players, as `group.blocking.enabled` in the emulator. Without it there is no such button                                                                                |
-| `isCitizenshipPromoted` | Optional: `true` shows a box under the purse that opens the citizenship talents, as `talentpromo.track: citizenship` does in the official client. The box goes away at the highest level                                    |
-| `ducketLimit`           | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                              |
-| `respectRefillPrice`    | Optional: the duckets a player pays for new respects, as `respect.replenish.cost` in the emulator. Without it: 20                                                                                                           |
-| `hotelNews`             | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                    |
-| `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 9                                                                                                      |
+| Setting                 | What it is                                                                                                                                                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `socketUrl`             | The emulator's WebSocket. Use the address in `socket.url` of Volt's `renderer-config.json`                                                                                                                                                                                                       |
+| `assetUrl`              | The folder given as `--assets`                                                                                                                                                                                                                                                                   |
+| `furnitureIconUrl`      | Furniture icons, `<class name>_icon.png`                                                                                                                                                                                                                                                         |
+| `imageUrl`              | Hotel images, with `album1584`, `catalogue`, `client_static`, `dailytasks`, `effects`, `Events`, `furniextras`, `Giftcards`, `guilds`, `Habbo-Stories`, `habboway`, `newroom`, `notifications`, `perk`, `playlist`, `Quests`, `reception`, `safetyquiz`, `talent`, `targetedoffers` and `wallet` |
+| `soundUrl`              | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                                                                                              |
+| `sampleUrl`             | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                                                                                                  |
+| `pluginUrls`            | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                                                                                                    |
+| `themes`                | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                                                                                            |
+| `recycler`              | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                                                                                                    |
+| `logoutUrl`             | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                                                                                          |
+| `faqUrl`                | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                                                                                             |
+| `botHelpUrl`            | Optional: the hotel's help on bots (`link.format.bots.help`). Without it a bot's speech window shows no such link                                                                                                                                                                                |
+| `habboPagesUrl`         | Optional: the folder of Habbo pages, as in `habbopages.url` of Volt's `ui-config.json`. A link `habbopages/<path>` opens `<habboPagesUrl><path>` with its headings, bullets and links. Without it such links show a message                                                                      |
+| `hasQuests`             | Optional: `false` hides Quests in the Progression menu, as `toolbar.hide.quests: true` does in Volt's `ui-config.json`                                                                                                                                                                           |
+| `hasDailyTasks`         | Optional: `false` hides Daily tasks in the Progression menu and stops links to it, as `dailytasks.enabled: false` does in Volt                                                                                                                                                                   |
+| `hasGroupBlocking`      | Optional: `true` lets the managers of a group block players, as `group.blocking.enabled` in the emulator. Without it there is no such button                                                                                                                                                     |
+| `isCitizenshipPromoted` | Optional: `true` shows a box under the purse that opens the citizenship talents, as `talentpromo.track: citizenship` does in the official client. The box goes away at the highest level                                                                                                         |
+| `ducketLimit`           | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                                                                                                   |
+| `respectRefillPrice`    | Optional: the duckets a player pays for new respects, as `respect.replenish.cost` in the emulator. Without it: 20                                                                                                                                                                                |
+| `hotelNews`             | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                                                                                         |
+| `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 9                                                                                                                                                                           |
 
 All settings marked optional may be left out, the others are required. An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
 
@@ -148,7 +154,7 @@ With another web server, let browsers keep `next/client` and the `assets` folder
 
 PlusEMU draws every photo and room picture itself, in its `CameraRenderer` service. Without it, the client only says "The hotel did not take this photo" or "The hotel did not save this picture", and the emulator logs `Camera renderer is not configured`.
 
-1. Start the service as `CameraRenderer/README.md` in the emulator's folder says, with `CAMERA_RENDERER_SECRET` set to a random secret of at least 32 characters. Its `CAMERA_PAGE_ROOT` must point at a Volt build, because the service draws with Volt's `camera.html`.
+1. Start the service as `CameraRenderer/README.md` in the emulator's folder says, with `CAMERA_RENDERER_SECRET` set to a random secret of at least 32 characters. Its `CAMERA_PAGE_ROOT` must point at a Volt build, because the service draws with Volt's `camera.html`. Its folder of hotel images must hold `Habbo-Stories` with a picture for every photo effect. While one is missing, the service refuses every photo and logs `Missing camera asset`.
 2. In the emulator's `Config/config.json`, set `Camera.Bearer` to the same secret. The emulator refuses every capture while the bearer is shorter than 32 characters. `Camera.RendererUrl` stays `http://127.0.0.1:3921/render` unless the service runs elsewhere: it must be a private `http` address that ends in `/render`.
 3. Restart the emulator.
 4. Serve the emulator's `Camera.OutputDirectory` at `/camera/`, with GET and HEAD only, no directory listing and `X-Content-Type-Options: nosniff`. The client loads photos from `/camera/<id>.png` and room pictures from `/camera/thumbnail/<room id>.png`.

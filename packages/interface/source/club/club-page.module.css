@@ -17,7 +17,7 @@
     inline-size: 9.5rem;
     block-size: 18.1875rem;
     object-fit: none;
-    object-position: top center;
+    object-position: round(down, 50%, 0.0625rem) top;
   }
 
   .copy {
@@ -33,8 +33,10 @@
     display: grid;
     z-index: 1;
     grid-area: 2 / 1 / 3 / 3;
+    align-content: start;
     gap: 0.25rem;
     max-inline-size: 20rem;
+    min-block-size: 14.5625rem;
     margin: 0 0 0 1rem;
     padding: 0;
     list-style: none;
@@ -48,12 +50,13 @@
     grid-template-columns: 1fr auto;
     align-content: start;
     align-items: start;
-    gap: 0.4375rem 0.25rem;
+    gap: 0.4375rem 0.3125rem;
     box-sizing: border-box;
     min-block-size: 4.6875rem;
     padding: 0.25rem;
     border: 0.0625rem solid var(--color-offer-card-edge);
-    border-radius: var(--radius-inner);
+    border-inline-end-color: transparent;
+    border-radius: var(--radius-field);
     background: var(--color-offer-card);
     color: var(--color-text-on-field);
   }
@@ -62,13 +65,13 @@
     display: flex;
     grid-column: 1 / -1;
     align-items: center;
-    gap: 1.3125rem;
+    gap: 1.4375rem;
     block-size: 1.5625rem;
     margin: 0;
     padding-inline: 0.375rem;
-    border-radius: var(--radius-small);
+    border-radius: var(--radius-field);
     background: var(--color-offer-card-edge);
-    color: var(--color-text-on-backdrop);
+    color: var(--color-text-on-dark);
     font-size: var(--font-size-large);
   }
 
@@ -79,17 +82,18 @@
   }
 
   .amount {
-    padding: 0.25rem 0 0 0.0625rem;
-    font-size: var(--font-size-title);
+    padding: 0.25rem 0 0 0.25rem;
+    font-size: var(--font-size-large);
   }
 
   .buy {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.3125rem;
 
-    & > button {
+    & > [data-look] > button {
       inline-size: 5.625rem;
       min-block-size: max(1.875rem, var(--size-control));
+      color: var(--color-text-on-dark);
     }
   }
 
@@ -105,25 +109,55 @@
 
     & .cards {
       grid-area: auto;
-      align-content: start;
       gap: 0.75rem;
       max-inline-size: 16.8125rem;
       margin: 0;
     }
 
     & .card {
+      --color-offer-card: #d7d7cf;
+      --color-offer-card-edge: #afafa9;
+
       min-block-size: 4.8125rem;
+      padding-inline-end: 0.1875rem;
+      border-color: transparent;
     }
 
     & .length {
       gap: 0.75rem;
       padding-inline-start: 0.5rem;
+      border-radius: var(--radius-small);
+      font-size: var(--font-size-title);
     }
 
-    & .buy > button {
-      inline-size: 8.875rem;
+    & .amount {
+      padding: 0.5rem 0 0 0.5rem;
+    }
+
+    & .buy {
+      --art-thick-main-button: var(--art-place-many);
+      --art-thick-main-button-hovered: var(--art-place-many-hovered);
+      --art-thick-main-button-pressed: var(--art-place-many-pressed);
+      --art-thick-main-button-off: var(--art-place-many-off);
+    }
+
+    & .buy > [data-look] > button {
+      inline-size: auto;
+      min-inline-size: 2.8125rem;
       min-block-size: max(2.1875rem, var(--size-control));
-      filter: hue-rotate(80deg);
+
+      &:enabled {
+        background-color: #0a9bc5;
+      }
+    }
+  }
+
+  .coins {
+    display: block;
+    margin: 0.125rem 0 0 -0.125rem;
+
+    & img {
+      margin-inline-start: 0.1875rem;
     }
   }
 
@@ -136,7 +170,8 @@
 
   .locked {
     z-index: 1;
-    color: var(--color-alert-text);
+    margin: 0 0 0.8125rem 0.0625rem;
+    color: #c00;
   }
 
   .crane,
@@ -165,7 +200,7 @@
   .center {
     grid-area: 3 / 1 / 4 / 3;
     max-inline-size: 14.75rem;
-    margin: 1.5rem auto 0;
+    margin: 1.25rem 0 0 3.5rem;
     text-align: center;
   }
 }

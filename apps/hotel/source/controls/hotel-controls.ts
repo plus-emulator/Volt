@@ -1,7 +1,6 @@
 import type { ChatField, Contributions, FigureControls, HotelControls, PreferenceControls } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { addStylesheet } from '../hotel-files/add-stylesheet.ts';
-import { askForRespects } from './ask-for-respects.ts';
 import { createBadgeControls } from './badge-controls.ts';
 import { createCameraControls } from './camera-controls.ts';
 import { createCampaignControls } from './campaign-controls.ts';
@@ -173,7 +172,7 @@ export const createHotelControls = (sources: ControlSources): HotelControls => {
   return {
     ...createHotelFileControls(sources, companions),
     ...createConnectionControls(sources),
-    askForRespects: () => askForRespects(sources),
+    askForRespects: () => void import('./ask-for-respects.ts').then(({ askForRespects }) => askForRespects(sources)),
     badges,
     camera: createCameraControls(sources),
     campaigns: createCampaignControls(sources),

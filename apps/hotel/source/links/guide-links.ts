@@ -1,4 +1,5 @@
-import { findLandmark, type Tip } from '@volt/interface';
+import type { Tip } from '@volt/interface';
+import { findLandmark } from '@volt/interface/landmarks';
 import type { LinkReaders, LinkSources, LinkTarget } from './link-target.ts';
 
 const TOUR_MESSAGE = 'help.tour.newbie.message';
@@ -18,7 +19,10 @@ export const createTourTarget =
   };
 
 export const createGuideLinks = ({ signpost, tips }: LinkSources): LinkReaders => {
-  const point = (name = '') => (findLandmark(name) ? () => signpost.pointAt(name) : undefined);
+  const point = (name = '') => {
+    const landmark = findLandmark(name);
+    return landmark && (() => signpost.pointAt(landmark));
+  };
   return {
     helpBubble: ([action, ...path]) => {
       if (action === 'add') return () => tips.add(readTips(path));

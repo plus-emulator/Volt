@@ -85,7 +85,7 @@ export const CHEST_TEXT_KEYS = [
   'wiredchests.upgrade.error',
   'wiredchests.upgrade.error.reason.at_capacity',
   'wiredchests.upgrade.error.reason.not_enough_currency',
-  'wiredchests.upgrade.error.reason.rookie_chest',
+  'wiredchests.upgrade.error.reason.not_owner',
   'wiredchests.upgrade.title',
   'wiredchests.upgrade.wired.cost',
   'wiredchests.upgrade.wired.error',

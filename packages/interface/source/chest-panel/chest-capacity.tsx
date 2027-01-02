@@ -11,7 +11,7 @@ interface ChestCapacityProps extends ChestPageProps {
 
 export const ChestCapacity = (props: ChestCapacityProps) => {
   const readText = useWindowTexts();
-  const { most } = followCapacity(props);
+  const { isStarter, most } = followCapacity(props);
   const change = (capacity: number): void => {
     const { isLocked, isLockedOnLeaving } = props.settings;
     props.controls.wiredChests.commands.changeSafety(props.chest.furnitureId, {
@@ -20,12 +20,18 @@ export const ChestCapacity = (props: ChestCapacityProps) => {
       capacity,
     });
   };
+  const findRefusal = (): string | undefined => {
+    if (isStarter()) return readText('wiredchests.upgrade.result.error.10');
+    return props.rights.canManage ? undefined : readText('wiredchests.upgrade.error.reason.not_owner');
+  };
   return (
     <div class={[styles['options'], styles['capacity']]}>
       <Show
         when={props.settings.isWired}
         fallback={
-          <span class={styles['faint']}>{readText('wiredchests.space_used2', { count: props.settings.amount })}</span>
+          <span class={styles['faint']}>
+            {readText('wiredchests.space_used2', { count: props.settings.amount, total: props.settings.capacity })}
+          </span>
         }
       >
         <fieldset class={styles['wanted']} disabled={!props.rights.canManage}>
@@ -44,7 +50,8 @@ export const ChestCapacity = (props: ChestCapacityProps) => {
         <button
           type="button"
           aria-label={readText('wiredchests.upgrade.title')}
-          disabled={!props.rights.canManage}
+          title={findRefusal()}
+          disabled={findRefusal() !== undefined}
           onClick={() => props.onUpgrade()}
         />
       </span>

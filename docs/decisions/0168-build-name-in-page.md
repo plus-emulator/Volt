@@ -2,7 +2,7 @@
 
 Accepted on 1 January 2027.
 
-`index.html` carries the commit of the build in `<meta name="build">`, and the card of `:client` reads it there.
+`index.html` carries the commit of the build in `<meta name="build">`.
 
 ## Why
 

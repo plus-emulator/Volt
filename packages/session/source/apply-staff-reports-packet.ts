@@ -1,6 +1,6 @@
 import type { StaffReport as StaffReportEntry } from '@volt/protocol';
 import type { NamedPlayer, StaffDesk, StaffReport } from '@volt/world';
-import { createApplier } from './packet-appliers.ts';
+import { createPanelApplier } from './packet-appliers.ts';
 
 const CLOSED_REPORT = 3;
 
@@ -19,7 +19,7 @@ const readReport = (report: StaffReportEntry): StaffReport => ({
   roomId: report.chatRecordId,
 });
 
-export const applyStaffReportsPacket = createApplier<StaffDesk>({
+export const applyStaffReportsPacket = createPanelApplier<StaffDesk>({
   staffDeskOpened: (desk, { playerTexts, reports, roomTexts }) => {
     desk.listReports(reports.map(readReport));
     desk.listTexts(playerTexts, roomTexts);

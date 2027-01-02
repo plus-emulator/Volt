@@ -14,7 +14,7 @@ const DIAMONDS = 5;
 
 export const CapacityWindow = (props: ChestWindowProps) => {
   const readText = useWindowTexts();
-  const { isStarter, most, step, upgradesLeft } = followCapacity(props);
+  const { most, step, upgradesLeft } = followCapacity(props);
   const [wantedUpgrades, setWantedUpgrades] = createSignal(1);
   const closeAfter = closeOnNews(
     props.controls.wiredChests,
@@ -28,7 +28,6 @@ export const CapacityWindow = (props: ChestWindowProps) => {
     Math.min(credits, points.get(DIAMONDS) ?? 0),
   );
   const problem = (): string | undefined => {
-    if (isStarter()) return readText('wiredchests.upgrade.error.reason.rookie_chest');
     if (upgradesLeft() === 0) return readText('wiredchests.upgrade.error.reason.at_capacity');
     return cost() > affordable() ? readText('wiredchests.upgrade.error.reason.not_enough_currency') : undefined;
   };

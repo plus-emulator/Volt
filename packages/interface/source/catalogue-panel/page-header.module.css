@@ -3,11 +3,11 @@
     position: relative;
     flex: none;
     display: grid;
-    grid-template: auto 1fr / 4.5625rem 1fr;
+    grid-template: auto 1fr / 4.5rem 1fr;
     box-sizing: border-box;
     block-size: 5.625rem;
-    padding: 0.625rem 0.875rem 0.1875rem 0.5rem;
-    border-block: 0.125rem solid #376275;
+    padding: 0.625rem 0.75rem 0.1875rem 0.375rem;
+    border: 0.125rem solid var(--color-header-edge);
     background: var(--color-shop-header);
     color: var(--color-text-on-backdrop);
     overflow: hidden;
@@ -15,35 +15,41 @@
 
   .backdrop {
     position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
+    inset: -0.125rem;
+    inline-size: calc(100% + 0.25rem);
+    block-size: calc(100% + 0.25rem);
     object-fit: cover;
     image-rendering: pixelated;
     filter: grayscale(1);
-    opacity: 0.15;
+    opacity: 0.1;
   }
 
   .icon {
     position: relative;
     grid-row: 1 / -1;
     place-self: center;
-    scale: 2;
+    margin-block-end: 0.0938rem;
+    zoom: 2;
     image-rendering: pixelated;
   }
 
   .title {
     position: relative;
     margin: 0;
+    padding-inline-start: 0.1875rem;
     font-size: var(--font-size-heading);
     line-height: 1.25;
+  }
+
+  .statusTitle {
+    font-size: 1.5rem;
   }
 
   .text {
     position: relative;
     grid-column: 2;
     align-self: start;
-    padding-block: 0.0938rem 0.1875rem;
+    padding: 0.0938rem 0 0.1875rem 0.1875rem;
     max-block-size: 4lh;
     margin: 0;
     overflow-y: auto;
@@ -52,7 +58,7 @@
 
   .status {
     display: grid;
-    margin-block-start: 0.375rem;
+    padding-block-start: 0;
     line-height: 0.9375rem;
 
     & strong {

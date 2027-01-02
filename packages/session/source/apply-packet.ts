@@ -22,7 +22,6 @@ import { applyRoomEventsPacket } from './apply-room-events-packet.ts';
 import { applyRoomPacket } from './apply-room-packet.ts';
 import { applyRoomReputationPacket } from './apply-room-reputation-packet.ts';
 import { applySafetyPacket } from './apply-safety-packet.ts';
-import { applyStaffReportsPacket } from './apply-staff-reports-packet.ts';
 import { applyTargetedOffersPacket } from './apply-targeted-offers-packet.ts';
 import { applyTypingPacket } from './apply-typing-packet.ts';
 import { applyVideoPacket } from './apply-video-packet.ts';
@@ -52,7 +51,6 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyLoginOfDayPacket(world.hotelCampaigns, packet.kind, packet);
   applyRoomEventsPacket(world.roomEvents, packet.kind, packet);
   applyRoomReputationPacket(world, packet.kind, packet);
-  applyStaffReportsPacket(world.staffDesk, packet.kind, packet);
   applyTargetedOffersPacket(world.targetedOffers, packet.kind, packet);
   applyBadgesPacket(world.badges, packet.kind, packet);
   applyAnnouncementsPacket(world, packet.kind, packet);

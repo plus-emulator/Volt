@@ -79,6 +79,8 @@ const dressPicture = (whole: Picture, { cover, region, shine, tint }: Cut): Pict
   return cover.hasOwnColor ? layCover(color(picture)) : color(layCover(picture));
 };
 
+export const cutPng = (sheet: Buffer, region: Region): Buffer => writePng(cutRegion(readPng(sheet), region));
+
 export const writeImage = (png: Buffer): string => `url(data:image/png;base64,${png.toString('base64')})`;
 
 const cutImage = (sheet: Buffer, cut: Cut): string => {

@@ -79,8 +79,6 @@ export const applyAnnouncementsPacket = createApplier<AnnouncementsWorld>({
   messagesOfTheDayShown: ({ announcements }, { texts }) => announcements.add({ kind: 'dailyMessages', texts }),
   moderatorSpoke: ({ announcements }, { linkUrl, text }) =>
     announcements.add({ ...readMessage('', { message: text, linkUrl }), isFromModerator: true }),
-  playerCautioned: ({ announcements }, { linkUrl, text }) =>
-    announcements.add({ ...readMessage('', { message: text, linkUrl }), isFromModerator: true }),
   noticeShown: ({ announcements }, { details, topic }) => {
     const texts: NoticeTexts = Object.fromEntries(details.map(({ name, text }) => [name, text]));
     if (topic === PLACEMENT_TOPIC) refusePlacement(announcements, texts.message || PLACEMENT_BLOCKED);

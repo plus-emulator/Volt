@@ -1,7 +1,5 @@
-import { type ConversationLine, createEventLine } from './conversations.ts';
+import type { ConversationLine } from './conversations.ts';
 import { Subscribable } from './subscribable.ts';
-
-const MOST_HELP_LINES = 200;
 
 export type HelpRequestKind = 'newcomerTour' | 'question' | 'tour';
 
@@ -68,7 +66,7 @@ export type HelpStage =
   | { readonly kind: 'failed' }
   | ReviewStage;
 
-type ReviewStage =
+export type ReviewStage =
   | { readonly kind: 'reviewOffered'; readonly answerBy: number }
   | { readonly kind: 'gathering' }
   | { readonly kind: 'voting'; readonly voteBy: number; readonly chat: ReviewedChat }
@@ -85,18 +83,6 @@ export type PendingCase =
       readonly figure: string;
       readonly roomName: string;
     };
-
-const REVIEW_KINDS: ReadonlySet<HelpStage['kind']> = new Set<ReviewStage['kind']>([
-  'reviewOffered',
-  'gathering',
-  'voting',
-  'counting',
-  'decided',
-]);
-
-const LASTING_KINDS: ReadonlySet<HelpStage['kind']> = new Set<HelpStage['kind']>(['thanked', 'refused', 'failed']);
-
-const createLine = (isOwn: boolean, text = ''): ConversationLine => ({ ...createEventLine('message', text), isOwn });
 
 export class HelpDesk extends Subscribable {
   #duty: Duty | undefined;
@@ -135,72 +121,8 @@ export class HelpDesk extends Subscribable {
     this.announce();
   }
 
-  start(asker: HelpPartner, guide: HelpPartner): void {
-    const stage = this.#stage;
-    if (stage?.kind !== 'waiting' && stage?.kind !== 'offered') return;
-    const isGuide = stage.kind === 'offered';
-    const { request } = stage;
-    this.enter({
-      kind: 'running',
-      session: {
-        isGuide,
-        request,
-        partner: isGuide ? asker : guide,
-        lines:
-          isGuide || request.kind === 'question' ? [{ kind: 'speech', line: createLine(!isGuide, request.text) }] : [],
-        isPartnerTyping: false,
-      },
-    });
-  }
-
-  missAsker(): void {
-    this.#addLine({ kind: 'askerOutside', line: createLine(true) });
-  }
-
-  hear(text: string, senderId: number): void {
-    const stage = this.#stage;
-    if (stage?.kind !== 'running') return;
-    this.#addLine({ kind: 'speech', line: createLine(senderId !== stage.session.partner.accountId, text) });
-  }
-
-  receiveInvitation(roomId: number, roomName: string): void {
-    const stage = this.#stage;
-    if (stage?.kind !== 'running') return;
-    if (!stage.session.isGuide) this.#addLine({ kind: 'invitation', line: createLine(false), roomId, roomName });
-    else this.#addLine({ kind: roomId > 0 ? 'invitationSent' : 'invitationFailed', line: createLine(true) });
-  }
-
-  showTyping(isPartnerTyping: boolean): void {
-    this.#changeSession(() => ({ isPartnerTyping }));
-  }
-
-  end(end: HelpEnd): void {
-    if (this.#stage?.kind === 'running') this.enter({ kind: 'ended', session: this.#stage.session, end });
-  }
-
-  detach(): void {
-    const stage = this.#stage;
-    if (!stage || REVIEW_KINDS.has(stage.kind) || LASTING_KINDS.has(stage.kind)) return;
-    const isRated = stage.kind === 'ended' && !stage.session.isGuide && stage.end !== 'interrupted';
-    if (isRated) this.enter({ kind: 'thanked' });
-    else this.leave();
-  }
-
-  detachReview(): void {
-    if (this.#stage && REVIEW_KINDS.has(this.#stage.kind) && this.#stage.kind !== 'decided') this.leave();
-  }
-
-  countVotes(votes: readonly GuardianVote[]): void {
-    if (this.#stage?.kind === 'counting') this.enter({ ...this.#stage, votes });
-  }
-
-  #addLine(line: HelpLine): void {
-    this.#changeSession(({ lines }) => ({ lines: [...lines, line].slice(-MOST_HELP_LINES) }));
-  }
-
-  #changeSession(change: (session: HelpSession) => Partial<HelpSession>): void {
-    const stage = this.#stage;
-    if (stage?.kind !== 'running') return;
-    this.enter({ ...stage, session: { ...stage.session, ...change(stage.session) } });
+  change(step: (stage: HelpStage | undefined) => HelpStage | undefined): void {
+    this.#stage = step(this.#stage);
+    this.announce();
   }
 }

@@ -1,11 +1,17 @@
 import type { ControlSources } from '../controls/hotel-controls.ts';
 
-const readBuild = (): string => document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? 'unknown';
+const readVersion = (): string => document.querySelector<HTMLMetaElement>('meta[name="version"]')?.content ?? 'unknown';
+
+const CLIENT_LINKS = [
+  { title: 'GitHub', address: 'https://github.com/plus-emulator/Volt' },
+  { title: 'Discord', address: 'https://discord.gg/D7B42G7Rxk' },
+] as const;
 
 interface ClientCard {
   readonly id: string;
   readonly title: string;
   readonly text: string;
+  readonly links?: typeof CLIENT_LINKS;
 }
 
 const showCard = ({ contributions }: ControlSources, card: ClientCard): void => {
@@ -22,9 +28,10 @@ const nameFolder = (folderUrl: string): string => folderUrl.replace(/\/+$/, '').
 
 export const showClientCard = (sources: ControlSources): void =>
   showCard(sources, {
-    id: ':client',
-    title: 'Volt 2',
-    text: `The hotel client for PlusEMU.\nVersion: ${readBuild()}\nLicence: GPL-3.0`,
+    id: ':volt',
+    title: 'Volt v2',
+    text: `Volt is an open source hotel client.\nVersion ${readVersion()}`,
+    links: CLIENT_LINKS,
   });
 
 export const showPluginCard = (sources: ControlSources): void => {

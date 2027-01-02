@@ -137,8 +137,6 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':rollback', { run: (sources) => askToReload(sources, true) }],
   [':client', CLIENT_CARD],
   [':volt', CLIENT_CARD],
-  [':nitro', CLIENT_CARD],
-  [':billsonnn', CLIENT_CARD],
   [':clientplugins', { run: showPluginCard, canRun: isStaff }],
   [':uc', { run: classifyPlayers, canRun: isStaff }],
   [

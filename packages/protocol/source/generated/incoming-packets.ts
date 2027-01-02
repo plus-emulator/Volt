@@ -5400,6 +5400,14 @@ export type PanelPacket =
   | HotelPromotionsListedPacket
   | BonusRareShownPacket
   | BadgeRequestAnsweredPacket
+  | ReportReceivedPacket
+  | ReportRepliedPacket
+  | ReportingDisabledPacket
+  | WaitingReportsDeletedPacket
+  | ReportAnsweredPacket
+  | PlayerCautionedPacket
+  | StaffDeskOpenedPacket
+  | StaffReportChangedPacket
   | RaffleEnteredPacket
   | RaffleDrawnPacket
   | LimitedEditionSoldOutPacket

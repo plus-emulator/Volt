@@ -54,7 +54,9 @@ export const WarehouseStatus = (props: { readonly controls: WarehouseControls })
   };
   return (
     <>
-      <h3 class={styles['title']}>{readText('builder.header.title', { bcstatus: status() })}</h3>
+      <h3 class={[styles['title'], styles['statusTitle']]}>
+        {readText('builder.header.title', { bcstatus: status() })}
+      </h3>
       <div class={[styles['text'], styles['status']]}>
         <StatusLine
           name="builder.header.status.membership"

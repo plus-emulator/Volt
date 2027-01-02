@@ -8,6 +8,7 @@ import { ChatReviewWindow } from '../chat-review/chat-review-window.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import { AskingWindow } from './asking-window.tsx';
 import { DRAFT_LOOK, describeWindow } from './describe-window.ts';
+import { DutyWatch } from './duty-watch.tsx';
 import { EndedWindow } from './ended-window.tsx';
 import { FailureWindow } from './failure-window.tsx';
 import { findClose } from './find-close.ts';
@@ -80,6 +81,7 @@ export const GuideWindows = (props: GuideWindowsProps) => {
   const { commands, helpDesk, reviews, windows } = props.controls.guides;
   const stage = followSource(helpDesk, (desk) => desk.stage);
   const pendingCase = followSource(helpDesk, (desk) => desk.pendingCase);
+  const isOnDuty = followSource(helpDesk, ({ duty }) => duty?.isOnDuty === true);
   const [reported, setReported] = createSignal<HelpPartner>();
   const isReporting = () => reported() !== undefined && findSession(stage())?.partner === reported();
   const look = () => {
@@ -112,6 +114,9 @@ export const GuideWindows = (props: GuideWindowsProps) => {
       </Show>
       <Show when={pendingCase()}>
         {(shown) => <PendingCaseWindow pendingCase={shown()} onClose={commands.closePendingCase} />}
+      </Show>
+      <Show when={isOnDuty()}>
+        <DutyWatch commands={commands} duties={windows.duties()} />
       </Show>
     </>
   );

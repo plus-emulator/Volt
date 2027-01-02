@@ -12,7 +12,7 @@ import {
   encodeSendHelpMessage,
   encodeShowHelpTyping,
 } from '@volt/protocol/panel-packets.ts';
-import type { HelpDesk, HelpRequest } from '@volt/world';
+import { type HelpDesk, type HelpRequest, missAsker } from '@volt/world';
 import { writeRequestType } from './help-request-types.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
@@ -95,6 +95,6 @@ export class HelpCommands {
 
   #visit(roomId: number): void {
     if (roomId > 0) this.#doors.enterRoom(roomId);
-    else this.#helpDesk.missAsker();
+    else this.#helpDesk.change(missAsker);
   }
 }

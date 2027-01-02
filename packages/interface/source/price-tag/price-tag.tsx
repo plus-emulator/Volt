@@ -9,13 +9,15 @@ interface PriceTagProps {
   readonly locateImage: (path: string) => string;
 }
 
+const nameBigPicture = (currency: string) => ({ '--icon': `var(--icon-reward-${currency})` });
+
 export const PriceTag = (props: PriceTagProps) => (
   <span class={styles['price']}>
     <Show when={props.price.credits > 0 || props.price.points === 0}>
       <span class={styles['amount']}>
         <Show when={props.fullPrice}>{(full) => <s>{full().credits}</s>}</Show>
         {props.price.credits}
-        <img src={props.locateImage(CREDITS_IMAGE)} alt="credits" />
+        <img src={props.locateImage(CREDITS_IMAGE)} alt="credits" style={nameBigPicture('credits')} />
       </span>
     </Show>
     <Show when={props.price.points > 0}>
@@ -25,6 +27,7 @@ export const PriceTag = (props: PriceTagProps) => (
         <img
           src={props.locateImage(locatePointsImage(props.price.pointsType))}
           alt={findPointsName(props.price.pointsType)}
+          style={nameBigPicture(findPointsName(props.price.pointsType))}
         />
       </span>
     </Show>

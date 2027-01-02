@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import solid from '@solidjs/vite-plugin';
 import { defineConfig } from 'vite';
 import { hideAddress } from './hide-address.ts';
@@ -14,9 +15,18 @@ const readBuild = (): string => {
   }
 };
 
+const readVersion = (): string => {
+  const manifest: unknown = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+  const hasVersion = typeof manifest === 'object' && manifest !== null && 'version' in manifest;
+  return hasVersion && typeof manifest.version === 'string' ? manifest.version : 'unknown';
+};
+
 export default defineConfig({
   base: './',
-  define: { 'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()) },
+  define: {
+    'import.meta.env.VITE_BUILD': JSON.stringify(readBuild()),
+    'import.meta.env.VITE_VERSION': JSON.stringify(readVersion()),
+  },
   plugins: [solid(), shareModules(), startEarly(), hideAddress(), orderLayers()],
   build: {
     assetsDir: 'client',

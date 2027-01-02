@@ -4,9 +4,9 @@ import {
   type FurnitureDescriber,
   type FurniturePainterLoader,
 } from '@volt/interface';
-import { isBillboard, type RoomScene } from '@volt/scene';
+import { type FurnitureArt, isBillboard, type RoomScene } from '@volt/scene';
 import type { HotelSession } from '@volt/session';
-import type { Inventory, Room } from '@volt/world';
+import { type Inventory, listFloatingFurniture, type Room } from '@volt/world';
 import { createColumnLoaders } from '../furniture-facts/furniture-columns.ts';
 import type { FurniturePanel } from '../interaction/furniture-panel.ts';
 import type { FurnitureUser } from '../interaction/furniture-user.ts';
@@ -29,13 +29,18 @@ interface ControlSources {
 const DISC_CLASS = 'song_disk';
 const STICKY_POLE_CLASS = 'note_tag';
 
-const createPainterLoader =
-  (art: RoomArt): FurniturePainterLoader =>
-  async ({ kind, state, typeId, ...details }) => {
+const createPainterLoader = ({ art, room }: Pick<ControlSources, 'art' | 'room'>): FurniturePainterLoader => {
+  const loadChestContents = (chest: FurnitureArt, placedId = 0): ReturnType<RoomArt['loadPicture']> => {
+    const furniture = room.floorFurniture.get(placedId);
+    return furniture && listFloatingFurniture(furniture).length > 0 ? art.loadPicture(chest, furniture) : undefined;
+  };
+  return async ({ kind, placedId, state, typeId, ...details }) => {
     const look = await art.loadFurnitureLook(kind, { typeId, state });
     const { createFurniturePainter } = await import('../previews/painting.ts');
-    return look && createFurniturePainter(look, details);
+    if (!look) return undefined;
+    return createFurniturePainter(look, { ...details, picture: await loadChestContents(look.art, placedId) });
   };
+};
 
 export const createBuildingControls = (sources: ControlSources): BuildingControls => {
   const { artSources, builder, inventory, loadDescriber, session, user } = sources;
@@ -57,7 +62,7 @@ export const createBuildingControls = (sources: ControlSources): BuildingControl
       const { createFurnitureSearch } = await import('../furniture-facts/furniture-facts.ts');
       return createFurnitureSearch(await artSources.names, await loadDescriber());
     },
-    loadFurniturePainter: createPainterLoader(sources.art),
+    loadFurniturePainter: createPainterLoader(sources),
     requestInventory: session.panelCommands.inventory.request,
     canHangNotes: () =>
       sources.room.floorFurniture

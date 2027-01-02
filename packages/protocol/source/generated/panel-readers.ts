@@ -57,6 +57,8 @@ import type {
   TalentReward,
   TalentLevel,
   RankedPlayer,
+  ReportPattern,
+  StaffReport,
   PastVisit,
   OccupiedTile,
   MarketOffer,
@@ -306,6 +308,31 @@ const readRankedPlayer = (reader: PacketReader): RankedPlayer => ({
   figure: reader.readString(),
   rank: reader.readInteger(),
   score: reader.readInteger(),
+});
+
+const readReportPattern = (reader: PacketReader): ReportPattern => ({
+  text: reader.readString(),
+  start: reader.readInteger(),
+  end: reader.readInteger(),
+});
+
+const readStaffReport = (reader: PacketReader): StaffReport => ({
+  id: reader.readInteger(),
+  state: reader.readInteger(),
+  sourceId: reader.readInteger(),
+  topicId: reader.readInteger(),
+  ageInMilliseconds: reader.readInteger(),
+  priority: reader.readInteger(),
+  groupingId: reader.readInteger(),
+  senderId: reader.readInteger(),
+  senderName: reader.readString(),
+  reportedId: reader.readInteger(),
+  reportedName: reader.readString(),
+  handlerId: reader.readInteger(),
+  handlerName: reader.readString(),
+  text: reader.readString(),
+  chatRecordId: reader.readInteger(),
+  patterns: reader.readList(readReportPattern),
 });
 
 const readPastVisit = (reader: PacketReader): PastVisit => ({
@@ -1566,9 +1593,21 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
 
   [197, (reader) => ({ kind: 'earningsClaimed', category: reader.readByte(), isPaid: reader.readBoolean() })],
 
+  [1797, (reader) => ({ kind: 'reportAnswered', verdict: reader.readInteger(), text: reader.readString() })],
+
+  [3695, (reader) => ({ kind: 'reportReceived', outcome: reader.readInteger(), text: reader.readString() })],
+
+  [1813, (reader) => ({ kind: 'reportReplied', text: reader.readString() })],
+
+  [1088, (reader) => ({ kind: 'reportingDisabled', linkUrl: reader.readString() })],
+
+  [3476, () => ({ kind: 'waitingReportsDeleted' })],
+
   [701, (reader) => ({ kind: 'sentReportsListed', reports: reader.readList(readSentReportEntry) })],
 
   [2688, (reader) => ({ kind: 'ownSanctionsListed', sanctions: reader.readList(readOwnSanctionEntry) })],
+
+  [1802, (reader) => ({ kind: 'playerCautioned', text: reader.readString(), linkUrl: reader.readString() })],
 
   [
     1401,
@@ -1592,6 +1631,26 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   [1788, (reader) => ({ kind: 'bullyReportAnswered', outcome: reader.readInteger() })],
 
   [2730, (reader) => ({ kind: 'occupiedTilesListed', tiles: reader.readList(readOccupiedTile) })],
+
+  [
+    1066,
+    (reader) => ({
+      kind: 'staffDeskOpened',
+      reports: reader.readList(readStaffReport),
+      playerTexts: reader.readList((entry) => entry.readString()),
+      reservedTexts: reader.readList((entry) => entry.readString()),
+      canReadReports: reader.readBoolean(),
+      canReadChat: reader.readBoolean(),
+      canCaution: reader.readBoolean(),
+      canKick: reader.readBoolean(),
+      canBan: reader.readBoolean(),
+      canCautionRoom: reader.readBoolean(),
+      canKickRoom: reader.readBoolean(),
+      roomTexts: reader.readList((entry) => entry.readString()),
+    }),
+  ],
+
+  [2883, (reader) => ({ kind: 'staffReportChanged', report: readStaffReport(reader) })],
 
   [
     2729,
