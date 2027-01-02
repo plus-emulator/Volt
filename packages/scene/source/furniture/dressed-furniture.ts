@@ -54,11 +54,12 @@ export class DressedFurniture {
   update({ hasLostFurniture, redrawnFurniture }: FurnitureChange, now: number): void {
     const { dressers, furnishings } = this.#options;
     dressers.prepare(now);
-    const changeCount = redrawnFurniture.length + dressers.changedHolders.length;
+    const { changedHolders } = dressers;
+    const changeCount = redrawnFurniture.length + changedHolders.length;
     const hasManyChanges = changeCount > furnishings.placedCount * MOST_EXCHANGED_SHARE;
     const isOutdated = dressers.hasNewDress || this.#hasNewDress || hasLostFurniture || hasManyChanges;
     this.#hasNewDress = false;
-    if (isOutdated || !this.#exchangeAll(this.#dressChanged(redrawnFurniture, dressers.changedHolders))) {
+    if (isOutdated || !this.#exchangeAll(this.#dressChanged(redrawnFurniture, changedHolders))) {
       this.#dressAll();
     }
   }

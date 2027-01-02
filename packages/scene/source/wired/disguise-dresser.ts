@@ -60,9 +60,15 @@ export class DisguiseDresser implements Dresser {
   prepare(now: number): void {
     this.#now = now;
     this.#changedHolders = this.#nextChangeAt <= now ? this.#changingHolders : [];
-    const changing = this.#disguises.all.filter((disguise) => Number.isFinite(findNextChange(disguise, now))).toArray();
-    this.#changingHolders = changing.map(({ holder }) => holder);
-    this.#nextChangeAt = Math.min(...changing.map((disguise) => findNextChange(disguise, now)));
+    this.#nextChangeAt = Number.POSITIVE_INFINITY;
+    const changingHolders: HolderReference[] = [];
+    for (const disguise of this.#disguises.all) {
+      const nextChangeAt = findNextChange(disguise, now);
+      if (nextChangeAt === Number.POSITIVE_INFINITY) continue;
+      changingHolders.push(disguise.holder);
+      this.#nextChangeAt = Math.min(this.#nextChangeAt, nextChangeAt);
+    }
+    this.#changingHolders = changingHolders;
   }
 
   dress(holder: HolderReference, sprites: readonly Sprite[]): readonly Sprite[] {
