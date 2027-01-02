@@ -2,7 +2,7 @@ import { createMemo, For } from 'solid-js';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
 import { ColorPalette } from './color-palette.tsx';
-import type { FigureColor } from './figure-rules.ts';
+import type { FigureColor } from '../figure-rules.ts';
 import styles from './garment-palettes.module.css';
 import type { Tailor } from './tailor.ts';
 

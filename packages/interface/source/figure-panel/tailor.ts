@@ -1,6 +1,6 @@
 import type { SavedFigure } from '@volt/world';
 import type { ChosenFigure } from './chosen-figure.ts';
-import type { FigureColor, FigureRules, Garment } from './figure-rules.ts';
+import type { FigureColor, FigureRules, Garment } from '../figure-rules.ts';
 
 const ANY_GENDER = 'U';
 

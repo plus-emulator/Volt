@@ -1,5 +1,4 @@
 import type { Friend, FriendCategory } from '@volt/world';
-import { compareNames } from './compare-names.ts';
 
 export interface FriendHeading {
   readonly categoryId: number;
@@ -37,14 +36,6 @@ export const FRIENDS_PER_PAGE = 100;
 const SHORT_LINKS_PER_ROW = 4;
 const LONG_LINKS_PER_ROW = 3;
 const SHORT_LINK_COUNT = 10;
-
-export const sortFriends = (friendsById: ReadonlyMap<number, Friend>): readonly Friend[] =>
-  [...friendsById.values()].toSorted(compareNames);
-
-export const findFriends = (sortedFriends: readonly Friend[], searchText: string): readonly Friend[] => {
-  const wantedText = searchText.trim().toLowerCase();
-  return sortedFriends.filter(({ name }) => name.toLowerCase().includes(wantedText));
-};
 
 const readCategoryId = ({ categoryId, isOnline }: Friend): number => (isOnline ? categoryId : OFFLINE_CATEGORY_ID);
 

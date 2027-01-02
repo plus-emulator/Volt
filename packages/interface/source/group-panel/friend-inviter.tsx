@@ -1,7 +1,7 @@
 import { createMemo, createSignal, Show } from 'solid-js';
 import etchedStyles from '../etched-box/etched-box.module.css';
 import { followSource } from '../follow-source.ts';
-import { findFriends, sortFriends } from '../friends-panel/arrange-friends.ts';
+import { findFriends, sortFriends } from '../find-friends.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';

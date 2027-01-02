@@ -1,8 +1,8 @@
 import type { GroupDetails, GroupRole } from '@volt/world';
 import { Match, Show, Switch } from 'solid-js';
-import { createJoining } from '../group-panel/create-joining.ts';
-import { GroupDeparture } from '../group-panel/group-departure.tsx';
-import { findMembershipStep } from '../group-panel/membership-step.ts';
+import { createJoining } from '../group-membership/create-joining.ts';
+import { GroupDeparture } from '../group-membership/group-departure.tsx';
+import { findMembershipStep } from '../group-membership/membership-step.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';

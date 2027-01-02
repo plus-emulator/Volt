@@ -2,7 +2,7 @@ import type { Announcement, RefusedAction } from '@volt/world';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import type { AlertDescription } from './alert-card.tsx';
-import { nameReason, UNKNOWN_REASON } from './name-reason.ts';
+import { nameReason, UNKNOWN_REASON } from '../name-reason.ts';
 
 type Refusal = Extract<Announcement, { readonly kind: 'refused' }>;
 

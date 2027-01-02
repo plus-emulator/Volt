@@ -2,7 +2,7 @@ import type { MemberFilter } from '@volt/world';
 import { Show } from 'solid-js';
 import { canManageMembers } from './find-member-task.ts';
 import { GroupCard } from './group-card.tsx';
-import { GroupDeparture } from './group-departure.tsx';
+import { GroupDeparture } from '../group-membership/group-departure.tsx';
 import type { OpenGroupProps } from './open-group-props.ts';
 import { MembershipLine } from './membership-line.tsx';
 import styles from './group-summary.module.css';

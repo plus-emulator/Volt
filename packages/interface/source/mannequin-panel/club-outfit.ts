@@ -1,4 +1,4 @@
-import type { FigureRules } from '../figure-panel/figure-rules.ts';
+import type { FigureRules } from '../figure-rules.ts';
 
 export const isClubOutfit = (rules: FigureRules, clothes: string): boolean =>
   clothes.split('.').some((garment) => {

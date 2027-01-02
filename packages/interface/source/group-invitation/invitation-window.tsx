@@ -1,6 +1,6 @@
 import type { RoomGroupInvitation } from '@volt/world';
 import { Show } from 'solid-js';
-import { nameReason } from '../announcement-list/name-reason.ts';
+import { nameReason } from '../name-reason.ts';
 import { followSource } from '../follow-source.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';

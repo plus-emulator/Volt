@@ -1,5 +1,6 @@
 import type { Friend } from '@volt/world';
 import { type Accessor, createMemo, createSignal, Show, untrack } from 'solid-js';
+import { findFriends, sortFriends } from '../find-friends.ts';
 import { followSource } from '../follow-source.ts';
 import { followUnreadCounts } from '../follow-unread-counts.ts';
 import type { FriendsControls } from '../friends-controls.ts';
@@ -7,11 +8,9 @@ import { IS_TOUCH, isUprightPhone } from '../is-phone.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import {
   arrangeFriends,
-  findFriends,
   FRIENDS_PER_PAGE,
   type FriendHeading,
   OFFLINE_CATEGORY_ID,
-  sortFriends,
   stripeEntries,
   UNSORTED_CATEGORY_ID,
 } from './arrange-friends.ts';

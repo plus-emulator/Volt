@@ -1,7 +1,7 @@
 import type { GroupDetails } from '@volt/world';
 import { Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
-import { GroupDeparture } from '../group-panel/group-departure.tsx';
+import { GroupDeparture } from '../group-membership/group-departure.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './profile-group-details.module.css';

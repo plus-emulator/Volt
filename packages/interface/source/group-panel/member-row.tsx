@@ -2,7 +2,7 @@ import type { GroupMember } from '@volt/world';
 import { Show } from 'solid-js';
 import faceStyles from '../player-face/cropped-face.module.css';
 import { PlayerFace } from '../player-face/player-face.tsx';
-import { createRemoval } from './create-removal.ts';
+import { createRemoval } from '../group-membership/create-removal.ts';
 import { RemovalQuestion } from './removal-question.tsx';
 import type { OpenGroupProps } from './open-group-props.ts';
 import styles from './member-browser.module.css';

@@ -2,7 +2,7 @@ import { createMemo, Loading, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { FigurePainter } from '../figure-controls.ts';
 import { paintCanvas } from '../paint-canvas.ts';
-import type { Garment } from './figure-rules.ts';
+import type { Garment } from '../figure-rules.ts';
 import styles from './garment-cell.module.css';
 
 interface GarmentImageProps {

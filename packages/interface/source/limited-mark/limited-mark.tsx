@@ -1,4 +1,4 @@
-import { PlateNumber } from '../furniture-card/limited-plate.tsx';
+import { PlateNumber } from '../limited-plate/limited-plate.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import styles from './limited-mark.module.css';
 

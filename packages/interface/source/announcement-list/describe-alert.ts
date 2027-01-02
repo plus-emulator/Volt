@@ -3,7 +3,7 @@ import type { AnnouncementControls } from '../announcement-controls.ts';
 import type { AlertDescription } from './alert-card.tsx';
 import { describeMessage } from './describe-message.ts';
 import { describeRefusal } from './describe-refusal.ts';
-import { nameReason } from './name-reason.ts';
+import { nameReason } from '../name-reason.ts';
 
 type ContentByKind = { readonly [Content in Alert as Content['kind']]: Content };
 

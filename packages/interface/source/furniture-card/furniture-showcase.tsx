@@ -5,7 +5,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { ChestMarks } from './chest-facts.tsx';
 import styles from './furniture-card.module.css';
 import { FurniturePicture } from './furniture-picture.tsx';
-import { LimitedPlate } from './limited-plate.tsx';
+import { LimitedPlate } from '../limited-plate/limited-plate.tsx';
 
 interface FurnitureShowcaseProps {
   readonly furniture: SelectedFurniture;

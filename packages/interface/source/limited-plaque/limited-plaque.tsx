@@ -1,5 +1,5 @@
 import type { OwnedFurniture } from '@volt/world';
-import { PlateNumber } from '../furniture-card/limited-plate.tsx';
+import { PlateNumber } from '../limited-plate/limited-plate.tsx';
 import styles from './limited-plaque.module.css';
 
 interface LimitedPlaqueProps {

@@ -1,6 +1,6 @@
 import type { ProgressNews } from '@volt/world';
 import type { Wording } from '../window-texts.tsx';
-import { nameReason } from './name-reason.ts';
+import { nameReason } from '../name-reason.ts';
 import type { NoticePictureContent } from './notice-picture.tsx';
 
 interface ProgressDescription {

@@ -5,7 +5,7 @@ import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 import { useWindowTexts, useWording } from '../window-texts.tsx';
 import { ConfirmedButton } from '../confirmed-button/confirmed-button.tsx';
-import { nameReason } from '../announcement-list/name-reason.ts';
+import { nameReason } from '../name-reason.ts';
 import { PageTurner } from '../page-turner/page-turner.tsx';
 import { SearchBox } from '../search-box/search-box.tsx';
 import scrollStyles from '../thin-scrollbar/thin-scrollbar.module.css';

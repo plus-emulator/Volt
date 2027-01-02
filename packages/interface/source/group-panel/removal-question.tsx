@@ -1,7 +1,7 @@
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
-import type { createRemoval } from './create-removal.ts';
+import type { createRemoval } from '../group-membership/create-removal.ts';
 
 interface RemovalQuestionProps {
   readonly name: string;

@@ -1,7 +1,7 @@
 import { type Accessor, createMemo } from 'solid-js';
 import type { FigureControls } from '../figure-controls.ts';
 import { followSource } from '../follow-source.ts';
-import { readFigureRules } from './figure-rules.ts';
+import { readFigureRules } from '../figure-rules.ts';
 import { Tailor } from './tailor.ts';
 
 export const createTailor = (

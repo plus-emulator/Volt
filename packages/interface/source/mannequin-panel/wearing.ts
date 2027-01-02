@@ -2,7 +2,7 @@ import type { Mannequin, Player } from '@volt/world';
 import { createEffect, createMemo, createSignal } from 'solid-js';
 import { CLUB_CENTER_LINK } from '../club-controls.ts';
 import type { FigureControls } from '../figure-controls.ts';
-import { readFigureRules } from '../figure-panel/figure-rules.ts';
+import { readFigureRules } from '../figure-rules.ts';
 import { followSource } from '../follow-source.ts';
 import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import { isClubOutfit } from './club-outfit.ts';

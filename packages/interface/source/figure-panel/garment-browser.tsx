@@ -2,7 +2,7 @@ import { createMemo } from 'solid-js';
 import type { FigurePainter } from '../figure-controls.ts';
 import { VirtualGrid } from '../virtual-grid/virtual-grid.tsx';
 import type { ChosenFigure } from './chosen-figure.ts';
-import type { Garment } from './figure-rules.ts';
+import type { Garment } from '../figure-rules.ts';
 import styles from './garment-browser.module.css';
 import { GarmentCell } from './garment-cell.tsx';
 import { GarmentPalettes } from './garment-palettes.tsx';

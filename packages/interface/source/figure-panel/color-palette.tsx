@@ -1,7 +1,7 @@
 import { For, Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import styles from './color-palette.module.css';
-import type { FigureColor } from './figure-rules.ts';
+import type { FigureColor } from '../figure-rules.ts';
 
 interface ColorPaletteProps {
   readonly title: string;

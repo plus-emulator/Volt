@@ -3,7 +3,7 @@ import { Show } from 'solid-js';
 import { describeDay } from '../describe-date.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
-import { ACCESS_PICTURES } from '../group-panel/join-button.tsx';
+import { ACCESS_PICTURES } from '../group-membership/access-pictures.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { ProfileGroupFooter } from './profile-group-footer.tsx';
 import { ProfileGroupLinks } from './profile-group-links.tsx';

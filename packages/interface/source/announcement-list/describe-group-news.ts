@@ -1,6 +1,6 @@
 import type { GroupNews } from '@volt/world';
 import type { Wording } from '../window-texts.tsx';
-import { nameReason } from './name-reason.ts';
+import { nameReason } from '../name-reason.ts';
 
 type NewsByKind = { readonly [News in GroupNews as News['kind']]: News };
 

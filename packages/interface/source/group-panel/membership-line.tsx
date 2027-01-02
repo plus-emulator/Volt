@@ -2,7 +2,7 @@ import type { GroupDetails, GroupRole } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { LinkButton } from '../link-button/link-button.tsx';
-import { findMembershipStep } from './membership-step.ts';
+import { findMembershipStep } from '../group-membership/membership-step.ts';
 import styles from './membership-line.module.css';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
