@@ -25,6 +25,7 @@ export const NAVIGATOR_TEXT_KEYS = [
   'navigator.quick.links.title',
   'navigator.random.room',
   'navigator.room.info.popup.title',
+  'navigator.roomcompetitionspager',
   'navigator.search.returned.no.results',
   'navigator.title',
   'navigator.title.is.busy',

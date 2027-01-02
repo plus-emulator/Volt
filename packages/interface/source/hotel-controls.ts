@@ -11,6 +11,7 @@ import type { AvatarControls } from './avatar-controls.ts';
 import type { BadgeControls } from './badge-controls.ts';
 import type { BuildingControls } from './building-controls.ts';
 import type { CameraControls } from './camera-controls.ts';
+import type { CampaignControls } from './campaign-controls.ts';
 import type { CatalogueControls, WarehouseCatalogueControls } from './catalogue-controls.ts';
 import type { ChatField } from './chat-field.ts';
 import type { CompanionControls } from './companion-controls.ts';
@@ -57,6 +58,7 @@ export interface HotelControls {
   readonly building: BuildingControls;
   readonly camera: CameraControls;
   readonly catalogue: CatalogueControls;
+  readonly campaigns: CampaignControls;
   readonly chatField: ChatField;
   readonly clickAvatar: (roomIndex: number) => void;
   readonly club: ClubControls;

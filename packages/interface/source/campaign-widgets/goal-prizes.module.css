@@ -1,0 +1,88 @@
+@layer components {
+  .prizes {
+    display: grid;
+    gap: 0.1875rem;
+    max-inline-size: 15.625rem;
+
+    & h3 {
+      font-size: var(--font-size-medium);
+      line-height: 1.125rem;
+    }
+  }
+
+  .box {
+    --prize-text: #666;
+
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.5625rem 0.6875rem;
+    box-sizing: border-box;
+    margin-block-start: 0.1875rem;
+    padding: 1.25rem 0.5rem 0.4375rem 0.8125rem;
+    border-radius: var(--radius-window);
+    background: var(--color-field);
+    color: var(--color-text-on-field);
+  }
+
+  .picture {
+    place-self: start center;
+    max-inline-size: 100%;
+    image-rendering: pixelated;
+  }
+
+  .reward {
+    grid-column: 2;
+  }
+
+  .name {
+    font-size: var(--font-size-label);
+    text-transform: uppercase;
+  }
+
+  .info {
+    margin: 0;
+    color: var(--prize-text);
+    font-size: var(--font-size-small);
+  }
+
+  .ranks {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    margin: 0.3125rem 0 0;
+    padding-block-start: 0.3125rem;
+    border-block-start: 0.0625rem solid rgb(0 0 0 / 20%);
+    font-size: var(--font-size-small);
+    line-height: 0.9375rem;
+
+    & dt {
+      font-weight: bold;
+    }
+
+    & dd {
+      margin: 0;
+    }
+  }
+
+  .own {
+    position: relative;
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    min-block-size: 4.1875rem;
+    padding: 0.6875rem 0.3125rem 0.3125rem 3.6875rem;
+    border: 0.0625rem solid rgb(0 0 0 / 20%);
+    border-radius: var(--radius-field);
+    font-size: var(--font-size-news);
+  }
+
+  .face {
+    --zoom: 0.0625rem;
+    --middle: 1.75rem;
+    --floor: 6.1875rem;
+
+    position: absolute;
+    inset: 0 auto 0 0;
+    inline-size: 3.5rem;
+    overflow: clip;
+  }
+}

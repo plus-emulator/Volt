@@ -1,39 +1,9 @@
 @layer components {
   .browser {
-    --promotion-rule-shade: rgb(0 0 0 / 40%);
-    --promotion-rule-shine: rgb(255 255 255 / 40%);
-
     position: relative;
     display: grid;
     box-sizing: border-box;
     max-inline-size: 31.25rem;
-  }
-
-  .heading {
-    display: flex;
-    gap: 0.25rem;
-    align-items: center;
-    box-sizing: border-box;
-    block-size: 1.0625rem;
-    margin: 0;
-    padding-block-start: 0.25rem;
-    color: var(--news-text);
-    font-size: var(--font-size-label);
-    line-height: 0.875rem;
-    text-shadow: 0 var(--news-etching-y) var(--news-etching);
-
-    &::before,
-    &::after {
-      flex: 0 0 0.75rem;
-      block-size: 0.0625rem;
-      border-block-end: 0.0625rem solid var(--promotion-rule-shine);
-      background: var(--promotion-rule-shade);
-      content: "";
-    }
-
-    &::after {
-      flex-grow: 1;
-    }
   }
 
   .shown {
