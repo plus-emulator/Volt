@@ -5,6 +5,7 @@ import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { CategoryAchievements } from './category-achievements.tsx';
 import { CategoryGrid } from './category-grid.tsx';
+import { createMissingPictures } from './category-picture.tsx';
 import { type CategoryGroup, groupByCategory } from './group-by-category.ts';
 import type { ProgressPanelProps } from '../progress-window/progress-panel-props.ts';
 import { ProgressWindow } from '../progress-window/progress-window.tsx';
@@ -18,7 +19,7 @@ export const AchievementPanel = (props: ProgressPanelProps) => {
   const score = followSource(progress, (source) => source.achievementScore);
   const { markSeen, newIds } = viewNewThings(newThings, 'achievement');
   const [chosenCategory, setChosenCategory] = createSignal(() => props.section);
-  const missingPictures = createSignal<ReadonlySet<string>>(new Set());
+  const missingPictures = createMissingPictures();
   const describer = createMemo(() => loadDescriber());
   const categories = createMemo(() => groupByCategory([...(achievements()?.values() ?? [])]));
   const text = useWindowTexts();
