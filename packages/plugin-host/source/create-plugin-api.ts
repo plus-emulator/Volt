@@ -24,7 +24,7 @@ import {
   type Room,
   type SoundCues,
 } from '@volt/world';
-import { createSignal } from 'solid-js';
+import { createPluginPanel } from './create-plugin-panel.ts';
 import { createPluginSetting } from './create-plugin-setting.ts';
 import { describeCurrency } from './describe-currency.ts';
 import { createPluginLighting } from './plugin-lighting.ts';
@@ -37,7 +37,7 @@ import { createPluginStorage } from './plugin-storage.ts';
 import { createPluginTimers } from './plugin-timers.ts';
 import { createPluginWarehouse } from './plugin-warehouse.ts';
 import { createPluginWatchers } from './plugin-watchers.ts';
-import { protectPanel, protectPart } from './protected-part.tsx';
+import { protectPart } from './protected-part.tsx';
 import type { ServerPartConnection } from './server-part-connection.ts';
 
 export interface HostSources extends RewardSources {
@@ -97,6 +97,7 @@ const createDescribers = (sources: HostSources) =>
     loadFurnitureSearch: sources.loadFurnitureSearch,
     loadFurnitureType: sources.loadFurnitureType,
     loadRewardDescriber: () => loadRewardDescriber(sources),
+    locateImage: sources.locateImage,
     describeCurrency: (pointsType) => describeCurrency(sources.locateImage, pointsType),
   }) satisfies Partial<PluginApi>;
 
@@ -144,25 +145,10 @@ const createContributionMethods = (run: PluginRun, contributions: Contributions)
       if (!COMMAND.test(command)) throw new TypeError(`The chat command ${command} may have only a-z and digits`);
       return run.keep(contributions.chatCommands.add({ id: `${run.id}-${command}`, onUse: run.protect(onUse) }));
     },
-    addPanel: ({ component, id, title, ...panel }) => {
-      const [isOpen, setIsOpen] = createSignal(false, { ownedWrite: true });
-      const close = (): void => {
-        setIsOpen(false);
-      };
-      run.keep(
-        contributions.panels.add({
-          ...panel,
-          id: nameEntry(id),
-          title: typeof title === 'string' ? () => title : run.protectReading(title, ''),
-          isOpen,
-          component: protectPanel(run, component),
-          onClose: close,
-        }),
-      );
-      return { isOpen, open: () => setIsOpen(true), close };
-    },
+    addPanel: (panel) => createPluginPanel(run, contributions.panels, panel),
     addPart: (place, { component, id, ...part }) =>
       run.keep(contributions.parts[place].add({ ...part, id: nameEntry(id), component: protectPart(run, component) })),
+    hideNews: (kind) => run.keep(contributions.hiddenNews.add({ id: nameEntry(kind), kind })),
     addSetting: (setting) => createPluginSetting(run, contributions.settings, setting),
     addToolbarButton: ({ count = NO_COUNT, id, isVisible = isAlways, onPress, place = 'toolbar', ...button }) =>
       run.keep(

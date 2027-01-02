@@ -7,6 +7,7 @@ import type {
   FurnitureDescriber,
   FurniturePainterLoader,
   FurnitureSearch,
+  NewsKind,
   PartName,
   PlacedPart,
   ReplacedPart,
@@ -184,6 +185,7 @@ export interface PluginApi {
   readonly describeCurrency: (pointsType: number) => Currency;
   readonly loadFurnitureType: (className: string) => Promise<number | undefined>;
   readonly locateFile: (path: string) => string;
+  readonly locateImage: (path: string) => string;
   readonly addAvatarPart: (part: AvatarPart) => () => void;
   readonly addButton: <Name extends keyof ButtonTargets>(
     place: Name,
@@ -194,6 +196,7 @@ export interface PluginApi {
   readonly addPart: <Name extends keyof PartPlaces>(place: Name, part: PlacedPart<PartPlaces[Name]>) => () => void;
   readonly addSetting: (setting: PluginSetting) => Accessor<boolean>;
   readonly addToolbarButton: (button: PluginToolbarButton) => () => void;
+  readonly hideNews: (kind: NewsKind) => () => void;
   readonly turnAvatar: (tile: Tile) => void;
   readonly watchRoom: <Kind extends keyof RoomThings>(kind: Kind, watcher: RoomWatcher<RoomThings[Kind]>) => () => void;
   readonly watchSpeech: (onSpeak: (speech: Speech) => void) => () => void;

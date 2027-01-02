@@ -14,6 +14,7 @@ export interface PartPlaces {
   readonly furnitureCard: { readonly furniture: SelectedFurniture };
   readonly hotelView: object;
   readonly purse: object;
+  readonly reception: object;
   readonly room: object;
   readonly settings: object;
 }
@@ -69,6 +70,12 @@ interface HotelLink extends Contribution {
   readonly onOpen: (link: string) => void;
 }
 
+export type NewsKind = 'bonusRare' | 'promotions';
+
+interface HiddenNews extends Contribution {
+  readonly kind: NewsKind;
+}
+
 interface ChatCommand extends Contribution {
   readonly onUse: (words: readonly string[]) => void;
 }
@@ -98,6 +105,7 @@ export interface Question extends Contribution {
 export interface Contributions {
   readonly avatarParts: ContributionList<AvatarPart>;
   readonly chatCommands: ContributionList<ChatCommand>;
+  readonly hiddenNews: ContributionList<HiddenNews>;
   readonly links: ContributionList<HotelLink>;
   readonly panels: ContributionList<ContributedPanel>;
   readonly partReplacements: ContributionList<PartReplacement>;
@@ -113,6 +121,7 @@ export interface Contributions {
 export const createContributions = (): Contributions => ({
   avatarParts: new ContributionList(),
   chatCommands: new ContributionList(),
+  hiddenNews: new ContributionList(),
   links: new ContributionList(),
   panels: new ContributionList(),
   partReplacements: new ContributionList(keepAddedOrder),
@@ -128,6 +137,7 @@ export const createContributions = (): Contributions => ({
     furnitureCard: new ContributionList(),
     hotelView: new ContributionList(),
     purse: new ContributionList(),
+    reception: new ContributionList(),
     room: new ContributionList(),
     settings: new ContributionList(),
   },

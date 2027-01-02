@@ -49,6 +49,7 @@ export {
   type ButtonTargets,
   type Contributions,
   createContributions,
+  type NewsKind,
   type PartPlaces,
   type PlacedPart,
   type Question,

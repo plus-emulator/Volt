@@ -1,4 +1,11 @@
 @layer components {
+  .reception {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
   .content {
     position: absolute;
     inset-block: calc(var(--edge-top) + 0.625rem) calc(var(--edge-bottom) + 0.75rem);
@@ -10,6 +17,14 @@
     gap: 0.4375rem;
     inline-size: min(37.5rem, 100% - 25.5rem);
     overflow-y: auto;
+
+    &[data-has-own-reception] {
+      pointer-events: none;
+
+      & > * {
+        pointer-events: auto;
+      }
+    }
   }
 
   @media (width < 40rem) {
