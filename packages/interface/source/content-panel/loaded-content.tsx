@@ -3,7 +3,7 @@ import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { createContentFinder, type PanelContent } from './create-content-finder.ts';
 
-const LivePanels = lazy(() => import('../live-panels/live-panels.tsx'), { export: 'LivePanels' });
+const FurniturePanels = lazy(() => import('../furniture-panels/furniture-panels.tsx'), { export: 'FurniturePanels' });
 const WorkbenchPanel = lazy(() => import('../workbench-panel/workbench-panel.tsx'), { export: 'WorkbenchPanel' });
 
 export interface ContentPanelProps {
@@ -19,10 +19,10 @@ export const LoadedContent = (props: ContentPanelProps) => {
       <LoadedPanel when={find('workbench')}>
         {(workbench) => <WorkbenchPanel workbench={workbench()} controls={props.controls} />}
       </LoadedPanel>
-      <LoadedPanel when={find('live')}>
-        {(live) => (
-          <LivePanels
-            content={live()}
+      <LoadedPanel when={find('panel')}>
+        {(panel) => (
+          <FurniturePanels
+            content={panel()}
             controls={props.controls}
             canBuild={props.canBuild}
             onClose={props.controls.contents.close}

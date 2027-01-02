@@ -23,7 +23,7 @@ export interface GiftContent {
   readonly canOpen: boolean;
 }
 
-export type LiveTopic =
+export type FurniturePanelTopic =
   | 'areaHider'
   | 'backdrop'
   | 'badgeDisplay'
@@ -45,10 +45,10 @@ export type LiveTopic =
   | 'walkHeight'
   | 'wantedEngraving';
 
-export interface LiveContent {
-  readonly kind: 'live';
-  readonly topic: LiveTopic;
+export interface FurniturePanelContent {
+  readonly kind: 'panel';
+  readonly topic: FurniturePanelTopic;
   readonly furnitureId: number;
 }
 
-export type OpenedFurniture = TrophyContent | CreditsContent | GiftContent | LiveContent;
+export type OpenedFurniture = TrophyContent | CreditsContent | GiftContent | FurniturePanelContent;

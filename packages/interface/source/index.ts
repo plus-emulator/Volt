@@ -74,7 +74,7 @@ export type { RewardDescriber, RewardDescription, RewardSources } from './load-r
 export type { MarketplaceControls } from './marketplace-controls.ts';
 export type { HotelNewsControls, NewsColors } from './hotel-news-controls.ts';
 export type { NavigatorControls, RoomBrowsing } from './navigator-controls.ts';
-export type { LiveTopic, OpenedFurniture } from './opened-furniture.ts';
+export type { FurniturePanelTopic, OpenedFurniture } from './opened-furniture.ts';
 export type { KeptSwitch, PreferenceControls } from './preference-controls.ts';
 export type { PartReplacement, ReplacedPart } from './interface-part/interface-part.tsx';
 export type { PartName } from './interface-part/part-names.ts';

@@ -8,7 +8,7 @@ import { MannequinPanel } from '../mannequin-panel/mannequin-panel.tsx';
 import { MusicPanel } from '../music-panel/music-panel.tsx';
 import { MysteryTrophyPanel } from '../mystery-trophy-panel/mystery-trophy-panel.tsx';
 import { OneTimeUsePanel } from '../one-time-use-panel/one-time-use-panel.tsx';
-import type { LiveContent, LiveTopic } from '../opened-furniture.ts';
+import type { FurniturePanelContent, FurniturePanelTopic } from '../opened-furniture.ts';
 import { PhotoPanel } from '../photo-panel/photo-panel.tsx';
 import { RecolorPanel } from '../recolor-panel/recolor-panel.tsx';
 import { RecyclerBoxPanel } from '../recycler-box-panel/recycler-box-panel.tsx';
@@ -21,7 +21,7 @@ import { TreatmentPanel } from '../treatment-panel/treatment-panel.tsx';
 import type { FurniturePanelProps } from '../furniture-panel-props.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 
-const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof HotelControls>>>> = {
+const PANELS: Readonly<Record<FurniturePanelTopic, Component<FurniturePanelProps<keyof HotelControls>>>> = {
   areaHider: AreaHiderPanel,
   backdrop: BackdropPanel,
   badgeDisplay: BadgeDisplayPanel,
@@ -44,14 +44,14 @@ const PANELS: Readonly<Record<LiveTopic, Component<FurniturePanelProps<keyof Hot
   wantedEngraving: createEngravingPanel('wanted'),
 };
 
-interface LivePanelsProps extends Omit<FurniturePanelProps<keyof HotelControls>, 'furnitureId' | 'topic'> {
-  readonly content: LiveContent;
+interface FurniturePanelsProps extends Omit<FurniturePanelProps<keyof HotelControls>, 'furnitureId' | 'topic'> {
+  readonly content: FurniturePanelContent;
 }
 
-export const LivePanels = (props: LivePanelsProps) => (
+export const FurniturePanels = (props: FurniturePanelsProps) => (
   <Show when={PANELS[props.content.topic]} keyed>
-    {(LivePanel) => (
-      <LivePanel
+    {(FurniturePanel) => (
+      <FurniturePanel
         topic={props.content.topic}
         furnitureId={props.content.furnitureId}
         controls={props.controls}

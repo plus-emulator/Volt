@@ -1,4 +1,4 @@
-import type { LiveTopic } from '@volt/interface';
+import type { FurniturePanelTopic } from '@volt/interface';
 import type { FurnitureArt, FurniturePurpose, TouchedFurniture } from '@volt/scene';
 import { readBillboard, readEngraving, readResolution } from '@volt/world';
 import { isFullWebAddress } from '../hotel-files/web-address.ts';
@@ -74,8 +74,8 @@ export class FurnitureUses {
     this.#uses[purpose](furniture, art);
   }
 
-  #show(topic: LiveTopic): (furniture: TouchedFurniture) => void {
-    return ({ id }) => this.#options.furniturePanel.open({ kind: 'live', topic, furnitureId: id });
+  #show(topic: FurniturePanelTopic): (furniture: TouchedFurniture) => void {
+    return ({ id }) => this.#options.furniturePanel.open({ kind: 'panel', topic, furnitureId: id });
   }
 
   #useResolution(statue: TouchedFurniture): void {
@@ -118,7 +118,7 @@ export class FurnitureUses {
     else session.furniture.use(musicPlayer, START_OR_STOP_MUSIC);
   }
 
-  #useFriendLock(engraving: LiveTopic): (lock: TouchedFurniture) => void {
+  #useFriendLock(engraving: FurniturePanelTopic): (lock: TouchedFurniture) => void {
     const { room, session } = this.#options;
     return (lock) => {
       const furniture = room.floorFurniture.get(lock.id);
