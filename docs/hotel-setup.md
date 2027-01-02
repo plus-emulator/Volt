@@ -166,7 +166,7 @@ The playlist editor shows five pictures from the folder `playlist` in `imageUrl`
 The box of a group in its home room needs `guilds/group_bg.png` and `Events/event_bg_contracted.png` in `imageUrl`. Without them its words stand on the room without a background.
 
 The news comes from the table `server_landing`, with pictures in `imageUrl`.
-The link `badge/request/<code>` makes the button give a badge once. The code is a row of the table `badge_requests`.
+The link `badge/request/<code>` makes the button give a badge once. The code is a row of the table `badge_requests`, and its badge must be in `badge_definitions`.
 
 ## 8. Measure the speed
 
