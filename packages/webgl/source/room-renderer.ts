@@ -47,10 +47,7 @@ export class RoomRenderer {
 
   restoreGraphics(): void {
     this.#graphics = this.#createGraphics();
-    this.#isAtlasOverflowing = false;
-    this.#filledLayers = undefined;
-    this.forgetPicture();
-    this.#drawList.forget();
+    this.#forgetDrawList();
   }
 
   release(): void {
@@ -59,10 +56,15 @@ export class RoomRenderer {
 
   forgetFrames(): void {
     this.#graphics.atlas.changeRoom();
-    this.#isAtlasOverflowing = false;
-    this.#drawList = new DrawList();
-    this.#filledLayers = undefined;
-    this.forgetPicture();
+    this.#forgetDrawList();
+  }
+
+  releaseSpareTextures(): boolean {
+    const { atlas, drawListTexture } = this.#graphics;
+    if (!atlas.releaseSparePages()) return false;
+    drawListTexture.release();
+    this.#forgetDrawList();
+    return true;
   }
 
   forgetPicture(): void {
@@ -153,6 +155,13 @@ export class RoomRenderer {
     this.#isAtlasOverflowing = atlas.isFull;
     drawListTexture.upload(this.#drawList);
     this.#filledLayers = picture.layers;
+  }
+
+  #forgetDrawList(): void {
+    this.#isAtlasOverflowing = false;
+    this.#drawList = new DrawList();
+    this.#filledLayers = undefined;
+    this.forgetPicture();
   }
 
   #restartAtlas(pageCount: number): void {

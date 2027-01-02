@@ -28,6 +28,12 @@ export class DrawListTexture {
     gl.activeTexture(gl.TEXTURE0);
   }
 
+  release(): void {
+    this.#gl.deleteTexture(this.#texture);
+    this.#texture = null;
+    this.#rowCapacity = 0;
+  }
+
   #uploadRows(start: number, rows: Uint32Array): void {
     const gl = this.#gl;
     gl.texSubImage2D(

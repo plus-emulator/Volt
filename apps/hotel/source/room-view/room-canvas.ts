@@ -12,6 +12,7 @@ import { ScreenFollowers } from './screen-followers.ts';
 const EDGE_SHARE = 0.25;
 const FRAME_WORK_MILLISECONDS = 8;
 const NO_PLAYER = 0;
+const QUICK_RETURN_MILLISECONDS = 30_000;
 const PLAIN_FRAMING: Pick<Framing, 'zoom' | 'sway'> = { zoom: 1, sway: { x: 0, y: 0 } };
 
 const findExcess = (place: number, size: number): number =>
@@ -41,6 +42,7 @@ export class RoomCanvas {
   #zoom = 1;
   #director: Director | undefined;
   #framing = PLAIN_FRAMING;
+  #quickReturnTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(room: Room, art: RoomArt, { isSeeThrough = false, onShift, zoom }: CanvasOptions = {}) {
     this.element.className = 'roomCanvas';
@@ -100,6 +102,7 @@ export class RoomCanvas {
   close(): void {
     this.place.leave();
     this.#schedule.stop();
+    clearTimeout(this.#quickReturnTimer);
     this.#renderer.release();
   }
 
@@ -165,6 +168,10 @@ export class RoomCanvas {
     this.#pan = { x: 0, y: 0 };
     this.#renderer.forgetFrames();
     art.leaveRoom();
+    clearTimeout(this.#quickReturnTimer);
+    this.#quickReturnTimer = setTimeout(() => {
+      if (this.#renderer.releaseSpareTextures()) this.#schedule.request();
+    }, QUICK_RETURN_MILLISECONDS);
   }
 
   #keepCorner(): void {

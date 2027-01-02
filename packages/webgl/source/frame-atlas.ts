@@ -118,6 +118,12 @@ export class FrameAtlas {
     this.#areas = new Map();
   }
 
+  releaseSparePages(): boolean {
+    if (this.#pageCount <= MOST_PAGES_KEPT || this.#areas.size > 0) return false;
+    this.restart(1);
+    return true;
+  }
+
   get waitingPixelCount(): number {
     return this.#waitingPixelCount;
   }
