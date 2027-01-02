@@ -2,7 +2,7 @@ import type { Doorway, FloorPlan } from '@volt/world';
 import { HEIGHT_UNIT, projectVector } from '../projection.ts';
 import { PIXELS_PER_TILE, type Surface, shade, TILE_RADIUS } from './surface.ts';
 import { type Pattern, PLAIN_PATTERN } from './surface-patterns.ts';
-import { findWallRuns, findWallTop, type WallRun } from './wall-runs.ts';
+import { findWallRuns, type WallRun } from './wall-runs.ts';
 
 const DOOR_HEIGHT = 85 / HEIGHT_UNIT;
 const WEST_BRIGHTNESS = 0xcccccc;
@@ -73,9 +73,6 @@ const coverCorner = (run: WallRun, crossingRuns: readonly WallRun[], thickness: 
   return hasCorner ? { ...run, start: run.start - thickness, length: run.length + thickness } : run;
 };
 
-const hasOuterCorner = (run: WallRun, crossingRuns: readonly WallRun[]): boolean =>
-  crossingRuns.some(({ length, line, start }) => line === run.start + run.length && start + length === run.line);
-
 export const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): readonly WallRun[] => {
   if (entrance?.side !== run.side) return [run];
   const { height, x, y } = entrance;
@@ -89,14 +86,14 @@ export const splitAtDoor = (run: WallRun, entrance: Entrance | undefined): reado
 };
 
 export const buildWallSurfaces = (floorPlan: FloorPlan, style: WallStyle): readonly Surface[] => {
-  const top = findWallTop(floorPlan);
-  const westRuns = findWallRuns(floorPlan, 'west', style.shownFloor);
-  const northRuns = findWallRuns(floorPlan, 'north', style.shownFloor);
+  const top = floorPlan.wallTop;
+  const runs = findWallRuns(floorPlan, style.shownFloor);
+  const westRuns = runs.filter(({ side }) => side === 'west');
+  const northRuns = runs.filter(({ side }) => side === 'north');
   return [
     ...northRuns.map((run) => buildCap(coverCorner(run, westRuns, style.thickness), top, style)),
     ...westRuns.map((run) => buildCap(run, top, style)),
-    ...northRuns.filter((run) => !hasOuterCorner(run, westRuns)).map((run) => buildEnd(run, top, style)),
-    ...westRuns.filter((run) => !hasOuterCorner(run, northRuns)).map((run) => buildEnd(run, top, style)),
+    ...[...northRuns, ...westRuns].filter(({ hasOpenEnd }) => hasOpenEnd).map((run) => buildEnd(run, top, style)),
     ...[...northRuns, ...westRuns]
       .flatMap((run) => splitAtDoor(run, style.entrance))
       .map((part) => buildFace(part, top, style.pattern)),

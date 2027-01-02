@@ -54,6 +54,10 @@
     justify-self: end;
     padding-inline-end: 0.1875rem;
 
+    & img {
+      content: var(--icon);
+    }
+
     & > span {
       flex-wrap: nowrap;
       column-gap: 0;

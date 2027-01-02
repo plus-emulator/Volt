@@ -1,10 +1,11 @@
-import { type FurnitureReference, isMoving, locate, type Posture } from '@volt/world';
+import type { FurnitureReference, Posture } from '@volt/world';
 import { alignToPose, findFrameStart, readClockFrame } from '../animation-clock.ts';
 import type { Sprite } from '../sprite.ts';
 import { findPlayingAnimation, listCurrentAnimations } from './animation-queue.ts';
 import { findNextFloat } from './chest-contents.ts';
 import { composeFurniture, type PositionedFurniture } from './compose-furniture.ts';
 import type { FurnitureArt } from './furniture-art.ts';
+import { type Bounce, findMotion } from './furniture-motion.ts';
 import type { LayerPicture } from './layer-picture.ts';
 
 export interface FurnitureLook {
@@ -19,6 +20,7 @@ export interface LookedFurniture {
   readonly picture: LayerPicture | undefined;
   readonly animations: readonly number[];
   readonly animationStart: number | undefined;
+  readonly bounce: Bounce | undefined;
 }
 
 export interface PlacedFurniture extends LookedFurniture {
@@ -34,7 +36,7 @@ interface PlayOptions {
 }
 
 export const playFurniture = (
-  { animations, animationStart, furniture, look, picture }: LookedFurniture,
+  { animations, animationStart, bounce, furniture, look, picture }: LookedFurniture,
   { kind, now, opacity, shownSprites }: PlayOptions,
 ): PlacedFurniture => {
   const clockFrame = readClockFrame(now);
@@ -42,16 +44,26 @@ export const playFurniture = (
   const elapsedFrames = clockFrame - startFrame;
   const queue = listCurrentAnimations(furniture, animations, elapsedFrames);
   const { animation, elapsedFrames: playedFrames, nextChange } = findPlayingAnimation(look.art, queue, elapsedFrames);
-  const shownFurniture = furniture.step ? { ...furniture, position: locate(furniture, now) } : furniture;
+  const motion = findMotion({ bounce, furniture }, now);
   const nextFrame = Math.min(nextChange, findNextFloat(look.art, picture, elapsedFrames));
-  const pose = { ...look, kind, furniture: shownFurniture, picture, animation, elapsedFrames: playedFrames, opacity };
+  const pose = {
+    ...look,
+    kind,
+    furniture: motion.furniture,
+    lift: motion.lift,
+    picture,
+    animation,
+    elapsedFrames: playedFrames,
+    opacity,
+  };
   return {
     furniture,
     look,
     picture,
     animations,
     animationStart: startFrame,
-    sprites: composeFurniture(pose, furniture.step ? [] : shownSprites),
-    nextChangeAt: isMoving(furniture, now) ? now : findFrameStart(startFrame + nextFrame),
+    bounce: motion.bounce,
+    sprites: composeFurniture(pose, motion.isResting ? shownSprites : []),
+    nextChangeAt: Math.min(motion.nextChangeAt, findFrameStart(startFrame + nextFrame)),
   };
 };

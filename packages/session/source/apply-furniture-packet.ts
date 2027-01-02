@@ -57,13 +57,14 @@ const readState = (room: Room, state: FurnitureState) => ({
 
 const readFloorFurniture = (
   room: Room,
-  { extra, id, ownerId, rotation, secondsToExpiration, state, typeId, usagePolicy, x, y, z }: FurnitureEntry,
+  { extra, height, id, ownerId, rotation, secondsToExpiration, state, typeId, usagePolicy, x, y, z }: FurnitureEntry,
 ): FloorFurniture => ({
   ...PLAIN_FURNITURE,
   id,
   typeId,
   position: { x, y, z },
   rotation,
+  height: height > 0 ? height : undefined,
   ...readState(room, state),
   rental: readRental(secondsToExpiration),
   wrapping: extra,

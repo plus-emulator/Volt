@@ -4,7 +4,7 @@ import type { SpriteAsset } from '../sprite-asset.ts';
 import type { Landscape, SidedAsset } from './landscape.ts';
 import { PIXELS_PER_TILE, type Surface, TILE_RADIUS } from './surface.ts';
 import { PLAIN_PATTERN } from './surface-patterns.ts';
-import { findWallRuns, findWallTop, type WallRun, type WallSide } from './wall-runs.ts';
+import { findWallRuns, type WallRun, type WallSide } from './wall-runs.ts';
 import { buildFace } from './wall-surfaces.ts';
 
 const WHITE = 0xffffff;
@@ -90,12 +90,12 @@ const hasWindow = ({ length, line, side, start }: WallRun, windows: readonly Roo
   });
 
 export const findViewedWalls = (floorPlan: FloorPlan): readonly ViewedWall[] => {
-  const top = findWallTop(floorPlan);
-  const runs = [...findWallRuns(floorPlan, 'west').toReversed(), ...findWallRuns(floorPlan, 'north')];
+  const walls = findWallRuns(floorPlan);
+  const runs = [...walls.filter(({ side }) => side === 'west'), ...walls.filter(({ side }) => side === 'north')];
   const landscapeWidth = runs.reduce((width, { length }) => width + length * PIXELS_PER_TILE, 0);
   let distance = 0;
   return runs.map((run) => {
-    const wall = { run, face: buildFace(run, top, PLAIN_PATTERN), distance, landscapeWidth };
+    const wall = { run, face: buildFace(run, floorPlan.wallTop, PLAIN_PATTERN), distance, landscapeWidth };
     distance += wall.face.textureWidth;
     return wall;
   });

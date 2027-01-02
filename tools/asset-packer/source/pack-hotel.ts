@@ -11,11 +11,14 @@ const { values: folders } = parseArgs({
     renderer: { type: 'string' },
     habbicons: { type: 'string' },
     official: { type: 'string' },
+    images: { type: 'string' },
   },
 });
-const { assets, configuration, gamedata, habbicons, official, renderer } = folders;
+const { assets, configuration, gamedata, habbicons, images, official, renderer } = folders;
 if (!assets || !gamedata || !configuration || !renderer) {
-  throw new Error('Usage: pack-hotel --assets --gamedata --configuration --renderer [--habbicons] [--official]');
+  throw new Error(
+    'Usage: pack-hotel --assets --gamedata --configuration --renderer [--habbicons] [--official] [--images]',
+  );
 }
 
 const packed = join(assets, 'packed');
@@ -42,6 +45,7 @@ if (official) {
   run('pack-bubbles', join(official, 'habbo-free-flow-chat-com.hab'), join(packed, 'bubbles'));
   run('pack-pictures', join(official, 'habbo-room-object-visualization-lib.hab'), join(packed, 'pictures'));
   run('pack-snowstorm', official, assets);
+  if (images) run('pack-hotel-images', official, images);
 }
 
 if (failedScripts.length > 0) throw new Error(`These steps failed: ${failedScripts.join(', ')}`);

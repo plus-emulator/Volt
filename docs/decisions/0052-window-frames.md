@@ -8,6 +8,7 @@ The official client picks a window frame with a style number and a colour. `habb
 | ------------------------------------------------- | ------------------ | ---------------------------------------------- |
 | none                                              | 3                  | 418db0                                         |
 | `light`, `gray`, `teal`, `plum`, `orange`, `red`  | 3                  | 67a3bf, 555555, 2d4f64, 302b39, ff8d00, d43d59 |
+| `amber`                                           | 3                  | ffb53c                                         |
 | `blue`, `music-blue`                              | 0                  | 418db0, 418caf                                 |
 | `yellow`                                          | 2                  | fac200                                         |
 | `dialog-confirmation`, `dialog-keyboard`          | 8                  | 4da7d1                                         |

@@ -1,4 +1,16 @@
-import type { BullyReportOutcome, HelpDesk, HelpEnd, Reports, SoundCues } from '@volt/world';
+import {
+  type BullyReportOutcome,
+  detachHelp,
+  endHelp,
+  hearHelp,
+  type HelpDesk,
+  type HelpEnd,
+  receiveInvitation,
+  type Reports,
+  showTyping,
+  type SoundCues,
+  startHelp,
+} from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { readRequestKind } from './help-request-types.ts';
 import { createPanelApplier } from './packet-appliers.ts';
@@ -39,12 +51,14 @@ export const applyHelpPacket = createPanelApplier<HelpWorld>({
       soundCues.give({ kind: 'hotelSound', name: HELP_REQUESTED_SOUND });
     } else helpDesk.enter({ kind: 'waiting', request, waitSeconds });
   },
-  helpStarted: ({ helpDesk }, { asker, guide }) => helpDesk.start(asker, guide),
-  helpMessageReceived: ({ helpDesk }, { senderId, text }) => helpDesk.hear(text, senderId),
-  helpPartnerTyped: ({ helpDesk }, { isTyping }) => helpDesk.showTyping(isTyping),
-  helpInvitationSent: ({ helpDesk }, { roomId, roomName }) => helpDesk.receiveInvitation(roomId, roomName),
-  helpEnded: ({ helpDesk }, { endedBy }) => helpDesk.end(ENDS[endedBy] ?? 'interrupted'),
-  helpDetached: ({ helpDesk }) => helpDesk.detach(),
+  helpStarted: ({ helpDesk }, { asker, guide }) => helpDesk.change((stage) => startHelp(stage, asker, guide)),
+  helpMessageReceived: ({ helpDesk }, { senderId, text }) =>
+    helpDesk.change((stage) => hearHelp(stage, text, senderId)),
+  helpPartnerTyped: ({ helpDesk }, { isTyping }) => helpDesk.change((stage) => showTyping(stage, isTyping)),
+  helpInvitationSent: ({ helpDesk }, { roomId, roomName }) =>
+    helpDesk.change((stage) => receiveInvitation(stage, roomId, roomName)),
+  helpEnded: ({ helpDesk }, { endedBy }) => helpDesk.change((stage) => endHelp(stage, ENDS[endedBy] ?? 'interrupted')),
+  helpDetached: ({ helpDesk }) => helpDesk.change(detachHelp),
   helpFailed: (world, { reason }) => failHelp(world, reason),
   bullyReportJudged: ({ reports }, { verdict }) =>
     reports.receiveAnswer(verdict === INVALID_REPORT ? 'invalid' : 'valid'),

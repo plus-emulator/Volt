@@ -2,6 +2,7 @@ export const CLUB_TEXT_KEYS = [
   'builder.addon_page.warning.trial',
   'builder.front_page.join',
   'builder.front_page.try',
+  'buy',
   'catalog.club.button.buy',
   'catalog.club.buy.confirm',
   'catalog.club.buy.subscribe',

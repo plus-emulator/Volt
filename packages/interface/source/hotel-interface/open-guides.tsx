@@ -1,23 +1,19 @@
-import { lazy, Show } from 'solid-js';
+import { lazy } from 'solid-js';
 import { followSource } from '../follow-source.ts';
-import type { HotelControls } from '../hotel-controls.ts';
+import type { GuideWindowsProps } from '../guide-windows/guide-windows.tsx';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
-import { DutyWatch } from './duty-watch.tsx';
 
 const GuideWindows = lazy(() => import('../guide-windows/guide-windows.tsx'), { export: 'GuideWindows' });
 
-export const OpenGuides = (props: { readonly controls: Pick<HotelControls, 'guides' | 'player' | 'profile'> }) => {
+export const OpenGuides = (props: GuideWindowsProps) => {
   const { helpDesk, windows } = props.controls.guides;
-  const hasCase = followSource(helpDesk, ({ pendingCase, stage }) => pendingCase !== undefined || stage !== undefined);
-  const isOnDuty = followSource(helpDesk, ({ duty }) => duty?.isOnDuty === true);
+  const isNeeded = followSource(
+    helpDesk,
+    ({ duty, pendingCase, stage }) => duty?.isOnDuty === true || pendingCase !== undefined || stage !== undefined,
+  );
   return (
-    <>
-      <LoadedPanel when={hasCase() || windows.draft() !== undefined}>
-        <GuideWindows controls={props.controls} />
-      </LoadedPanel>
-      <Show when={isOnDuty()}>
-        <DutyWatch commands={props.controls.guides.commands} duties={windows.duties()} />
-      </Show>
-    </>
+    <LoadedPanel when={isNeeded() || windows.draft() !== undefined}>
+      <GuideWindows controls={props.controls} />
+    </LoadedPanel>
   );
 };

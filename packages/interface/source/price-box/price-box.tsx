@@ -1,5 +1,6 @@
 import type { Price } from '@volt/world';
 import { DUCKETS } from '../currency.ts';
+import { loadPanelArt } from '../panel-art.ts';
 import { PriceTag } from '../price-tag/price-tag.tsx';
 import styles from './price-box.module.css';
 
@@ -13,8 +14,11 @@ const findLook = ({ credits, points, pointsType }: Price): string => {
   return pointsType === DUCKETS ? 'duckets' : 'points';
 };
 
-export const PriceBox = (props: PriceBoxProps) => (
-  <strong class={styles['box']} data-currency={findLook(props.price)}>
-    <PriceTag price={props.price} locateImage={props.locateImage} />
-  </strong>
-);
+export const PriceBox = (props: PriceBoxProps) => {
+  loadPanelArt('price-box', 'reward-pictures');
+  return (
+    <strong class={styles['box']} data-currency={findLook(props.price)}>
+      <PriceTag price={props.price} locateImage={props.locateImage} />
+    </strong>
+  );
+};

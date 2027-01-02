@@ -1,5 +1,4 @@
 uniform vec3 roomLight;
-uniform vec3 dimmedLight;
 uniform float reach;
 uniform float haloStrength;
 uniform int lampCount;
@@ -19,6 +18,7 @@ const vec3 FRONT = vec3(0.7071, 0.7071, 0);
 const float TILE_PIXELS = 45.255;
 const float HEIGHT_PIXELS = 39.19;
 const float SELF_LIGHT = 0.1;
+const float GLOW = 0.6;
 
 struct Spot {
   vec3 point;
@@ -119,5 +119,5 @@ vec3 findLight() {
   Spot spot = findSpot(kind);
   vec3 light = gatherLamps(Spot(spot.point + shapePlace.xyz, spot.normal));
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-  return dimmedLight + max(light - dimmedLight * light, 0.0) + grain / 255.0;
+  return roomLight + light * (1.0 - roomLight * (1.0 - GLOW)) + grain / 255.0;
 }

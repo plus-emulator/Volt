@@ -1,6 +1,7 @@
 const VOID_TILE = 'x';
 export const VOID_HEIGHT = -1;
-const HIGHEST_WALL_BASE = 26;
+const HIGHEST_WALL_BASE = 20;
+const WALL_HEIGHT = 3.6;
 const NO_FIXED_WALL_HEIGHT = -1;
 const HEIGHT_RADIX = 36;
 const LONGEST_SIDE = 256;
@@ -56,9 +57,10 @@ export class FloorPlan {
     return this.levels[0] ?? 0;
   }
 
-  get wallBase(): number {
-    const hasFixedHeight = this.#fixedWallHeight !== NO_FIXED_WALL_HEIGHT;
-    return Math.min(HIGHEST_WALL_BASE, hasFixedHeight ? this.#fixedWallHeight : this.highestTile);
+  get wallTop(): number {
+    const isFixed = this.#fixedWallHeight !== NO_FIXED_WALL_HEIGHT;
+    const base = Math.min(HIGHEST_WALL_BASE, isFixed ? this.#fixedWallHeight : this.highestTile);
+    return base + WALL_HEIGHT + (isFixed ? this.#fixedWallHeight : 0);
   }
 
   get levels(): readonly number[] {

@@ -8,6 +8,7 @@ import type { PositionedFurniture } from './compose-furniture.ts';
 import { findSeatTile, measureSeatHeight } from './find-seat-tile.ts';
 import { planAnimations } from './animation-queue.ts';
 import type { FurnitureArt } from './furniture-art.ts';
+import { planBounce } from './furniture-motion.ts';
 import { FurnitureQueue } from './furniture-queue.ts';
 import { type FurnitureLookLoader, type FurnitureModel, isSameModel, type PictureLoader } from './look-loader.ts';
 import { NewArtCounter } from './new-art-counter.ts';
@@ -188,10 +189,14 @@ export class FurnitureDisplay {
     const { kind } = this.#options;
     const { id } = looked.furniture;
     const previousSprites = this.findSprites(id);
-    const opacity = this.#preview?.id === id ? PREVIEW_OPACITY : 1;
+    const opacity = this.#isPreview(id) ? PREVIEW_OPACITY : 1;
     const placed = playFurniture(looked, { kind, now, opacity, shownSprites });
     this.#placedFurniture.set(id, placed);
     return { kind, placed, previousSprites };
+  }
+
+  #isPreview(id: number): boolean {
+    return this.#preview?.id === id;
   }
 
   #find(id: number): LookedFurniture | undefined {
@@ -212,6 +217,7 @@ export class FurnitureDisplay {
       picture: previous?.picture,
       animations: isSameState ? previous.animations : planAnimations(look.art, furniture, previous?.furniture),
       animationStart: isSameState ? previous.animationStart : undefined,
+      bounce: planBounce(furniture, previous, this.#isPreview(furniture.id)),
     });
     this.#compareState(previous?.furniture.state, furniture, look.art);
   }

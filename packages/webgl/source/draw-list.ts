@@ -191,9 +191,11 @@ export class DrawList {
     floats[start] = x + offsetX + (isFlipped ? frame.width : 0);
     floats[start + 1] = y + offsetY;
     floats[start + 2] = isFlipped ? -frame.width : frame.width;
-    floats.fill(0, start + 3, start + 5);
+    floats[start + 3] = 0;
+    floats[start + 4] = 0;
     floats[start + 5] = frame.height;
-    floats.fill(0, start + 6, start + 8);
+    floats[start + 6] = 0;
+    floats[start + 7] = 0;
     floats[start + 8] = frame.width;
     floats[start + 9] = frame.height;
     const flags = blend === 'add' ? GLOW_FLAG : 0;
@@ -218,7 +220,9 @@ export class DrawList {
   }
 
   #setShape(shape: readonly number[]): void {
-    this.#floats.set(shape, this.#count * WORDS_PER_ENTRY + SHAPE_FLOAT);
+    const floats = this.#floats;
+    const start = this.#count * WORDS_PER_ENTRY + SHAPE_FLOAT;
+    for (let place = 0; place < shape.length; place += 1) floats[start + place] = shape[place] ?? 0;
   }
 
   #finishEntry(tint: number, blendGroup: BlendGroup): void {

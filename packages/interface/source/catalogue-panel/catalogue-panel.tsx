@@ -1,5 +1,6 @@
 import type { CatalogueNode } from '@volt/world';
-import { Loading, Show } from 'solid-js';
+import { type Element as SolidElement, Loading, Show } from 'solid-js';
+import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -27,9 +28,32 @@ const CATALOGUE_RULES: WindowRules = {
   resize: { height: [570] },
   isKeptInside: true,
 };
+const WAREHOUSE_RULES: WindowRules = { ...CATALOGUE_RULES, size: [570, 655], resize: { height: [540] } };
+
+interface CatalogueFrameProps {
+  readonly controls: Pick<HotelControls, 'catalogue'>;
+  readonly children: SolidElement;
+  readonly onClose: () => void;
+}
+
+const CatalogueFrame = (props: CatalogueFrameProps) => {
+  const readText = useWindowTexts();
+  const isWarehouse = () => props.controls.catalogue.warehouse !== undefined;
+  return (
+    <Panel
+      title={readText(props.controls.catalogue.title)}
+      frame={isWarehouse() ? 'amber' : undefined}
+      rules={isWarehouse() ? WAREHOUSE_RULES : CATALOGUE_RULES}
+      onClose={props.onClose}
+    >
+      <div class={styles['catalogue']} data-warehouse={isWarehouse() ? '' : undefined}>
+        {props.children}
+      </div>
+    </Panel>
+  );
+};
 
 export const CataloguePanel = (props: CataloguePanelProps) => {
-  const readText = useWindowTexts();
   const { enter, fold, follow, isFolded, open, page, path, tabs } = followCatalogue(props);
   const search = createCatalogueSearch(props.controls.catalogue, tabs);
   const shownNode = () => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1);
@@ -43,36 +67,36 @@ export const CataloguePanel = (props: CataloguePanelProps) => {
     follow(wanted);
   };
   return (
-    <Panel title={readText(props.controls.catalogue.title)} rules={CATALOGUE_RULES} onClose={props.onClose}>
-      <div class={styles['catalogue']} data-warehouse={props.controls.catalogue.warehouse ? '' : undefined}>
+    <CatalogueFrame controls={props.controls} onClose={props.onClose}>
+      <Show when={!props.controls.catalogue.warehouse}>
         <DepartmentTabs tabs={tabs()} openTab={path()[0]} onOpen={openTab} />
-        <Show when={page()} fallback={<ShopNotice />}>
-          {(shownPage) => (
-            <>
-              <ShownHeader search={search} page={shownPage()} node={shownNode()} controls={props.controls} />
-              <div class={styles['page']}>
-                <PageBrowser
-                  tabs={tabs()}
-                  path={path()}
+      </Show>
+      <Show when={page()} fallback={<ShopNotice />}>
+        {(shownPage) => (
+          <>
+            <ShownHeader search={search} page={shownPage()} node={shownNode()} controls={props.controls} />
+            <div class={styles['page']}>
+              <PageBrowser
+                tabs={tabs()}
+                path={path()}
+                search={search}
+                controls={props.controls}
+                onOpen={openNode}
+                isFolded={isFolded()}
+                onFold={fold}
+              />
+              <Loading fallback={<ShopNotice />}>
+                <ShownContent
                   search={search}
+                  page={shownPage()}
                   controls={props.controls}
-                  onOpen={openNode}
-                  isFolded={isFolded()}
-                  onFold={fold}
+                  onOpenLink={(link) => open((node) => node.link === link)}
                 />
-                <Loading fallback={<ShopNotice />}>
-                  <ShownContent
-                    search={search}
-                    page={shownPage()}
-                    controls={props.controls}
-                    onOpenLink={(link) => open((node) => node.link === link)}
-                  />
-                </Loading>
-              </div>
-            </>
-          )}
-        </Show>
-      </div>
-    </Panel>
+              </Loading>
+            </div>
+          </>
+        )}
+      </Show>
+    </CatalogueFrame>
   );
 };

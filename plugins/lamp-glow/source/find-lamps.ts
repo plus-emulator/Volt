@@ -6,12 +6,11 @@ const GATHERING_MILLISECONDS = 250;
 const RETRY_MILLISECONDS = 10_000;
 const FULL_PERCENTAGE = 100;
 
-const readSettings = ({ brightness, lamps, reach, reversedLamps, roomDim }: LampsAnswer): LampSettings => ({
+const readSettings = ({ brightness, lamps, reach, reversedLamps }: LampsAnswer): LampSettings => ({
   lampTypes: new Set(lamps),
   reversedLampTypes: new Set(reversedLamps),
   brightness: brightness / FULL_PERCENTAGE,
   reach,
-  dimming: roomDim / FULL_PERCENTAGE,
 });
 
 export const findLamps = ({ messages, state, wait, watchRoom }: PluginApi): Accessor<LampSettings | undefined> => {

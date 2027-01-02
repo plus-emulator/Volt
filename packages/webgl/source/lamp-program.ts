@@ -1,13 +1,12 @@
 import { type LampLight, MOST_BLOCKERS, MOST_LAMPS } from '@volt/scene';
 import lampLightSource from './lamp-light.glsl?raw';
-import { type RoomShift, type Lighting, SpriteProgram, splitColor } from './sprite-program.ts';
+import { type RoomShift, type Lighting, SpriteProgram } from './sprite-program.ts';
 
 const TILES_PER_HEIGHT = 0.8165;
 const LAMP_STRENGTH = 3;
 const HALO_STRENGTH = 0.34;
 
 const locateUniforms = (program: SpriteProgram) => ({
-  dimmedLight: program.locateUniform('dimmedLight'),
   reach: program.locateUniform('reach'),
   haloStrength: program.locateUniform('haloStrength'),
   lampCount: program.locateUniform('lampCount'),
@@ -35,21 +34,8 @@ export class LampProgram {
 
   use(shift: RoomShift, lighting: Lighting, lampLight: LampLight): void {
     this.#program.use(shift, lighting);
-    this.#dimRoom(lighting.light, lampLight);
     this.#placeLamps(lampLight);
     this.#placeBlockers(lampLight);
-  }
-
-  #dimRoom(roomLight: number, { lamps, settings }: LampLight): void {
-    const brightestLevel = Math.max(...lamps.map(({ level }) => level));
-    const dimmedChannel = 1 - settings.dimming * brightestLevel;
-    const [red, green, blue] = splitColor(roomLight);
-    this.#gl.uniform3f(
-      this.#uniforms.dimmedLight,
-      Math.min(red, dimmedChannel),
-      Math.min(green, dimmedChannel),
-      Math.min(blue, dimmedChannel),
-    );
   }
 
   #placeLamps({ lamps, settings }: LampLight): void {

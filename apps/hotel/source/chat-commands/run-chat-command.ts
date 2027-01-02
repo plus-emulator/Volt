@@ -134,8 +134,6 @@ const COMMANDS: ReadonlyMap<string, ChatCommand> = new Map([
   [':rollback', { run: (sources) => askToReload(sources, true) }],
   [':client', CLIENT_CARD],
   [':volt', CLIENT_CARD],
-  [':nitro', CLIENT_CARD],
-  [':billsonnn', CLIENT_CARD],
   [':clientplugins', { run: showPluginCard, canRun: ({ world }) => world.player.permissions.has('moderation.tool') }],
   [':fps', FRAME_RATE],
   [':togglefps', FRAME_RATE],

@@ -37,6 +37,7 @@ export type PositionedFurniture = FloorFurniture;
 export interface FurniturePose {
   readonly kind: FurnitureReference['kind'];
   readonly furniture: PositionedFurniture;
+  readonly lift: number;
   readonly art: FurnitureArt;
   readonly picture: LayerPicture | undefined;
   readonly colorNumber: number;
@@ -53,12 +54,13 @@ interface PosedLayer {
   readonly direction: number;
 }
 
-const composeShadow = ({ art, furniture, kind, opacity }: FurniturePose): Sprite | undefined => {
+const composeShadow = ({ art, furniture, kind, lift, opacity }: FurniturePose): Sprite | undefined => {
   const direction = chooseDirection(art, furniture.rotation);
   const asset = art.assets.get(`${art.name}_64_sd_${direction}_0`);
   if (!asset) return undefined;
+  const { x, y, z } = furniture.position;
   return {
-    ...projectPosition(furniture.position),
+    ...projectPosition({ x, y, z: z - lift }),
     depth: measureDepth(furniture.position) + DEPTH_PER_TILE,
     images: [{ ...asset, tint: WHITE, alpha: SHADOW_ALPHA * opacity, blend: 'normal' }],
     owner: { kind, id: furniture.id, layerTag: '' },

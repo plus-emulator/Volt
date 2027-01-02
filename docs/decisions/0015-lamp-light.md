@@ -12,6 +12,10 @@ Each sprite tells the program the shape of the thing it shows: a floor, a wall, 
 
 The shape adds 32 bytes to every sprite in the draw list, also when no lamp shines. A second buffer for the shapes would save about 5 KB per upload in a full room and would need its own bookkeeping.
 
+## Lamps never darken the room
+
+A lamp only adds light. The old plugin made the whole room darker while a lamp shone, so that the glow stood out. A player who wants a dark room uses a mood light. In a dark room the same lamp shows more, because there is more light to add. The server plugin still sends its `roomDim` setting, and the client ignores it.
+
 ## Loaded with the first lamps
 
 Only a plugin turns the lamp light on, so the first room does not load the code that measures the shapes and chooses the shadows. It loads when a plugin first shows lamps, and not for a room without any type of lamp. When the download fails, the next time a plugin shows lamps tries again. The shader stays in the first load.

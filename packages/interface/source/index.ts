@@ -102,7 +102,6 @@ export {
   type Tip,
   type Tips,
 } from './newcomer-controls.ts';
-export { findLandmark } from './landmarks.ts';
 export { createReportWindow, type License, type ReportWindow, type SafetyControls } from './safety-controls.ts';
 export type * from './snowstorm-controls.ts';
 export type { StaffControls } from './staff-controls.ts';

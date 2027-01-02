@@ -12,7 +12,7 @@
     inset-block-start: 0.125rem;
     inset-inline-start: 0.625rem;
     padding-inline: 0.3125rem 0.125rem;
-    border-radius: var(--radius-window);
+    border-radius: var(--radius-field);
     background: #f30;
     color: #cc6;
     font-size: var(--font-size-tools);

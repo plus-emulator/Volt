@@ -1,6 +1,6 @@
 import type { NewcomerGifts } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
-import { findLandmark, type Landmark } from './landmarks.ts';
+import type { Landmark } from './landmarks.ts';
 import type { WindowTexts } from './window-text-provider.tsx';
 
 export interface Tip {
@@ -18,7 +18,7 @@ export interface Tips {
 
 export interface Signpost {
   readonly landmark: Accessor<Landmark | undefined>;
-  readonly pointAt: (name: string) => void;
+  readonly pointAt: (landmark: Landmark | undefined) => void;
 }
 
 interface NewcomerCommands {
@@ -67,5 +67,5 @@ export const createTips = (finish: () => void): Tips => {
 
 export const createSignpost = (): Signpost => {
   const [landmark, setLandmark] = createSignal<Landmark>();
-  return { landmark, pointAt: (name) => setLandmark(findLandmark(name)) };
+  return { landmark, pointAt: setLandmark };
 };

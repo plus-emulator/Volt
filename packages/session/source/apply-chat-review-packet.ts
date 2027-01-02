@@ -1,4 +1,4 @@
-import type { ChatVote, GuardianVote, HelpDesk, SoundCues } from '@volt/world';
+import { type ChatVote, countVotes, detachReview, type GuardianVote, type HelpDesk, type SoundCues } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
 import { HELP_REQUESTED_SOUND } from './apply-help-packet.ts';
 import { CHAT_VOTES } from './chat-review-commands.ts';
@@ -24,7 +24,7 @@ export const applyChatReviewPacket = createPanelApplier<ChatReviewWorld>({
   },
   chatReviewStarted: ({ helpDesk }, { record, voteSeconds }, now) =>
     helpDesk.enter({ kind: 'voting', voteBy: addSeconds(now, voteSeconds), chat: readReviewedChat(record) }),
-  chatReviewVotesCounted: ({ helpDesk }, { votes }) => helpDesk.countVotes(readVotes(votes)),
+  chatReviewVotesCounted: ({ helpDesk }, { votes }) => helpDesk.change((stage) => countVotes(stage, readVotes(votes))),
   chatReviewDecided: ({ helpDesk }, { ownVote, verdict, votes }) =>
     helpDesk.enter({
       kind: 'decided',
@@ -32,5 +32,5 @@ export const applyChatReviewPacket = createPanelApplier<ChatReviewWorld>({
       ownVote: readVote(ownVote),
       votes: readVotes(votes),
     }),
-  chatReviewDetached: ({ helpDesk }) => helpDesk.detachReview(),
+  chatReviewDetached: ({ helpDesk }) => helpDesk.change(detachReview),
 });

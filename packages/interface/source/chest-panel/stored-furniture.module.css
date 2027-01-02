@@ -60,6 +60,17 @@
       inline-size: 3.5625rem;
       block-size: 3.5625rem;
     }
+
+    & > button:hover::after {
+      --color-cell-hovered: #d6d6d6;
+
+      position: absolute;
+      inset: 0.0625rem;
+      z-index: -1;
+      border-radius: var(--radius-field);
+      background: var(--color-cell-hovered);
+      content: "";
+    }
   }
 
   .chosen {

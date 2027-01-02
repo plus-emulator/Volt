@@ -78,10 +78,16 @@ interface QuestionField {
   readonly longestText: number;
 }
 
+interface QuestionLink {
+  readonly title: string;
+  readonly address: string;
+}
+
 export interface Question extends Contribution {
   readonly frame?: Frame | undefined;
   readonly title: Wording;
   readonly text: Wording;
+  readonly links?: readonly QuestionLink[] | undefined;
   readonly acceptTitle: Wording;
   readonly declineTitle: Wording | undefined;
   readonly field: QuestionField | undefined;

@@ -1,14 +1,16 @@
 import type { Posture } from '@volt/world';
 import type { SpriteImage } from '../sprite.ts';
 import type { SpriteAsset } from '../sprite-asset.ts';
+import { type AvatarCanvas, cutToCanvas, FALLEN_CANVAS, LYING_CANVAS, UPRIGHT_CANVAS } from './avatar-canvas.ts';
 import type { AvatarEffect } from './avatar-effect.ts';
 import { type ActionName, type BodyPose, poseActions, poseFrame, type RegionPose } from './body-pose.ts';
 import { dressForEffect, EFFECT_BUNDLE, type PartsByType } from './dress-for-effect.ts';
-import { drawSilhouette, recolorFigure } from './effect-colors.ts';
+import { drawSilhouette, type FigureRecolorer, recolorFigure } from './effect-colors.ts';
 import { findArtFrame } from './figure-frames.ts';
 import { countFrames, findFrameAsset } from './frame-assets.ts';
 import { type BodyRegion, stackRegions } from './figure-stacking.ts';
 import { mergeImages } from './merge-images.ts';
+import { RecentPoses } from './recent-poses.ts';
 import { BODY_BUNDLE, type FigurePart } from './wardrobe.ts';
 
 const DIRECTION_COUNT = 8;
@@ -64,6 +66,7 @@ interface PosedPart extends RegionPose {
   readonly posture: Posture;
   readonly effect: AvatarEffect | undefined;
   readonly assetName: string;
+  readonly canvas: AvatarCanvas;
 }
 
 type PartPlacement = Pick<PosedPart, 'artCode' | 'direction' | 'part'>;
@@ -110,7 +113,15 @@ const nameAsset = (posedPart: PartPlacement, artCode: string): string => {
     : `h_${artCode}_${part.type}_${part.id}_${direction}`;
 };
 
-const MOST_POSES = 256;
+const FALLEN_ART_CODE = 'swdie';
+
+const findCanvas = ({ body, posture }: FigurePose): AvatarCanvas => {
+  if (body.torso.artCode === FALLEN_ART_CODE) return FALLEN_CANVAS;
+  return posture === 'lay' ? LYING_CANVAS : UPRIGHT_CANVAS;
+};
+
+const findRecolorer = ({ effect, isSilhouette }: FigurePose): FigureRecolorer | undefined =>
+  isSilhouette ? drawSilhouette : effect?.recolor;
 
 const describePose = ({ body, bodyDirection, effect, headDirection, isSilhouette, posture }: FigurePose): string => {
   let description = `${posture},${bodyDirection},${headDirection},${effect?.name},${isSilhouette}`;
@@ -127,7 +138,8 @@ export class FigureArt {
   readonly #parts: readonly FigurePart[];
   readonly #partsByType: PartsByType;
   readonly #assetsByBundle: ReadonlyMap<string, FigureAssets>;
-  readonly #posedFigures = new Map<string, PosedFigure>();
+  readonly #posedFigures = new RecentPoses<PosedFigure>();
+  readonly #mergedFigures = new RecentPoses<PosedFigure>();
 
   constructor(parts: readonly FigurePart[], assetsByBundle: ReadonlyMap<string, FigureAssets>) {
     this.#parts = parts;
@@ -140,14 +152,12 @@ export class FigureArt {
     return asset && { ...asset, ...SHADOW_PLACEMENT, tint: 0xffffff, blend: 'normal' };
   }
 
-  pose(pose: FigurePose): PosedFigure {
+  pose(pose: FigurePose, frameNumber?: number): PosedFigure {
     const description = describePose(pose);
-    const knownFigure = this.#posedFigures.get(description);
-    if (knownFigure) return knownFigure;
-    const figure = this.#compose(pose);
-    if (this.#posedFigures.size >= MOST_POSES) this.#posedFigures.clear();
-    this.#posedFigures.set(description, figure);
-    return figure;
+    const recolor = findRecolorer(pose);
+    const figures = recolor ? this.#mergedFigures : this.#posedFigures;
+    const usedAt = recolor ? undefined : frameNumber;
+    return figures.find(description, usedAt) ?? figures.keep(description, this.#compose(pose, recolor), usedAt);
   }
 
   portray(direction = PORTRAIT_DIRECTION): FigurePortrait | undefined {
@@ -178,12 +188,12 @@ export class FigureArt {
     return images.length > 0 ? mergeImages(images) : undefined;
   }
 
-  #compose(pose: FigurePose): PosedFigure {
+  #compose(pose: FigurePose, recolor: FigureRecolorer | undefined): PosedFigure {
     const posedParts = this.#poseParts(pose, stackRegions(pose.bodyDirection));
     return {
       images: recolorFigure(
         posedParts.flatMap((posedPart) => this.#findImage(posedPart)),
-        pose.isSilhouette ? drawSilhouette : pose.effect?.recolor,
+        recolor,
       ),
       isAnimated: posedParts.some((posedPart) => this.#countFrames(posedPart) > 1),
     };
@@ -191,6 +201,7 @@ export class FigureArt {
 
   #poseParts(pose: FigurePose, regions: readonly BodyRegion[]): readonly PosedPart[] {
     const { body, bodyDirection, effect, headDirection, posture } = pose;
+    const canvas = findCanvas(pose);
     return regions.flatMap((region) => {
       const regionPose = body[region];
       if (regionPose.isHidden) return [];
@@ -199,30 +210,29 @@ export class FigureArt {
       return dressForEffect(this.#partsByType, { region, posture, pose: regionPose, effect }).map((part) => {
         const { artCode, frameNumber } = findArtFrame(regionPose.artCode, part.type, regionPose.frameNumber);
         const assetName = nameAsset({ artCode, direction, part }, artCode);
-        return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName };
+        return { ...regionPose, artCode, frameNumber, part, posture, direction, effect, assetName, canvas };
       });
     });
   }
 
   #findImage(posedPart: PosedPart): readonly SpriteImage[] {
-    const { assetName, direction, part, posture, shiftX, shiftY } = posedPart;
+    const { assetName, canvas, direction, part, posture, shiftX, shiftY } = posedPart;
     if (direction === FACELESS_DIRECTION && FACE_TYPES.has(part.type)) return [];
     const assets = this.#findAssets(posedPart);
     const asset =
       findFrameAsset(assets, assetName, posedPart) ??
       findFrameAsset(assets, nameAsset(posedPart, posture === 'lay' ? 'lay' : 'std'), posedPart);
     if (!asset) return [];
-    return [
-      {
-        frame: asset.frame,
-        offsetX: placeAsset(posedPart, asset) + shiftX,
-        offsetY: asset.offsetY + shiftY,
-        isFlipped: isMirrored(posedPart) !== asset.isFlipped,
-        tint: part.tint,
-        alpha: part.alpha,
-        blend: 'normal',
-      },
-    ];
+    const image: SpriteImage = {
+      frame: asset.frame,
+      offsetX: placeAsset(posedPart, asset) + shiftX,
+      offsetY: asset.offsetY + shiftY,
+      isFlipped: isMirrored(posedPart) !== asset.isFlipped,
+      tint: part.tint,
+      alpha: part.alpha,
+      blend: 'normal',
+    };
+    return cutToCanvas(image, canvas);
   }
 
   #countFrames(posedPart: PosedPart): number {

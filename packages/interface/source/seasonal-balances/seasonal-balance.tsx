@@ -29,7 +29,11 @@ export const SeasonalBalance = (props: SeasonalBalanceProps) => {
         {shownAmount()}
       </Show>
       <span class={styles['icon']}>
-        <img src={props.controls.locateImage(locatePointsImage(props.pointsType))} alt="" />
+        <img
+          src={props.controls.locateImage(locatePointsImage(props.pointsType))}
+          alt=""
+          style={{ '--icon': `var(--icon-season-${findPointsName(props.pointsType)})` }}
+        />
       </span>
       <Show when={change()}>
         {(shown) => (
