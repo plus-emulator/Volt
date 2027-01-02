@@ -33,6 +33,14 @@ export class LampSwitches {
     return this.#switches.values().some(({ level }) => level > 0);
   }
 
+  listShining(most: number): readonly number[] {
+    return [...this.#switches]
+      .filter(([, { level }]) => level > 0)
+      .map(([id]) => id)
+      .toSorted((first, second) => first - second)
+      .slice(0, most);
+  }
+
   find(id: number): LampSwitch | undefined {
     return this.#switches.get(id);
   }
