@@ -977,6 +977,9 @@ export const encodeChangeInterfaceFlags = (packet: { readonly flags: number }): 
 export const encodeChooseOnlineNotice = (packet: { readonly choice: number }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(3054).writeInteger(packet.choice).finish();
 
+export const encodeChooseKeyboardLayout = (packet: { readonly layout: number }): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(3482).writeInteger(packet.layout).finish();
+
 export const encodeRequestAchievements = (): Uint8Array<ArrayBuffer> => new PacketWriter(1429).finish();
 
 export const encodeRequestQuests = (): Uint8Array<ArrayBuffer> => new PacketWriter(625).finish();

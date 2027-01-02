@@ -13,6 +13,10 @@ export const ONLINE_NOTICES = ['everyone', 'relationships', 'nobody'] as const;
 
 export type OnlineNotice = (typeof ONLINE_NOTICES)[number];
 
+export const KEYBOARD_LAYOUTS = ['qwerty', 'azerty', 'qwertz'] as const;
+
+export type KeyboardLayout = (typeof KEYBOARD_LAYOUTS)[number];
+
 export const BUBBLE_WIDTHS = ['wide', 'normal', 'thin'] as const;
 
 export type BubbleWidth = (typeof BUBBLE_WIDTHS)[number];
@@ -47,6 +51,7 @@ export class Preferences extends Subscribable {
   #volumes: Volumes = { hotel: 100, furniture: 100, music: 100, wired: 100 };
   #isIgnoringInvitations = false;
   #onlineNotice: OnlineNotice = 'everyone';
+  #keyboardLayout: KeyboardLayout = 'qwerty';
   #isCameraStill = false;
   #chatDisplay: ChatDisplay = { bubbleWidth: 'normal', isLineByLine: false, speed: 'normal', textSize: 0 };
   #allowedBubbleStyles: ReadonlySet<number> = new Set();
@@ -71,6 +76,10 @@ export class Preferences extends Subscribable {
 
   get onlineNotice(): OnlineNotice {
     return this.#onlineNotice;
+  }
+
+  get keyboardLayout(): KeyboardLayout {
+    return this.#keyboardLayout;
   }
 
   get isCameraStill(): boolean {
@@ -121,6 +130,11 @@ export class Preferences extends Subscribable {
 
   chooseOnlineNotice(onlineNotice: OnlineNotice): void {
     this.#onlineNotice = onlineNotice;
+    this.announce();
+  }
+
+  chooseKeyboardLayout(keyboardLayout: KeyboardLayout): void {
+    this.#keyboardLayout = keyboardLayout;
     this.announce();
   }
 

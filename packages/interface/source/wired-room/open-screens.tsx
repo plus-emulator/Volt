@@ -32,6 +32,7 @@ export const OpenScreens = (props: OpenScreensProps) => {
       <LoadedPanel when={hasScreens()}>
         <WiredScreens
           chat={props.controls.chatField}
+          preferences={props.controls.preferences.preferences}
           snapshot={props.controls.wiredRoom.snapshot.screens}
           hasCameraBars={hasCameraBars()}
           controls={props.controls.wiredRoom.screens}

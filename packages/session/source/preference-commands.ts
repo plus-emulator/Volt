@@ -4,6 +4,7 @@ import {
   encodeChangeVolumes,
   encodeChangeWiredPreferences,
   encodeChooseBubbleStyle,
+  encodeChooseKeyboardLayout,
   encodeChooseOnlineNotice,
   encodeIgnoreInvitations,
   encodeKeepCameraStill,
@@ -13,6 +14,8 @@ import {
   BUBBLE_WIDTHS,
   CHAT_SPEEDS,
   type ChatDisplay,
+  KEYBOARD_LAYOUTS,
+  type KeyboardLayout,
   ONLINE_NOTICES,
   type OnlineNotice,
   type Preferences,
@@ -48,6 +51,11 @@ export class PreferenceCommands {
   readonly chooseOnlineNotice = (onlineNotice: OnlineNotice): void => {
     this.#preferences.chooseOnlineNotice(onlineNotice);
     this.#send(encodeChooseOnlineNotice({ choice: ONLINE_NOTICES.indexOf(onlineNotice) }));
+  };
+
+  readonly chooseKeyboardLayout = (keyboardLayout: KeyboardLayout): void => {
+    this.#preferences.chooseKeyboardLayout(keyboardLayout);
+    this.#send(encodeChooseKeyboardLayout({ layout: KEYBOARD_LAYOUTS.indexOf(keyboardLayout) }));
   };
 
   readonly changeChatDisplay = (change: Partial<Omit<ChatDisplay, 'textSize'>>): void => {

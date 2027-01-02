@@ -1,11 +1,21 @@
-import type { ScreenKeyboard } from '@volt/world';
+import type { KeyboardLayout, ScreenKeyboard } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { KeyFace } from './key-face.tsx';
-import { ARROW_CROSS, DIGIT_KEYS, ENTER_KEY, findMeantKey, LETTER_CROSS, LETTER_ROWS, SPACE_KEY } from './key-names.ts';
+import {
+  ARROW_CROSS,
+  DIGIT_KEYS,
+  ENTER_KEY,
+  findMeantKey,
+  findPrintedKey,
+  LETTER_CROSS,
+  LETTER_ROWS,
+  SPACE_KEY,
+} from './key-names.ts';
 import styles from './screen-keys.module.css';
 
 interface ScreenKeysProps {
   readonly keyboard: ScreenKeyboard;
+  readonly layout: KeyboardLayout;
   readonly heldKeys: readonly number[];
   readonly onPress: (key: number) => void;
   readonly onRelease: (key: number) => void;
@@ -43,7 +53,7 @@ const KeyGroup = (props: KeyGroupProps) => {
             onKeyUp={() => props.onRelease(findKey(code))}
             onBlur={() => props.onRelease(findKey(code))}
           >
-            <KeyFace code={code} />
+            <KeyFace code={props.keyboard.hasLetterArrows ? findPrintedKey(code, props.layout) : code} />
           </button>
         )}
       </For>

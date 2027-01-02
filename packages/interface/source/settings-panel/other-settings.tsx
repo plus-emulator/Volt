@@ -1,4 +1,4 @@
-import type { OnlineNotice } from '@volt/world';
+import { KEYBOARD_LAYOUTS, type OnlineNotice } from '@volt/world';
 import { For, Show } from 'solid-js';
 import { CheckField } from '../check-field/check-field.tsx';
 import type { Contributions } from '../contributions.ts';
@@ -31,6 +31,7 @@ const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
   const isIgnoringInvitations = followSource(preferences, (source) => source.isIgnoringInvitations);
   const isCameraStill = followSource(preferences, (source) => source.isCameraStill);
   const onlineNotice = followSource(preferences, (source) => source.onlineNotice);
+  const keyboardLayout = followSource(preferences, (source) => source.keyboardLayout);
   const readText = useWindowTexts();
   return (
     <>
@@ -55,6 +56,15 @@ const OfficialFields = (props: Pick<OtherSettingsProps, 'controls'>) => {
         options={ONLINE_NOTICES.map(([value, key]) => ({ value, title: readText(key) }))}
         value={onlineNotice()}
         onChange={commands.chooseOnlineNotice}
+      />
+      <SelectField
+        title={readText('memenu.settings.other.keyboard_layout')}
+        options={KEYBOARD_LAYOUTS.map((value) => ({
+          value,
+          title: readText(`memenu.settings.other.keyboard_layout.${value}`),
+        }))}
+        value={keyboardLayout()}
+        onChange={commands.chooseKeyboardLayout}
       />
     </>
   );
