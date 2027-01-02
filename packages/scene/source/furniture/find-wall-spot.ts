@@ -1,4 +1,5 @@
 import type { Doorway, FloorPlan, Room, WallSpot } from '@volt/world';
+import { clamp } from '../clamp.ts';
 import { HEIGHT_UNIT, type Point, TILE_HALF_HEIGHT, TILE_HALF_WIDTH } from '../projection.ts';
 import { findWallRuns, type WallRun } from '../surfaces/wall-runs.ts';
 import { findEntrance, splitAtDoor } from '../surfaces/wall-surfaces.ts';
@@ -28,8 +29,6 @@ const projectOntoWall = ({ line, side }: WallRun, { x, y }: Point): WallPoint =>
   const along = side === 'west' ? plane - x / TILE_HALF_WIDTH : plane + x / TILE_HALF_WIDTH;
   return { along, z: ((plane + along) * TILE_HALF_HEIGHT - y) / HEIGHT_UNIT };
 };
-
-const keepInside = (value: number, start: number, end: number): number => Math.min(Math.max(value, start), end);
 
 const writeSpot = (
   { line, side }: WallRun,
@@ -63,8 +62,8 @@ const fitOnRun = (
   const isOnFace = parts.some((part) => isOnWall(part, point, top));
   if (!isOnFace || width > run.length || height > top - run.bottom) return undefined;
   return {
-    along: keepInside(point.along, start + width / 2, end - width / 2),
-    z: keepInside(point.z, run.bottom + height / 2, top - height / 2),
+    along: clamp(point.along, start + width / 2, end - width / 2),
+    z: clamp(point.z, run.bottom + height / 2, top - height / 2),
   };
 };
 

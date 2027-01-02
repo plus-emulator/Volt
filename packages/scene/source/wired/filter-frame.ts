@@ -1,3 +1,4 @@
+import { clamp } from '../clamp.ts';
 import { indexPixels } from '../index-pixels.ts';
 import type { Frame, SpriteImage } from '../sprite.ts';
 import { tintPalette } from '../tint-palette.ts';
@@ -15,8 +16,6 @@ const ALPHA = 3;
 const INNER_STEPS = [-1, 0, 1];
 const OUTER_STEPS = [-2, 2];
 
-const clamp = (value: number, most = FULL): number => Math.min(most, Math.max(0, value));
-
 const readCanvas = ({ height, sheet, width, x, y }: Frame, tint: number): Canvas => {
   const colors = tintPalette(sheet.palette, tint);
   const channels = new Float32Array(width * height * CHANNELS);
@@ -33,7 +32,7 @@ const readCanvas = ({ height, sheet, width, x, y }: Frame, tint: number): Canvas
 const changeColors = ({ channels }: Canvas, { added, factors, opacity }: ColorFilter): void => {
   for (let place = 0; place < channels.length; place += CHANNELS) {
     for (const [channel, factor] of factors.entries()) {
-      channels[place + channel] = clamp((channels[place + channel] ?? 0) * factor + (added[channel] ?? 0));
+      channels[place + channel] = clamp((channels[place + channel] ?? 0) * factor + (added[channel] ?? 0), 0, FULL);
     }
     channels[place + ALPHA] = (channels[place + ALPHA] ?? 0) * opacity;
   }
@@ -62,7 +61,7 @@ const paintRim = (canvas: Canvas, { color, outerWeight, strength }: RimFilter): 
   const rows = blurAlpha(canvas, readAlpha, { axis: 'x', outerWeight });
   const readRow = (x: number, y: number): number => (isInside(x, y) ? (rows[y * width + x] ?? 0) : 0);
   for (const [pixel, alpha] of blurAlpha(canvas, readRow, { axis: 'y', outerWeight }).entries()) {
-    const share = clamp((1 - alpha / FULL) * strength, 1);
+    const share = clamp((1 - alpha / FULL) * strength, 0, 1);
     for (const [channel, wanted] of color.entries()) {
       const place = pixel * CHANNELS + channel;
       channels[place] = wanted * share + (channels[place] ?? 0) * (1 - share);

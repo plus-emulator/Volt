@@ -9,6 +9,7 @@ import {
   StackingMap,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
+import { clamp } from './clamp.ts';
 import { limitName } from './limit-name.ts';
 import { createApplier } from './packet-appliers.ts';
 import { findExpressionName } from './expression-numbers.ts';
@@ -53,7 +54,7 @@ const readOwner = (details: AvatarEntry['details']): Avatar['owner'] =>
 const readBotMenu = (details: AvatarEntry['details']): Avatar['botMenu'] =>
   details.kind === 'bot' ? details.skills.map((skill) => ({ skill, value: '' })) : [];
 
-const readThickness = (thickness: number): number => Math.min(Math.max(thickness, THINNEST), THICKEST);
+const readThickness = (thickness: number): number => clamp(thickness, THINNEST, THICKEST);
 
 const readBadgeRank = (badgesRank: number): number | undefined => (badgesRank > 0 ? badgesRank : undefined);
 

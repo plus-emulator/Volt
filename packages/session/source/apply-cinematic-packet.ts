@@ -1,5 +1,6 @@
 import type { CinematicOrder } from '@volt/protocol';
 import type { Cinematic, DarknessOrder, HolderReference, ScreenEffectName } from '@volt/world';
+import { clamp } from './clamp.ts';
 import { EASINGS } from './easings.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 
@@ -39,9 +40,6 @@ const THOUSANDTHS = 1000;
 const SMALLEST_ZOOM = 50;
 const LARGEST_ZOOM = 1600;
 const STRONGEST_SHAKE = 20;
-
-const clamp = (value: number, smallest: number, largest: number): number =>
-  Math.min(Math.max(value, smallest), largest);
 
 const readZoom = (hundredths: number): number => clamp(hundredths, SMALLEST_ZOOM, LARGEST_ZOOM) / HUNDREDTHS;
 

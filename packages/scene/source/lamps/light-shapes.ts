@@ -1,4 +1,5 @@
 import type { Position } from '@volt/world';
+import { clamp } from '../clamp.ts';
 import type { PositionedFurniture } from '../furniture/compose-furniture.ts';
 import type { FurnitureSize } from '../furniture/furniture-art.ts';
 import { LEFT_WALL_ROTATION } from '../furniture/hang-furniture.ts';
@@ -18,8 +19,6 @@ const HIGHEST_BODY = 3;
 const FACING_UP: Position = { x: 0, y: 0, z: 1 };
 const FACING_EAST: Position = { x: 1, y: 0, z: 0 };
 const FACING_SOUTH: Position = { x: 0, y: 1, z: 0 };
-
-const clamp = (value: number, lowest: number, highest: number): number => Math.min(Math.max(value, lowest), highest);
 
 const centerFurniture = ({ x, y, z }: Position, width: number, length: number): Position => ({
   x: x + (width - 1) / 2,
