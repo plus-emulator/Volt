@@ -1,7 +1,7 @@
 import type { TextReader } from '../window-texts.tsx';
 import type { GroupFormPage } from './group-form-page.ts';
 
-const FOUNDING_STEPS = { identity: 1, badge: 2, colors: 3, final: 4 } as const;
+export const FOUNDING_STEPS = { identity: 1, badge: 2, colors: 3, final: 4 } as const;
 const PICTURES: Readonly<Record<GroupFormPage, string>> = {
   identity: 'identity',
   badge: 'badge',
