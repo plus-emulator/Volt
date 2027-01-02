@@ -1,6 +1,6 @@
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import type { CatalogueNode, CatalogueOffer, CataloguePage } from '@volt/world';
-import { createMemo, createSignal, Loading, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, Loading, Show } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { IconCell } from '../icon-cell/icon-cell.tsx';
@@ -11,6 +11,7 @@ import { Well } from '../well/well.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './offer-browser.module.css';
 import type { CatalogueSearch } from './create-catalogue-search.ts';
+import { createOfferPuller } from './create-offer-puller.ts';
 import { OfferFooter } from './offer-footer.tsx';
 import { OfferPreview } from './offer-preview.tsx';
 import { PageContent } from './page-content.tsx';
@@ -68,6 +69,7 @@ const placeOnPage = (pageId: number): CataloguePage => ({
 const SearchedPreview = (props: {
   readonly offer: CatalogueOffer | undefined;
   readonly controls: Pick<HotelControls, 'building' | 'catalogue' | 'locateImage' | 'music'>;
+  readonly onPull: (offer: CatalogueOffer) => void;
 }) => {
   const describer = createMemo(() => props.controls.catalogue.loadOfferDescriber());
   return (
@@ -84,6 +86,7 @@ const SearchedPreview = (props: {
           offer={offer()}
           description={describer()(offer())}
           controls={props.controls}
+          onPull={() => props.onPull(offer())}
           price={offer().canChooseQuantity || props.controls.catalogue.warehouse ? undefined : offer()}
         />
       )}
@@ -91,7 +94,7 @@ const SearchedPreview = (props: {
   );
 };
 
-const SearchResults = (props: SearchResultsProps) => {
+const followChoice = (props: SearchResultsProps) => {
   const [chosen, setChosen] = createSignal<SearchedOffer | undefined>((previous) =>
     props.offers.find(({ offerId }) => offerId === previous?.offerId),
   );
@@ -101,13 +104,44 @@ const SearchResults = (props: SearchResultsProps) => {
     return offer && offer.id === chosen()?.offerId ? offer : undefined;
   };
   const page = createMemo(() => placeOnPage(chosen()?.node.pageId ?? 0));
+  const carry = createOfferPuller(
+    {
+      get page() {
+        return page();
+      },
+      controls: props.controls,
+    },
+    (offer) => offer,
+    shownOffer,
+  );
+  let awaitedOfferId: number | undefined;
   const choose = (offer: SearchedOffer): void => {
+    awaitedOfferId = undefined;
     setChosen(offer);
     props.controls.catalogue.commands.requestOffer(offer.offerId);
   };
+  const pull = (offer: SearchedOffer): void => {
+    const foundChoice = shownOffer();
+    if (foundChoice?.id === offer.offerId) {
+      carry(foundChoice);
+      return;
+    }
+    choose(offer);
+    awaitedOfferId = offer.offerId;
+  };
+  createEffect(shownOffer, (offer) => {
+    if (!offer || offer.id !== awaitedOfferId) return;
+    awaitedOfferId = undefined;
+    carry(offer);
+  });
+  return { chosen, shownOffer, page, carry, choose, pull };
+};
+
+const SearchResults = (props: SearchResultsProps) => {
+  const { carry, choose, chosen, page, pull, shownOffer } = followChoice(props);
   return (
     <div class={styles['browser']}>
-      <SearchedPreview offer={shownOffer()} controls={props.controls} />
+      <SearchedPreview offer={shownOffer()} controls={props.controls} onPull={carry} />
       <div class={styles['offers']} data-bare>
         <Well>
           <VirtualGrid entries={props.offers} cellWidth={CELL_SIZE} cellHeight={CELL_SIZE}>
@@ -118,6 +152,7 @@ const SearchResults = (props: SearchResultsProps) => {
                 iconUrl={offer().iconUrl}
                 isSelected={offer() === chosen()}
                 onSelect={() => choose(offer())}
+                onPull={() => pull(offer())}
               />
             )}
           </VirtualGrid>
