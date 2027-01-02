@@ -22,6 +22,7 @@ const HELP_PANELS: ReadonlyMap<string, PanelName> = new Map([
 
 const PAGE_PATH_PART = /^[\w-]+(\.\w+)?$/;
 const TRACK_ID_PATTERN = /^\w{1,64}$/;
+const TREASURE_PATTERN = /^[\w-]{1,64}$/;
 
 const VOLT_WIRED_PAGES: ReadonlyMap<string, string> = new Map([['variables', 'variable_overview']]);
 
@@ -124,6 +125,19 @@ export const createShopLinks = ({ openPanel }: LinkSources): LinkReaders => {
   };
 };
 
+const readQuestLink =
+  ({ openPanel }: LinkSources): LinkReader =>
+  ([section]) =>
+  () =>
+    openPanel('quests', section);
+
+const readTreasureLink =
+  ({ session }: LinkSources): LinkReader =>
+  ([huntName = '', code = '']) =>
+    [huntName, code].every((part) => TREASURE_PATTERN.test(part))
+      ? () => session.panelCommands.campaigns.findTreasure(huntName, code)
+      : undefined;
+
 export const createPanelLinks = (sources: LinkSources): LinkReaders => {
   const { openPanel, reportWindow, room, settings } = sources;
   const openFigure: LinkReader =
@@ -162,12 +176,13 @@ export const createPanelLinks = (sources: LinkSources): LinkReaders => {
       ([section, category]) =>
       () =>
         section === 'achievements' ? openPanel(section, category) : openPanel('quests'),
-    quests: openProgress('quests'),
+    quests: readQuestLink(sources),
     reward_track: readTrackLink(openPanel),
     talent:
       ([, trackName]) =>
       () =>
         openPanel('talents', trackName),
+    treasurehunt: readTreasureLink(sources),
     wiredmenu: readWiredLink(sources),
   };
 };

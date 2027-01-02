@@ -5,6 +5,7 @@ import { readCataloguePromotion } from '../catalogue-promotion.ts';
 import { readChatRecord } from '../chat-record.ts';
 import { readCompletedTransaction } from '../completed-transaction.ts';
 import { readCinematicOrder } from '../cinematic-order.ts';
+import { readDailyQuest } from '../daily-quest.ts';
 import { readFurnitureState } from '../furniture-state.ts';
 import { readGroupInvitationAnswer } from '../group-invitation.ts';
 import { readGroupInvitationChange } from '../group-invitation.ts';
@@ -20,6 +21,7 @@ import { readOwnMarketOffer } from '../own-market-offer.ts';
 import { readOwnedFurniture } from '../owned-furniture.ts';
 import { readPendingCaseAnswer } from '../pending-case.ts';
 import { readQuest } from '../quest.ts';
+import { readRoomListing } from '../room-listing.ts';
 import { readStoredFurniture } from '../stored-furniture.ts';
 import { readTradeSide } from '../trade-side.ts';
 import { readWarehousePlacement } from '../warehouse-placement.ts';
@@ -104,6 +106,8 @@ import type {
   NewcomerGiftStep,
   BotMenuChoice,
   HelpPartner,
+  HallOfFamePlayer,
+  ResolutionChoice,
   IncomingPacket,
 } from './incoming-packets.ts';
 import { readPetPart, readAchievement } from './incoming-readers.ts';
@@ -719,6 +723,22 @@ const readHelpPartner = (reader: PacketReader): HelpPartner => ({
   accountId: reader.readInteger(),
   name: reader.readString(),
   figure: reader.readString(),
+});
+
+const readHallOfFamePlayer = (reader: PacketReader): HallOfFamePlayer => ({
+  accountId: reader.readInteger(),
+  name: reader.readString(),
+  figure: reader.readString(),
+  rank: reader.readInteger(),
+  score: reader.readInteger(),
+});
+
+const readResolutionChoice = (reader: PacketReader): ResolutionChoice => ({
+  achievementId: reader.readInteger(),
+  level: reader.readInteger(),
+  badgeCode: reader.readString(),
+  targetLevel: reader.readInteger(),
+  state: reader.readInteger(),
 });
 
 type IncomingPacketReader = (reader: PacketReader) => IncomingPacket;
@@ -2519,4 +2539,155 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
   ],
 
   [1776, () => ({ kind: 'chatReviewDetached' })],
+
+  [
+    2079,
+    (reader) => ({
+      kind: 'communityGoalShown',
+      isExpired: reader.readBoolean(),
+      ownScore: reader.readInteger(),
+      ownRank: reader.readInteger(),
+      total: reader.readInteger(),
+      level: reader.readInteger(),
+      scoreToNextLevel: reader.readInteger(),
+      percentToNextLevel: reader.readInteger(),
+      code: reader.readString(),
+      secondsLeft: reader.readInteger(),
+      winnerCounts: reader.readList((entry) => entry.readInteger()),
+    }),
+  ],
+
+  [
+    1397,
+    (reader) => ({
+      kind: 'hallOfFameShown',
+      goalCode: reader.readString(),
+      players: reader.readList(readHallOfFamePlayer),
+    }),
+  ],
+
+  [3096, (reader) => ({ kind: 'communityVoteAnswered', isCounted: reader.readBoolean() })],
+
+  [
+    1804,
+    (reader) => ({
+      kind: 'onlineGoalShown',
+      state: reader.readInteger(),
+      playersOnline: reader.readInteger(),
+      playersNeeded: reader.readInteger(),
+    }),
+  ],
+
+  [
+    1525,
+    (reader) => ({
+      kind: 'competitionEntryAnswered',
+      competitionId: reader.readInteger(),
+      code: reader.readString(),
+      result: reader.readInteger(),
+      requiredClassNames: reader.readList((entry) => entry.readString()),
+      missingClassNames: reader.readList((entry) => entry.readString()),
+    }),
+  ],
+
+  [
+    2065,
+    (reader) => ({
+      kind: 'competitionVotingDescribed',
+      competitionId: reader.readInteger(),
+      code: reader.readString(),
+      access: reader.readInteger(),
+      votesLeft: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2264,
+    (reader) => ({
+      kind: 'competitionRoomsCounted',
+      competitionId: reader.readInteger(),
+      page: reader.readInteger(),
+      pageCount: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2446,
+    (reader) => ({ kind: 'competitionEntryDescribed', isEntered: reader.readBoolean(), roomId: reader.readInteger() }),
+  ],
+
+  [
+    2884,
+    (reader) => ({
+      kind: 'roomsListed',
+      searchType: reader.readInteger(),
+      query: reader.readString(),
+      rooms: reader.readList(readRoomListing),
+      hasPromotedRoom: reader.readBoolean(),
+    }),
+  ],
+
+  [696, (reader) => ({ kind: 'dailyQuestShown', offer: readDailyQuest(reader) })],
+
+  [2519, (reader) => ({ kind: 'seasonalQuestsListed', quests: reader.readList(readQuest) })],
+
+  [2901, (reader) => ({ kind: 'dailyOfferShown', pageId: reader.readInteger(), offer: readCatalogueOffer(reader) })],
+
+  [
+    1855,
+    (reader) => ({
+      kind: 'resolutionsListed',
+      furnitureId: reader.readInteger(),
+      choices: reader.readList(readResolutionChoice),
+      secondsToFinish: reader.readInteger(),
+    }),
+  ],
+
+  [
+    2476,
+    (reader) => ({
+      kind: 'resolutionProgressed',
+      furnitureId: reader.readInteger(),
+      achievementId: reader.readInteger(),
+      badgeCode: reader.readString(),
+      progress: reader.readInteger(),
+      goal: reader.readInteger(),
+      secondsLeft: reader.readInteger(),
+    }),
+  ],
+
+  [872, (reader) => ({ kind: 'resolutionCompleted', className: reader.readString(), badgeCode: reader.readString() })],
+
+  [
+    1383,
+    (reader) => ({
+      kind: 'treasureHuntAdvanced',
+      huntName: reader.readString(),
+      foundCount: reader.readInteger(),
+      treasureCount: reader.readInteger(),
+      isFinished: reader.readBoolean(),
+    }),
+  ],
+
+  [
+    1843,
+    (reader) => ({
+      kind: 'treasureHuntRefused',
+      huntName: reader.readString(),
+      requiredLevel: reader.readInteger(),
+      requiredMemberLevel: reader.readInteger(),
+    }),
+  ],
+
+  [
+    3978,
+    (reader) => ({
+      kind: 'treasureHuntWon',
+      huntName: reader.readString(),
+      accountId: reader.readInteger(),
+      name: reader.readString(),
+      figure: reader.readString(),
+      gender: reader.readString(),
+    }),
+  ],
 ]);

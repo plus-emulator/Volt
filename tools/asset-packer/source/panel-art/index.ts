@@ -1,5 +1,6 @@
 export { ALERT_ART } from './alert.ts';
 export { CAMERA_ART } from './camera.ts';
+export { CAMPAIGN_WIDGETS_ART } from './campaign-widgets.ts';
 export { CHANGE_NAME_ART } from './change-name.ts';
 export { CINEMATIC_ART } from './cinematic.ts';
 export { CITIZENSHIP_PROMOTION_ART } from './citizenship-promotion.ts';
@@ -7,6 +8,8 @@ export { CLOTHES_EDITOR_ART } from './clothes-editor.ts';
 export { CLOTHES_ART } from './clothes.ts';
 export { CLUB_CENTER_ART, CLUB_PAGE_ART } from './club-center.ts';
 export { COMPANIONS_ART } from './companions.ts';
+export { COMPETITION_CARD_ART } from './competition-card.ts';
+export { COUNTDOWN_CLOCK_ART } from './countdown-clock.ts';
 export { CRAFTING_ART } from './crafting.ts';
 export { DOORBELL_ART } from './doorbell.ts';
 export { DRAGON_ADOPTION_ART } from './dragon-adoption.ts';
@@ -53,10 +56,12 @@ export { CALENDAR_ART, EARNINGS_ART, PROGRESS_ART, PROGRESS_MENU_ART, REWARD_TRA
 export { ETCHED_BUTTONS_ART, PAUSE_BUTTON_ART, PLAIN_BUTTONS_ART, SEED_ART } from './questions.ts';
 export { QUESTS_ART } from './quests.ts';
 export { RECYCLER_ART } from './recycler.ts';
+export { RESOLUTIONS_ART } from './resolutions.ts';
 export { REWARD_PICTURES_ART } from './reward-pictures.ts';
 export { ROOM_EVENT_ART } from './room-event.ts';
 export { ROOM_SETTINGS_ART } from './room-settings.ts';
 export { ROOM_SUMMARY_ART } from './room-summary.ts';
+export { SEASONAL_CALENDAR_ART } from './seasonal-calendar.ts';
 export { SELECTED_AVATAR_ART } from './selected-avatar.ts';
 export { SPECTATOR_ART } from './spectator.ts';
 export {

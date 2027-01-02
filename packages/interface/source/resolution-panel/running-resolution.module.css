@@ -1,0 +1,83 @@
+@layer components {
+  .page {
+    display: grid;
+    gap: 0.625rem;
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+
+  .achievement {
+    display: grid;
+    grid-template-columns: 5.125rem minmax(0, 1fr);
+    gap: 0.625rem;
+    box-sizing: border-box;
+    min-block-size: 7rem;
+    padding: 0.625rem;
+    border: 0 solid;
+    border-image: var(--art-resolution-box);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    block-size: 5.625rem;
+    background: var(--icon-resolution-glow) center no-repeat;
+  }
+
+  .words {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.3125rem;
+    padding-block-start: 0.4375rem;
+
+    & p {
+      margin: 0;
+    }
+
+    & button {
+      min-inline-size: 9.5625rem;
+      min-block-size: max(2rem, var(--size-control));
+    }
+  }
+
+  .progress {
+    display: grid;
+    justify-items: center;
+  }
+
+  .bar {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 1rem;
+    border: 0;
+    background:
+      var(--icon-resolution-bar-start) left no-repeat,
+      var(--icon-resolution-bar-end) right no-repeat,
+      var(--icon-resolution-bar) 0 0 repeat-x;
+
+    &::-webkit-progress-bar {
+      background: none;
+    }
+
+    &::-webkit-progress-value {
+      background:
+        var(--icon-resolution-fill-start) left no-repeat,
+        var(--icon-resolution-fill) 0 0 repeat-x;
+    }
+
+    &::-moz-progress-bar {
+      background:
+        var(--icon-resolution-fill-start) left no-repeat,
+        var(--icon-resolution-fill) 0 0 repeat-x;
+    }
+  }
+
+  .time {
+    display: flex;
+    gap: 0.625rem;
+    justify-content: center;
+    padding-block-start: 0.625rem;
+    border-block-start: 0.125rem groove #ddd;
+  }
+}

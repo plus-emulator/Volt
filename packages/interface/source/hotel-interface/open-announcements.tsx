@@ -6,7 +6,7 @@ import type { HotelControls } from '../hotel-controls.ts';
 export const OpenAnnouncements = (props: {
   readonly controls: Pick<
     HotelControls,
-    'announcements' | 'badges' | 'effects' | 'links' | 'locateImage' | 'progress' | 'wiredRoom'
+    'announcements' | 'badges' | 'campaigns' | 'effects' | 'links' | 'locateImage' | 'progress' | 'wiredRoom'
   >;
 }) => {
   const shown = followSource(props.controls.announcements.announcements, (announcements) => announcements.shown);

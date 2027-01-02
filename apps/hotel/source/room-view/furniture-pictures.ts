@@ -16,6 +16,7 @@ import {
   readBadgeDisplay,
   readMannequin,
   readPhoto,
+  readResolution,
 } from '@volt/world';
 import { BillboardPictures } from './billboard-pictures.ts';
 import { cutPicture, loadImage } from './cut-picture.ts';
@@ -79,8 +80,10 @@ export class FurniturePictures {
         if (!art.hasGroupBadge || !groupLook) return undefined;
         return { name: groupLook.badge, load: async () => readTile(await composeGroupBadge(groupLook.badge)) };
       },
-      furniture_badge_display: (furniture) => {
-        const { badgeCode } = readBadgeDisplay(furniture);
+      furniture_badge_display: (furniture, { purpose }) => {
+        const resolution = purpose === 'resolution' ? readResolution(furniture) : undefined;
+        if (resolution && resolution.stage !== 'achieved') return undefined;
+        const { badgeCode } = resolution ?? readBadgeDisplay(furniture);
         if (badgeCode === '') return undefined;
         const url = locateBadge(badgeCode);
         return { name: url, load: () => loadPlainPicture(url) };

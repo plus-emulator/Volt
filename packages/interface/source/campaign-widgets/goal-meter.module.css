@@ -1,0 +1,39 @@
+@layer components {
+  .meter {
+    position: relative;
+    inline-size: 12.75rem;
+    block-size: 9rem;
+    image-rendering: pixelated;
+  }
+
+  .dial,
+  .first,
+  .second,
+  .third,
+  .needle {
+    position: absolute;
+  }
+
+  .dial {
+    inset: 0 auto auto 1.25rem;
+  }
+
+  .first {
+    inset: 2.4375rem auto auto 1.875rem;
+  }
+
+  .second {
+    inset: 0.625rem auto auto 3.125rem;
+  }
+
+  .third {
+    inset: 2.4375rem auto auto 7.8125rem;
+  }
+
+  .needle {
+    inset: 3rem auto auto 3.75rem;
+    inline-size: 6rem;
+    block-size: 5.3125rem;
+    background: var(--needle) no-repeat;
+  }
+}

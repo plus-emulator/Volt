@@ -12,6 +12,9 @@ export interface Quest {
   readonly reward: Reward;
   readonly finishedCount: number;
   readonly questCount: number;
+  readonly order: number;
+  readonly chainCode: string;
+  readonly isEasy: boolean;
   readonly endsAt: number | undefined;
 }
 

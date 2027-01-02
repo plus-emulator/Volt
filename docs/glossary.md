@@ -33,6 +33,12 @@ Use these words in names. Do not use the words in the last column for the same t
 | hotel news      | The promotions and bonus rare on the hotel view    | landing view       |
 | etching         | The one-pixel light or dark copy behind news text  | shadow, outline    |
 | bonus rare      | Furniture given for an amount of bought credits    | bonus, gift        |
+| widget          | One campaign part in a slot of the hotel view      | banner             |
+| community goal  | A goal the whole hotel works on                    | challenge          |
+| online goal     | A number of players online that gives a badge      | record             |
+| hall of fame    | The best players of a goal or a competition        | podium             |
+| competition     | A contest of rooms that players enter and vote for | contest            |
+| entry           | A room in a competition                            | submission         |
 | model           | A floor plan that a new room can start from        | layout, template   |
 | license         | The terms of a library that the client ships       | credit, legal      |
 | capacity        | The most visitors a room lets in                   | limit, max users   |
@@ -291,7 +297,11 @@ Use these words in names. Do not use the words in the last column for the same t
 | archive         | The achievements that the hotel no longer awards   | retired            |
 | quest           | A task that a player starts and may cancel         | mission            |
 | campaign        | All the quests of one category, in their order     | chain              |
-| daily task      | A task the hotel gives a player for one day        | daily quest        |
+| daily task      | A task the hotel gives a player for one day        | chore              |
+| daily quest     | A quest to choose on the hotel view for one day    | quest of the day   |
+| seasonal quest  | A quest with its own day in the quest calendar     | advent quest       |
+| resolution      | Furniture that holds a goal for one achievement    | promise            |
+| treasure hunt   | Secret steps that players find in the hotel        | egg hunt           |
 | reward track    | Rewards that a player unlocks with track points    | path               |
 | track points    | The score of a player on one reward track          | XP                 |
 | premium         | The paid half of a reward track                    | VIP, club          |

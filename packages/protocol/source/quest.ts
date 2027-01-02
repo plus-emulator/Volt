@@ -13,6 +13,9 @@ export interface Quest {
   readonly name: string;
   readonly progress: number;
   readonly goal: number;
+  readonly order: number;
+  readonly chainCode: string;
+  readonly isEasy: boolean;
   readonly secondsLeft: number | undefined;
 }
 
@@ -30,10 +33,10 @@ export const readQuest = (reader: PacketReader): Quest => {
     name: reader.readString(),
     progress: reader.readInteger(),
     goal: reader.readInteger(),
+    order: reader.readInteger(),
   };
-  reader.readInteger();
   reader.readString();
-  reader.readString();
-  reader.readBoolean();
-  return { ...quest, secondsLeft: reader.readBoolean() ? reader.readInteger() : undefined };
+  const chainCode = reader.readString();
+  const isEasy = reader.readBoolean();
+  return { ...quest, chainCode, isEasy, secondsLeft: reader.readBoolean() ? reader.readInteger() : undefined };
 };

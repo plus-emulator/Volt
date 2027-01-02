@@ -130,6 +130,11 @@
     padding-inline-end: 0.25rem;
   }
 
+  .pager {
+    flex: none;
+    margin-block-end: 0.5rem;
+  }
+
   .query {
     --color-placeholder: var(--color-search-hint);
     --art-main-button: var(--art-refresh-button);
@@ -240,6 +245,11 @@
     .query {
       grid-template-columns: 6rem 1fr;
       align-content: center;
+      margin: 0;
+    }
+
+    .pager {
+      grid-column: 1 / -1;
       margin: 0;
     }
 

@@ -1,9 +1,11 @@
 import type { IncomingPacket } from '@volt/protocol';
 import { BadgeCommands } from './badge-commands.ts';
 import { CameraCommands } from './camera-commands.ts';
+import { CampaignCommands } from './campaign-commands.ts';
 import { CatalogueCommands } from './catalogue-commands.ts';
 import { CinematicCommands } from './cinematic-commands.ts';
 import { CompanionCommands } from './companion-commands.ts';
+import { CompetitionCommands } from './competition-commands.ts';
 import { ContentsCommands } from './contents-commands.ts';
 import { ContestantCommands } from './contestant-commands.ts';
 import { DragonAdoptionCommands } from './dragon-adoption-commands.ts';
@@ -33,6 +35,7 @@ import { PreferenceCommands } from './preference-commands.ts';
 import { ProgressCommands } from './progress-commands.ts';
 import { RecyclerCommands } from './recycler-commands.ts';
 import { RespectCommands } from './respect-commands.ts';
+import { ResolutionCommands } from './resolution-commands.ts';
 import { RoomEventCommands } from './room-event-commands.ts';
 import { SafetyCommands } from './safety-commands.ts';
 import { ScreenCommands } from './screen-commands.ts';
@@ -76,11 +79,14 @@ const createRoomCommands = ({ send, world }: CommandSources) => ({
   moderation: new ModerationCommands(world.room, send),
   ownership: new OwnershipCommands(world, send),
   polls: new PollCommands(send),
+  resolutions: new ResolutionCommands(world.resolutions, send),
   workbench: new WorkbenchCommands(world.contents, send),
 });
 
 const createHotelCommands = ({ doors, send, world }: CommandSources) => ({
+  campaigns: new CampaignCommands(world.hotelCampaigns, send),
   catalogue: new CatalogueCommands(send),
+  competition: new CompetitionCommands(world, send),
   chatReview: new ChatReviewCommands(world.helpDesk, send),
   contestant: new ContestantCommands(send),
   dragonAdoption: new DragonAdoptionCommands(world.dragonAdoption, send),
@@ -127,6 +133,9 @@ export const followPanelPacket = (commands: PanelCommands, packet: IncomingPacke
   WiredCommands.follow(commands.wired, packet.kind, packet);
   WiredChestCommands.follow(commands.wiredChests, packet.kind, packet);
   WiredTradeCommands.follow(commands.wiredTrade, packet.kind, packet);
+  CampaignCommands.follow(commands.campaigns, packet.kind, packet);
+  CompetitionCommands.follow(commands.competition, packet.kind, packet);
+  ResolutionCommands.follow(commands.resolutions, packet.kind, packet);
   HelpCommands.follow(commands.help, packet.kind, packet);
   SnowstormCommands.follow(commands.snowstorm, packet.kind, packet);
 };

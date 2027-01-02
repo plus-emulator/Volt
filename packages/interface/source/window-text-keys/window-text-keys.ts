@@ -48,6 +48,7 @@ import { RARITY_TEXT_KEYS } from './rarity-text-keys.ts';
 import { REASON_TEXT_KEYS } from './reason-text-keys.ts';
 import { REFUSAL_TEXT_KEYS } from './refusal-text-keys.ts';
 import { REPORT_TEXT_KEYS } from './report-text-keys.ts';
+import { RESOLUTION_TEXT_KEYS } from './resolution-text-keys.ts';
 import { ROOM_CHOOSER_TEXT_KEYS } from './room-chooser-text-keys.ts';
 import { ROOM_SETTINGS_TEXT_KEYS } from './room-settings-text-keys.ts';
 import { ROOM_TEXT_KEYS } from './room-text-keys.ts';
@@ -130,6 +131,7 @@ export const WINDOW_TEXT_KEYS = [
   ...REASON_TEXT_KEYS,
   ...REFUSAL_TEXT_KEYS,
   ...REPORT_TEXT_KEYS,
+  ...RESOLUTION_TEXT_KEYS,
   ...ROOM_CHOOSER_TEXT_KEYS,
   ...ROOM_SETTINGS_TEXT_KEYS,
   ...ROOM_TEXT_KEYS,

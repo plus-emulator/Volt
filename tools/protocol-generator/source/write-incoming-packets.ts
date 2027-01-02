@@ -28,6 +28,7 @@ const HANDWRITTEN_STRUCTURES: Readonly<Record<string, string>> = {
   ChatRecord: '../chat-record.ts',
   CompletedTransaction: '../completed-transaction.ts',
   CinematicOrder: '../cinematic-order.ts',
+  DailyQuest: '../daily-quest.ts',
   Friend: '../friend.ts',
   FriendChange: '../friend-change.ts',
   FurnitureState: '../furniture-state.ts',

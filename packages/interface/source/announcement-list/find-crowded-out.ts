@@ -24,6 +24,7 @@ const SUBJECT_READERS: SubjectReaders = {
   pet: ({ news }) => Object.values(news).join(' '),
   progress: ({ news }) => Object.values(news).join(' '),
   report: ({ news }) => news,
+  treasureHunt: ({ news }) => Object.values(news).join(' '),
   tradeCompleted: ({ kind }) => kind,
   wired: ({ news }) => news,
 };
