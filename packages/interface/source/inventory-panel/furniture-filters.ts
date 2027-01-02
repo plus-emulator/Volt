@@ -26,7 +26,6 @@ interface FurnitureFacts {
 export const WALLPAPER_CATEGORY = 2;
 export const FLOOR_CATEGORY = 3;
 export const LANDSCAPE_CATEGORY = 4;
-export const NOTE_CATEGORY = 5;
 const DECORATION_CATEGORIES: ReadonlySet<number> = new Set([WALLPAPER_CATEGORY, FLOOR_CATEGORY, LANDSCAPE_CATEGORY]);
 
 export const isDecoration = ({ category }: OwnedFurniture): boolean => DECORATION_CATEGORIES.has(category);

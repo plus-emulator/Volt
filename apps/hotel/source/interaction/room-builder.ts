@@ -8,6 +8,7 @@ import {
   type FloorFurniture,
   type FurnitureReference,
   type Inventory,
+  NOTE_CATEGORY,
   type OwnedFurniture,
   type Player,
   readColorVariant,
@@ -172,12 +173,13 @@ export class RoomBuilder {
   }
 
   #dropOnWall(furniture: WallFurniture): void {
-    const { session } = this.#options;
-    if (this.#carried?.kind === 'owned') session.furniture.hang(furniture);
-    else {
-      this.stopCarrying();
-      session.furniture.moveOnWall(furniture);
-    }
+    const { furniture: commands } = this.#options.session;
+    const owned = this.#carried?.kind === 'owned' ? this.#carried.furniture : undefined;
+    const isNote = owned?.category === NOTE_CATEGORY;
+    if (!owned || isNote) this.stopCarrying();
+    if (isNote) commands.hangNote(furniture);
+    else if (owned) commands.hang(furniture);
+    else commands.moveOnWall(furniture);
   }
 
   turn({ id, kind }: FurnitureReference): void {

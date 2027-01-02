@@ -2,6 +2,7 @@ import {
   encodeApplyDecoration,
   encodeClearDice,
   encodeEnterGate,
+  encodeHangNote,
   encodeMoveFurniture,
   encodeMoveWallFurniture,
   encodePickUpFurniture,
@@ -62,6 +63,10 @@ export class FurnitureCommands {
 
   hang({ id, spot }: WallFurniture): void {
     this.#send(encodePlaceFurniture({ placement: `${id} ${writeWallPosition(spot)}` }));
+  }
+
+  hangNote({ id, spot }: WallFurniture): void {
+    this.#send(encodeHangNote({ furnitureId: id, wallPosition: writeWallPosition(spot) }));
   }
 
   moveOnWall(furniture: WallFurniture): void {

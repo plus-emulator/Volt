@@ -5225,6 +5225,13 @@
         "placement": "string"
       }
     },
+    "hangNote": {
+      "header": 748,
+      "fields": {
+        "furnitureId": "integer",
+        "wallPosition": "string"
+      }
+    },
     "moveFurniture": {
       "header": 1988,
       "fields": {

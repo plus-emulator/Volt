@@ -41,6 +41,12 @@ export const encodeUseWallFurniture = (packet: {
 export const encodePlaceFurniture = (packet: { readonly placement: string }): Uint8Array<ArrayBuffer> =>
   new PacketWriter(1301).writeString(packet.placement).finish();
 
+export const encodeHangNote = (packet: {
+  readonly furnitureId: number;
+  readonly wallPosition: string;
+}): Uint8Array<ArrayBuffer> =>
+  new PacketWriter(748).writeInteger(packet.furnitureId).writeString(packet.wallPosition).finish();
+
 export const encodeMoveFurniture = (packet: {
   readonly furnitureId: number;
   readonly x: number;

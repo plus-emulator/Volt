@@ -1,4 +1,4 @@
-import type { OwnedFurniture } from '@volt/world';
+import { NOTE_CATEGORY, type OwnedFurniture } from '@volt/world';
 import { Loading, Show } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import type { ContributionList } from '../contribution-list.ts';
@@ -12,7 +12,7 @@ import { followDiscSongs } from '../song-preview/follow-disc-songs.ts';
 import { TargetButtons } from '../target-buttons/target-buttons.tsx';
 import { viewNewThings } from '../view-new-things.ts';
 import { useWindowTexts } from '../window-texts.tsx';
-import { isDecoration, NOTE_CATEGORY } from './furniture-filters.ts';
+import { isDecoration } from './furniture-filters.ts';
 import { FurnitureBrowser } from './furniture-browser.tsx';
 import type { FurnitureStack } from '../stack-furniture.ts';
 import { UseOnPet } from './use-on-pet.tsx';

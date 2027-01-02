@@ -15,6 +15,7 @@ export interface OwnedFurniture extends FurnitureReference, Pick<FloorFurniture,
   readonly canRecycle: boolean | undefined;
 }
 
+export const NOTE_CATEGORY = 5;
 const POSTER_CATEGORY = 6;
 export const DISC_CATEGORY = 8;
 const GROUP_CATEGORY = 17;
