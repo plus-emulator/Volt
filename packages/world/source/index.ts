@@ -148,6 +148,7 @@ export * from './snowstorm.ts';
 export type * from './snowstorm-arena.ts';
 export type * from './snowstorm-match.ts';
 export * from './snowstorm-ranking.ts';
+export * from './snowstorm-teams.ts';
 export * from './sound-cues.ts';
 export * from './sound-owner.ts';
 export * from './staff-desk.ts';

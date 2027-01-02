@@ -1,4 +1,4 @@
-import type { SnowstormLobby } from '@volt/world';
+import { BLUE_TEAM, RED_TEAM, type SnowstormLobby } from '@volt/world';
 import { createCountdown } from '../create-countdown.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -6,7 +6,6 @@ import { LeaveLink } from './leave-link.tsx';
 import { MatchFrame } from './match-frame.tsx';
 import styles from './match-result-card.module.css';
 import { TeamList } from './team-list.tsx';
-import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface RematchLobbyProps {
   readonly lobby: SnowstormLobby;

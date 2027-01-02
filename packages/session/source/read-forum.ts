@@ -10,6 +10,7 @@ import {
   type Forum,
   FORUM_AUDIENCES,
   FORUM_LIST_NUMBERS,
+  FORUM_PAGE_SIZE,
   type ForumAudience,
   type ForumListName,
   type ForumMessage,
@@ -21,7 +22,7 @@ import {
   type ListedForum,
 } from '@volt/world';
 import { addSeconds } from './add-seconds.ts';
-import { FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
+import { VISIBILITY_NUMBERS } from './forum-numbers.ts';
 
 const readMoment = (secondsAgo: number): number => addSeconds(Date.now(), -secondsAgo);
 

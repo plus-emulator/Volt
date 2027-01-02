@@ -1,11 +1,10 @@
 import type { Contestant } from '@volt/snowstorm';
 import { UNITS_PER_TILE } from '@volt/snowstorm';
-import type { ArenaPose, Avatar, Position } from '@volt/world';
+import { type ArenaPose, type Avatar, BLUE_TEAM, type Position } from '@volt/world';
 import { poseAvatar } from '../room-view/pose-avatar.ts';
 import { SUBTURN_MILLISECONDS } from './arena-playback.ts';
 import { dressForTeam } from './dress-for-team.ts';
 
-const BLUE_TEAM = 1;
 const EFFECTS = { ownBlue: 96, ownRed: 95, crosshair: 98, none: 0 };
 
 export interface ContestantLook {

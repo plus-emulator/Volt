@@ -1,4 +1,4 @@
-import type { TeamMember } from '@volt/world';
+import { RED_TEAM, type TeamMember } from '@volt/world';
 import { createEffect, createSignal } from 'solid-js';
 import type { FloatingWords } from '../chat-bubble/chat-bubble.tsx';
 import { BubbleLog } from '../chat-log/bubble-log.tsx';
@@ -7,7 +7,6 @@ import type { HotelControls } from '../hotel-controls.ts';
 import { TextField } from '../text-field/text-field.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './arena-chat.module.css';
-import { RED_TEAM } from './teams.ts';
 
 interface ArenaChatProps {
   readonly controls: Pick<HotelControls, 'preferences' | 'snowstorm'>;

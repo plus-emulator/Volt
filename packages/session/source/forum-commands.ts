@@ -14,6 +14,7 @@ import {
 import {
   FORUM_AUDIENCES,
   FORUM_LIST_NUMBERS,
+  FORUM_PAGE_SIZE,
   type ForumListName,
   type ForumMessage,
   type ForumRules,
@@ -22,7 +23,7 @@ import {
   type OpenForum,
 } from '@volt/world';
 import type { ForumsWorld } from './apply-forums-packet.ts';
-import { FORUM_PAGE_SIZE, VISIBILITY_NUMBERS } from './forum-numbers.ts';
+import { VISIBILITY_NUMBERS } from './forum-numbers.ts';
 import { createPanelApplier } from './packet-appliers.ts';
 import type { PacketSender } from './packet-sender.ts';
 

@@ -1,9 +1,8 @@
-import type { ForumMessage, ForumMessagePage } from '@volt/world';
+import { FORUM_PAGE_SIZE, type ForumMessage, type ForumMessagePage } from '@volt/world';
 import { For } from 'solid-js';
 import { countPages } from '../count-pages.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { describeRefusal } from './describe-refusal.ts';
-import { FORUM_PAGE_SIZE } from './forum-page-size.ts';
 import { followFirstUnread } from './follow-first-unread.ts';
 import { ForumView } from './forum-view.tsx';
 import type { OpenThreadProps } from './forums-panel-props.ts';

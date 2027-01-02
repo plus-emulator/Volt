@@ -1,5 +1,4 @@
-import type { Announcements, Forums, OpenForum } from '@volt/world';
-import { FORUM_PAGE_SIZE } from './forum-numbers.ts';
+import { type Announcements, FORUM_PAGE_SIZE, type Forums, type OpenForum } from '@volt/world';
 import { createPanelApplier } from './packet-appliers.ts';
 import { readForum, readForumMessage, readForumMessagePage, readForumPage, readForumThread } from './read-forum.ts';
 

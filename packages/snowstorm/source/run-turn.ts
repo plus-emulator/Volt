@@ -1,4 +1,4 @@
-import type { ArenaRecord, TurnReport } from '@volt/world';
+import { type ArenaRecord, TEAMS, type TurnReport } from '@volt/world';
 import { applyEvent, canApplyEvent } from './apply-event.ts';
 import type { Arena } from './arena.ts';
 import { ArenaDraft, type ArenaState } from './arena-draft.ts';
@@ -6,8 +6,6 @@ import type { ArenaObject } from './arena-objects.ts';
 import { readArenaObject } from './arena-records.ts';
 import { advanceSnowball } from './fly-snowball.ts';
 import { advanceContestant } from './move-contestant.ts';
-
-const TEAMS = [1, 2];
 
 const countTeamScores = (objects: readonly ArenaObject[]): readonly number[] =>
   TEAMS.map((team) =>

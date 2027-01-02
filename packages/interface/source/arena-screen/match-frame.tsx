@@ -2,7 +2,7 @@ import { type Element as SolidElement, For } from 'solid-js';
 import { loadPanelArt } from '../panel-art.ts';
 import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './match-frame.module.css';
-import { TEAMS } from './teams.ts';
+import { TEAMS } from '@volt/world';
 
 interface MatchFrameProps {
   readonly title: string;

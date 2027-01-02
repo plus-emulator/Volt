@@ -1,4 +1,5 @@
-const BLUE_TEAM = 1;
+import { BLUE_TEAM } from '@volt/world';
+
 const BLUE_UNIFORM = 'ch-20000-1';
 const RED_UNIFORM = 'ch-20001-1';
 const REPLACED_GARMENT = /^c[hc]-/;

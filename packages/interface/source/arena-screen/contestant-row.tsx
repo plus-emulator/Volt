@@ -1,11 +1,10 @@
-import type { TeamMember } from '@volt/world';
+import { BLUE_TEAM, RED_TEAM, type TeamMember } from '@volt/world';
 import { type Element as SolidElement, useContext } from 'solid-js';
 import { LoadedImage } from '../painted-image/painted-image.tsx';
 import { PainterProvider } from '../painters.ts';
 import type { SnowstormControls } from '../snowstorm-controls.ts';
 import outlineStyles from '../outlined-text/outlined-text.module.css';
 import styles from './contestant-row.module.css';
-import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface ContestantRowProps {
   readonly contestant: TeamMember;

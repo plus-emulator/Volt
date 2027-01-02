@@ -6,6 +6,8 @@ type ForumTask = 'read' | 'reply' | 'start' | 'moderate' | 'report';
 
 export type ForumRefusal = 'not_member' | 'not_admin' | 'not_owner';
 
+export const FORUM_PAGE_SIZE = 20;
+
 export const FORUM_LIST_NUMBERS = { active: 0, popular: 1, own: 2 } as const;
 
 export type ForumListName = keyof typeof FORUM_LIST_NUMBERS;

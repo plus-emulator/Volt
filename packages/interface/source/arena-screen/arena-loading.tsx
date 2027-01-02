@@ -1,4 +1,4 @@
-import type { OpenArena } from '@volt/world';
+import { BLUE_TEAM, type OpenArena } from '@volt/world';
 import { Show, untrack } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
@@ -11,7 +11,6 @@ import styles from './arena-loading.module.css';
 import { LeaveLink } from './leave-link.tsx';
 import { MatchFrame } from './match-frame.tsx';
 import { TeamList } from './team-list.tsx';
-import { BLUE_TEAM } from './teams.ts';
 
 interface ArenaLoadingProps {
   readonly arena: OpenArena;

@@ -1,4 +1,4 @@
-import type { ContestantResult, MatchResult } from '@volt/world';
+import { BLUE_TEAM, type ContestantResult, type MatchResult, RED_TEAM } from '@volt/world';
 import { Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
@@ -8,7 +8,6 @@ import { MatchFrame } from './match-frame.tsx';
 import styles from './match-result-card.module.css';
 import { ResultButtons } from './result-buttons.tsx';
 import { TeamResult } from './team-result.tsx';
-import { BLUE_TEAM, RED_TEAM } from './teams.ts';
 
 interface MatchResultCardProps {
   readonly result: MatchResult;
