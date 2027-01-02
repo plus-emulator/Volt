@@ -2,7 +2,7 @@ import { type Avatar, findAvatarPermissions } from '@volt/world';
 import { Show } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
-import { FriendButton } from '../friend-button/friend-button.tsx';
+import { FriendButton } from './friend-button.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { RefillButton } from '../player-menu/refill-button.tsx';
 import { PushButton } from '../push-button/push-button.tsx';

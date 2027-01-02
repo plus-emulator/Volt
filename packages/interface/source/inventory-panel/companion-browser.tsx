@@ -1,6 +1,6 @@
 import type { CompanionReference } from '@volt/world';
 import { Show } from 'solid-js';
-import { FigureGrid } from '../figure-grid/figure-grid.tsx';
+import { FigureGrid } from './figure-grid.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { CompanionDetails } from './companion-details.tsx';
 import { CompanionSearch } from './companion-search.tsx';

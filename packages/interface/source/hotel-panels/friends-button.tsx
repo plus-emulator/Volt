@@ -1,4 +1,4 @@
-import { FriendRequestCount } from '../friend-request-count/friend-request-count.tsx';
+import { FriendRequestCount } from './friend-request-count.tsx';
 import { PanelButton } from './panel-button.tsx';
 import type { ToolbarToggles } from '../panel-names.ts';
 import type { HotelControls } from '../hotel-controls.ts';

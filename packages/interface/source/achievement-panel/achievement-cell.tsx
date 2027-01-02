@@ -1,5 +1,5 @@
 import { type Achievement, countReachedLevels, findReachedBadge } from '@volt/world';
-import { AwaitedBadge } from '../awaited-badge/awaited-badge.tsx';
+import { AwaitedBadge } from './awaited-badge.tsx';
 import type { BadgeControls } from '../badge-controls.ts';
 import styles from './category-achievements.module.css';
 

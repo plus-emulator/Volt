@@ -1,6 +1,6 @@
 import { Show } from 'solid-js';
 import type { BuildingControls, Carrying } from '../building-controls.ts';
-import { CarriedIcon } from '../carried-icon/carried-icon.tsx';
+import { CarriedIcon } from './carried-icon.tsx';
 import { FlatButtons } from '../flat-buttons/flat-buttons.tsx';
 import { PushButton } from '../push-button/push-button.tsx';
 import { SelectionCard } from '../selection-card/selection-card.tsx';

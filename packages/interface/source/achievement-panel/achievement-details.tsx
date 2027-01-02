@@ -1,6 +1,6 @@
 import { type Achievement, countReachedLevels, findReachedBadge } from '@volt/world';
 import { Show } from 'solid-js';
-import { AwaitedBadge } from '../awaited-badge/awaited-badge.tsx';
+import { AwaitedBadge } from './awaited-badge.tsx';
 import type { BadgeText } from '../badge-controls.ts';
 import { locatePointsImage } from '../currency.ts';
 import type { HotelControls } from '../hotel-controls.ts';
