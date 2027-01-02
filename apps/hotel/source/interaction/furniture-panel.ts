@@ -22,6 +22,7 @@ export const createFurniturePanel = ({ contents, room, session }: PanelSources):
     setOpened(furniture);
   };
   room.subscribe((change) => {
+    if (change.kind !== 'furniture' && change.kind !== 'cleared') return;
     setOpened((current) => (hasLostFurniture(room, change, current?.furnitureId) ? undefined : current));
   });
   contents.subscribe(() => {
