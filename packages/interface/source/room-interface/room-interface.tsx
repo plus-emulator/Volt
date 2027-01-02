@@ -78,6 +78,7 @@ export const RoomInterface = (props: RoomInterfaceProps) => {
             isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
             room={props.controls.room}
             preferences={props.controls.preferences.preferences}
+            rewordings={props.controls.contributions.chatRewordings}
             view={props.controls.view}
           />
         </InterfacePart>

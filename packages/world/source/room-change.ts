@@ -47,6 +47,7 @@ export const STRICT_POLICIES: RoomPolicies = {
 };
 
 export interface Speech {
+  readonly id: number;
   readonly speaker: Avatar;
   readonly text: string;
   readonly volume: 'whisper' | 'talk' | 'shout';

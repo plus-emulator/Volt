@@ -1,6 +1,7 @@
 import type { Avatar, Friend, PastSpeech, RoomListing } from '@volt/world';
 import type { Accessor, Component } from 'solid-js';
 import type { SelectedFurniture } from './building-controls.ts';
+import { type ChatRewordings, createChatRewordings } from './chat-rewordings.ts';
 import { type Contribution, ContributionList, keepAddedOrder } from './contribution-list.ts';
 import type { PartReplacement } from './interface-part/interface-part.tsx';
 import type { Frame } from './panel/frames.ts';
@@ -104,6 +105,7 @@ export interface Question extends Contribution {
 }
 
 export interface Contributions {
+  readonly chatRewordings: ChatRewordings;
   readonly textReplacing: TextReplacing;
   readonly avatarParts: ContributionList<AvatarPart>;
   readonly chatCommands: ContributionList<ChatCommand>;
@@ -121,6 +123,7 @@ export interface Contributions {
 }
 
 export const createContributions = (): Contributions => ({
+  chatRewordings: createChatRewordings(),
   textReplacing: createTextReplacing(),
   avatarParts: new ContributionList(),
   chatCommands: new ContributionList(),

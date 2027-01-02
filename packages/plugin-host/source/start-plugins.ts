@@ -8,6 +8,7 @@ import { PluginRun } from './plugin-run.ts';
 import { PluginUpdates, type UpdateListener } from './plugin-updates.ts';
 import { runContained } from './run-contained.ts';
 import type { SharedWordings } from './plugin-wordings.ts';
+import { SpeechRewordings } from './speech-rewordings.ts';
 import { TextReplacements } from './text-replacements.ts';
 import { runTheme, type ThemeCode } from './run-theme.tsx';
 
@@ -37,9 +38,11 @@ class PluginShelf {
 
   constructor(options: PluginOptions) {
     this.#options = options;
+    const { chatRewordings, textReplacing } = options.contributions;
     this.#sources = {
       ...options,
-      textReplacements: new TextReplacements(options.contributions.textReplacing),
+      speechRewordings: new SpeechRewordings(chatRewordings),
+      textReplacements: new TextReplacements(textReplacing),
     };
     this.#updates = new PluginUpdates(options.onUpdate);
     this.#connection = new ServerPartConnection(options, (serverParts) => {

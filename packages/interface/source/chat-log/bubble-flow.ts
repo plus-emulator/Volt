@@ -56,9 +56,8 @@ export class BubbleFlow<Words extends object> {
     if (!this.speeches().includes(speech)) return;
     const { isLineByLine } = this.#options.readDisplay();
     this.#setBoxByLine((boxByLine) => {
-      const shownBoxes = this.#keepShown(boxByLine);
-      const box = boxByLine.get(speech) ?? { rise: 0, start: this.#place(speech, size.width, shownBoxes) };
-      return restack(shownBoxes.set(speech, { ...box, ...size }), isLineByLine);
+      const box = { rise: 0, ...boxByLine.get(speech), ...size, start: this.#place(speech, size.width, boxByLine) };
+      return restack(this.#keepShown(boxByLine).set(speech, box), isLineByLine);
     });
   }
 
@@ -74,8 +73,9 @@ export class BubbleFlow<Words extends object> {
 
   #place(speech: Words, width: number, boxByLine: BoxByLine): number {
     const { isLineByLine } = this.#options.readDisplay();
-    const neighbours = isLineByLine ? [] : [...boxByLine.values()];
-    const start = placeNearNeighbours(this.findSpeakerCenter(speech), width, neighbours);
+    const neighbours = isLineByLine ? [] : [...this.#keepShown(boxByLine).values()];
+    const start =
+      boxByLine.get(speech)?.start ?? placeNearNeighbours(this.findSpeakerCenter(speech), width, neighbours);
     return keepInView({ start, width }, this.#options.findVisibleSpan(), isLineByLine);
   }
 

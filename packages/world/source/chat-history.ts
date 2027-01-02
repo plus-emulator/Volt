@@ -3,7 +3,7 @@ import type { Room } from './room.ts';
 import type { RoomVisit, Speech } from './room-change.ts';
 import { Subscribable } from './subscribable.ts';
 
-const LONGEST_HISTORY = 1000;
+export const LONGEST_HISTORY = 1000;
 
 export interface PastSpeech {
   readonly id: number;
@@ -25,7 +25,6 @@ export interface RoomEntry {
 export class ChatHistory extends Subscribable {
   #speeches: readonly PastSpeech[] = [];
   #roomEntries: readonly RoomEntry[] = [];
-  #lastId = 0;
   #isVisitLogged = false;
 
   constructor(room: Room) {
@@ -49,12 +48,11 @@ export class ChatHistory extends Subscribable {
   }
 
   #remember(
-    { speaker: { accountId, figure, kind, name, roomIndex }, text, volume, bubbleStyle, isNameHidden }: Speech,
+    { id, speaker: { accountId, figure, kind, name, roomIndex }, text, volume, bubbleStyle, isNameHidden }: Speech,
     roomId: number,
   ): void {
-    this.#lastId += 1;
     const speaker = { accountId, figure, kind, name, roomIndex };
-    const speech = { id: this.#lastId, roomId, speaker, text, volume, bubbleStyle, isNameHidden, spokenAt: Date.now() };
+    const speech = { id, roomId, speaker, text, volume, bubbleStyle, isNameHidden, spokenAt: Date.now() };
     this.#speeches = [...this.#speeches.slice(1 - LONGEST_HISTORY), speech];
     this.announce();
   }

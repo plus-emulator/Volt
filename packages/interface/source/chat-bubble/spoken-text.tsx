@@ -5,6 +5,7 @@ import { countTabs, hasColumns, placeCell, splitColumns } from '../marked-text/s
 interface SpokenTextProps {
   readonly bubbleStyle: number;
   readonly text: string;
+  readonly rewording?: string | undefined;
   readonly children?: SolidElement;
 }
 
@@ -15,10 +16,10 @@ const FIRST_COLLECTED_STYLE = 1000;
 const isNotice = (bubbleStyle: number): boolean =>
   NOTICE_STYLES.has(bubbleStyle) || (bubbleStyle >= FIRST_NOTICE_STYLE && bubbleStyle < FIRST_COLLECTED_STYLE);
 
-const readRuns = ({ bubbleStyle, text }: SpokenTextProps): readonly MarkedRun[] => {
-  if (isNotice(bubbleStyle)) return readMarkedText(text);
+const readRuns = ({ bubbleStyle, rewording, text }: SpokenTextProps): readonly MarkedRun[] => {
+  if (rewording === undefined && isNotice(bubbleStyle)) return readMarkedText(text);
   const { body, marks } = splitWholeColor(text);
-  return [{ marks, text: body, start: 0 }];
+  return [{ marks, text: rewording === undefined ? body : splitWholeColor(rewording).body, start: 0 }];
 };
 
 const Runs = (props: { readonly runs: readonly MarkedRun[] }) => (

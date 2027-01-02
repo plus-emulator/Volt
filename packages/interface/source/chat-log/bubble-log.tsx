@@ -1,5 +1,5 @@
 import type { Preferences } from '@volt/world';
-import { createSignal, For, onCleanup } from 'solid-js';
+import { type Accessor, createSignal, For, onCleanup } from 'solid-js';
 import { ChatBubble, type FloatingWords } from '../chat-bubble/chat-bubble.tsx';
 import { followSource } from '../follow-source.ts';
 import { BubbleFlow } from './bubble-flow.ts';
@@ -13,12 +13,14 @@ interface BubbleLogProps<Words extends FloatingWords> {
   readonly listen: (add: (speech: Words, speakerCenter: number) => void) => () => void;
   readonly followSpeaker?: (speech: Words, onMove: (center: number | undefined) => void) => () => void;
   readonly onPress?: (speech: Words) => void;
+  readonly findRewording?: (speech: Words) => string | undefined;
 }
 
-export const BubbleLog = <Words extends FloatingWords>(props: BubbleLogProps<Words>) => {
-  const [log, setLog] = createSignal<HTMLElement>();
-  const display = followSource(props.preferences, (source) => source.chatDisplay);
-  const flow = new BubbleFlow<Words>({
+const createFlow = <Words extends FloatingWords>(
+  props: BubbleLogProps<Words>,
+  log: Accessor<HTMLElement | undefined>,
+): BubbleFlow<Words> =>
+  new BubbleFlow({
     findVisibleSpan: () => {
       const start = -props.readShift();
       return { start, end: start + (log()?.clientWidth ?? 0) };
@@ -26,6 +28,11 @@ export const BubbleLog = <Words extends FloatingWords>(props: BubbleLogProps<Wor
     findHighestRise: () => log()?.clientHeight ?? 0,
     readDisplay: () => props.preferences.chatDisplay,
   });
+
+export const BubbleLog = <Words extends FloatingWords>(props: BubbleLogProps<Words>) => {
+  const [log, setLog] = createSignal<HTMLElement>();
+  const display = followSource(props.preferences, (source) => source.chatDisplay);
+  const flow = createFlow(props, log);
   const stopListening = props.listen((speech, speakerCenter) => {
     if (!document.hidden && !props.isHidden) flow.add(speech, speakerCenter);
   });
@@ -44,16 +51,24 @@ export const BubbleLog = <Words extends FloatingWords>(props: BubbleLogProps<Wor
       style={{ ...describeChatDisplay(display()), translate: `${props.readShift()}px` }}
     >
       <For each={flow.speeches()}>
-        {(speech) => (
-          <ChatBubble
-            speech={speech}
-            box={flow.findBox(speech)}
-            speakerCenter={flow.findSpeakerCenter(speech)}
-            followSpeaker={(onMove) => props.followSpeaker?.(speech, onMove)}
-            onMeasure={(size) => flow.resize(speech, size)}
-            onPress={() => props.onPress?.(speech)}
-          />
-        )}
+        {(speech) => {
+          const [isOriginalWanted, setIsOriginalWanted] = createSignal(false);
+          const rewording = () => props.findRewording?.(speech);
+          return (
+            <ChatBubble
+              speech={speech}
+              rewording={isOriginalWanted() ? undefined : rewording()}
+              box={flow.findBox(speech)}
+              speakerCenter={flow.findSpeakerCenter(speech)}
+              followSpeaker={(onMove) => props.followSpeaker?.(speech, onMove)}
+              onMeasure={(size) => flow.resize(speech, size)}
+              onPress={({ pointerType }) => {
+                if (pointerType === 'touch' && rewording()) setIsOriginalWanted((isWanted) => !isWanted);
+                else props.onPress?.(speech);
+              }}
+            />
+          );
+        }}
       </For>
     </div>
   );

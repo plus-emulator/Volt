@@ -85,7 +85,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel 
 - `hideNews` takes the `promotions` or the `bonusRare` off the hotel view and returns a function that shows them again.
 - `addChatCommand` answers `:<id>-<command>`, where the command has only lower-case letters and digits; `chatField` reads, changes and suggests what the player types.
 - `state` follows the player, club, permissions, rights, room visit, purse, inventory, badges and selection.
-- `watchRoom` follows avatars and furniture, also those already there; `watchSpeech` follows chat.
+- `watchRoom` follows avatars and furniture, also those already there; `watchSpeech` follows chat. `rewordSpeech` shows other words for a line, by the `id` that `watchSpeech` gave. They are plain text of at most 1,000 characters, and an empty text brings the original back ([why](decisions/0237-plugins-reword-chat.md)).
 - `textReplacements` shows the texts of the hotel in other words. `watchMissing` gives the texts on the screen that have no replacement yet, each one once. `replace` takes a map from a text to its replacement, and skips one that changes tags, `%name%` places or addresses. `clear` takes them all back, and the client reports the texts on the screen again. Texts of players never come here ([why](decisions/0236-plugins-replace-hotel-texts.md)).
 - `picking` lets the player point at furniture, a tile or an area. Its `highlight` marks furniture or avatars with a look, such as `picked`, `chosen` or `pointed`. An unknown look or kind of holder is an error, also the former colours `green`, `blue` and `purple`.
 - `lighting` shows lamp light; `turnAvatar` turns the player.

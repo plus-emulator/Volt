@@ -207,6 +207,7 @@ export interface PluginApi {
   readonly turnAvatar: (tile: Tile) => void;
   readonly watchRoom: <Kind extends keyof RoomThings>(kind: Kind, watcher: RoomWatcher<RoomThings[Kind]>) => () => void;
   readonly watchSpeech: (onSpeak: (speech: Speech) => void) => () => void;
+  readonly rewordSpeech: (speechId: number, text: string) => void;
   readonly warehouse: PluginWarehouse;
   readonly wait: (milliseconds: number, onEnd: () => void) => () => void;
   readonly repeat: (milliseconds: number, onTurn: () => void) => () => void;
