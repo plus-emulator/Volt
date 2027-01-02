@@ -1,5 +1,3 @@
-import { createSignal, Show } from 'solid-js';
-import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { LongTextField } from '../text-field/long-text-field.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
@@ -21,19 +19,14 @@ const findProblem = (text: string): WindowTextKey | undefined => {
 
 export const MessageStep = (props: MessageStepProps) => {
   const readText = useWindowTexts();
-  const [problem, setProblem] = createSignal<WindowTextKey>();
-  const goOn = (): void => {
-    const found = findProblem(props.draft.text().trim());
-    setProblem(found);
-    if (!found) props.draft.setPage('summary');
-  };
   return (
     <ReportStep
       name="message"
       heading="help.emergency.main.step.one.title"
       text="help.emergency.main.step.one.description"
       onBack={() => props.draft.setPage('topics')}
-      onContinue={goOn}
+      findProblem={() => findProblem(props.draft.text().trim())}
+      onContinue={() => props.draft.setPage('summary')}
     >
       <div class={styles['message']}>
         <LongTextField
@@ -44,9 +37,6 @@ export const MessageStep = (props: MessageStepProps) => {
           onInput={props.draft.setText}
         />
       </div>
-      <Show when={problem()}>
-        {(key) => <PlainAlert text={readText(key())} onClose={() => setProblem(undefined)} />}
-      </Show>
     </ReportStep>
   );
 };
