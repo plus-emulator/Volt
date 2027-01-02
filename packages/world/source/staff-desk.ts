@@ -30,6 +30,8 @@ export interface PlayerRecord {
   readonly lastPurchase: string;
   readonly identityBanCount: number;
   readonly classification: string;
+  readonly lastSanction: string;
+  readonly hoursSinceSanction: number;
 }
 
 export interface RoomRecord {

@@ -3210,6 +3210,8 @@ export interface PlayerInspectedPacket {
   readonly identityBanCount: number;
   readonly email: string;
   readonly classification: string;
+  readonly lastSanction: string;
+  readonly hoursSinceSanction: number;
 }
 
 export interface RoomInspectedPacket {

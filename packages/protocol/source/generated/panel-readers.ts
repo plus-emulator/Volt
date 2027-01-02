@@ -1697,6 +1697,8 @@ export const PANEL_PACKET_READERS: ReadonlyMap<number, IncomingPacketReader> = n
       identityBanCount: reader.readInteger(),
       email: reader.readString(),
       classification: reader.readString(),
+      lastSanction: reader.readString(),
+      hoursSinceSanction: reader.readInteger(),
     }),
   ],
 

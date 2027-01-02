@@ -3323,7 +3323,9 @@
         "identityId": "integer",
         "identityBanCount": "integer",
         "email": "string",
-        "classification": "string"
+        "classification": "string",
+        "lastSanction": "string",
+        "hoursSinceSanction": "integer"
       }
     },
     "roomInspected": {
