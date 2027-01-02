@@ -1,9 +1,9 @@
-import type { Quest } from '@volt/world';
 import { createMemo, createSignal, lazy, Show } from 'solid-js';
 import { createTimedHold } from '../create-timed-hold.ts';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
+import { describeQuest } from './describe-quest.ts';
 import { findLaterImagePaths, findQuestImagePath } from './find-quest-image-path.ts';
 import { QuestTracker } from './quest-tracker.tsx';
 
@@ -29,7 +29,6 @@ export const QuestCard = (props: QuestCardProps) => {
     previous === active()?.id ? previous : undefined,
   );
   const describer = createMemo(() => loadQuestDescriber());
-  const describeQuest = ({ category, name }: Quest) => describer()(`quests.${category}.${name}`);
   const closeDetails = (): void => {
     setDetailedId(undefined);
   };
@@ -39,7 +38,7 @@ export const QuestCard = (props: QuestCardProps) => {
         <>
           <QuestTracker
             quest={quest()}
-            describe={describeQuest(quest())}
+            description={describeQuest(describer(), quest())}
             pictureUrl={locateImage(findQuestImagePath(quest()))}
             laterPictureUrls={findLaterImagePaths(quest()).map(locateImage)}
             isLeaving={isLeaving()}

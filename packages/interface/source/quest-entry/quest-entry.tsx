@@ -3,6 +3,7 @@ import { type Element as SolidElement, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { HotelPicture } from '../hotel-picture/hotel-picture.tsx';
 import type { ProgressDescriber } from '../progress-controls.ts';
+import { describeQuest } from '../quest-card/describe-quest.ts';
 import { findQuestImagePath } from '../quest-card/find-quest-image-path.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { QuestCampaign } from './quest-campaign.tsx';
@@ -20,7 +21,6 @@ interface QuestEntryProps {
 
 export const QuestEntry = (props: QuestEntryProps) => {
   const text = useWindowTexts();
-  const describeQuest = (quest: Quest) => props.describe(`quests.${quest.category}.${quest.name}`);
   return (
     <article class={styles['entry']} data-active={props.quest?.isActive ? '' : undefined}>
       <QuestCampaign
@@ -40,12 +40,12 @@ export const QuestEntry = (props: QuestEntryProps) => {
         {(quest) => (
           <div class={styles['quest']}>
             <h3 class={styles['header']}>
-              <span>{describeQuest(quest()).title}</span>
+              <span>{describeQuest(props.describe, quest()).title}</span>
               <Show when={quest().endsAt}>{(endsAt) => <QuestTime endsAt={endsAt()} />}</Show>
             </h3>
             <HotelPicture class={styles['picture']} url={props.controls.locateImage(findQuestImagePath(quest()))} />
             <div class={styles['words']}>
-              <p class={styles['text']}>{describeQuest(quest()).text}</p>
+              <p class={styles['text']}>{describeQuest(props.describe, quest()).text}</p>
               {props.details}
             </div>
             <QuestCommands quest={quest()} controls={props.controls.progress} />

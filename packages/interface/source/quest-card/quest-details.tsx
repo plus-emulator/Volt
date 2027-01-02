@@ -10,6 +10,7 @@ import type { ProgressDescriber } from '../progress-controls.ts';
 import { QuestEntry } from '../quest-entry/quest-entry.tsx';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import { useWindowTexts } from '../window-texts.tsx';
+import { describeQuest } from './describe-quest.ts';
 import styles from './quest-details.module.css';
 
 interface QuestDetailsProps {
@@ -33,10 +34,10 @@ interface QuestLink {
   readonly address: string;
 }
 
-const findQuestLink = ({ actionName, category, name }: Quest, describe: ProgressDescriber): QuestLink | undefined => {
-  if (SHOP_ACTIONS.has(actionName)) return { titleKey: 'quests.list.opencatalog', address: SHOP_LINK };
-  const categoryTag = describe(`quests.${category}`).searchTag;
-  const searchTag = describe(`quests.${category}.${name}`).searchTag || categoryTag;
+const findQuestLink = (quest: Quest, describe: ProgressDescriber): QuestLink | undefined => {
+  if (SHOP_ACTIONS.has(quest.actionName)) return { titleKey: 'quests.list.opencatalog', address: SHOP_LINK };
+  const categoryTag = describe(`quests.${quest.category}`).searchTag;
+  const searchTag = describeQuest(describe, quest).searchTag || categoryTag;
   return categoryTag ? { titleKey: 'quests.list.opennavigator', address: `navigator/tag/${searchTag}` } : undefined;
 };
 
@@ -53,7 +54,7 @@ export const QuestDetails = (props: QuestDetailsProps) => {
           controls={props.controls}
           details={
             <>
-              <p class={styles['hint']}>{props.describe(`quests.${props.quest.category}.${props.quest.name}`).hint}</p>
+              <p class={styles['hint']}>{describeQuest(props.describe, props.quest).hint}</p>
               <Show when={link()}>
                 {(shown) => (
                   <span class={styles['link']}>

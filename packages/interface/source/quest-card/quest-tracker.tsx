@@ -9,7 +9,7 @@ import styles from './quest-tracker.module.css';
 
 interface QuestTrackerProps {
   readonly quest: Quest;
-  readonly describe: ProgressText;
+  readonly description: ProgressText;
   readonly pictureUrl: string;
   readonly laterPictureUrls?: readonly string[];
   readonly isLeaving?: boolean;
@@ -35,7 +35,7 @@ export const QuestTracker = (props: QuestTrackerProps) => {
         if (target === currentTarget && prompt() === 'nudge') showPrompt('pictures');
       }}
     >
-      <strong class={styles['name']}>{props.describe.title}</strong>
+      <strong class={styles['name']}>{props.description.title}</strong>
       <span
         class={styles['picture']}
         onAnimationEnd={({ currentTarget, target }) => {
@@ -46,7 +46,7 @@ export const QuestTracker = (props: QuestTrackerProps) => {
         <For each={props.laterPictureUrls}>{(url) => <HotelPicture class={styles['later']} url={url} />}</For>
         {props.mark}
       </span>
-      <p class={styles['words']}>{props.describe.text}</p>
+      <p class={styles['words']}>{props.description.text}</p>
       <span class={styles['bar']}>
         <ProgressBar
           subject={props.quest.id}

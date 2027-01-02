@@ -5,6 +5,7 @@ import { dismiss } from '../dismissals.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
+import { describeQuest } from '../quest-card/describe-quest.ts';
 import { useWindowTexts } from '../window-texts.tsx';
 import { FinishedQuestTracker } from './finished-quest-tracker.tsx';
 import { QuestCompletedBand } from './quest-completed-band.tsx';
@@ -33,7 +34,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
   const isTrackerGone = createDelay(TRACKER_MILLISECONDS);
   const isShown = createDelay(DIALOG_MILLISECONDS);
   const isCampaignFinished = () => props.quest.finishedCount >= props.quest.questCount;
-  const describeQuest = () => describer()(`quests.${props.quest.category}.${props.quest.name}`);
+  const description = () => describeQuest(describer(), props.quest);
   const startNext = (): void => {
     dismiss(props.quest);
     props.controls.progress.commands.startNextQuest();
@@ -44,7 +45,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
       when={isShown()}
       fallback={
         <Show when={!isTrackerGone()}>
-          <FinishedQuestTracker quest={props.quest} describe={describeQuest()} controls={props.controls} />
+          <FinishedQuestTracker quest={props.quest} description={description()} controls={props.controls} />
         </Show>
       }
     >
@@ -60,7 +61,7 @@ export const QuestCompletedDialog = (props: QuestCompletedDialogProps) => {
             <QuestCompletedBand
               quest={props.quest}
               isCampaignFinished={isCampaignFinished()}
-              completion={describeQuest().completion}
+              completion={description().completion}
               locateImage={props.controls.locateImage}
             />
             <QuestCompletedCommands

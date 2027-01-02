@@ -9,7 +9,7 @@ import styles from './finished-quest-tracker.module.css';
 
 interface FinishedQuestTrackerProps {
   readonly quest: Quest;
-  readonly describe: ProgressText;
+  readonly description: ProgressText;
   readonly controls: Pick<HotelControls, 'locateImage'>;
 }
 
@@ -19,7 +19,7 @@ const MILLISECONDS_PER_PICTURE = 80;
 export const FinishedQuestTracker = (props: FinishedQuestTrackerProps) => (
   <QuestTracker
     quest={props.quest}
-    describe={props.describe}
+    description={props.description}
     pictureUrl={props.controls.locateImage(findQuestImagePath(props.quest))}
     mark={
       <For each={CHECK_PICTURES}>
