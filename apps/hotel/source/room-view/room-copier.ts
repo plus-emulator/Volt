@@ -2,7 +2,7 @@ import type { RoomCopy } from '@volt/interface';
 import type { Point } from '@volt/scene';
 import type { RoomRenderer } from '@volt/webgl';
 import type { CanvasPlace } from './canvas-place.ts';
-import { type CopyScale, FramedCopy } from './framed-copy.ts';
+import { FramedCopy } from './framed-copy.ts';
 
 interface CopierParts {
   readonly source: HTMLCanvasElement;
@@ -40,7 +40,7 @@ export class RoomCopier {
     if (this.#copy) this.#parts.renderer.forgetShift();
   }
 
-  finish(scale: CopyScale): void {
-    this.#copy?.drawFrom(this.#parts.source, this.#parts.place, scale);
+  finish(pixelSize: number, zoom: number): void {
+    this.#copy?.drawFrom(this.#parts.source, this.#parts.place, { pixelSize, zoom });
   }
 }

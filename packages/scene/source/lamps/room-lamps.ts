@@ -79,7 +79,8 @@ export class RoomLamps extends Subscribable {
   #furnitureLight: FurnitureLight | undefined;
   #settings: LampSettings | undefined;
   #light: LampLight | undefined;
-  #castParts: readonly unknown[] = [];
+  #castFurnitureLight: FurnitureLight | undefined;
+  #castAvatars: RoomContents['avatars'] | undefined;
   #updatedAt = 0;
   #hasNewSettings = false;
 
@@ -111,9 +112,9 @@ export class RoomLamps extends Subscribable {
         ? this.#lightFurniture(furnishings, this.#settings, now)
         : undefined;
     }
-    const castParts = [this.#furnitureLight, avatars];
-    if (castParts.every((part, place) => part === this.#castParts[place])) return;
-    this.#castParts = castParts;
+    if (this.#furnitureLight === this.#castFurnitureLight && avatars === this.#castAvatars) return;
+    this.#castFurnitureLight = this.#furnitureLight;
+    this.#castAvatars = avatars;
     this.#light = this.#furnitureLight && this.#cast(this.#furnitureLight, avatars, this.#settings);
   }
 

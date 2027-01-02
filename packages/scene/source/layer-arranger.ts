@@ -14,6 +14,11 @@ interface SceneParts extends Pick<SceneLayer, 'windowViews'> {
   readonly avatars: readonly CastMember[];
 }
 
+interface ArrangedParts extends Pick<Room, 'appearance' | 'doorway'>, Pick<SceneParts, 'tileMarks'> {
+  readonly moveCount: number;
+  readonly avatarSprites: readonly (readonly Sprite[])[];
+}
+
 type LayerRuns = readonly [
   behindRoom: readonly SpriteRun[],
   inDoorway: readonly SpriteRun[],
@@ -52,20 +57,20 @@ const mergeByDepth = (
 
 export class LayerArranger {
   readonly #movingOrder = new DepthOrder();
-  #arranged: readonly unknown[] = [];
-  #avatarSprites: readonly (readonly Sprite[])[] = [];
+  #arranged: ArrangedParts | undefined;
   #runs: LayerRuns = [[], [], []];
 
   arrange(room: Room, parts: SceneParts): readonly SceneLayer[] {
-    const { avatars, furniture, surfaces, tileMarks, windowViews } = parts;
-    const arranged = [room.appearance, room.doorway, tileMarks, furniture.moveCount, avatars.length];
-    const isArranged =
-      arranged.every((part, place) => part === this.#arranged[place]) &&
-      avatars.every(({ sprites }, place) => sprites === this.#avatarSprites[place]);
-    if (!isArranged) {
+    const { surfaces, windowViews } = parts;
+    if (!this.#isArranged(room, parts)) {
       this.#runs = this.#arrangeRuns(room, parts);
-      this.#arranged = arranged;
-      this.#avatarSprites = avatars.map(({ sprites }) => sprites);
+      this.#arranged = {
+        appearance: room.appearance,
+        doorway: room.doorway,
+        tileMarks: parts.tileMarks,
+        moveCount: parts.furniture.moveCount,
+        avatarSprites: parts.avatars.map(({ sprites }) => sprites),
+      };
     }
     const [behindRoom, inDoorway, inFront] = this.#runs;
     return [
@@ -73,6 +78,18 @@ export class LayerArranger {
       { surfaces: surfaces.doorway, windowViews: undefined, spriteRuns: inDoorway },
       { surfaces: surfaces.interior, windowViews, spriteRuns: inFront },
     ];
+  }
+
+  #isArranged({ appearance, doorway }: Room, { avatars, furniture, tileMarks }: SceneParts): boolean {
+    const arranged = this.#arranged;
+    return (
+      appearance === arranged?.appearance &&
+      doorway === arranged.doorway &&
+      tileMarks === arranged.tileMarks &&
+      furniture.moveCount === arranged.moveCount &&
+      avatars.length === arranged.avatarSprites.length &&
+      avatars.every(({ sprites }, place) => sprites === arranged.avatarSprites[place])
+    );
   }
 
   #arrangeRuns(room: Room, { avatars, furniture, tileMarks }: SceneParts): LayerRuns {

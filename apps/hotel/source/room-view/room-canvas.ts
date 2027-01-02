@@ -220,7 +220,7 @@ export class RoomCanvas {
     this.#onShift?.({ x: shift.x * this.pixelSize(), y: shift.y * this.pixelSize() });
     this.followers.update(shift, this.pixelSize());
     if (!isDrawn) return now;
-    this.copier.finish({ pixelSize: this.pixelSize(), zoom: shift.zoom });
+    this.copier.finish(this.pixelSize(), shift.zoom);
     return Math.min(this.scene.nextChangeAt, this.#director?.findNextChange(now) ?? Number.POSITIVE_INFINITY);
   }
 

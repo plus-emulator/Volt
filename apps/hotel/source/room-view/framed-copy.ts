@@ -1,7 +1,7 @@
 import type { Point } from '@volt/scene';
 import type { CanvasPlace } from './canvas-place.ts';
 
-export interface CopyScale {
+interface CopyScale {
   readonly pixelSize: number;
   readonly zoom: number;
 }
