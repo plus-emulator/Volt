@@ -1,7 +1,7 @@
 import styles from '../text-field/text-field.module.css';
 
 interface NumberInputProps {
-  readonly label?: string;
+  readonly label: string;
   readonly value: number;
   readonly least: number;
   readonly most: number;

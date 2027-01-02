@@ -1,4 +1,4 @@
-export interface PageBlock {
+interface PageBlock {
   readonly kind: string;
   readonly markup: string;
 }

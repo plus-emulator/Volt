@@ -4,7 +4,7 @@ import styles from './grab-region.module.css';
 interface GrabRegionProps {
   readonly title: string;
   readonly onPress: () => void;
-  readonly onPull?: (() => void) | undefined;
+  readonly onPull: () => void;
 }
 
 export const GrabRegion = (props: GrabRegionProps) => (
@@ -14,6 +14,6 @@ export const GrabRegion = (props: GrabRegionProps) => (
     tabindex={-1}
     aria-label={props.title}
     onClick={() => props.onPress()}
-    onPointerLeave={pullOnLeave(() => props.onPull?.())}
+    onPointerLeave={pullOnLeave(() => props.onPull())}
   />
 );

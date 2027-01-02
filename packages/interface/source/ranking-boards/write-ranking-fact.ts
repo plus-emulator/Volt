@@ -1,5 +1,6 @@
 import type { RankingFact, RankingRow } from '@volt/world';
 import type { WiredTextReader } from '../wired-texts.tsx';
+import { writeClockPart } from '../write-duration.ts';
 
 interface FactWords {
   readonly now: number;
@@ -9,7 +10,6 @@ interface FactWords {
 const NOTHING = '-';
 export const MILLISECONDS_PER_MINUTE = 60_000;
 const MINUTES_PER_HOUR = 60;
-const CLOCK_DIGITS = 2;
 const WHOLE_NUMBER = /^[+-]?\d+$/;
 const EVERY_THOUSAND = /\B(?=(?:\d{3})+$)/g;
 const LAST_DOT = /\.$/;
@@ -18,8 +18,7 @@ const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 const writeNumber = (written = ''): string =>
   (WHOLE_NUMBER.test(written) ? written.replaceAll(EVERY_THOUSAND, ',') : written) || NOTHING;
 
-const writeClock = (moment: Date): string =>
-  [moment.getHours(), moment.getMinutes()].map((part) => String(part).padStart(CLOCK_DIGITS, '0')).join(':');
+const writeClock = (moment: Date): string => [moment.getHours(), moment.getMinutes()].map(writeClockPart).join(':');
 
 const writeMoment = (milliseconds: number, { now, text }: FactWords): string => {
   if (milliseconds <= 0) return NOTHING;

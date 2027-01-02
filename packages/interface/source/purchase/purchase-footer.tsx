@@ -16,7 +16,7 @@ interface PurchaseFooterProps {
   readonly purchase: PurchaseQuestionProps['purchase'];
   readonly notice: string;
   readonly price?: Price | undefined;
-  readonly summary?: PurchaseSummary;
+  readonly summary: PurchaseSummary;
   readonly canStart: boolean;
   readonly action?: PurchaseAction;
   readonly isStretched?: boolean;
@@ -51,7 +51,7 @@ export const PurchaseFooter = (props: PurchaseFooterProps) => {
       <Show when={props.purchase.stage() !== 'choosing'}>
         <PurchaseQuestion
           purchase={props.purchase}
-          summary={props.summary ?? { price: props.price }}
+          summary={props.summary}
           action={props.action ?? 'buy'}
           locateImage={props.locateImage}
           onConfirm={props.onConfirm}

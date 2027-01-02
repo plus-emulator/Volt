@@ -1,12 +1,12 @@
 import { createEffect, onCleanup } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
+import { isPageStill } from '../is-page-still.ts';
 import { measureSwings, type Swing } from './plan-swings.ts';
 
 const FULL_TURN = 360;
 const RETURN_MILLISECONDS = 250;
 const RETURN_DELAY_WHEN_DONE = 1000;
 const RETURN_DELAY_WHEN_ABORTED = 650;
-const isMotionReduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 const drawSwings = (swings: readonly Swing[]): Keyframe[] => {
   const duration = measureSwings(swings);
@@ -44,7 +44,7 @@ export const SwingingPointer = (props: { readonly swings: readonly Swing[] | und
     () => props.swings,
     (swings) => {
       if (!swings) turnBack();
-      else if (!isMotionReduced.matches) swing(swings);
+      else if (!isPageStill()) swing(swings);
     },
   );
   return (

@@ -7,7 +7,7 @@ import styles from './progress-window.module.css';
 
 interface ProgressWindowProps {
   readonly title: string;
-  readonly rules?: WindowRules;
+  readonly rules: WindowRules;
   readonly frame?: Frame;
   readonly isModal?: boolean;
   readonly onClose: () => void;

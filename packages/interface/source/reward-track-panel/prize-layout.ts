@@ -8,7 +8,7 @@ const NEARLY = 0.0001;
 const DOUBLINGS = 32;
 const HALVINGS = 24;
 
-export interface PrizeLayout {
+interface PrizeLayout {
   readonly pageCount: number;
   readonly pagePoints: number;
   readonly scale: number;

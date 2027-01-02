@@ -4,7 +4,7 @@ import { useEtchedField } from '../etched-field/use-etched-field.ts';
 import { nameSection } from '../name-section.ts';
 import { SelectField } from '../select-field/select-field.tsx';
 import { type TextReader, useWindowTexts } from '../window-texts.tsx';
-import type { RoomEventForm } from './create-room-event.ts';
+import { NOTHING_CHOSEN, type RoomEventForm } from './create-room-event.ts';
 import { EventTextFields } from './event-text-fields.tsx';
 import styles from './room-event-page.module.css';
 
@@ -13,7 +13,6 @@ interface RoomEventFieldsProps {
 }
 
 const LONGEST_ROOM_NAME = 25;
-const NO_ROOM = 0;
 
 const listCategories = (categories: readonly RoomCategory[], readText: TextReader) =>
   categories.map(({ id, name }) => {
@@ -27,7 +26,7 @@ const shorten = (name: string): string =>
 
 const listRooms = (rooms: readonly PromotableRoom[], readText: TextReader) =>
   rooms.length === 0
-    ? [{ value: NO_ROOM, title: readText('roomad.no.available.room') }]
+    ? [{ value: NOTHING_CHOSEN, title: readText('roomad.no.available.room') }]
     : rooms.map(({ id, name }) => ({ value: id, title: shorten(name) }));
 
 export const RoomEventFields = (props: RoomEventFieldsProps) => {

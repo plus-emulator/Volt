@@ -3,9 +3,7 @@ import { Repeat, Show } from 'solid-js';
 import { CountBadge } from '../count-badge/count-badge.tsx';
 import { HabbiconImage } from '../habbicon-image/habbicon-image.tsx';
 import styles from './habbicon-picker.module.css';
-import type { HabbiconRow } from './list-habbicon-rows.ts';
-
-const ROW_LENGTH = 5;
+import { type HabbiconRow, ROW_LENGTH } from './list-habbicon-rows.ts';
 
 interface HabbiconSectionRowProps {
   readonly row: HabbiconRow;

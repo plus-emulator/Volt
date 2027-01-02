@@ -21,7 +21,7 @@ const GuideTool = lazy(() => import('../guide-tool/guide-tool.tsx'), { export: '
 const HabboPagePanel = lazy(() => import('../habbo-page-panel/habbo-page-panel.tsx'), { export: 'HabboPagePanel' });
 const HabbiconPanel = lazy(() => import('../habbicon-panel/habbicon-panel.tsx'), { export: 'HabbiconPanel' });
 
-export interface PlayerPanelsProps extends PanelToggles {
+interface PlayerPanelsProps extends PanelToggles {
   readonly controls: HotelControls;
 }
 

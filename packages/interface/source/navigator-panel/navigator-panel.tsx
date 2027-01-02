@@ -10,7 +10,7 @@ import { RoomSearch } from './room-search.tsx';
 import styles from './navigator-panel.module.css';
 import { createPlaceKeeper, followSavedRules } from './window-place.ts';
 
-export interface NavigatorPanelProps {
+interface NavigatorPanelProps {
   readonly controls: Pick<
     HotelControls,
     | 'campaigns'

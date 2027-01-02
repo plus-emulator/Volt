@@ -38,7 +38,7 @@ export interface RoomEventForm {
 }
 
 const EMPTY_TEXTS: EventTexts = { name: '', text: '' };
-const NOTHING_CHOSEN = 0;
+export const NOTHING_CHOSEN = 0;
 const NO_ROOMS: readonly PromotableRoom[] = [];
 
 const chooseId = (entries: readonly { readonly id: number }[], ...wantedIds: readonly number[]): number =>

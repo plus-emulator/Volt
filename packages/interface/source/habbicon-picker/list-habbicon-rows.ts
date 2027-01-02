@@ -14,7 +14,7 @@ interface HabbiconSection {
   readonly habbicons: readonly Habbicon[];
 }
 
-const ROW_LENGTH = 5;
+export const ROW_LENGTH = 5;
 const MOST_RECENT = 10;
 const TITLE_HEIGHT = 20;
 const SECTION_GAP = 4;
@@ -30,7 +30,7 @@ const splitRows = ({ key, title, habbicons }: HabbiconSection): readonly Habbico
 
 type ShownHabbicons = Pick<Habbicons, 'recentIds' | 'sets'>;
 
-export interface HabbiconWords {
+interface HabbiconWords {
   readonly findTitle: (code: string) => string;
   readonly nameSet: HabbiconSetNamer;
   readonly readText: TextReader;

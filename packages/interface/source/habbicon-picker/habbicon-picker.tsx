@@ -20,9 +20,8 @@ export const HabbiconPicker = (props: HabbiconPickerProps) => {
   const { newThings } = props.controls;
   const { commands, habbicons, loadTitles } = props.controls.habbicons;
   const readText = useWindowTexts();
-  const isLoaded = followSource(habbicons, (source) => source.sets !== undefined);
-  const emptyText = () => readText(isLoaded() ? 'habbicons.no_habbicons' : 'habbicon_book.loading');
   const sets = followSource(habbicons, (source) => source.sets);
+  const emptyText = () => readText(sets() ? 'habbicons.no_habbicons' : 'habbicon_book.loading');
   const recentIds = followSource(habbicons, (source) => source.recentIds);
   const titles = createMemo(loadTitles);
   const newIds = followSource(newThings.newThings, (source) => source.findIds('habbicon'));

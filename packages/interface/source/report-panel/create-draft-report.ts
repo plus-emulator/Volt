@@ -2,7 +2,7 @@ import type { Report, ReportSubject } from '@volt/world';
 import { type Accessor, createSignal } from 'solid-js';
 import { chooseEvidence, type EvidenceSources } from './choose-evidence.ts';
 
-export type ReportPage = 'players' | 'chat' | 'topics' | 'message' | 'summary';
+type ReportPage = 'players' | 'chat' | 'topics' | 'message' | 'summary';
 
 export const createDraftReport = (sources: EvidenceSources, subject: Accessor<ReportSubject>) => {
   const hasLines = () => subject().kind === 'player' || subject().kind === 'friend';
