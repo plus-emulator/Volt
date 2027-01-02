@@ -34,7 +34,7 @@ const move = ({ x, y }: Tile, heading: Heading, distance = 1): Tile => ({
 
 const isSameTile = (first: Tile, second: Tile): boolean => first.x === second.x && first.y === second.y;
 
-const measureBounds = (floorPlan: FloorPlan): FloorBounds => {
+const measureFloor = (floorPlan: FloorPlan): FloorBounds => {
   const bounds = { left: floorPlan.width, right: -1, top: floorPlan.length, bottom: -1 };
   for (let y = 0; y < floorPlan.length; y += 1) {
     for (let x = 0; x < floorPlan.width; x += 1) {
@@ -101,7 +101,7 @@ const isPocket = (sides: readonly OutlineSide[]): boolean => {
 };
 
 export const findWalledSides = (floorPlan: FloorPlan): readonly OutlineSide[] => {
-  const bounds = measureBounds(floorPlan);
+  const bounds = measureFloor(floorPlan);
   const corner = findCorner(floorPlan, bounds);
   if (!corner) return [];
   const walledSides: OutlineSide[] = [];
