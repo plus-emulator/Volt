@@ -1,0 +1,40 @@
+@layer components {
+  .settings {
+    display: grid;
+    gap: 0.4375rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .title,
+  .note {
+    margin: 0;
+    padding: 0 0 0 0.125rem;
+    line-height: 1.0625rem;
+  }
+
+  .title {
+    float: inline-start;
+    font-weight: bold;
+  }
+
+  .note {
+    color: var(--themed-text-quiet, #666);
+  }
+
+  .touch {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .mouse {
+      display: none;
+    }
+
+    .touch {
+      display: block;
+    }
+  }
+}

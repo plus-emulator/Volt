@@ -1,0 +1,13 @@
+{
+  "title": "Vertaling",
+  "settings": "Instellingen",
+  "language": "Jouw taal",
+  "language.chat": "De chat wordt in deze taal vertaald.",
+  "language.ui": "Het hotel is in deze taal.",
+  "language.both": "Het hotel en de chat zijn in deze taal.",
+  "chat": "Chat vertalen",
+  "original.mouse": "Houd de muis op een vertaalde regel om de originele tekst te zien.",
+  "original.touch": "Tik op een vertaalde regel om de originele tekst te zien.",
+  "off": "Dit hotel heeft vertaling uitgezet.",
+  "started": "Vertaling staat aan. Jouw taal is %language%. Je kunt dit hier wijzigen: %settings% > %title%."
+}
