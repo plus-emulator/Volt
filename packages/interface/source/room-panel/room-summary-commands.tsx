@@ -10,12 +10,18 @@ import { useWindowTexts } from '../window-texts.tsx';
 export const RoomSummaryCommands = (props: RoomSummaryProps) => {
   const text = useWindowTexts();
   const isMuted = followSource(props.controls.room, ({ policies }) => policies.isMuted);
+  const canManageRaidProtection = followSource(props.controls.room, ({ policies }) => policies.canManageRaidProtection);
   const isStaffPick = followSource(props.controls.reputation.reputation, (source) => source.isStaffPick);
   const canPick = followSource(props.controls.player, ({ permissions }) => permissions.has('navigator.staff_pick'));
   return (
     <div class={styles['commands']}>
       <Show when={isRoomOwner(props)}>
         <PushButton onPress={() => props.onChoosePage('settings')}>{text('navigator.roomsettings')}</PushButton>
+      </Show>
+      <Show when={canManageRaidProtection()}>
+        <PushButton onPress={props.onOpenRaidProtection}>{text('raid.protection.settings.button')}</PushButton>
+      </Show>
+      <Show when={isRoomOwner(props)}>
         <PushButton onPress={() => props.onChoosePage('words')}>{text('navigator.roomsettings.roomfilter')}</PushButton>
         <PushButton onPress={props.onEditFloor}>{text('open.floor.plan.editor')}</PushButton>
       </Show>

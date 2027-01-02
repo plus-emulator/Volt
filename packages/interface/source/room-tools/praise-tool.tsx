@@ -22,6 +22,7 @@ export const PraiseTool = (props: PraiseToolProps) => {
   return (
     <Show when={canRate() || isPraised()}>
       <RoomTool
+        landmark="praise"
         icon={<ArtIcon name="praise" title="+" />}
         title={readText('room.like.button.text')}
         isDisabled={isPraised()}

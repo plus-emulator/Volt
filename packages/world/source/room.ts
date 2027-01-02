@@ -8,7 +8,6 @@ import type { HiddenArea } from './hidden-area.ts';
 import {
   type AvatarAct,
   DEFAULT_APPEARANCE,
-  NO_VISIT,
   type RoomAppearance,
   type RoomChange,
   type RoomPolicies,
@@ -20,19 +19,18 @@ import {
 import { RoomAvatars } from './room-avatars.ts';
 import { RoomFloor } from './room-floor.ts';
 import { OwnSpace } from './own-space.ts';
-import { StackingMap } from './stacking-map.ts';
+import { NO_VISIT, placeInQueue, startVisit } from './room-visit.ts';
+import type { StackingMap } from './stacking-map.ts';
 import { Subscribable } from './subscribable.ts';
 import { VisitorsAtDoor } from './visitors-at-door.ts';
 
 export class Room extends Subscribable<[RoomChange]> {
   #visit = NO_VISIT;
   readonly #floor = new RoomFloor();
-  #stackingMap = new StackingMap(0, []);
   #appearance = DEFAULT_APPEARANCE;
   #rightsLevel = 0;
   #isPlayTest = false;
   #policies = STRICT_POLICIES;
-  #wallStepsPerTile = 0;
   readonly #floorFurniture = new Map<number, FloorFurniture>();
   readonly #wallFurniture = new Map<number, WallFurniture>();
   readonly blockList = new BlockList();
@@ -54,7 +52,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get stackingMap(): StackingMap {
-    return this.#stackingMap;
+    return this.#floor.stackingMap;
   }
 
   get entryTile(): EntryTile | undefined {
@@ -82,7 +80,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   get wallStepsPerTile(): number {
-    return this.#wallStepsPerTile;
+    return this.#floor.wallStepsPerTile;
   }
 
   get appearance(): RoomAppearance {
@@ -107,7 +105,6 @@ export class Room extends Subscribable<[RoomChange]> {
 
   clear(): void {
     this.#floor.clear();
-    this.#stackingMap = new StackingMap(0, []);
     this.#appearance = DEFAULT_APPEARANCE;
     this.#rightsLevel = 0;
     this.#policies = STRICT_POLICIES;
@@ -120,9 +117,17 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   startEntry(roomId: number, hasTriedPassword = false): void {
-    const details = roomId === this.#visit.roomId ? this.#visit.details : undefined;
     this.clear();
-    this.#changeVisit({ phase: 'entering', roomId, details, refusal: undefined, hasTriedPassword });
+    this.#changeVisit(startVisit(this.#visit, roomId, hasTriedPassword));
+  }
+
+  standInQueue(queue: RoomVisit['queue']): void {
+    this.#changeVisit(placeInQueue(this.#visit, queue));
+  }
+
+  startWatching(): void {
+    this.clear();
+    this.#changeVisit({ ...this.#visit, phase: 'spectating' });
   }
 
   waitAtDoor(): void {
@@ -130,7 +135,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   refuseEntry(refusal: RoomRefusal): void {
-    this.#changeVisit({ ...this.#visit, phase: 'outside', refusal });
+    this.#changeVisit({ ...this.#visit, phase: 'outside', queue: undefined, refusal });
   }
 
   forgetRefusal(): void {
@@ -138,12 +143,12 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   finishEntry(): void {
-    this.#changeVisit({ ...this.#visit, phase: 'inside' });
+    if (this.#visit.phase !== 'spectating') this.#changeVisit({ ...this.#visit, phase: 'inside' });
   }
 
   leave(): void {
     this.clear();
-    this.#changeVisit({ ...this.#visit, phase: 'outside' });
+    this.#changeVisit({ ...this.#visit, phase: 'outside', queue: undefined });
   }
 
   markEntryTile(entryTile: EntryTile): void {
@@ -151,8 +156,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   buildFloor(floorPlan: FloorPlan, wallStepsPerTile: number): void {
-    this.#wallStepsPerTile = wallStepsPerTile;
-    this.#floor.build(floorPlan);
+    this.#floor.build(floorPlan, wallStepsPerTile);
     this.announce({ kind: 'floorPlan' });
   }
 
@@ -182,7 +186,7 @@ export class Room extends Subscribable<[RoomChange]> {
   }
 
   receiveStackingMap(stackingMap: StackingMap): void {
-    this.#stackingMap = stackingMap;
+    this.#floor.stackingMap = stackingMap;
   }
 
   decorate(appearance: Partial<RoomAppearance>): void {

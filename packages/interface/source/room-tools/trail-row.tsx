@@ -1,6 +1,7 @@
 import { createSignal, lazy } from 'solid-js';
 import { ArtIcon } from '../art-icon/art-icon.tsx';
 import { followSource } from '../follow-source.ts';
+import type { Landmark } from '../landmarks.ts';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import type { NavigatorControls } from '../navigator-controls.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
@@ -29,6 +30,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
+        data-landmark={'previous-room' satisfies Landmark}
         title={readText('room.history.button.back.tooltip')}
         disabled={previousId() === undefined}
         onClick={() => enterRoom(previousId() ?? 0)}
@@ -38,6 +40,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['middle']}
         type="button"
+        data-landmark={'visited-rooms' satisfies Landmark}
         title={readText('room.history.button.tooltip')}
         aria-expanded={listsRooms() ? 'true' : 'false'}
         disabled={!hasOtherRooms()}
@@ -48,6 +51,7 @@ export const TrailRow = (props: TrailRowProps) => {
       <button
         class={styles['end']}
         type="button"
+        data-landmark={'next-room' satisfies Landmark}
         title={readText('room.history.button.forward.tooltip')}
         disabled={nextId() === undefined}
         onClick={() => enterRoom(nextId() ?? 0)}

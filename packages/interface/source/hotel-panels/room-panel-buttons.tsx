@@ -34,6 +34,7 @@ export const RoomPanelButtons = (props: RoomPanelButtonsProps) => {
   const PanelTool = (tool: { readonly icon: string; readonly name: PanelName; readonly title: string }) => (
     <RoomTool
       icon={<ArtIcon name={tool.icon} title="" />}
+      landmark={tool.name}
       title={tool.title}
       isPressed={props.openPanels.has(tool.name)}
       onPress={() => props.onToggle(tool.name)}

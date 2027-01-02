@@ -80,6 +80,10 @@ export class Player extends Subscribable {
     if (this.#details) this.describe({ ...this.#details, name, canChangeName: false });
   }
 
+  regainRespect(): void {
+    if (this.#details) this.describe({ ...this.#details, respectsLeft: this.#details.respectsLeft + 1 });
+  }
+
   spendRespect(): void {
     if (this.#details) this.describe({ ...this.#details, respectsLeft: this.#details.respectsLeft - 1 });
   }

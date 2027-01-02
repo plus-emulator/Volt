@@ -39,15 +39,7 @@ export class RoomClicks {
     });
   }
 
-  readonly isPassedThrough = (owner: SpriteOwner): boolean => {
-    const { cinematic, clicks } = this.#sources.wiredRoom;
-    const { avatars, furniture } = clicks.rules;
-    if (owner.kind === 'avatar') {
-      const isUnclickable = avatars === 'passThrough' || cinematic.rules?.canClickAvatars === false;
-      return isUnclickable || this.#isClickedThrough(owner.roomIndex);
-    }
-    return (furniture === 'passThrough' && owner.kind === 'floor') || cinematic.rules?.canClickFurniture === false;
-  };
+  readonly isPassedThrough = (owner: SpriteOwner): boolean => this.#isSpectating() || this.#isPassedByRules(owner);
 
   canPress(owner: SpriteOwner | undefined): boolean {
     if (!owner || this.isPassedThrough(owner)) return false;
@@ -60,7 +52,7 @@ export class RoomClicks {
 
   readonly findWalkTile = (point: Point, owner: SpriteOwner | undefined): Tile | undefined => {
     const { scene, wiredRoom } = this.#sources;
-    if (wiredRoom.cinematic.rules?.canWalk === false) return undefined;
+    if (this.#isSpectating() || wiredRoom.cinematic.rules?.canWalk === false) return undefined;
     if (owner?.kind !== 'avatar') return scene.pointer.findWalkTile(point, this.#findReached(owner));
     return this.#isWalkedUnder(owner.roomIndex)
       ? scene.pointer.findWalkTile(point, undefined)
@@ -122,6 +114,20 @@ export class RoomClicks {
     return isClickThrough() && room.avatars.get(roomIndex)?.kind === 'player';
   }
 
+  #isPassedByRules(owner: SpriteOwner): boolean {
+    const { cinematic, clicks } = this.#sources.wiredRoom;
+    const { avatars, furniture } = clicks.rules;
+    if (owner.kind === 'avatar') {
+      const isUnclickable = avatars === 'passThrough' || cinematic.rules?.canClickAvatars === false;
+      return isUnclickable || this.#isClickedThrough(owner.roomIndex);
+    }
+    return (furniture === 'passThrough' && owner.kind === 'floor') || cinematic.rules?.canClickFurniture === false;
+  }
+
+  #isSpectating(): boolean {
+    return this.#sources.room.visit.phase === 'spectating';
+  }
+
   #isWalkedUnder(roomIndex: number): boolean {
     const { isInTeamGame, rules } = this.#sources.wiredRoom.clicks;
     return (isInTeamGame && rules.avatars === 'usual') || this.#isClickedThrough(roomIndex);
@@ -132,7 +138,8 @@ export class RoomClicks {
   }
 
   #findSelectable(owner: SpriteOwner | undefined): SpriteOwner | undefined {
-    return owner?.kind === 'avatar' && this.#sources.wiredRoom.clicks.isInTeamGame ? undefined : owner;
+    const isInTeamGame = owner?.kind === 'avatar' && this.#sources.wiredRoom.clicks.isInTeamGame;
+    return isInTeamGame || this.#isSpectating() ? undefined : owner;
   }
 
   #select(touched: SpriteOwner | undefined): void {

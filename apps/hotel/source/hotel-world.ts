@@ -13,18 +13,21 @@ import {
   DragonAdoption,
   Effects,
   createWiredRoom,
+  FirstVisit,
   Friends,
   Forums,
   FurnitureContents,
   GroupInvitations,
   GroupMembers,
   Groups,
+  Guidance,
   Habbicons,
   HotelNews,
   Inventory,
   Music,
   Marketplace,
   Navigator,
+  NewcomerGifts,
   NewThings,
   OpenForum,
   Ownership,
@@ -35,6 +38,7 @@ import {
   Progress,
   Purse,
   Quizzes,
+  RaidProtection,
   Reports,
   Room,
   Snowstorm,
@@ -74,19 +78,39 @@ const createWiredWorld = (room: Room): Pick<HotelWorld, 'wired' | 'wiredChests' 
   wiredRoom: createWiredRoom(room),
 });
 
-const createRoomWorld = (): Pick<HotelWorld, 'preferences' | 'room'> => {
+const createGroupWorld = (): Pick<
+  HotelWorld,
+  'forums' | 'groupInvitations' | 'groupMembers' | 'groups' | 'openForum'
+> => ({
+  forums: new Forums(),
+  groupInvitations: new GroupInvitations(),
+  groupMembers: new GroupMembers(),
+  groups: new Groups(),
+  openForum: new OpenForum(),
+});
+
+const createNewcomerWorld = (): Pick<HotelWorld, 'guidance' | 'newcomerGifts'> => ({
+  guidance: new Guidance(),
+  newcomerGifts: new NewcomerGifts(),
+});
+
+const createRoomWorld = (): Pick<HotelWorld, 'ownership' | 'preferences' | 'raidProtection' | 'room'> => {
   const room = new Room();
   const preferences = new Preferences();
   preferences.subscribe(() => room.followPlayTest(preferences.wired.isWiredPlayTest));
-  return { preferences, room };
+  return { ownership: new Ownership(), preferences, raidProtection: new RaidProtection(), room };
 };
 
 export const createHotelWorld = (): HotelWorld => {
   const player = new Player();
-  const { preferences, room } = createRoomWorld();
+  const roomWorld = createRoomWorld();
+  const { room } = roomWorld;
   return {
     ...createShopWorld(),
     ...createWiredWorld(room),
+    ...createGroupWorld(),
+    ...createNewcomerWorld(),
+    ...roomWorld,
     announcements: new Announcements(),
     badges: new Badges(player),
     blockList: room.blockList,
@@ -99,28 +123,21 @@ export const createHotelWorld = (): HotelWorld => {
     contents: new FurnitureContents(room),
     conversations: new Conversations(),
     effects: new Effects(),
-    forums: new Forums(),
+    firstVisit: new FirstVisit(),
     friends: new Friends(),
-    groupInvitations: new GroupInvitations(),
-    groupMembers: new GroupMembers(),
-    groups: new Groups(),
     habbicons: new Habbicons(),
     hotelNews: new HotelNews(),
     inventory: new Inventory(),
     music: new Music(room),
     navigator: new Navigator(),
     newThings: new NewThings(),
-    openForum: new OpenForum(),
-    ownership: new Ownership(),
     player,
     pluginMessages: new PluginMessages(),
-    preferences,
     profile: new Profile(),
     progress: new Progress(),
     purse: new Purse(),
     quizzes: new Quizzes(),
     reports: new Reports(),
-    room,
     snowstorm: new Snowstorm(),
     soundCues: new SoundCues(),
     staffDesk: new StaffDesk(),

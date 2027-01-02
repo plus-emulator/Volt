@@ -6,6 +6,7 @@ import { applyClubPacket } from './apply-club-packet.ts';
 import { applyClicksPacket } from './apply-clicks-packet.ts';
 import { applyClosetPacket } from './apply-closet-packet.ts';
 import { applyEffectsPacket } from './apply-effects-packet.ts';
+import { applyFirstVisitPacket } from './apply-first-visit-packet.ts';
 import { applyFriendsPacket } from './apply-friends-packet.ts';
 import { applyFurniturePacket } from './apply-furniture-packet.ts';
 import { applyHotelNewsPacket } from './apply-hotel-news-packet.ts';
@@ -40,6 +41,7 @@ export const applyPacket = (world: HotelWorld, packet: IncomingPacket): void => 
   applyFurniturePacket(world.room, packet.kind, packet);
   applyNavigatorPacket(world.navigator, packet.kind, packet);
   applyPlayerPacket(world.player, packet.kind, packet);
+  applyFirstVisitPacket(world.firstVisit, packet.kind, packet);
   applyClubPacket(world.club, packet.kind, packet);
   applyClosetPacket(world.closet, packet.kind, packet);
   applyPursePacket(world.purse, packet.kind, packet);

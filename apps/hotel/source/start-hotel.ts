@@ -44,13 +44,13 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   const hotelArt = createHotelArt({ loader, session, settings, world });
   const figure = createFigureControls({ ...world, ...hotelArt, session });
   const contributions = createContributions();
-  const parts = { ...hotelArt, session, settings, figure, contributions };
+  const texts = createHotelTexts(`${assetUrl}/packed`);
+  const parts = { ...hotelArt, session, settings, figure, contributions, texts };
   const stage = createRoomStage({ ...world, ...parts });
   const music = { music: world.music, commands: session.music, previewer: new SongPreviewer(world.room) };
   const chatField = new ChatField();
   const controls = createHotelControls({
     ...parts,
-    texts: createHotelTexts(`${assetUrl}/packed`),
     world,
     music,
     stage,
