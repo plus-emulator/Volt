@@ -7,6 +7,7 @@ import { PurchaseQuestion } from '../purchase/purchase-question.tsx';
 import { QuantityField } from '../quantity-field/quantity-field.tsx';
 import { followSource } from '../follow-source.ts';
 import type { HotelControls } from '../hotel-controls.ts';
+import { FRONT_PAGE_LINK } from '../link-controls.ts';
 import { LookButton } from '../look-button/look-button.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
@@ -24,7 +25,6 @@ interface TargetedOfferPanelProps {
 }
 
 const OFFER_RULES: WindowRules = { size: [575, 430], place: 'center', margins: [33, 1, 3] };
-const FRONT_PAGE_LINK = 'catalog/open/front_page';
 const DEFAULT_PICTURE = 'targetedoffers/offer_default.png';
 const PURCHASE_PICTURE = 'targetedoffers/coins_diamonds_icon.png';
 

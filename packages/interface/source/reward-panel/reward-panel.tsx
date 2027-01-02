@@ -2,7 +2,7 @@ import type { ExchangePart, TransactionReward } from '@volt/world';
 import { createMemo, Show, untrack } from 'solid-js';
 import type { BuildingControls } from '../building-controls.ts';
 import { ExchangeParts } from '../exchange-parts/exchange-parts.tsx';
-import type { LinkControls } from '../link-controls.ts';
+import { EARNINGS_LINK, type LinkControls } from '../link-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
 import { PushButton } from '../push-button/push-button.tsx';
@@ -19,7 +19,6 @@ interface RewardPanelProps {
 }
 
 const SHIFT = 25;
-const EARNINGS_LINK = 'habboUI/open/vault';
 const INVENTORY_LINK = 'inventory/open';
 
 const describeWindow = (slot: number): WindowRules => {

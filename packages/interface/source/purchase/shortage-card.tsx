@@ -1,6 +1,6 @@
 import { Show } from 'solid-js';
 import { ConfirmationCard } from '../confirmation-card/confirmation-card.tsx';
-import type { LinkControls } from '../link-controls.ts';
+import { FRONT_PAGE_LINK, type LinkControls } from '../link-controls.ts';
 import { PlainAlert } from '../plain-alert/plain-alert.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import type { Shortage } from './create-shortage.ts';
@@ -9,8 +9,6 @@ interface ShortageCardProps {
   readonly purchase: Shortage;
   readonly links?: LinkControls;
 }
-
-const FRONT_PAGE_LINK = 'catalog/open/front_page';
 
 export const ShortageCard = (props: ShortageCardProps) => {
   const readText = useWindowTexts();

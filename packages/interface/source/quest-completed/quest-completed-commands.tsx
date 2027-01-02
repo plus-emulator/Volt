@@ -1,7 +1,7 @@
 import type { Quest } from '@volt/world';
 import { Show } from 'solid-js';
 import { dismiss } from '../dismissals.ts';
-import type { LinkControls } from '../link-controls.ts';
+import { type LinkControls, SHOP_LINK } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { LookButton } from '../look-button/look-button.tsx';
 import { findPointsName } from '../currency.ts';
@@ -17,7 +17,6 @@ interface QuestCompletedCommandsProps {
 }
 
 const QUESTS_LINK = 'quests';
-const SHOP_LINK = 'catalog/open';
 
 export const QuestCompletedCommands = (props: QuestCompletedCommandsProps) => {
   const text = useWindowTexts();

@@ -5,12 +5,11 @@ import { useFirstRoomTexts } from '../first-room-texts.ts';
 import { followSource } from '../follow-source.ts';
 import styles from './purse-balances.module.css';
 import type { HotelControls } from '../hotel-controls.ts';
+import { SHOP_LINK } from '../link-controls.ts';
 
 interface PurseBalancesProps {
   readonly controls: Pick<HotelControls, 'links' | 'locateImage' | 'purse'>;
 }
-
-const SHOP_LINK = 'catalog/open';
 
 const listBalances = ({ credits, points }: Purse) => {
   const balances = [...points]

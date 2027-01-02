@@ -2,6 +2,7 @@ import { Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { findPointsName, locatePointsImage, readPointsTitle } from '../currency.ts';
 import { useFirstRoomTexts } from '../first-room-texts.ts';
+import { SHOP_LINK } from '../link-controls.ts';
 import { createBalanceChange } from './create-balance-change.ts';
 import styles from './seasonal-balances.module.css';
 
@@ -10,8 +11,6 @@ interface SeasonalBalanceProps {
   readonly pointsType: number;
   readonly amount: number;
 }
-
-const SHOP_LINK = 'catalog/open';
 
 export const SeasonalBalance = (props: SeasonalBalanceProps) => {
   const readText = useFirstRoomTexts();

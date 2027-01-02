@@ -1,5 +1,6 @@
 import type { ArrivalNews } from '@volt/world';
 import type { HotelControls } from '../hotel-controls.ts';
+import { EARNINGS_LINK } from '../link-controls.ts';
 import type { WindowTextKey } from '../window-text-keys/window-text-keys.ts';
 import type { Wording } from '../window-texts.tsx';
 import type { NoticePictureContent } from './notice-picture.tsx';
@@ -19,8 +20,6 @@ type ArrivalDescribers = {
     controls: Pick<HotelControls, 'progress'>,
   ) => ArrivalDescription | Promise<ArrivalDescription>;
 };
-
-const EARNINGS_LINK = 'habboUI/open/vault';
 
 const CLAIM_FAILED = 'claim_product.result.4';
 const CLAIM_KEYS: ReadonlyMap<number, WindowTextKey> = new Map([

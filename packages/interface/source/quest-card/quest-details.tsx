@@ -2,6 +2,7 @@ import { Portal } from '@solidjs/web';
 import type { Quest } from '@volt/world';
 import { createMemo, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
+import { SHOP_LINK } from '../link-controls.ts';
 import { LinkButton } from '../link-button/link-button.tsx';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -19,7 +20,6 @@ interface QuestDetailsProps {
 }
 
 const DETAILS_RULES: WindowRules = { size: [493, 'auto'], place: 'center', margins: [44, 11, 12] };
-const SHOP_LINK = 'catalog/open';
 const SHOP_ACTIONS: ReadonlySet<string> = new Set([
   'PLACE_ITEM',
   'PLACE_FLOOR',
