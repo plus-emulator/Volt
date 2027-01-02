@@ -46,6 +46,7 @@ export const drawFurniture = (
       properties,
       position: { x: 0, y: 0, z: 0 },
     },
+    lift: 0,
     animation: findPlayingAnimation(look.art, [readStateNumber(state)], FRAMES_UNTIL_SETTLED).animation,
     elapsedFrames: FRAMES_UNTIL_SETTLED,
     opacity: 1,

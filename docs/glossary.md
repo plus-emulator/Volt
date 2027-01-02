@@ -73,6 +73,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | equipped figure | A figure with its carried item and sign            | look, outfit       |
 | gesture         | A short mood on a face, such as a smile            | emotion            |
 | roller          | Furniture that carries what stands on it           | conveyor           |
+| bounce          | The small jump furniture makes when it rotates     | hop, rebound       |
 | visitor         | A player who waits at the door of a room           | guest              |
 | locked room     | A room whose door asks for the bell or a password  | closed room        |
 | catalogue       | The pages of offers a hotel sells, shown as Shop   | store, catalog     |
