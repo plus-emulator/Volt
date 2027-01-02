@@ -87,7 +87,7 @@ export const ClubPage = (props: ClubPageProps) => {
   const { club, commands } = props.controls.club;
   const isMember = followSource(club, ({ hasTimeLeft }) => hasTimeLeft);
   const minutesLeft = followSource(club, ({ membership }) => membership?.minutesLeft ?? 0);
-  const offers = followSource(club, (source) => source.offers ?? []);
+  const offers = followSource(club, (source) => source.offers);
   loadPanelArt('club-page');
   onSettled(commands.requestOffers);
   onCleanup(

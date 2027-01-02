@@ -1,5 +1,5 @@
 import type { OwnGroup } from '@volt/world';
-import { type Accessor, createSignal, onSettled } from 'solid-js';
+import { type Accessor, createMemo, createSignal, onSettled } from 'solid-js';
 import { followSource } from '../follow-source.ts';
 import type { GroupControls } from '../group-controls.ts';
 
@@ -16,7 +16,8 @@ export const chooseGroup = (
   canBuyFor: (group: OwnGroup) => boolean,
 ): GroupChoice => {
   const [chosenId, choose] = createSignal(0);
-  const groups = followSource(source, ({ own }) => own?.filter(canBuyFor) ?? []);
+  const own = followSource(source, (known) => known.own);
+  const groups = createMemo(() => own()?.filter(canBuyFor) ?? []);
   onSettled(commands.requestOwn);
   return {
     groups,

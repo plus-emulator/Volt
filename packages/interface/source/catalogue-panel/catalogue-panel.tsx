@@ -1,5 +1,5 @@
 import type { CatalogueNode } from '@volt/world';
-import { type Element as SolidElement, Loading, Show } from 'solid-js';
+import { createMemo, type Element as SolidElement, Loading, Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -56,7 +56,7 @@ const CatalogueFrame = (props: CatalogueFrameProps) => {
 export const CataloguePanel = (props: CataloguePanelProps) => {
   const { enter, fold, follow, isFolded, open, page, path, tabs } = followCatalogue(props);
   const search = createCatalogueSearch(props.controls.catalogue, tabs);
-  const shownNode = () => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1);
+  const shownNode = createMemo(() => findPath(tabs(), ({ pageId }) => pageId === page()?.id)?.at(-1));
   const openNode = (wanted: CatalogueNode, chosenOfferId?: number): void => {
     search.hide();
     const wantedPath = findPath(tabs(), (node) => node === wanted);

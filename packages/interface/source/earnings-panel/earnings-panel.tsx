@@ -38,6 +38,7 @@ const EARNING_ROWS: readonly EarningChoice[] = [
   { source: 'agencies', titleKey: 'earnings.agency.label', kinds: ['credits'] },
 ];
 
+const NO_EARNINGS: readonly Earning[] = [];
 const EARNINGS_RULES: WindowRules = { size: [422, 536], place: 'center', margins: [35, 6, 6] };
 
 const countDuckets = (earnings: readonly Earning[], source: EarningSource | undefined): number =>
@@ -51,7 +52,7 @@ export const EarningsPanel = (props: EarningsPanelProps) => {
   const { purse } = props.controls;
   const { commands, ducketLimit, progress } = props.controls.progress;
   const [question, setQuestion] = createSignal<{ readonly source: EarningSource | undefined }>();
-  const earnings = followSource(progress, (source) => source.earnings ?? []);
+  const earnings = followSource(progress, (source) => source.earnings ?? NO_EARNINGS);
   const findAmounts = (source: EarningSource) => earnings().find((earning) => earning.source === source)?.amounts;
   const rows = createMemo(() =>
     EARNING_ROWS.filter(({ source }) => source !== 'wiredChests' || findAmounts(source) !== undefined),
