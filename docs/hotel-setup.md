@@ -110,7 +110,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `ducketLimit`           | Optional: the most duckets a player can hold, as `duckets.soft_limit` of the official client. Claiming earnings above it first asks the player                                                                                                                                                   |
 | `respectRefillPrice`    | Optional: the duckets a player pays for new respects, as `respect.replenish.cost` in the emulator. Without it: 20                                                                                                                                                                                |
 | `hotelNews`             | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                                                                                         |
-| `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 9                                                                                                                                                                           |
+| `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 10                                                                                                                                                                          |
 
 All settings marked optional may be left out, the others are required. An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
 
@@ -241,7 +241,7 @@ The client does not draw a picture file of more than 16 million pixels. The bill
 
 The client takes the ticket out of the address as soon as it has read it. The first request still carries it, so keep `sso` out of the access logs and let tickets expire soon.
 
-## 9. Run a campaign
+## 10. Run a campaign
 
 The emulator holds the goals, competitions, quests and treasure hunts. Each belongs to a row of the table `campaigns`, and nobody sees it before that campaign runs. The quests of the day have no campaign: they are off until the row `quests.daily_choices` in `server_settings` is more than 0. It is the number of easy and of hard quests for each day, for example 3. The switched off campaigns `example_goal`, `example_vote`, `example_competition` and `example_hunt` show how to fill the tables.
 
