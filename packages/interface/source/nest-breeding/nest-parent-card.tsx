@@ -1,6 +1,5 @@
 import type { NestParent } from '@volt/world';
-import { Loading } from 'solid-js';
-import { FigureImage } from '../figure-image/figure-image.tsx';
+import { PetFigure } from '../pet-figure/pet-figure.tsx';
 import { useWindowTexts } from '../window-texts.tsx';
 import styles from './nest-breeding.module.css';
 
@@ -10,9 +9,7 @@ export const NestParentCard = (props: { readonly parent: NestParent }) => {
     <figure class={styles['parent']}>
       <strong>{props.parent.name}</strong>
       <span class={styles['picture']}>
-        <Loading>
-          <FigureImage avatar={{ figure: props.parent.figure, kind: 'pet' }} />
-        </Loading>
+        <PetFigure pet={{ figure: props.parent.figure, kind: 'pet', petLevel: props.parent.level }} />
       </span>
       <figcaption>
         <span>{readText('breedpets.widget.pet1.level', { level: props.parent.level })}</span>
