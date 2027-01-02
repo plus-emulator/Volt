@@ -1,0 +1,27 @@
+@layer components {
+  .page {
+    display: grid;
+    gap: 0.3125rem;
+    justify-items: center;
+  }
+
+  .header,
+  .text {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .header {
+    font-size: var(--font-size-heading);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    inline-size: 7.8125rem;
+    block-size: 7.5rem;
+    background:
+      var(--icon-resolution-glow) center no-repeat,
+      var(--icon-resolution-rays) center no-repeat;
+  }
+}
