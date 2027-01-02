@@ -7,6 +7,7 @@ import { PainterProvider } from '../painters.ts';
 import { loadPanelArt } from '../panel-art.ts';
 import { type BreedChoiceProps, BreedField, BreedSwatches } from './breed-choice.tsx';
 import offerStyles from './offer-browser.module.css';
+import { useReplacedText } from '../text-replacing.ts';
 import { PageText } from '../page-text/page-text.tsx';
 import { hasDyes, listPetColors, WHITE } from './pet-colors.ts';
 import styles from './pet-order.module.css';
@@ -45,25 +46,30 @@ const PetText = (props: PetTextProps) => (
   </p>
 );
 
-const PetChoice = (props: PetChoiceProps) => (
-  <>
-    <PetText place="label" text={props.isDyed ? props.page.texts[2] : props.breedName} controls={props.controls} />
-    <div class={[offerStyles['colors'], styles['colors']]}>
-      <Show when={props.isDyed} fallback={<BreedSwatches {...props} />}>
-        <ColorChoice
-          look="swatch"
-          options={listPetColors(props.breed.typeId)}
-          chosenCode={props.color}
-          onChoose={props.onChooseColor}
-        />
+const PetChoice = (props: PetChoiceProps) => {
+  const showText = useReplacedText();
+  return (
+    <>
+      <Show when={props.isDyed} fallback={<p class={styles['label']}>{props.breedName}</p>}>
+        <PetText place="label" text={props.page.texts[2]} controls={props.controls} />
       </Show>
-    </div>
-    <PetText place="hint" text={props.page.texts[3]} controls={props.controls} />
-    <Show when={props.isDyed}>
-      <BreedField {...props} title={props.page.texts[3] ?? ''} />
-    </Show>
-  </>
-);
+      <div class={[offerStyles['colors'], styles['colors']]}>
+        <Show when={props.isDyed} fallback={<BreedSwatches {...props} />}>
+          <ColorChoice
+            look="swatch"
+            options={listPetColors(props.breed.typeId)}
+            chosenCode={props.color}
+            onChoose={props.onChooseColor}
+          />
+        </Show>
+      </div>
+      <PetText place="hint" text={props.page.texts[3]} controls={props.controls} />
+      <Show when={props.isDyed}>
+        <BreedField {...props} title={showText(props.page.texts[3] ?? '')} />
+      </Show>
+    </>
+  );
+};
 
 const BreedOrder = (props: BreedOrderProps) => {
   const { loadPetNames } = props.controls.companions;

@@ -1,4 +1,4 @@
-import type { WarehouseCatalogueControls } from '@volt/interface';
+import type { TextReplacer, WarehouseCatalogueControls } from '@volt/interface';
 import type { PluginWarehouse, WarehousePage } from '@volt/plugin-api';
 import type { CatalogueNode, CatalogueOffer, WarehouseFurniture } from '@volt/world';
 import type { PluginRun } from './plugin-run.ts';
@@ -10,9 +10,12 @@ interface StockQuestion<Value> {
   readonly ask: () => void;
 }
 
-const listPages = ({ children, isVisible, offerIds, pageId, title }: CatalogueNode): readonly WarehousePage[] => [
-  ...(isVisible && pageId >= 0 && offerIds.length > 0 ? [{ id: pageId, title, offerIds }] : []),
-  ...children.flatMap(listPages),
+const listPages = (
+  { children, isVisible, offerIds, pageId, title }: CatalogueNode,
+  showText: TextReplacer['show'],
+): readonly WarehousePage[] => [
+  ...(isVisible && pageId >= 0 && offerIds.length > 0 ? [{ id: pageId, title: showText(title), offerIds }] : []),
+  ...children.flatMap((child) => listPages(child, showText)),
 ];
 
 const readSingleFurniture = ({ id, products }: CatalogueOffer): readonly WarehouseFurniture[] => {
@@ -58,7 +61,11 @@ const createChooser = (run: PluginRun, { warehouse }: WarehouseCatalogueControls
   };
 };
 
-export const createPluginWarehouse = (run: PluginRun, controls: WarehouseCatalogueControls): PluginWarehouse => {
+export const createPluginWarehouse = (
+  run: PluginRun,
+  controls: WarehouseCatalogueControls,
+  showText: TextReplacer['show'],
+): PluginWarehouse => {
   const { catalogue, loadOfferTitles, pages, warehouse } = controls;
   const readStock = createStockReader(run, controls);
   return {
@@ -66,7 +73,8 @@ export const createPluginWarehouse = (run: PluginRun, controls: WarehouseCatalog
     hold: (furniture) => run.keep(warehouse.hold(furniture)),
     choose: createChooser(run, controls),
     loadOfferTitles,
-    loadPages: () => readStock({ read: () => catalogue.nodes?.flatMap(listPages), ask: pages.request }),
+    loadPages: () =>
+      readStock({ read: () => catalogue.nodes?.flatMap((node) => listPages(node, showText)), ask: pages.request }),
     loadPageFurniture: (pageId) =>
       readStock({
         read: () => (catalogue.page?.id === pageId ? catalogue.page.offers.flatMap(readSingleFurniture) : undefined),

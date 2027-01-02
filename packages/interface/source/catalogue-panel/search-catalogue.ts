@@ -2,7 +2,8 @@ import type { CatalogueNode } from '@volt/world';
 import type { OfferTitle } from '../catalogue-controls.ts';
 import { listVisibleChildren } from './catalogue-path.ts';
 
-export interface SearchedOffer extends OfferTitle {
+export interface SearchedOffer {
+  readonly offer: OfferTitle;
   readonly node: CatalogueNode;
 }
 
@@ -48,10 +49,11 @@ interface SearchedCatalogue {
   readonly tabs: readonly CatalogueNode[];
   readonly pagesByOffer: ReadonlyMap<number, CatalogueNode>;
   readonly offerTitles: readonly { readonly offer: OfferTitle; readonly searchedTitle: string }[];
+  readonly searchTitle: (title: string) => string;
 }
 
 export const searchCatalogue = (
-  { offerTitles, pagesByOffer, tabs }: SearchedCatalogue,
+  { offerTitles, pagesByOffer, searchTitle, tabs }: SearchedCatalogue,
   needle: string,
 ): SearchResult => {
   const offers: SearchedOffer[] = [];
@@ -60,11 +62,11 @@ export const searchCatalogue = (
     const node = pagesByOffer.get(offer.offerId);
     if (!node || !searchedTitle.includes(needle)) continue;
     foundOfferIds.add(offer.offerId);
-    if (!offer.className.startsWith(WAREHOUSE_CLASS) && offers.push({ ...offer, node }) >= MOST_OFFERS) break;
+    if (!offer.className.startsWith(WAREHOUSE_CLASS) && offers.push({ offer, node }) >= MOST_OFFERS) break;
   }
   const isMatch = ({ link, offerIds, title }: CatalogueNode): boolean =>
     offerIds.some((offerId) => foundOfferIds.has(offerId)) ||
-    `${title} ${link}`.toLowerCase().replace(NAME_SPACING, '').includes(needle);
+    `${searchTitle(title)}\n${link.toLowerCase()}`.replace(NAME_SPACING, '').includes(needle);
   const shownNodes = new Set<CatalogueNode>();
   hasMarkedMatches(tabs, isMatch, shownNodes);
   return { offers, shownNodes };

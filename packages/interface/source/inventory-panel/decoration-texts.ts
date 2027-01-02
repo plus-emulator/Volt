@@ -19,7 +19,9 @@ const nameDecorations =
   (describe: FurnitureDescriber, readText: TextReader): FurnitureDescriber =>
   (furniture) => {
     const texts = DECORATION_TEXTS.get(furniture.category);
-    return texts ? { ...describe(furniture), title: readText(texts.title) } : describe(furniture);
+    if (!texts) return describe(furniture);
+    const title = readText(texts.title);
+    return { title, searched: title.toLowerCase(), iconUrl: describe(furniture).iconUrl };
   };
 
 export const followDescriber = (loadDescriber: BuildingControls['loadDescriber']): Accessor<FurnitureDescriber> => {

@@ -3,6 +3,7 @@ import type { FurnitureDescriber } from '@volt/interface';
 import type { HotelSession, HotelWorld } from '@volt/session';
 import { loadFurnitureNames } from './hotel-files/furniture-names.ts';
 import { GroupBadgeComposer } from './room-view/group-badge-composer.ts';
+import type { HotelTexts } from './hotel-files/hotel-texts.ts';
 import type { HotelSettings } from './hotel-files/hotel-settings.ts';
 import { keepLoaded } from './hotel-files/keep-loaded.ts';
 import type { FigureDresser } from './furniture-facts/load-figure-dresser.ts';
@@ -12,6 +13,7 @@ interface HotelArtSources {
   readonly loader: BundleLoader;
   readonly session: HotelSession;
   readonly settings: HotelSettings;
+  readonly texts: HotelTexts;
   readonly world: Pick<HotelWorld, 'groups'>;
 }
 
@@ -39,15 +41,18 @@ const createMissingArtNotice = ({ announcements }: HotelSession): (() => void) =
   };
 };
 
-const createDescriberLoader = ({ assetUrl, furnitureIconUrl, names }: ArtSources): HotelArt['loadDescriber'] =>
+const createDescriberLoader = (
+  { assetUrl, furnitureIconUrl, names }: ArtSources,
+  { replacer }: HotelTexts,
+): HotelArt['loadDescriber'] =>
   keepLoaded(async () => {
     const { loadFurnitureDescriber } = await import('./furniture-facts/furniture-facts.ts');
     const titlesUrl = `${assetUrl}/packed/furniture-titles.txt`;
     const posterTitlesUrl = `${assetUrl}/packed/poster-titles.txt`;
-    return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl });
+    return loadFurnitureDescriber({ names, titlesUrl, posterTitlesUrl, iconUrl: furnitureIconUrl, replacer });
   });
 
-export const createHotelArt = ({ loader, session, settings, world }: HotelArtSources): HotelArt => {
+export const createHotelArt = ({ loader, session, settings, texts, world }: HotelArtSources): HotelArt => {
   const { assetUrl, furnitureIconUrl, imageUrl } = settings;
   const { requestBadgeKit } = session;
   const announceMissingArt = createMissingArtNotice(session);
@@ -69,7 +74,7 @@ export const createHotelArt = ({ loader, session, settings, world }: HotelArtSou
     art: new RoomArt(artSources),
     artSources,
     locateImage: (path) => `${imageUrl}/${path.replace(/^\//, '')}`,
-    loadDescriber: createDescriberLoader(artSources),
+    loadDescriber: createDescriberLoader(artSources, texts),
     loadDresser: keepLoaded(async () => {
       const { loadFigureDresser } = await import('./furniture-facts/furniture-facts.ts');
       return loadFigureDresser(artSources);

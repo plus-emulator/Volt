@@ -7,11 +7,13 @@ import { purgeValues, type PurgedPlugin, rememberInstall } from './installed-val
 import { PluginRun } from './plugin-run.ts';
 import { PluginUpdates, type UpdateListener } from './plugin-updates.ts';
 import { runContained } from './run-contained.ts';
+import type { SharedWordings } from './plugin-wordings.ts';
+import { TextReplacements } from './text-replacements.ts';
 import { runTheme, type ThemeCode } from './run-theme.tsx';
 
 const CLIENT_ONLY_START = 0;
 
-interface PluginOptions extends HostSources, ServerPartSources {
+interface PluginOptions extends Omit<HostSources, keyof SharedWordings>, ServerPartSources {
   readonly folderUrls: readonly string[];
   readonly purgedPlugins: readonly PurgedPlugin[];
   readonly onProblem: (folderUrl: string, error: unknown) => void;
@@ -24,6 +26,7 @@ export interface PluginHost {
 
 class PluginShelf {
   readonly #options: PluginOptions;
+  readonly #sources: HostSources;
   readonly #connection: ServerPartConnection;
   readonly #loadedPlugins = new Map<string, LoadedPlugin>();
   readonly #claimedFolders = new Map<string, string>();
@@ -34,6 +37,10 @@ class PluginShelf {
 
   constructor(options: PluginOptions) {
     this.#options = options;
+    this.#sources = {
+      ...options,
+      textReplacements: new TextReplacements(options.contributions.textReplacing),
+    };
     this.#updates = new PluginUpdates(options.onUpdate);
     this.#connection = new ServerPartConnection(options, (serverParts) => {
       this.#serverParts = serverParts;
@@ -42,7 +49,7 @@ class PluginShelf {
   }
 
   runTheme(code: ThemeCode): void {
-    void runTheme(code, this.#options, this.#connection);
+    void runTheme(code, this.#sources, this.#connection);
   }
 
   async add(folderUrl: string): Promise<void> {
@@ -114,7 +121,7 @@ class PluginShelf {
     const { id, messages, texts, version } = manifest;
     try {
       await plugin.activate(
-        createPluginApi(run, this.#options, { folderUrl: filesUrl, texts, connection: this.#connection }),
+        createPluginApi(run, this.#sources, { folderUrl: filesUrl, texts, connection: this.#connection }),
       );
       if (messages !== undefined && !run.isStopped) this.#connection.reportReady({ id, messages, start }, version);
     } catch (error) {

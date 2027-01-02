@@ -23,6 +23,7 @@ import { OpenRoomQueue } from './open-room-queue.tsx';
 import { OpenStaffDesk } from './open-staff-desk.tsx';
 import { OpenProfile } from './open-profile.tsx';
 import { OpenAnnouncements } from './open-announcements.tsx';
+import { TextReplacements } from '../text-replacing.ts';
 import { PanelArtLoader } from '../panel-art.ts';
 import { PainterProvider } from '../painters.ts';
 import { WindowTextProvider } from '../window-text-provider.tsx';
@@ -154,7 +155,9 @@ export const showHotelInterface = (container: Element, controls: HotelControls):
             <WindowTextProvider load={controls.loadWindowTexts}>
               <FirstRoomTexts value={controls.firstRoomTexts}>
                 <PartReplacements value={controls.contributions.partReplacements}>
-                  <HotelInterface controls={controls} />
+                  <TextReplacements value={controls.contributions.textReplacing}>
+                    <HotelInterface controls={controls} />
+                  </TextReplacements>
                 </PartReplacements>
               </FirstRoomTexts>
             </WindowTextProvider>

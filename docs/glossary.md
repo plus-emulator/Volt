@@ -145,6 +145,7 @@ Use these words in names. Do not use the words in the last column for the same t
 | alert           | An announcement that stays until it is closed      | dialog, popup      |
 | notice          | A short text that fades by itself                  | toast, bubble      |
 | wording         | Our own sentence, or the key of a hotel text       | label, caption     |
+| replacement     | A text a plugin shows in place of a hotel text     | translation        |
 | daily messages  | The texts the hotel shows at sign-in, in a window  | motd               |
 | bundle          | One file with the art and description of a thing   | package, library   |
 | shared bundle   | A bundle `hh_human_*` with many garments           | collection         |

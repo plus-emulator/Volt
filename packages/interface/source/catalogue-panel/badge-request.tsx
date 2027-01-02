@@ -25,10 +25,7 @@ export const BadgeRequest = (props: BadgeRequestProps) => {
   const describer = createMemo(() => loadDescriber());
   const [needle, setNeedle] = createSignal('');
   const shownBadges = createMemo(() =>
-    (owned() ?? []).filter(({ code }) => {
-      const { text, title } = describer()(code);
-      return `${code} ${title} ${text}`.toLowerCase().includes(needle());
-    }),
+    (owned() ?? []).filter(({ code }) => `${code.toLowerCase()}\n${describer()(code).searched}`.includes(needle())),
   );
   createEffect(
     () => shownBadges().some(({ code }) => code === props.chosenCode),

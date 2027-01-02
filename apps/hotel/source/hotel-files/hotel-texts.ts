@@ -1,9 +1,12 @@
+import { ReplacedTexts, type TextReplacer } from '@volt/interface';
 import { keepText } from './keep-loaded.ts';
 import { readMessageTexts } from './message-texts.ts';
 
-type TextLoader = () => Promise<ReadonlyMap<string, string>>;
+type TextLoader = () => Promise<ReplacedTexts>;
 
 export interface HotelTexts {
+  readonly replacer: TextReplacer;
+  readonly loadFirstRoomTexts: () => Promise<ReplacedTexts | undefined>;
   readonly loadCampaignTexts: TextLoader;
   readonly loadCarriedItemTitles: TextLoader;
   readonly loadEffectTitles: TextLoader;
@@ -17,9 +20,12 @@ export interface HotelTexts {
   readonly loadWiredTexts: TextLoader;
 }
 
-export const createHotelTexts = (packedUrl: string): HotelTexts => {
-  const keepTexts = (fileName: string): TextLoader => keepText(`${packedUrl}/${fileName}.txt`, readMessageTexts);
+export const createHotelTexts = (packedUrl: string, replacer: TextReplacer): HotelTexts => {
+  const readTexts = (text: string): ReplacedTexts => new ReplacedTexts(readMessageTexts(text), replacer);
+  const keepTexts = (fileName: string): TextLoader => keepText(`${packedUrl}/${fileName}.txt`, readTexts);
   return {
+    replacer,
+    loadFirstRoomTexts: keepText(`${packedUrl}/first-room-texts.txt`, (text) => (text ? readTexts(text) : undefined)),
     loadCampaignTexts: keepTexts('campaign-texts'),
     loadCarriedItemTitles: keepTexts('carried-item-titles'),
     loadEffectTitles: keepTexts('effect-titles'),

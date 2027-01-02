@@ -9,13 +9,14 @@ export const createFurnitureSearch = (names: FurnitureNames, describe: Furniture
     FURNITURE_KINDS.values().flatMap((kind) =>
       names[kind]
         .entries()
-        .map(([typeId, { className }]) => ({ kind, typeId, className, ...describe({ kind, typeId }) })),
+        .map(([typeId, { className }]) => ({ kind, typeId, className, described: describe({ kind, typeId }) })),
     );
   return (words) => {
     const wanted = words.trim().toLowerCase();
     return listFurniture()
-      .filter(({ className, title }) => `${title}\n${className}`.toLowerCase().includes(wanted))
+      .filter(({ className, described }) => `${described.searched}\n${className.toLowerCase()}`.includes(wanted))
       .take(MOST_RESULTS)
+      .map(({ described, ...furniture }) => ({ ...furniture, ...described }))
       .toArray();
   };
 };

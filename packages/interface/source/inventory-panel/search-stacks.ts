@@ -8,5 +8,5 @@ export const searchStacks = (
 ): readonly FurnitureStack[] => {
   const wantedText = searchText.trim().toLowerCase();
   if (wantedText === '') return stacks;
-  return stacks.filter(({ top }) => describe(top).title.toLowerCase().includes(wantedText));
+  return stacks.filter(({ top }) => describe(top).searched.includes(wantedText));
 };

@@ -28,7 +28,7 @@ export const sortStacks = (
   if (order === 'oldest') return stacks;
   if (order === 'newest') return stacks.toReversed();
   const named = stacks
-    .map((stack) => ({ stack, title: describe(stack.top).title }))
+    .map((stack) => ({ stack, title: describe(stack.top).searched }))
     .toSorted((one, other) => one.title.localeCompare(other.title))
     .map(({ stack }) => stack);
   if (order === 'nameUp') return named;

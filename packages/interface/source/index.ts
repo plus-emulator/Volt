@@ -57,6 +57,8 @@ export {
   type Question,
   type TargetButton,
 } from './contributions.ts';
+export { type HotelTextTable, ReplacedTexts } from './replaced-texts.ts';
+export { KEEP_ORIGINALS, type TextReplacer, type TextReplacing } from './text-replacing.ts';
 export { createCountdown } from './create-countdown.ts';
 export { fillText } from './fill-text.ts';
 export { loadPanelArt } from './panel-art.ts';

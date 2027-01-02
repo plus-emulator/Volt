@@ -26,6 +26,6 @@ export const findCompanions = (
     ({ figure, name, plantRarity }) =>
       (typeId === EVERY_TYPE || readPetType(figure) === typeId) &&
       (wantedRarity === EVERY_RARITY || plantRarity === wantedRarity) &&
-      `${name}\n${petNames?.nameType(readPetType(figure)) ?? ''}`.toLowerCase().includes(wantedText),
+      `${name}\n${petNames?.searchType(readPetType(figure)) ?? ''}`.toLowerCase().includes(wantedText),
   );
 };

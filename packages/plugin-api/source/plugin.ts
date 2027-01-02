@@ -109,6 +109,12 @@ export interface PluginSounds {
   readonly playFile: (path: string) => void;
 }
 
+export interface PluginTextReplacements {
+  readonly watchMissing: (onMissing: (texts: readonly string[]) => void) => () => void;
+  readonly replace: (replacements: ReadonlyMap<string, string>) => void;
+  readonly clear: () => void;
+}
+
 export interface RoomThings {
   readonly avatar: Avatar;
   readonly floorFurniture: FloorFurniture;
@@ -174,6 +180,7 @@ export interface PluginApi {
   readonly notices: PluginNotices;
   readonly sounds: PluginSounds;
   readonly storage: PluginStorage;
+  readonly textReplacements: PluginTextReplacements;
   readonly text: (key: string, values?: Readonly<Record<string, string | number>>) => string;
   readonly handleKeys: (handler: (event: KeyboardEvent) => boolean) => () => void;
   readonly loadBadgeDescriber: BadgeControls['loadDescriber'];

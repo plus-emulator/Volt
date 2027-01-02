@@ -86,6 +86,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel 
 - `addChatCommand` answers `:<id>-<command>`, where the command has only lower-case letters and digits; `chatField` reads, changes and suggests what the player types.
 - `state` follows the player, club, permissions, rights, room visit, purse, inventory, badges and selection.
 - `watchRoom` follows avatars and furniture, also those already there; `watchSpeech` follows chat.
+- `textReplacements` shows the texts of the hotel in other words. `watchMissing` gives the texts on the screen that have no replacement yet, each one once. `replace` takes a map from a text to its replacement, and skips one that changes tags, `%name%` places or addresses. `clear` takes them all back, and the client reports the texts on the screen again. Texts of players never come here ([why](decisions/0236-plugins-replace-hotel-texts.md)).
 - `picking` lets the player point at furniture, a tile or an area. Its `highlight` marks furniture or avatars with a look, such as `picked`, `chosen` or `pointed`. An unknown look or kind of holder is an error, also the former colours `green`, `blue` and `purple`.
 - `lighting` shows lamp light; `turnAvatar` turns the player.
 - `warehouse` lets the player choose furniture in the Warehouse and hold it to place it. `loadPages`, `loadPageFurniture` and `loadOfferTitles` read its stock for a picker of your own. A page that the plugin loads also opens in the Warehouse window.
@@ -103,7 +104,7 @@ Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel 
 - Create effects, and JSX that reads a signal, in a component or in `activate` before the first `await`. Anywhere else the shared Solid throws an error.
 - An answer of the server part that takes more than five seconds gives `undefined`.
 - Listeners and timers that a plugin adds to the page itself outlive it, unless they take `hotel.stopSignal`. A stylesheet stays until the page reloads.
-- The client speaks one language, and a plugin cannot change links, menus or notices of the client or another plugin ([why](decisions/0034-plugin-reach.md)).
+- The client and each plugin speak one language. A plugin cannot change links, menus or notices of the client or another plugin ([why](decisions/0034-plugin-reach.md)).
 - A plugin runs with the rights of the client. Hotels should load only plugins they trust.
 
 ## When a plugin fails

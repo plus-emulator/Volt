@@ -1,4 +1,4 @@
-import type { BuildingControls, FurnitureDescriptionFinder, FurnitureTraitFinder } from '@volt/interface';
+import type { BuildingControls, FurnitureDescriptionFinder, FurnitureTraitFinder, TextReplacer } from '@volt/interface';
 import { POSTER_CLASS } from '../hotel-files/furniture-names.ts';
 import type { FurnitureTexts } from './furniture-texts.ts';
 import { keepLoaded } from '../hotel-files/keep-loaded.ts';
@@ -11,7 +11,10 @@ type ColumnLoaders = Pick<
   'loadClassifier' | 'loadDescriptions' | 'loadRentOffer' | 'loadShopOffer' | 'loadTraits'
 >;
 
-export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'names'>): ColumnLoaders => {
+export const createColumnLoaders = (
+  artSources: Pick<ArtSources, 'assetUrl' | 'names'>,
+  replacer: TextReplacer,
+): ColumnLoaders => {
   const loadColumn = async (fileName: string): Promise<FurnitureTexts> => {
     const { loadFurnitureTexts } = await import('./furniture-facts.ts');
     return loadFurnitureTexts(`${artSources.assetUrl}/packed/${fileName}`, await artSources.names);
@@ -23,7 +26,7 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
   return {
     loadClassifier: keepLoaded(async () => {
       const { loadFurnitureClassifier } = await import('./furniture-facts.ts');
-      return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names);
+      return loadFurnitureClassifier(`${artSources.assetUrl}/packed`, await artSources.names, replacer);
     }),
     loadTraits: keepLoaded(async (): Promise<FurnitureTraitFinder> => {
       const { splitFurnitureTexts } = await import('./furniture-facts.ts');
@@ -37,8 +40,10 @@ export const createColumnLoaders = (artSources: Pick<ArtSources, 'assetUrl' | 'n
         artSources.names,
       ]);
       return ({ kind, state = '', typeId }) =>
-        (names[kind].get(typeId)?.className === POSTER_CLASS && posterDescriptions.get(state)) ||
-        (descriptions[kind].get(typeId) ?? '');
+        replacer.show(
+          (names[kind].get(typeId)?.className === POSTER_CLASS && posterDescriptions.get(state)) ||
+            (descriptions[kind].get(typeId) ?? ''),
+        );
     }),
     loadShopOffer: createOfferLoader('shop-offer-ids.txt'),
     loadRentOffer: createOfferLoader('rent-offer-ids.txt'),

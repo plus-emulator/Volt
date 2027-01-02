@@ -1,8 +1,9 @@
 import { type Accessor, createContext, createMemo, createSignal, type Element as SolidElement } from 'solid-js';
+import type { HotelTextTable } from './replaced-texts.ts';
 
-export type WindowTexts = ReadonlyMap<string, string>;
+export type WindowTexts = HotelTextTable;
 
-const NO_TEXTS: WindowTexts = new Map();
+const NO_TEXTS: WindowTexts = { get: () => undefined, getOriginal: () => undefined };
 
 export const LoadedTexts = createContext<Accessor<WindowTexts>>(() => NO_TEXTS);
 

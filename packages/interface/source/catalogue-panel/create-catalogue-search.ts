@@ -1,6 +1,7 @@
 import type { CatalogueNode } from '@volt/world';
-import { type Accessor, createMemo, createSignal } from 'solid-js';
+import { type Accessor, createMemo, createSignal, useContext } from 'solid-js';
 import type { CatalogueControls } from '../catalogue-controls.ts';
+import { TextReplacements } from '../text-replacing.ts';
 import { indexPagesByOffer, type SearchResult, searchCatalogue } from './search-catalogue.ts';
 
 const SHORTEST_SEARCH = 3;
@@ -26,18 +27,19 @@ export const createCatalogueSearch = (
   const [needle, setNeedle] = createSignal('');
   const [isShown, setIsShown] = createSignal(false);
   const [hasSearched, setHasSearched] = createSignal(false);
-  const offerTitles = createMemo(async () => {
-    if (!hasSearched()) return [];
-    return (await loadOfferTitles()).map((offer) => ({
-      offer,
-      searchedTitle: `${offer.title}\n${offer.className}`.toLowerCase(),
-    }));
-  });
+  const { search: searchTitle } = useContext(TextReplacements);
+  const loadedTitles = createMemo(() => (hasSearched() ? loadOfferTitles() : []));
+  const offerTitles = createMemo(() =>
+    loadedTitles().map((offer) => ({ offer, searchedTitle: `${offer.searched}\n${offer.className.toLowerCase()}` })),
+  );
   const pagesByOffer = createMemo(() => indexPagesByOffer(tabs()));
   const result = createMemo(() =>
     needle() === ''
       ? NO_RESULT
-      : searchCatalogue({ tabs: tabs(), pagesByOffer: pagesByOffer(), offerTitles: offerTitles() }, needle()),
+      : searchCatalogue(
+          { tabs: tabs(), pagesByOffer: pagesByOffer(), offerTitles: offerTitles(), searchTitle },
+          needle(),
+        ),
   );
   const search = (text: string): void => {
     setNeedle(text);

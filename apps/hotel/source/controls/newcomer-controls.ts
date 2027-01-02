@@ -20,6 +20,7 @@ export const createNewcomerControls = ({
     return loadProductNamer({
       names: artSources.names,
       loadDescriber,
+      replacer: texts.replacer,
       productTitlesUrl: `${settings.assetUrl}/packed/product-titles.txt`,
     });
   },

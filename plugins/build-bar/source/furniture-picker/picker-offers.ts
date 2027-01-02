@@ -42,10 +42,13 @@ export const createPickerOffers = ({ warehouse }: PluginApi, describe: SlotDescr
   );
   const offerTitles = createMemo(async () => (isSearching() ? warehouse.loadOfferTitles() : []));
   const foundOffers = createMemo(() =>
-    offerTitles().flatMap(({ className, iconUrl, offerId, title }) => {
+    offerTitles().flatMap((offer) => {
+      const { className, iconUrl, offerId } = offer;
       const foundPageId = pageIds().get(offerId);
-      const isFound = `${title}\n${className}`.toLowerCase().includes(needle());
-      return isFound && foundPageId !== undefined ? [{ offerId, pageId: foundPageId, title, iconUrl }] : [];
+      const isFound = `${offer.searched}\n${className.toLowerCase()}`.includes(needle());
+      return isFound && foundPageId !== undefined
+        ? [{ offerId, pageId: foundPageId, title: offer.title, iconUrl }]
+        : [];
     }),
   );
 

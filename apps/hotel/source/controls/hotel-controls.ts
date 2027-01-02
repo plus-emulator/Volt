@@ -171,9 +171,9 @@ const createHabbiconControls = ({ session, texts, world }: ControlSources): Hote
 });
 
 export const createHotelControls = (sources: ControlSources): HotelControls => {
-  const { art, artSources, figure, session, settings, stage, world } = sources;
-  const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage });
-  const badges = createBadgeControls({ badges: world.badges, session, ...artSources });
+  const { art, artSources, figure, session, settings, stage, texts, world } = sources;
+  const companions = createCompanionControls({ ...world, art, artSources, session, settings, stage, texts });
+  const badges = createBadgeControls({ badges: world.badges, session, texts, ...artSources });
   return {
     ...createHotelFileControls(sources, companions),
     ...createConnectionControls(sources),

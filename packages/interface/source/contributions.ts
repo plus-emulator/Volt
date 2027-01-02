@@ -5,6 +5,7 @@ import { type Contribution, ContributionList, keepAddedOrder } from './contribut
 import type { PartReplacement } from './interface-part/interface-part.tsx';
 import type { Frame } from './panel/frames.ts';
 import type { FurnitureStack } from './stack-furniture.ts';
+import { createTextReplacing, type TextReplacing } from './text-replacing.ts';
 import type { Wording } from './window-texts.tsx';
 
 export interface PartPlaces {
@@ -103,6 +104,7 @@ export interface Question extends Contribution {
 }
 
 export interface Contributions {
+  readonly textReplacing: TextReplacing;
   readonly avatarParts: ContributionList<AvatarPart>;
   readonly chatCommands: ContributionList<ChatCommand>;
   readonly hiddenNews: ContributionList<HiddenNews>;
@@ -119,6 +121,7 @@ export interface Contributions {
 }
 
 export const createContributions = (): Contributions => ({
+  textReplacing: createTextReplacing(),
   avatarParts: new ContributionList(),
   chatCommands: new ContributionList(),
   hiddenNews: new ContributionList(),
