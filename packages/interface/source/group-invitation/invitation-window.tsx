@@ -4,6 +4,7 @@ import { nameReason } from '../name-reason.ts';
 import { followSource } from '../follow-source.ts';
 import { GroupBadgeImage } from '../group-badge-image/group-badge-image.tsx';
 import type { GroupControls } from '../group-controls.ts';
+import { InvitationAnswers } from '../invitation-answers/invitation-answers.tsx';
 import { loadPanelArt } from '../panel-art.ts';
 import { Panel } from '../panel/panel.tsx';
 import type { WindowRules } from '../panel/window-rules.ts';
@@ -40,9 +41,7 @@ export const InvitationWindow = (props: InvitationWindowProps) => {
   const readText = useWindowTexts();
   const write = useWording();
   const { invitations, members } = props.controls;
-  const isAnswered = followSource(invitations, (source) => source.isAnswered(props.invitation.id));
   const refusal = followSource(invitations, (source) => source.refusal);
-  const answer = (isAccepted: boolean): void => members.answerInvitation(props.invitation.id, isAccepted);
   return (
     <Panel
       title={readText('groups.invitation.title')}
@@ -56,12 +55,7 @@ export const InvitationWindow = (props: InvitationWindowProps) => {
           {(reason) => <p class={styles['refusal']}>{write(nameReason(`groups.result.${reason()}`))}</p>}
         </Show>
         <div class={styles['answers']}>
-          <PushButton isMainAction isDisabled={isAnswered()} onPress={() => answer(true)}>
-            {readText('groups.invitation.accept')}
-          </PushButton>
-          <PushButton isDisabled={isAnswered()} onPress={() => answer(false)}>
-            {readText('groups.invitation.reject')}
-          </PushButton>
+          <InvitationAnswers invitationId={props.invitation.id} isMainAction controls={props.controls} />
           <PushButton onPress={members.postponeInvitation}>{readText('groups.invitation.later')}</PushButton>
         </div>
         <QuietChoice onChoose={members.quietInvitations} />
