@@ -35,7 +35,7 @@ const LAMP_PLUGIN = 'lampglow';
 const FULL_PERCENTAGE = 100;
 const PHOTO_SIZES = new Set([110, 320]);
 
-const readFields = (value: unknown): ReadonlyMap<string, unknown> =>
+export const readFields = (value: unknown): ReadonlyMap<string, unknown> =>
   new Map(typeof value === 'object' && value !== null ? Object.entries(value) : []);
 
 const readList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : []);

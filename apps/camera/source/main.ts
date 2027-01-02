@@ -1,13 +1,12 @@
 import { loadText } from '@volt/hotel/load-text.ts';
 import { Groups } from '@volt/world';
-import { readCameraJob, readPreparation } from './camera-job.ts';
+import { readCameraJob, readFields, readPreparation } from './camera-job.ts';
 import { ASSET_URL, createPhotoArt } from './photo-art.ts';
 import { PhotoLab } from './photo-lab.ts';
 import { PhotoStage } from './photo-stage.ts';
 
 const readBadgeAddress = (): string => {
-  const configuration: unknown = Reflect.get(window, 'cameraConfiguration');
-  const address: unknown = Object.entries(configuration ?? {}).find(([name]) => name === 'badge.asset.url')?.[1];
+  const address = readFields(Reflect.get(window, 'cameraConfiguration')).get('badge.asset.url');
   return typeof address === 'string' ? address : '';
 };
 
@@ -27,8 +26,7 @@ const openCamera = async (): Promise<void> => {
     const photo = await lab.develop(await stage.photograph(job.view), job);
     return photo.toDataURL().split(',')[1] ?? '';
   };
-  Object.assign(window, { canReadRoomPackets: true, cameraPrepare: prepare, cameraRender: render });
-  Reflect.set(window, 'cameraReady', true);
+  Object.assign(window, { canReadRoomPackets: true, cameraPrepare: prepare, cameraRender: render, cameraReady: true });
 };
 
 void openCamera();
