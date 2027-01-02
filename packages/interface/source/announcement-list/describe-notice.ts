@@ -37,6 +37,11 @@ const INVITATIONS_LINK = 'event:groups/invites';
 const OWN_PETS_LINK = 'inventory/open/pets';
 const CLICKS_CHANGED = 'notification.click_settings';
 
+const followOnPress = (
+  { link, ...description }: NoticeDescription & { readonly link?: string },
+  { links }: Pick<HotelControls, 'links'>,
+): NoticeDescription => ({ ...description, ...(link && { onPress: () => links.follow(link) }) });
+
 const NOTICE_DESCRIBERS: NoticeDescribers = {
   message: async (content, controls) => {
     const { imageUrl, link, text } = await describeMessage(content, controls.announcements);
@@ -81,23 +86,14 @@ const NOTICE_DESCRIBERS: NoticeDescribers = {
   blockChanged: ({ isBlocked }) => ({
     message: { key: isBlocked ? 'notification.blocked_player' : 'notification.unblocked_player' },
   }),
-  arrived: async ({ news }, controls) => {
-    const { link, ...description } = await describeArrivalNews(news.kind, news, controls);
-    return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
-  },
+  arrived: async ({ news }, controls) => followOnPress(await describeArrivalNews(news.kind, news, controls), controls),
   clicksChanged: ({ isIgnored }) => ({
     message: { key: CLICKS_CHANGED },
     wiredTiming: { shownMilliseconds: 10_800, isIgnored },
   }),
   clicksPausable: () => ({ message: { key: CLICKS_CHANGED }, wiredTiming: { isPausable: true } }),
-  wired: ({ news }, controls) => {
-    const { link, ...description } = describeWiredNews(news);
-    return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
-  },
-  progress: ({ news }, controls) => {
-    const { link, ...description } = describeProgressNews(news.kind, news);
-    return { ...description, ...(link && { onPress: () => controls.links.follow(link) }) };
-  },
+  wired: ({ news }, controls) => followOnPress(describeWiredNews(news), controls),
+  progress: ({ news }, controls) => followOnPress(describeProgressNews(news.kind, news), controls),
   treasureHunt: ({ news }, { campaigns }) => describeTreasureNews(news, campaigns),
   achieved: async ({ badgeCode, category }, controls) => {
     const { title } = (await controls.badges.loadAchievementDescriber())(badgeCode);
