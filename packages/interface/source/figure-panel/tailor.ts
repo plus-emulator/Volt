@@ -4,7 +4,7 @@ import type { FigureColor, FigureRules, Garment } from '../figure-rules.ts';
 
 const ANY_GENDER = 'U';
 
-export interface Wearer {
+interface Wearer {
   readonly isClubMember: boolean;
   readonly ownedGarmentIds: ReadonlySet<number>;
 }

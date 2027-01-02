@@ -2,9 +2,9 @@ import type { ExchangePart, ExchangeRule, WiredContract } from '@volt/world';
 import { createSignal } from 'solid-js';
 import type { RuleEditing } from '../exchange-parts/exchange-parts.tsx';
 
-export type RulePlace = 'reward' | number;
+type RulePlace = 'reward' | number;
 
-export interface EditedPart {
+interface EditedPart {
   readonly rule: RulePlace;
   readonly position: number | undefined;
 }

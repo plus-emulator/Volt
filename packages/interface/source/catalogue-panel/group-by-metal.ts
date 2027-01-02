@@ -7,7 +7,7 @@ export type Metal = (typeof METALS)[number];
 const METAL_ENDING = /^(?!.*prizetrophy_2011_)(.*)_(g|s|b)$/;
 const METAL_COLORS: Readonly<Record<Metal, string>> = { g: 'ffcc00', s: 'cccccc', b: 'cc6600' };
 
-export type TrophyModel = Partial<Record<Metal, CatalogueOffer>>;
+type TrophyModel = Partial<Record<Metal, CatalogueOffer>>;
 
 export const findMetalColor = (metal: Metal): string => METAL_COLORS[metal];
 

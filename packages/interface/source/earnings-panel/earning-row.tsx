@@ -37,7 +37,7 @@ export const EarningRow = (props: EarningRowProps) => {
           {(kind) => (
             <b>
               <ArtIcon name={KIND_ICONS[kind]} title="" />
-              {String(countEarned(kind))}
+              {countEarned(kind)}
             </b>
           )}
         </For>

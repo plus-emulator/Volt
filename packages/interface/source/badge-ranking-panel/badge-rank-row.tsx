@@ -28,7 +28,7 @@ export const BadgeRankRow = (props: BadgeRankRowProps) => {
         <SpeakerFace speaker={{ figure: props.player.figure, kind: 'player' }} />
       </span>
       <span class={styles['player']}>{props.player.name}</span>
-      <b class={styles['score']}>{String(props.player.score)}</b>
+      <b class={styles['score']}>{props.player.score}</b>
       <ArtIcon name={props.emblem} title="" />
     </button>
   );

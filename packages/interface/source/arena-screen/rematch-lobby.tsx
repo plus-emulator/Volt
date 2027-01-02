@@ -16,9 +16,11 @@ export const RematchLobby = (props: RematchLobbyProps) => {
   const readText = useWindowTexts();
   const secondsLeft = createCountdown(() => props.lobby.startsAt);
   const contestants = () =>
-    props.lobby.players
-      .map((player, order) => ({ ...player, team: order % 2 === 0 ? BLUE_TEAM : RED_TEAM }))
-      .map((player) => ({ ...player, skill: player }));
+    props.lobby.players.map((player, order) => ({
+      ...player,
+      team: order % 2 === 0 ? BLUE_TEAM : RED_TEAM,
+      skill: player,
+    }));
   return (
     <MatchFrame
       title={
