@@ -1,7 +1,7 @@
 import type { HotelMessage } from '@volt/world';
+import { isWebAddress } from './web-address.ts';
 
 const HOTEL_IMAGE = /^\$\{image\.library\.url\}/;
-const WEB_PROTOCOLS = new Set(['http:', 'https:']);
 
 export const locateMessageImage = (
   { image, topic }: Pick<HotelMessage, 'image' | 'topic'>,
@@ -11,6 +11,5 @@ export const locateMessageImage = (
   const address = image
     ? image.replace(HOTEL_IMAGE, () => `${imageUrl}/`)
     : `${imageUrl}/notifications/${encodeURIComponent(topic.replaceAll('.', '_'))}.png`;
-  const url = URL.parse(address, location.href);
-  return url && WEB_PROTOCOLS.has(url.protocol) ? url.href : undefined;
+  return isWebAddress(address) ? new URL(address, location.href).href : undefined;
 };

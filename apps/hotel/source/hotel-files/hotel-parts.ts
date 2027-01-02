@@ -1,5 +1,6 @@
 import { isFolderId } from '@volt/plugin-api/folder-manifest';
 import { isListOf, isMissingOr, isNumber, isRecordOf, isText, isTrueOrFalse } from '@volt/world';
+import { isFullWebAddress } from './web-address.ts';
 
 interface PurgedPlugin {
   readonly id: string;
@@ -41,12 +42,8 @@ const isPartSettings = isRecordOf<PartSettings>({
   'marketplace.launchUrl': isMissingOr(isText),
 });
 
-const readLaunchUrl = (address: string | undefined): string | undefined => {
-  if (!address || !URL.canParse(address)) return undefined;
-  const { href, password, protocol, username } = new URL(address);
-  const isSafe = (protocol === 'https:' || protocol === 'http:') && username === '' && password === '';
-  return isSafe ? href : undefined;
-};
+const readLaunchUrl = (address = ''): string | undefined =>
+  isFullWebAddress(address) ? new URL(address).href : undefined;
 
 export const readHotelParts = (settings: unknown): HotelParts | undefined => {
   if (!isPartSettings(settings)) return undefined;
