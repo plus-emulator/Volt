@@ -2,6 +2,7 @@ import type { ShownRanking } from '@volt/world';
 import { createEffect, createMemo, createSignal, For } from 'solid-js';
 import { followMedia } from '../follow-media.ts';
 import { followSource } from '../follow-source.ts';
+import { claimHighestLayer } from '../panel/layers.ts';
 import type { RankingDraft } from '../ranking-draft.ts';
 import type { HotelControls } from '../hotel-controls.ts';
 import { WiredTextProvider } from '../wired-texts.tsx';
@@ -19,8 +20,6 @@ interface PlacedRankingProps {
 }
 
 const isSmallScreen = followMedia('(width < 60rem) or (height < 30rem)');
-
-let highestLayer = 0;
 
 const findEdition = ({ pageSize, revision, variableId }: ShownRanking): string =>
   [revision, variableId, pageSize].join(' ');
@@ -43,8 +42,7 @@ const PlacedRanking = (props: PlacedRankingProps) => {
   const [isUnfolded, setIsUnfolded] = createSignal(false);
   const [layer, setLayer] = createSignal(0);
   const fold = (): void => {
-    highestLayer += 1;
-    setLayer(isUnfolded() ? 0 : highestLayer);
+    setLayer(isUnfolded() ? 0 : claimHighestLayer());
     setIsUnfolded(!isUnfolded());
   };
   const edition = createMemo(() => findEdition(props.ranking));
