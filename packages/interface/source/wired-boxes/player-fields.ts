@@ -1,4 +1,3 @@
-import { NO_EFFECT } from '../follow-worn-effect.ts';
 import { ownWords } from '../wired-fields/field-text.ts';
 import { groupSelect } from '../wired-fields/group-select.tsx';
 import type { FieldOption } from '../wired-fields/option-rows.tsx';
@@ -9,6 +8,7 @@ import type { WiredForm } from '../wired-panel/wired-form.ts';
 const NAMED_EFFECTS = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 53, 64, 65, 89, 92, 162, 186,
 ] as const;
+const NO_EFFECT = 0;
 const OF_FURNITURE = -1;
 
 const nameEffect = (id: number): FieldOption => {
