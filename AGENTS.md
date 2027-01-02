@@ -66,8 +66,8 @@ Inside the app, `tools/code-rules/source/app-folders.ts` lists which folders of 
 - `sound` plays songs, samples and hotel sounds.
 - `interface` reads snapshots and sends commands. It never sees packets or sprites.
 - `plugin-api` is the public contract for plugins and themes.
-- `plugin-host` loads, runs and stops plugins.
-- Each folder in `plugins` holds one plugin, which may import only `solid-js`, `@solidjs/web` and `@volt/plugin-api`.
+- `plugin-host` loads, runs and stops plugins and the code of themes.
+- Each folder in `plugins` holds one plugin and each folder in `themes` one theme. Both may import only `solid-js`, `@solidjs/web` and `@volt/plugin-api`.
 
 ## Download size
 

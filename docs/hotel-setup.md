@@ -64,11 +64,11 @@ Image editors often leave their notes in a file: an icon of 20 by 20 pixels can 
 ```sh
 pnpm build
 pnpm build:plugins dist/plugins
-rsync -a --delete --exclude /hotel-settings.json --exclude /plugins apps/hotel/dist/ $H/next/
-rsync -a --delete dist/plugins/ $H/next/plugins/
+rsync -a --delete --exclude /hotel-settings.json --exclude /plugins --exclude /themes --exclude /configuration apps/hotel/dist/ $H/next/
+rsync -a dist/plugins/ $H/next/plugins/
 ```
 
-To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`.
+To update, run `git pull`, `pnpm install`, the command of step 2 and these commands. They keep your `hotel-settings.json`, and the plugins and themes that you added. Leave out the last command when Plus Manager installs the plugins: it does not update a plugin whose files someone else changed.
 
 ## 4. Write the settings
 
@@ -82,8 +82,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
   "imageUrl": "/hotel-files/c_images",
   "soundUrl": "/hotel-files/assets/sounds",
   "sampleUrl": "/hotel-files/c_images/hof_furni/mp3",
-  "pluginUrls": ["plugins/lampglow"],
-  "themes": [],
+  "plugins.enabled": ["lampglow"],
   "recycler": { "slotCount": 8, "ducketPrice": 10 }
 }
 ```
@@ -96,8 +95,11 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `imageUrl`              | Hotel images, with `album1584`, `catalogue`, `client_static`, `dailytasks`, `effects`, `Events`, `furniextras`, `Giftcards`, `guilds`, `Habbo-Stories`, `habboway`, `newroom`, `notifications`, `perk`, `playlist`, `Quests`, `reception`, `safetyquiz`, `talent`, `targetedoffers` and `wallet` |
 | `soundUrl`              | Hotel sounds, such as `credits.mp3`                                                                                                                                                                                                                                                              |
 | `sampleUrl`             | Songs and furniture sounds, `sound_machine_sample_<number>.mp3`                                                                                                                                                                                                                                  |
-| `pluginUrls`            | Folders of plugins to load. `dist/plugins` holds the official ones, each with a `plugin.json`                                                                                                                                                                                                    |
-| `themes`                | Themes a player may choose, each with a `title` and a `stylesheetUrl`                                                                                                                                                                                                                            |
+| `plugins.enabled`       | Optional: the ids of the plugins in the folder `plugins` to load, such as `["lampglow"]`                                                                                                                                                                                                         |
+| `pluginUrls`            | Optional: addresses of plugins that are somewhere else, each a folder with a `plugin.json`                                                                                                                                                                                                       |
+| `theme.choices`         | Optional: the ids of the themes in the folder `themes` that a player may choose                                                                                                                                                                                                                  |
+| `theme.active`          | Optional: the id of the theme for players who did not choose one. Without it they get the standard look                                                                                                                                                                                          |
+| `theme.standard`        | Optional: `false` takes the standard look out of the choice. It stays when there is no other theme                                                                                                                                                                                               |
 | `recycler`              | The recycler's `slotCount` (1 to 8) and `ducketPrice`, as set in the emulator                                                                                                                                                                                                                    |
 | `logoutUrl`             | Optional: the page that logs a player out. Without it Log out ends the connection and tells the website                                                                                                                                                                                          |
 | `faqUrl`                | Optional: the hotel's safety FAQ (`cfh.faq.url`). Without it Help shows no such link                                                                                                                                                                                                             |
@@ -112,7 +114,7 @@ Create `/var/www/hotel/next/hotel-settings.json`:
 | `hotelNews`             | Optional: `textColor`, `etchingColor` (`#rrggbb`) and `etchingSide` (`top`, `bottom`) of the hotel news, as `landing.view.common.*` in Volt's `ui-config.json`. Without it: black text, white edge below                                                                                         |
 | `campaigns`             | Optional: what the client shows of community goals, room competitions, daily quests and the quest calendar. See step 10                                                                                                                                                                          |
 
-All settings marked optional may be left out, the others are required. An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
+All settings marked optional may be left out, the others are required. Plus Manager writes the settings that start with `plugins.`, `theme.` and `marketplace.` itself ([Plugins and themes](#10-plugins-and-themes)). An address is an `http` or `https` address or a path of the same website, and `socketUrl` may also start with `ws` or `wss`. None may hold a user name or a password. When a value is missing or wrong, the hotel does not open and the browser console names the first such setting. Some plugins also need their server part in the emulator; without it they do not start.
 
 ## 5. Serve the files
 
@@ -123,7 +125,7 @@ location /next/ {
     alias /var/www/hotel/next/;
     index index.html;
     expires -1;
-    location ~ ^/next/(client|plugins/[^/]+/assets)/ { expires max; }
+    location ~ ^/next/(client|(plugins|themes)/[^/]+/(releases/[^/]+/)?assets)/ { expires max; }
 }
 ```
 
@@ -150,7 +152,7 @@ location = /ws {
 }
 ```
 
-With another web server, let browsers keep `next/client` and the `assets` folder of each plugin for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
+With another web server, let browsers keep `next/client` and the `assets` folder of each plugin and theme for a year, because a changed file there gets another name, and the art for a day or more. Send `Cache-Control: no-cache` with an `ETag` for everything else in `next`. A player who returns then downloads less than 6 KB.
 
 ### The camera
 
@@ -224,7 +226,6 @@ Add what your hotel keeps elsewhere:
 | Icons and images on another host               | `img-src` and `connect-src`                                             |
 | Sounds and songs on another host               | `media-src` and `connect-src`                                           |
 | Plugins on another host                        | `script-src`, `style-src`, `img-src` and `connect-src`                  |
-| Themes on another host                         | `style-src`, and `img-src` for their pictures                           |
 | Hosts of billboard pictures                    | `img-src`                                                               |
 | The plugin HabboRetros                         | `frame-src 'self' https://habboretros.com`, next to the YouTube address |
 | A website on another host that frames the page | `frame-ancestors`                                                       |
@@ -294,3 +295,29 @@ A link `treasurehunt/<hunt>/<step>` finds a step of a treasure hunt, and `naviga
 The pictures of the meters and prizes are in the folder `reception` in `imageUrl`, and those of a quest calendar in `<campaignPrefix>_quest_calendar`. A picture that is missing is left out.
 
 When a part of `campaigns` is wrong, the hotel opens without that part and the browser console names it.
+
+## 11. Plugins and themes
+
+A plugin is a folder in `next/plugins` and a theme a folder in `next/themes`. Any of them can be added while the hotel runs. [Write a plugin](plugins.md) and [Write a theme](themes.md) show how to make one.
+
+By hand: copy the folder, add its id to `plugins.enabled` or `theme.choices`, and players have it on their next visit.
+
+With Plus Manager 0.14 or later, set these values in its `.env` and restart it:
+
+```sh
+CLIENT_PATH=/var/www/hotel/next
+CLIENT_UI_CONFIG=/var/www/hotel/next/hotel-settings.json
+```
+
+The account of Plus Manager must be able to write `hotel-settings.json` and the folders `plugins`, `themes` and `configuration` in `next`. Make the three folders first. `volt-versions.json` comes with the build and tells Plus Manager which plugins and themes fit.
+
+Plugins and themes that were made for the first Volt do not fit. Plus Manager says so, and offers the version for this client when its maker has one. When you move a hotel from the first Volt, copy the settings that start with `plugins.`, `theme.` and `marketplace.` from its `ui-config.json` to `hotel-settings.json`. Otherwise Plus Manager shows a plugin as on while this client does not load it. Switching it off and on also helps.
+
+| Setting                 | What Plus Manager writes there                                             |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `plugins.purged`        | Plugins whose data was deleted, so that browsers forget it too             |
+| `marketplace.revision`  | A number that goes up when players should load the hotel again             |
+| `marketplace.notify`    | `false` when the hotel does not want to tell players about that            |
+| `marketplace.launchUrl` | The page of the website that opens the hotel. The button Reload goes there |
+
+When you put each build of the client in a new folder, keep `hotel-settings.json`, `plugins`, `themes` and `configuration` in a folder of their own and serve them at the same addresses with an `alias`. Otherwise the next build takes the installed plugins away. Copy `volt-versions.json` to that folder with every build.

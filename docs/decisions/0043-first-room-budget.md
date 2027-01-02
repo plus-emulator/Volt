@@ -22,6 +22,8 @@ The first room is room 1 with a player who has no friends, no quest and no plugi
 
 On 30 December 2026 room 11310, with the notice that staff may read the chat on screen, loaded 146.4 KB in 4 scripts and 8.9 KB in 1 stylesheet. The check gives the same numbers. Before, the notice was lazy and brought the parts of the windows with it: the browser loaded 154.9 KB in 6 scripts and 14.3 KB in 3 stylesheets, while the check counted 145.4 KB and 8.8 KB. The budgets are now almost full: 0.6 KB of script and 28 bytes of styles are left.
 
+On 2 January 2027 the scripts grew to 149.0 KB and their budget to 150 KB. The queue of a full room, the first visit and the theme that a hotel chose can each be the first thing a player sees, so their start cannot wait for a later download. Their windows, texts and art still load when they open.
+
 Each request budget has room for one more file. The bundler decides where shared code goes, so a change to a panel can split one small file off the first room. That must not stop unrelated work. A second new file is a choice, and the check stops it.
 
 Before, the check allowed 300 KB and 40 KB, and did not see the lazy scripts and stylesheets that loaded after the start. The first room then took 156.9 KB in 17 scripts and 10.2 KB in 9 stylesheets.

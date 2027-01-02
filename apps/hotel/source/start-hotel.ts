@@ -17,14 +17,15 @@ import { openSounds } from './sounds/open-sounds.ts';
 import { startRoomRules } from './room-rules/room-rules.ts';
 import { createRoomStage } from './controls/room-stage.ts';
 import { SongPreviewer } from './sounds/song-previewer.ts';
-import { startTheme } from './controls/theme-controls.ts';
+import { startTheme } from './themes/start-theme.ts';
+import { startUpdates } from './updates/start-updates.ts';
 
 const readLinkedRoomId = (): number => {
   const askedRoom = new URLSearchParams(location.search).get('room') ?? '';
   return isId(askedRoom) ? Number(askedRoom) : 0;
 };
 
-export const startHotel = (container: Element, { earlySocket, loader, settings }: Connection): void => {
+export const startHotel = (container: Element, { earlySocket, hotelParts, loader, settings }: Connection): void => {
   const { assetUrl } = settings;
   addStylesheet(`${assetUrl}/packed/skin.css`);
   addStylesheet(`${assetUrl}/packed/bubbles/bubbles.css`);
@@ -49,6 +50,8 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
   const stage = createRoomStage({ ...world, ...parts });
   const music = { music: world.music, commands: session.music, previewer: new SongPreviewer(world.room) };
   const chatField = new ChatField();
+  const theme = startTheme(hotelParts);
+  const updates = startUpdates(hotelParts);
   const controls = createHotelControls({
     ...parts,
     world,
@@ -59,11 +62,13 @@ export const startHotel = (container: Element, { earlySocket, loader, settings }
     waitingLines: loadingExtras.waitingLines,
     chatField,
     arrowWalking: startArrowWalking({ chatField, session, world }),
-    theme: startTheme(settings.themes),
+    hotelParts,
+    theme: theme.controls,
+    updates: updates.controls,
   });
   startRoomRules({ campaigns: controls.campaigns, contributions, session, stage, world });
   showHotelInterface(container, controls);
   stage.attachTo(container);
   void openSounds({ ...world, session, music, settings, furnitureSounds: stage.furnitureSounds });
-  void openPlugins({ world, session, chatField, contributions, settings, stage, controls });
+  openPlugins({ world, session, chatField, contributions, hotelParts, settings, stage, controls, theme, updates });
 };

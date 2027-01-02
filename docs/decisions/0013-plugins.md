@@ -6,7 +6,7 @@ The plugin API starts again at version 2.0. Plugins for Volt's React API do not 
 
 ## How a plugin gets into the hotel
 
-`pnpm build:plugins <folder>` builds every plugin in `plugins`. `pluginUrls` in `hotel-settings.json` lists the folders that the client loads. Without a plugin the client does not download the plugin host.
+`pnpm build:plugins <folder>` builds every plugin in `plugins`. `hotel-settings.json` names the plugins that the client loads ([decision 0208](0208-installed-plugins-and-themes.md)). Without a plugin, and without a theme that holds code, the client does not download the plugin host.
 
 A plugin has a `plugin.json` with its id, version, API version and texts. The builder adds the file names, so one request gives the client everything it needs to load the rest at once. `plugin-api` holds the format of this file and the API version, and the builder refuses what the client would refuse.
 

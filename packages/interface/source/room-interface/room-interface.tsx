@@ -8,6 +8,7 @@ import { ChatLinks } from '../chat-bubble/chat-links.ts';
 import { ChatLog } from '../chat-log/chat-log.tsx';
 import { OpenHabbiconPicker } from '../habbicon-picker/open-habbicon-picker.tsx';
 import { followSource } from '../follow-source.ts';
+import { InterfacePart } from '../interface-part/interface-part.tsx';
 import { PlacedParts } from '../placed-parts/placed-parts.tsx';
 import type { HotelControls } from '../hotel-controls.ts';
 import { OpenResolutions } from './open-resolutions.tsx';
@@ -44,39 +45,71 @@ const RoomChatBar = (props: { readonly controls: HotelControls }) => (
   </ChatBar>
 );
 
+const FurnitureWindows = (props: RoomInterfaceProps) => (
+  <>
+    <InterfacePart name="furniture-windows">
+      <OpenContent controls={props.controls} canBuild={props.canBuild} />
+    </InterfacePart>
+    <InterfacePart name="wired-windows">
+      <OpenWired controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="chests">
+      <OpenChests controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="rewards">
+      <OpenRewards controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="high-scores">
+      <OpenHighScores controls={props.controls} />
+    </InterfacePart>
+    <InterfacePart name="resolutions">
+      <OpenResolutions controls={props.controls} />
+    </InterfacePart>
+  </>
+);
+
 export const RoomInterface = (props: RoomInterfaceProps) => {
   const cinematicRules = followSource(props.controls.wiredRoom.snapshot.cinematic, ({ rules }) => rules);
   return (
     <>
       <PlacedParts parts={props.controls.contributions.parts.room} place={NO_PLACE} />
       <ChatLinks value={props.controls.links}>
-        <ChatLog
-          clickAvatar={props.controls.clickAvatar}
-          isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
-          room={props.controls.room}
-          preferences={props.controls.preferences.preferences}
-          view={props.controls.view}
-        />
+        <InterfacePart name="chat-log">
+          <ChatLog
+            clickAvatar={props.controls.clickAvatar}
+            isHidden={cinematicRules()?.hasRoomChat === false || props.controls.preferences.hasHiddenBubbles()}
+            room={props.controls.room}
+            preferences={props.controls.preferences.preferences}
+            view={props.controls.view}
+          />
+        </InterfacePart>
       </ChatLinks>
       <OpenWiredRoom controls={props.controls} />
-      <AvatarNames controls={props.controls} />
+      <InterfacePart name="avatar-names">
+        <AvatarNames controls={props.controls} />
+      </InterfacePart>
       <OpenAvatarParts
         parts={props.controls.contributions.avatarParts}
         followFigure={props.controls.view.followFigure}
       />
-      <OpenDoorbell room={props.controls.room} onAnswer={props.controls.moderation.answerDoorbell} />
+      <InterfacePart name="doorbell">
+        <OpenDoorbell room={props.controls.room} onAnswer={props.controls.moderation.answerDoorbell} />
+      </InterfacePart>
       <Show when={cinematicRules()?.canChat !== false}>
-        <RoomChatBar controls={props.controls} />
+        <InterfacePart name="chat-bar">
+          <RoomChatBar controls={props.controls} />
+        </InterfacePart>
       </Show>
-      <OpenPolls controls={props.controls} />
-      <OpenFriendRequests controls={props.controls} />
-      <SelectionCards controls={props.controls} />
-      <OpenContent controls={props.controls} canBuild={props.canBuild} />
-      <OpenWired controls={props.controls} />
-      <OpenChests controls={props.controls} />
-      <OpenRewards controls={props.controls} />
-      <OpenHighScores controls={props.controls} />
-      <OpenResolutions controls={props.controls} />
+      <InterfacePart name="polls">
+        <OpenPolls controls={props.controls} />
+      </InterfacePart>
+      <InterfacePart name="friend-requests">
+        <OpenFriendRequests controls={props.controls} />
+      </InterfacePart>
+      <InterfacePart name="selection-cards">
+        <SelectionCards controls={props.controls} />
+      </InterfacePart>
+      <FurnitureWindows {...props} />
     </>
   );
 };

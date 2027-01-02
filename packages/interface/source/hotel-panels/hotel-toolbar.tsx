@@ -1,6 +1,7 @@
 import type { RoomVisit } from '@volt/world';
 import { Show } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
+import { InterfacePart } from '../interface-part/interface-part.tsx';
 import { IS_PHONE } from '../is-phone.ts';
 import { PressedFilter } from '../toolbar/pressed-filter.tsx';
 import { Toolbar } from '../toolbar/toolbar.tsx';
@@ -57,10 +58,14 @@ export const HotelToolbar = (props: HotelToolbarProps) => (
   <>
     <PressedFilter />
     <Show when={props.visit.phase === 'inside'}>
-      <RoomPanelButtons {...props} />
+      <InterfacePart name="room-tools">
+        <RoomPanelButtons {...props} />
+      </InterfacePart>
     </Show>
-    <Show when={IS_PHONE} fallback={<WideToolbar {...props} />}>
-      <PhoneToolbar {...props} />
-    </Show>
+    <InterfacePart name="toolbar">
+      <Show when={IS_PHONE} fallback={<WideToolbar {...props} />}>
+        <PhoneToolbar {...props} />
+      </Show>
+    </InterfacePart>
   </>
 );

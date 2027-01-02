@@ -1,5 +1,6 @@
 {
   "id": "buildtool",
+  "name": "Build tool",
   "version": "2.0.0",
   "api": "2.0",
   "texts": {

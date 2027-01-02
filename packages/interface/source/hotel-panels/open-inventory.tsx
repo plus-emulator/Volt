@@ -32,7 +32,10 @@ export const OpenInventory = (props: OpenInventoryProps) => {
   const [soldStack, setSoldStack] = createSignal<FurnitureStack>();
   return (
     <>
-      <OpenPanel opening={props.controls.building.isCarrying() && !isTrading() ? undefined : props.opening}>
+      <OpenPanel
+        name="inventory"
+        opening={props.controls.building.isCarrying() && !isTrading() ? undefined : props.opening}
+      >
         <InventoryPanel
           controls={props.controls}
           canPlace={canPlace()}

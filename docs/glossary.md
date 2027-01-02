@@ -170,6 +170,9 @@ Use these words in names. Do not use the words in the last column for the same t
 | arrival card    | Room name, owner and tags beside the room tools    | room info toast    |
 | server form     | Wired fields that a server part describes          | way 2, editor      |
 | part            | A small component a plugin places in the interface | widget             |
+| interface part  | A named area of the client that a theme replaces   | region, slot       |
+| release folder  | The files of one version of a plugin or theme      | build, dist        |
+| update bar      | Tells players that a plugin or theme is new        | toast, banner      |
 | modal card      | The card under alerts and questions                | dialog, popup      |
 | question        | A card that waits for the player's answer          | prompt, dialog     |
 | contract        | The messages a server part sends and accepts       | schema             |
@@ -318,7 +321,8 @@ Use these words in names. Do not use the words in the last column for the same t
 | badge ranking   | The players with the most badges                   | leaderboard        |
 | earnings        | Currency that waits until the player claims it     | vault, income      |
 | bubble          | The shape around one line of chat                  | balloon            |
-| theme           | Colours and art a player chooses for the interface | skin, style        |
+| theme           | Colours, art and parts a player chooses to see     | skin, style        |
+| theme contract  | The version of what a theme may set and replace    | theme API          |
 | bubble style    | The look of a bubble, chosen by number             | skin, theme        |
 | help bubble     | Rules that open beside a round help mark           | info bubble, hint  |
 | audience        | Who sees a line of chat, or may use a forum        | receivers          |

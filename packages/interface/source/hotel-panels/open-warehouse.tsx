@@ -1,5 +1,6 @@
 import { lazy } from 'solid-js';
 import type { HotelControls } from '../hotel-controls.ts';
+import { InterfacePart } from '../interface-part/interface-part.tsx';
 import { LoadedPanel } from '../loaded-panel/loaded-panel.tsx';
 import { PanelCall } from '../panel/panel-call.ts';
 import { SetAside } from '../set-aside/set-aside.tsx';
@@ -34,7 +35,9 @@ export const OpenWarehouse = (props: OpenWarehouseProps) => {
   return (
     <PanelCall value={() => props.openPanels.get('warehouse')}>
       <LoadedPanel when={isChoosing() || props.openPanels.has('warehouse')}>
-        <WarehouseWindow controls={props.controls} onClose={close} />
+        <InterfacePart name="warehouse" onClose={close}>
+          <WarehouseWindow controls={props.controls} onClose={close} />
+        </InterfacePart>
       </LoadedPanel>
     </PanelCall>
   );

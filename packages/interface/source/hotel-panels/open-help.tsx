@@ -18,7 +18,7 @@ interface OpenHelpProps extends PanelToggles {
 
 export const OpenHelp = (props: OpenHelpProps) => (
   <>
-    <OpenPanel opening={props.openPanels.get('safety')}>
+    <OpenPanel name="safety" opening={props.openPanels.get('safety')}>
       <SafetyPanel
         controls={props.controls}
         onOpen={(name) => {
@@ -28,19 +28,19 @@ export const OpenHelp = (props: OpenHelpProps) => (
         onClose={() => props.onToggle('safety')}
       />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('safety-booklet')}>
+    <OpenPanel name="safety-booklet" opening={props.openPanels.get('safety-booklet')}>
       <SafetyBooklet controls={props.controls} onClose={() => props.onToggle('safety-booklet')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('habbo-way')}>
+    <OpenPanel name="habbo-way" opening={props.openPanels.get('habbo-way')}>
       <HabboWay controls={props.controls} onClose={() => props.onToggle('habbo-way')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('own-reports')}>
+    <OpenPanel name="own-reports" opening={props.openPanels.get('own-reports')}>
       <OwnReportsWindow controls={props.controls} onClose={() => props.onToggle('own-reports')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('own-sanctions')}>
+    <OpenPanel name="own-sanctions" opening={props.openPanels.get('own-sanctions')}>
       <OwnSanctionsWindow controls={props.controls.safety} onClose={() => props.onToggle('own-sanctions')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('licenses')}>
+    <OpenPanel name="licenses" opening={props.openPanels.get('licenses')}>
       <LicensesPanel loadLicenses={props.controls.safety.loadLicenses} onClose={() => props.onToggle('licenses')} />
     </OpenPanel>
   </>

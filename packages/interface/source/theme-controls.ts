@@ -1,12 +1,9 @@
 import type { Accessor } from 'solid-js';
 
-export interface Theme {
-  readonly title: string;
-  readonly stylesheetUrl: string;
-}
-
 export interface ThemeControls {
-  readonly themes: readonly Theme[];
-  readonly chosenTheme: Accessor<Theme | undefined>;
-  readonly chooseTheme: (theme: Theme | undefined) => void;
+  readonly themeIds: readonly string[];
+  readonly chosenThemeId: Accessor<string>;
+  readonly hasFailed: Accessor<boolean>;
+  readonly loadTitle: (themeId: string) => Promise<string>;
+  readonly chooseTheme: (themeId: string) => void;
 }

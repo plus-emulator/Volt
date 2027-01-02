@@ -73,7 +73,7 @@ const OwnFields = (props: Pick<OtherSettingsProps, 'controls' | 'contributions'>
         isChecked={isHiddenFromWired()}
         onChange={(isWiredWhisperDisabled) => commands.changeWired({ isWiredWhisperDisabled })}
       />
-      <Show when={theme.themes.length > 0}>
+      <Show when={theme.themeIds.length > 1}>
         <ThemeField controls={theme} />
       </Show>
       <For each={settings()}>

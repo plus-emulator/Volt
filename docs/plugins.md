@@ -6,11 +6,12 @@ A plugin adds a feature to the hotel without changing the client. It is a folder
 
 Clone the client at the version your hotel runs and run `pnpm install`. Make the empty folder `plugins/name-call` with three files.
 
-`plugin.json`: the `id` names the plugin everywhere. It starts with a lower-case letter and holds only lower-case letters, digits and `-`, so it matches `^[a-z][a-z0-9-]*$`. The id `volt` belongs to the client, and an id that another plugin in the hotel already has is refused. Every text the player sees belongs in `texts`.
+`plugin.json`: the `id` names the plugin everywhere. It starts with a lower-case letter and holds only lower-case letters, digits and `-`, so it matches `^[a-z][a-z0-9-]*$`. The id `volt` belongs to the client, and an id that another plugin in the hotel already has is refused. `name` is what players read when the plugin is updated. Every other text the player sees belongs in `texts`.
 
 ```json
 {
   "id": "namecall",
+  "name": "Name call",
   "version": "1.0.0",
   "api": "2.0",
   "texts": {
@@ -67,11 +68,11 @@ export const plugin: Plugin = {
 
 `pnpm build:plugins dist/plugins` builds every folder in `plugins` into `dist/plugins/<id>`. It shares the client's Solid, so Name call is about 1 KB. It refuses an `id` or `api` that the client would refuse, `import * as Solid`, and every Solid function that `apps/hotel/source/shared-modules` does not list. To check types, copy `package.json` and `tsconfig.json` from `plugins/lamp-glow`, rename the package, and run `pnpm install` and `pnpm --filter <package> exec tsc`.
 
-Copy `dist/plugins/namecall` next to the hotel's client and add it to `pluginUrls` in `hotel-settings.json` ([Set up a hotel](hotel-setup.md)). Reload: the toolbar has a Name call button, `:namecall-calls` opens the panel, and the switch is in the settings.
+Copy `dist/plugins/namecall` to `plugins/namecall` beside the hotel's client and add `namecall` to `plugins.enabled` in `hotel-settings.json` ([Set up a hotel](hotel-setup.md)). Reload: the toolbar has a Name call button, `:namecall-calls` opens the panel, and the switch is in the settings.
 
 ## 3. Publish
 
-Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. File names change with their content and the client always asks for a fresh `plugin.json`, so players get an update on their next visit. A plugin on another domain needs a server that allows the hotel's origin (CORS) and the hotel's Content-Security-Policy. Build against the client version that the hotel runs, because the list of shared functions can change with it.
+Raise `version`, build, and hand hotels the folder `dist/plugins/<id>`. A hotel with Plus Manager installs it from there. File names change with their content and the client always asks for a fresh `plugin.json`, so players get an update on their next visit. When the message version of the server part changes, players who are inside see that the plugin is being updated, and then a button to reload ([decision 208](decisions/0208-installed-plugins-and-themes.md)). A plugin on another domain is listed in `pluginUrls`. It needs a server that allows the hotel's origin (CORS) and the hotel's Content-Security-Policy. Build against the client version that the hotel runs, because the list of shared functions can change with it.
 
 ## The API
 

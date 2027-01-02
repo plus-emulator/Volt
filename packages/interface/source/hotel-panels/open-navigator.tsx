@@ -23,7 +23,7 @@ interface OpenNavigatorProps {
 }
 
 export const OpenNavigator = (props: OpenNavigatorProps) => (
-  <OpenPanel opening={props.panels.openPanels.get('navigator')}>
+  <OpenPanel name="navigator" opening={props.panels.openPanels.get('navigator')}>
     <NavigatorPanel
       controls={props.controls}
       onCreate={() => props.panels.open('create-room')}

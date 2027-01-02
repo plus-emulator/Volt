@@ -26,7 +26,7 @@ const ShopWait = (props: Pick<OpenShopProps, 'onWait'>) => {
 
 export const OpenShop = (props: OpenShopProps) => (
   <>
-    <OpenPanel opening={props.opening}>
+    <OpenPanel name="catalogue" opening={props.opening}>
       <SetAside isAside={props.isAside} isUnseen={props.controls.catalogue.placement.placedOfferId() !== undefined}>
         <Loading fallback={<ShopWait onWait={props.onWait} />}>
           <CataloguePanel controls={props.controls} opening={props.opening} onClose={props.onClose} />

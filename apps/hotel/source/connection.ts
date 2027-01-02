@@ -1,12 +1,11 @@
 import { BundleLoader } from '@volt/assets';
 import { type EarlySocket, openSocket } from '@volt/session/open-socket.ts';
 import { FIRST_ROOM_FILES } from './hotel-files/first-room-files.ts';
-import { type HotelSettings, loadHotelSettings } from './hotel-files/hotel-settings.ts';
+import { type LoadedSettings, loadHotelSettings } from './hotel-files/hotel-settings.ts';
 import { startLoadingText } from './hotel-files/load-text.ts';
 
-export interface Connection {
+export interface Connection extends LoadedSettings {
   readonly loader: BundleLoader;
-  readonly settings: HotelSettings;
   readonly earlySocket: EarlySocket;
 }
 
@@ -21,9 +20,10 @@ const takeTicket = (): string => {
 const connect = async (): Promise<Connection> => {
   const loader = new BundleLoader();
   const ticket = takeTicket();
-  const settings = await loadHotelSettings();
+  const loadedSettings = await loadHotelSettings();
+  const { settings } = loadedSettings;
   for (const file of FIRST_ROOM_FILES) startLoadingText(`${settings.assetUrl}/packed/${file}`);
-  return { loader, settings, earlySocket: openSocket(settings.socketUrl, ticket) };
+  return { ...loadedSettings, loader, earlySocket: openSocket(settings.socketUrl, ticket) };
 };
 
 const isRefused = document.querySelector('.refusal') !== null;

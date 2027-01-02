@@ -24,7 +24,7 @@ interface OpenProgressProps extends PanelToggles {
 
 export const OpenProgress = (props: OpenProgressProps) => (
   <>
-    <OpenPanel opening={props.openPanels.get('progress')}>
+    <OpenPanel name="progress" opening={props.openPanels.get('progress')}>
       <ProgressMenu
         controls={props.controls.progress}
         onOpenSection={(name, section) => props.onToggle(name, section)}
@@ -35,7 +35,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
       {(name) => {
         const ProgressPanel = PROGRESS_PANELS[name];
         return (
-          <OpenPanel opening={props.openPanels.get(name)}>
+          <OpenPanel name={name} opening={props.openPanels.get(name)}>
             <ProgressPanel
               section={props.openPanels.get(name)?.section}
               controls={props.controls}
@@ -45,7 +45,7 @@ export const OpenProgress = (props: OpenProgressProps) => (
         );
       }}
     </For>
-    <OpenPanel opening={props.openPanels.get('calendar')}>
+    <OpenPanel name="calendar" opening={props.openPanels.get('calendar')}>
       <CalendarPanel controls={props.controls} onClose={() => props.onToggle('calendar')} />
     </OpenPanel>
   </>

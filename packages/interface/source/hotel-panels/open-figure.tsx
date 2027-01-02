@@ -11,11 +11,13 @@ interface OpenFigureProps {
   readonly onClose: () => void;
 }
 
+const FigureWindow = (props: Pick<OpenFigureProps, 'controls' | 'onClose'>) => {
+  const rules = props.controls.figure.loadFigureRules();
+  return <FigurePanel controls={props.controls} rules={rules} onClose={props.onClose} />;
+};
+
 export const OpenFigure = (props: OpenFigureProps) => (
-  <OpenPanel opening={props.opening}>
-    {() => {
-      const rules = props.controls.figure.loadFigureRules();
-      return <FigurePanel controls={props.controls} rules={rules} onClose={props.onClose} />;
-    }}
+  <OpenPanel name="figure" opening={props.opening}>
+    <FigureWindow controls={props.controls} onClose={props.onClose} />
   </OpenPanel>
 );

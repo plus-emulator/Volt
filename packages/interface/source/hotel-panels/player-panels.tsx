@@ -27,17 +27,17 @@ export interface PlayerPanelsProps extends PanelToggles {
 
 const SmallPlayerPanels = (props: PlayerPanelsProps) => (
   <>
-    <OpenPanel opening={props.openPanels.get('change-name')}>
+    <OpenPanel name="change-name" opening={props.openPanels.get('change-name')}>
       <ChangeName
         avatar={props.controls.avatar}
         player={props.controls.player}
         onClose={() => props.onToggle('change-name')}
       />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('create-room')}>
+    <OpenPanel name="create-room" opening={props.openPanels.get('create-room')}>
       <CreatorPanel controls={props.controls} onClose={() => props.onToggle('create-room')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('favourites-full')}>
+    <OpenPanel name="favourites-full" opening={props.openPanels.get('favourites-full')}>
       <FavouritesFullCard onClose={() => props.onToggle('favourites-full')} />
     </OpenPanel>
   </>
@@ -45,13 +45,13 @@ const SmallPlayerPanels = (props: PlayerPanelsProps) => (
 
 export const PlayerPanels = (props: PlayerPanelsProps) => (
   <>
-    <OpenPanel opening={props.openPanels.get('groups')}>
+    <OpenPanel name="groups" opening={props.openPanels.get('groups')}>
       <GroupsPanel controls={props.controls} onClose={() => props.onToggle('groups')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('habbicons')}>
+    <OpenPanel name="habbicons" opening={props.openPanels.get('habbicons')}>
       <HabbiconPanel controls={props.controls} onClose={() => props.onToggle('habbicons')} />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('habbo-page')}>
+    <OpenPanel name="habbo-page" opening={props.openPanels.get('habbo-page')}>
       <HabboPagePanel
         controls={props.controls}
         path={props.openPanels.get('habbo-page')?.section ?? ''}
@@ -59,15 +59,15 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenPanel>
     <OpenProgress controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
-    <OpenPanel opening={props.openPanels.get('club')}>
+    <OpenPanel name="club" opening={props.openPanels.get('club')}>
       <ClubCenter controls={props.controls} onClose={() => props.onToggle('club')} />
     </OpenPanel>
     <OpenEffects controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
-    <OpenPanel opening={props.openPanels.get('earnings')}>
+    <OpenPanel name="earnings" opening={props.openPanels.get('earnings')}>
       <EarningsPanel controls={props.controls} onClose={() => props.onToggle('earnings')} />
     </OpenPanel>
     <SmallPlayerPanels controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
-    <OpenPanel opening={props.openPanels.get('guide-tool')}>
+    <OpenPanel name="guide-tool" opening={props.openPanels.get('guide-tool')}>
       <GuideTool
         controls={props.controls}
         onOpenTalents={() => props.onToggle('talents', 'helper')}
@@ -75,7 +75,7 @@ export const PlayerPanels = (props: PlayerPanelsProps) => (
       />
     </OpenPanel>
     <OpenHelp controls={props.controls} openPanels={props.openPanels} onToggle={props.onToggle} />
-    <OpenPanel opening={props.openPanels.get('dragon-adoption')}>
+    <OpenPanel name="dragon-adoption" opening={props.openPanels.get('dragon-adoption')}>
       <DragonAdoptionPanel controls={props.controls.dragonAdoption} onClose={() => props.onToggle('dragon-adoption')} />
     </OpenPanel>
   </>

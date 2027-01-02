@@ -18,14 +18,14 @@ export const OpenChoosers = (props: OpenChoosersProps) => (
     <LoadedPanel isKeyed when={props.controls.selection.overlap()}>
       {(overlap) => <OverlapMenu controls={props.controls} overlap={overlap()} />}
     </LoadedPanel>
-    <OpenPanel opening={props.openPanels.get('avatars')}>
+    <OpenPanel name="avatars" opening={props.openPanels.get('avatars')}>
       <AvatarChooser
         room={props.controls.room}
         selection={props.controls.selection}
         onClose={() => props.onToggle('avatars')}
       />
     </OpenPanel>
-    <OpenPanel opening={props.openPanels.get('furniture')}>
+    <OpenPanel name="furniture" opening={props.openPanels.get('furniture')}>
       <FurnitureChooser controls={props.controls} onClose={() => props.onToggle('furniture')} />
     </OpenPanel>
   </>
